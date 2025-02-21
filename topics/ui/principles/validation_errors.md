@@ -1,109 +1,109 @@
 <!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Validation Errors
+# 验证输入
 
 <link-summary>UI guidelines on displaying and writing texts of validation errors.</link-summary>
 
-Validation is the process of checking the values specified by the user, and displaying the errors that are found.
+验证是检查用户指定的值并提示错误的过程。
 
-An error can appear in a **tooltip**:
+错误可以在**工具提示**中显示
 
 ![](example_tooltip.png){width=235}
 
-Or **inline**, above the confirmation buttons:
+或**内联显示**在确认按钮之上：
 
 ![](example_inline.png){width=358}
 
-## Principles
+## 原则
 
 <p>
-Always try not to let the user enter invalid data. To achieve this:
+永远不要让用户输入非法的数据。为了达到这点，你可以：
 </p>
 
-Use controls that are constrained to valid values. For example, use a combo box or a slider instead of the input field.
+使用限制为有效值的控件。例如，使用组合框或滑块而不是输入框。
 
-Limit the characters users can enter. For example, if only numbers are supported in a field, and this is obvious to the user, ignore input of letters instead of showing an error:
+限制用户可以输入的字符。例如，如果一个字段仅支持数字，并且这对用户来说是显而易见的，请忽略输入的字母，而不是显示错误：
 
 ![](port_correct.png){width=188}
 
-If it’s not obvious that only numbers can be entered, allow entering any sign and perform validation.
+如果只能输入数字并不显然，则应允许输入任何符号并执行验证。
 
 ![](font_error.png){width=301}
 
-Provide a default value if possible. Even if the user decides to change the default value, it gives a clue on the expected input format.
+请尽量提供默认值。这样，即使用户决定更改默认值，它也会提示预期的输入格式。
 
-Write instructions and examples on how to fill a form using [context help](context_help.md).
+请使用[](context_help.md)编写填写表单的说明和示例。
 
-If it’s not possible to limit input, try to show an error as soon as possible so that the user can quickly return and fix it.
+如果无法限制输入，请尽快显示错误，以便用户可以快速修复。
 
-## Validation types and usage
+## 验证方式和用法
 
 <table style="both">
 
 <tr>
   <td> </td>
-  <td> What to validate </td>
-  <td> Validation type </td>
-  <td> Format </td>
+  <td> 验证的内容 </td>
+  <td> 验证方式 </td>
+  <td> 提示方式 </td>
 </tr>
 <tr>
     <td><p>1</p></td>
-    <td> <a href="#1-non-allowed-characters-or-too-big-values">Non-allowed characters or too big/long values</a>
+    <td> <a href="#1-non-allowed-characters-or-too-big-values">不允许的字符或太大、太长的值</a>
     </td>
-    <td> Immediately on input </td>
-    <td> Tooltip </td>
+    <td> 输入时立刻验证 </td>
+    <td> 工具提示 </td>
 </tr>
 <tr>
     <td><p>2</p></td>
-    <td> <a href="#2-non-allowed-values-in-dialogs">Non-allowed values in dialogs.</a>
-         <p>For example, an existing file name, a value that does not match the pattern, or a value that’s too small</p>
+    <td> <a href="#2-non-allowed-values-in-dialogs">对话框中不允许的值</a>
+         <p>例如，现有的文件名或值与模式不匹配，或值太小</p>
     </td>
-    <td> On sending the form or on focus loss </td>
-    <td> Tooltip </td>
+    <td> 提交表格或失去焦点时 </td>
+    <td> 工具提示 </td>
 </tr>
 <tr>
     <td><p>3</p></td>
-    <td> <a href="#3-empty-required-fields-in-dialogs">Empty required fields in dialogs</a> </td>
-    <td> Disable the confirmation button or check on sending the form </td>
-    <td> Tooltip </td>
+    <td> <a href="#3-empty-required-fields-in-dialogs">对话框中的必填字段为空</a> </td>
+    <td> 禁用确认按钮或在发送表单时检查 </td>
+    <td> 工具提示 </td>
 </tr>
 <tr>
     <td><p>4</p></td>
-    <td> <a href="#4-non-allowed-or-empty-values-in-the-main-window">Non-allowed or empty values in the main window</a> </td>
-    <td> On Enter or focus loss </td>
-    <td> Tooltip </td>
+    <td> <a href="#4-non-allowed-or-empty-values-in-the-main-window">主窗口中不允许的值或空值</a> </td>
+    <td> 获得焦点或失去焦点时 </td>
+    <td> 工具提示 </td>
 </tr>
 <tr>
     <td><p>5</p></td>
-    <td> <a href="#5-remote-connection">Remote connection</a> </td>
-    <td> On sending the form </td>
-    <td> Tooltip or inline </td>
+    <td> <a href="#5-remote-connection">远程连接</a> </td>
+    <td> 提交表格时 </td>
+    <td> 工具提示或内联 </td>
 </tr>
 <tr>
     <td><p>6</p></td>
-    <td> <a href="#6-complex-values-in-multi-page-dialogs">Complex values in multi-page dialogs</a> </td>
-    <td> On reopening the form or when the values are used </td>
-    <td> Tooltip, inline or notification </td>
+    <td> <a href="#6-complex-values-in-multi-page-dialogs">多页对话框中的复杂值</a> </td>
+    <td> 重新打开表单或使用值时 </td>
+    <td> 工具提示，内联或消息 </td>
 </tr>
 </table>
 
-### 1. Non-allowed characters or too big values
+### 1. 不允许的字符或太大、太长的值 {id="1-non-allowed-characters-or-too-big-values"}
 
-If a non-allowed character is entered, or the maximum input size or value is exceeded, validate it immediately on input.
+如果输入了不允许的字符，或者输入大小或值超过了最大值，请在输入时立即验证它。
 
-#### How it works {id="how-it-works_1"}
+#### 如何工作 {id="how-it-works_1"}
 
-The field is highlighted with red, and the error appears in the tooltip.
+该字段以红色高亮显示，并在工具提示显示错误中。
 
 ![](create_class.png){width=373}
 
-If the maximum value is exceeded, specify what values are allowed (e.g. a range for numeric values, or the number of symbols):
+如果超过最大值，请指出允许的值（例如，数值范围或符号数量）：
 
 ![](port_error.png){width=461}
 
-Hide the error when the incorrect symbol is deleted.
+在删除不正确的符号后隐藏错误。
 
-#### Implementation {id="implementation_1"}
+#### 实现方式 {id="implementation_1"}
 
 <tabs group="languages">
 <tab title="Kotlin UI DSL" group-key="kotlin">
@@ -167,44 +167,44 @@ myPort.getDocument().addDocumentListener(new DocumentAdapter() {
 });
 ```
 
-See also: [](disposers.md#choosing-a-disposable-parent).
+另请参阅：[](disposers.md#choosing-a-disposable-parent).
 
 </tab>
 </tabs>
 
-### 2. Non-allowed values in dialogs
+### 2. 对话框中不允许的值{id="2-non-allowed-values-in-dialogs"}
 
-A non-allowed value is a value that can be checked only when fully entered. For example, an existing file name, value that does not match the pattern or a value that’s too small/short.
+不允许的值是只有在完全输入后才能检查的值。例如，现有的文件名或值与模式不匹配，或值太小、太短。
 
-If a non-allowed value is entered, validate it on focus loss or on sending the form, depending on what happens faster.
+如果输入了不允许的值，请根据不同方式的快慢，选择在失去焦点或发送表单时对其进行验证。
 
-Do **not** validate non-allowed values on input, it will interrupt the user.
+请**不要**在输入时验证，这会打断用户。
 
-Do **not** validate empty fields on focus loss. Users should be able to fill the form in a random order, so do not interrupt them.
+请**不要**在失去焦点时验证空字段。用户应该能够按随机顺序填写表格，因此请勿打断他们。
 
-#### How it works {id="how-it-works_2"}
+#### 如何工作 {id="how-it-works_2"}
 
-On sending the form, the field is highlighted in red and the error tooltip appears.
+提交表单时，字段以红色高亮显示，并显示错误提示。
 
 ![](exesting_name.png){width=257}
 
-If validated on focus loss, highlight the field in light-red. Do not return focus to the field with the error automatically.
+如果在失去焦点时验证，请以浅红色高亮显示。不要自动将焦点返回到出现错误的字段。
 
 ![](focus_loss.png){width=169}
 
-The error tooltip appears when the invalid field gets the focus or on hovering over the field.
+当无效字段获得焦点或将鼠标悬停在该字段上时，应显示错误提示。
 
-When the user changes the value, the tooltip disappears and error highlighting is replaced with the regular focus:
+当用户更改值时，错误提示应消失，高亮会替换为常规焦点：
 
 ![](fix_error.png){width=480}
 
-When the focus is returned to the field with an error, use validation on input. Otherwise, it can be unclear for the user how to initiate validation.
+当焦点返回到有错误的字段时，请对输入进行验证。否则，用户可能不知道如何进行验证。
 
-#### Implementation {id="implementation_2"}
+#### 实现方式 {id="implementation_2"}
 
-In [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java) panels, throw [`ConfigurationException`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/ConfigurationException.java) from `apply()` in case of errors.
+当发生错误时，请从[`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java)面板的`apply()`中抛出[`ConfigurationException`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/ConfigurationException.java)。
 
-Non-configurable panels:
+非配置项的面板：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -217,7 +217,7 @@ textField()
 </tab>
 <tab title="Java" group-key="java">
 
-Add `andStartOnFocusLost()` call on [`ComponentValidator`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/ComponentValidator.java) before installing it on a component:
+在将[`ComponentValidator`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/ComponentValidator.java)安装到组件之前，请先调用`andStartOnFocusLost()`：
 
 ```java
 new ComponentValidator(parentDisposable)
@@ -229,43 +229,42 @@ new ComponentValidator(parentDisposable)
 </tab>
 </tabs>
 
-### 3. Empty required fields in dialogs
+### 3. 对话框中的必填字段为空{id="3-empty-required-fields-in-dialogs"}
 
-#### Simple form
+#### 简易表单
 
-If a form is simple, move the focus to the first required field and disable the confirmation button until all required fields have been filled. It is clear from the form behavior that input is required, showing validation messages is redundant.
+如果表单简单，请将焦点移至第一个必填字段并禁用确认按钮，直到填写完所有必填字段。从表单行为中可以显然看出，输入是必需的，因此显示验证消息是多余的。
 
 ![](simple_dialog.png){width=373}
 
-#### Complex form
+#### 复杂表单
 
-If a form is complex, always enable the confirmation button. Otherwise, it can be hard to understand what should be done to complete the form.
+如果表单很复杂，请始终启用确认按钮。否则，可能很难理解应该怎样完成表单。
 
-Complex forms are:
+复杂表单包括：
 
-* Forms with more than 3 input fields or combo boxes.
-* Forms with at least one control (checkbox, table, and so on) apart from an input field and a combo box.
+* 具有3个以上输入字段或组合框的表单。
+* 除了输入字段和组合框之外，至少包含一个控件（复选框、表格等）的表单。
 
-**Never** validate empty required fields on input or focus loss. Users should be able to fill the form in a random order, so do not interrupt them.
+**永远不要**在输入或失去焦点时验证空的必填字段。用户应该能够按随机顺序填写表格，因此请勿打断他们。
 
-#### How to use
+#### 如何使用
 
-Validation is performed when the user clicks the confirmation button (for example, the "Add" button).
+在用户单击确认按钮（例如，“Add”按钮）时执行验证。
 
-Highlight all invalid fields, move the focus to the first invalid field and show the tooltip.
+高亮所有无效字段，将焦点移至第一个无效字段并显示工具提示。
 
 ![](complex_dialog.png){width=912}
 
-Hide the tooltip and the red highlighting when the user starts editing the invalid value or entering symbols into the empty required field.
+当用户开始编辑无效值或在空的必填字段中输入符号时，隐藏工具提示和红色高亮。
 
-Show the error tooltip for the next field when it gets the focus, hover, or the user clicks the "Add" button one more time.
+当用户进入或悬停在下一个字段，或用户再次单击“Add”按钮时，显示下一个字段的错误提示。
 
-#### Implementation {id="implementation_3"}
+#### 实现方式 {id="implementation_3"}
 
-By default, [`DialogWrapper`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/DialogWrapper.java) disables <control>OK</control> button until
-all fields that participate in validation become valid.
+[`DialogWrapper`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/DialogWrapper.java)默认会禁用<control>确定</control>按钮，直到所有无效字段均有效。
 
-Explicitly enable <control>OK</control> button for each input field:
+为每个输入框显式启用<control>确定</control>按钮：
 <tabs group="languages">
 <tab title="Kotlin UI DSL" group-key="kotlin">
 
@@ -285,161 +284,161 @@ new ValidationInfo("The host cannot be reached", myHostField)
 </tab>
 </tabs>
 
-### 4. Non-allowed or empty values in the main window
+### 4. 主窗口中不允许的值或空值 {id="4-non-allowed-or-empty-values-in-the-main-window"}
 
-If a non-allowed or an empty value is entered into a field that’s within the Properties view, for example, in UI Designers like the Android Studio Layout Editor, validate it on pressing Enter or focus loss.
+如果在属性视图中的字段中输入了不允许的值或空值，比如在Android Studio布局编辑器等界面设计器中，请在回车或失去焦点时对其进行验证。
 
-#### How it works
+#### 如何工作
 
-On Enter, the field is highlighted with red and the error tooltip appears.
+回车时，高亮该字段并显示错误提示。
 
 ![](main_window.png){width=379}
 
-If validated on focus loss, the field is highlighted with light-red. The focus is not returned to the field automatically.
+如果在失去焦点时验证，则该区域应以浅红色高亮。焦点不应自动返回到该字段。
 
-Hide the field highlighting and the tooltip when the user fixes the invalid value.
+当用户处理无效值时，取消高亮并隐藏工具提示。
 
-### 5. Remote connection
+### 5. 远程连接 {id="5-remote-connection"}
 
-If validation is slow or attempts are limited, for example, due to connection to a remote server, validate values on sending the form.
+如果验证速度较慢或尝试次数有限（例如连接到远程服务器时），请在发送表单时验证值。
 
-If it’s not possible to detect the fields with errors, show the error message inline under the fields:
+如果无法检测到有错误的字段，请在下方内联显示错误消息：
 
 ![](example_inline.png){width=358}
 
-An inline error only appears on clicking the confirmation button. The dialog is resized to fit the error message. Do **not** leave an empty space for the error in advance.
+内联错误仅在单击确认按钮时显示。对话框的大小将调整至适应错误消息。请**不要**提前为错误留出空白处。
 
-Hide the error messages once any field related to the error is edited. Set the dialog to its original size when the error disappears.
+编辑与错误相关的任何字段后，应隐藏错误消息并将对话框设置为其原始大小。
 
-#### Implementation {id="implementation_4"}
+#### 实现方式 {id="implementation_4"}
 
-[`ValidationInfo`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/ui/ValidationInfo.java) for messages in inline area is created with `null` component:
+[`ValidationInfo`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/ui/ValidationInfo.java)内联消息由`null`组件创建：
 
 ```java
 new ValidationInfo(
     "The host cannot be reached. Check the address and credentials.");
 ```
 
-### 6. Complex values in multi-page dialogs
+### 6. 多页对话框中的复杂值 {id="6-complex-values-in-multi-page-dialogs"}
 
-If a value is complex, for example, a list of values, a regexp, or a value copied from another place, and it appears in a multi-page dialog, such as Settings, Project Structure or Run Configurations, show a dialog informing the user about an error on clicking the confirmation button.
+如果一个值很复杂，比如值列表、正则表达式或从其他位置复制的值，并且它出现在多页对话框（如设置、项目结构或运行配置）中，则应显示一个对话框，告知用户在单击确认按钮时出现错误。
 
-For example, in a complex Resource patterns field
+例如，在复杂的Resource patterns字段中
 
 ![](comlex_field.png){width=694}
 
-show the following dialog on pressing the confirmation button:
+在按下确认按钮时应显示以下对话框：
 
 ![](confirmation_dialog.png){width=409}
 
-It should be possible to close the Settings dialog and save the entered data if the user wants to fix the values later or needs additional data outside of the modal Settings dialog.
+如果用户想稍后修复值或需要在模态设置对话框之外的其他数据，应能够关闭设置对话框并保存输入的数据。
 
-If an invalid field is not empty, highlight it on reopening the Settings dialog or report the error when the entered data is used.
+如果无效字段不为空，请在重新打开设置对话框时高亮该字段，或者在使用输入的数据时显示错误。
 
-## Tooltip
+## 工具提示
 
 <p>
-An error tooltip appears in two cases:
+错误提示在两种情况下出现：
 </p>
 
-If the field with an error gets focus:
+当有错误的字段获得焦点时：
 
 ![](example_tooltip.png){width=235}
 
-If the field loses focus, hide the tooltip and highlight the field with light-red:
+该字段失去焦点后，应隐藏提示并以浅红色高亮：
 
 ![](incorrect_symbol_non_focused.png){width=206}
 
-On hover over the field or the element with an error:
+当鼠标悬停在有错误的字段或元素上时：
 
 ![](incorrect_symbol_hover.png){width=235}
 
 ![](validation_table_hover.png){width=429}
 
-Show the tooltip above the field and move it 40px right, so that the controls above it are not overlapped.
-If there is important info above the field, the tooltip can be shown on the right.
+在字段上方显示提示，并将其向右移动40px，确保不会与其上方的控件重叠。
+如果字段上方有重要信息，则提示可以显示在右侧。
 
-## Error message text
+## 错误信息文本
 
-An error message describes the problem and provides the way to solve it if it’s not clear from the problem description.
+错误消息应描述问题；如果问题描述不清楚，则应提供解决问题的方法。
 
 ![](message_short.png){width=319 style=block}
-*It’s clear how to fix the error from the error description.*
+*从错误描述中可以清楚地了解如何修复*
 
 ![](message_long.png){width=456 style=block}
-*The way to solve the problem is provided.*
+*提供了解决问题的方法*
 
-Describe the problem in terms of target users’ actions or goals, not in terms of the program’s architecture.
+根据目标用户的行为或目的来描述问题，而不是从程序的架构来描述问题。
 
 <table style="header-column">
     <tr>
-        <td width="15%"> <format color="Red" style="bold">Incorrect</format> </td>
-        <td width="85%"> Invalid Git Executable. Error running "git.exe". File not found: "git.exe".</td>
+        <td width="15%"> <format color="Red" style="bold">错误</format> </td>
+        <td width="85%"> Invalid Git Executable. Error running "git.exe". File not found: "git.exe". </td>
     </tr>
     <tr>
-        <td> <format color="Green" style="bold">Correct</format> </td>
+        <td> <format color="Green" style="bold">正确</format> </td>
         <td> Cannot run "git.exe". The file is not found.</td>
     </tr>
 </table>
 
-Provide specific names, locations, and values of the objects involved:
+提供所涉及对象的具体名称、位置和值：
 
 <table style="header-column">
     <tr>
-        <td width="15%"> <format color="Red" style="bold">Incorrect</format> </td>
+        <td width="15%"> <format color="Red" style="bold">错误</format> </td>
         <td width="85%"> <img src="message_unclear.png" width="343"/> </td>
     </tr>
     <tr>
-        <td> <format color="Green" style="bold">Correct</format> </td>
+        <td> <format color="Green" style="bold">正确</format> </td>
         <td> <img src="message_clear.png" width="277"/> </td>
     </tr>
 </table>
 
 
 
-For a period at the end of an error message, see [Punctuation](punctuation.md#period).
+有关错误消息末尾的句点，请参阅[标点符号](punctuation.md#period)。
 
-Make the error message short and descriptive. See [Writing short and clear](writing_short.md).
+错误消息应言简意赅，请参阅[](writing_short.md)。
 
-Examples of common errors and corresponding error messages:
+常见错误和相应错误消息的示例：
 
 <table>
 <tr>
-    <td width="25%"> Error type </td>
-    <td width="75%"> Error message </td>
+    <td width="25%"> 错误 </td>
+    <td width="75%"> 错误消息 </td>
 </tr>
 <tr>
-    <td> Empty required field </td>
-    <td> Specify the port number </td>
+    <td> 必需字段为空 </td>
+    <td> 请指定端口号 </td>
 </tr>
 <tr>
-    <td> Incorrect symbol </td>
-    <td> "/" is not an allowed symbol </td>
+    <td> 错误的符号 </td>
+    <td> 不能包含“/” </td>
 </tr>
 <tr>
-    <td> Incorrect value </td>
-    <td> <p>The port number should be between XXX and XXXX</p>
-         <p>The file name should be at least 4 symbols</p>
-         <p>The name is already in use</p>
-         <p>The username or password is incorrect</p>
+    <td> 错误的值 </td>
+    <td> <p>端口号应在XXX和XXXX之间</p>
+         <p>文件名应至少有4个字符</p>
+         <p>该名称已被使用</p>
+         <p>用户名或密码不正确</p>
     </td>
 </tr>
 <tr>
-    <td> Incorrect format </td>
-    <td> The email format should be xxx@xxx.com </td>
+    <td> 格式错误 </td>
+    <td> 邮箱的格式应为xxx@xxx.com </td>
 </tr>
 <tr>
-    <td> Missing file </td>
-    <td> The file is not found </td>
+    <td> 文件不存在 </td>
+    <td> 文件不存在 </td>
 </tr>
 </table>
 
-Use encouraging tone:
+使用鼓励的语气：
 
 <table>
 <tr>
-  <td width="50%"> <format color="Red" style="bold">Do not use</format> </td>
-  <td width="50%"> <format color="Green" style="bold">Use</format> </td>
+  <td width="50%"> <format color="Red" style="bold">不要使用</format> </td>
+  <td width="50%"> <format color="Green" style="bold">使用</format> </td>
 </tr>
 <tr>
     <td> Error, failure </td>
@@ -457,21 +456,29 @@ Use encouraging tone:
     <td> Must </td>
     <td> Should be </td>
 </tr>
+<tr>
+    <td> 非法，无效 </td>
+    <td> 错误 </td>
+</tr>
+<tr>
+    <td> 必须 </td>
+    <td> 应该 </td>
+</tr>
 </table>
 
-## Warning
+## 警告
 
 ![](validation_warning.png){width=336}
 
-A warning informs the user that something is configured incorrectly, but does not prevent them from applying the changes.
+警告会通知用户某些配置不正确，但不会阻止他们应用更改。
 
-A warning can appear on input, focus loss, or on reopening a filled form. For example, make the empty field <control>Target name</control> show a warning on reopening:
+在输入、失去焦点或重新打开已填写的表单时，可能会出现警告。例如，空字段<control>Target name</control>在重新打开时会显示警告：
 
 ![](warning_dialog.png){width=580}
 
-The warning can be shown:
+警告可以在这些地方显示：
 
-In a tooltip for a specific field. Follow the rules for [the error tooltip](tooltip.md).
+在某个特定字段的工具提示中。请遵循[错误提示](tooltip.md)的规则。
 <tabs group="languages">
 <tab title="Kotlin UI DSL" group-key="kotlin">
 
@@ -491,48 +498,48 @@ new ValidationInfo("Target name is not specified", myNameField)
 </tabs>
 
 
-On the form under the controls. Show the message with the yellow warning icon.
+在控件下方。请同时显示一个黄色的警告图标。
 
 ![](warning_inline.png){width=303}
 
-On the "Problems" page in complex multipage dialogs. Show warnings and fix options:
+对于复杂的多页对话框，可以显示在“问题”（Problems）页上。请一同显示警告和修复建议：
 
 ![](problems.png){width=418 style=block}
-*Problems page in the Project Structure dialog.*
+*项目结构对话框中的问题页面*
 
-Mark all navigation elements for areas that contain warnings with yellow icons.
+用黄色图标标记包含警告的所有导航栏元素。
 
-Update the problem counter when a problem is detected. When all problems have been fixed, do not show the "Problems" tab.
+在检测到问题时更新问题计数器。修复所有问题后，请不要显示问题选项。
 
-On a particular page, highlight the element that contains a warning in yellow or add a warning icon next to it.
+在特定页面上，用黄色高亮包含警告的元素，或在它旁边添加警告图标。
 
-## UI elements with validation errors
+## 存在验证错误的UI元素
 
-### Input field
+### 输入框
 
 ![](example_tooltip.png){width=235}
 
-Add a red light bulb on the right side of the input field if an action to fix the error is available:
+如果有修复建议可用，请在输入框的右侧添加一个红色灯泡：
 
 ![](input_field_bulb.png){width=729}
 
-### Combo box
+### 组合框
 
 ![](combo_box.png){width=235}
 
-### Tables and lists
+### 表格和列表
 
 ![](table_error.png){width=429}
 
-When the field in a table loses focus, show an error icon. An error tooltip appears on mouse hover or when the line gets focus:
+当表中的字段失去焦点时，应显示错误图标。鼠标悬停或特定行获得焦点时，应显示错误提示：
 
 ![](validation_table_hover.png){width=429}
 
-Use a warning icon for warnings:
+警告应使用警告图标：
 
 ![](table_warning.png){width=429}
 
-#### Implementation
+#### 实现方法
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -590,53 +597,53 @@ firstColumn.setCellRenderer(new DefaultTableCellRenderer() {
 </tab>
 </tabs>
 
-### Trees and lists
+### 树和列表
 
-Add an error or warning icon on the right side of the invalid line.
+在无效行的右侧添加错误或警告图标。
 
 ![](list.png){width=647}
 
-### Multi-page dialog
+### 多页对话框
 
-If validation in a multipage form can be performed only by clicking the confirmation button, then:
+如果多页表单中的验证只能在单击确认按钮后执行，则：
 
-* Use red highlighting for navigation elements such as tabs, menu and list items for areas that contain errors so that the user can quickly locate the error.
-* Open the first page with an error or stay on the opened page if it has errors on clicking the confirmation button.
+* 对包含错误的导航元素（如选项卡、菜单和列表项）使用红色高亮，以便用户可以快速找到错误。
+* 打开有错误的第一页，或者停留在打开的页面上。
 
 ![](multipage1.png){width=1014}
 
-## Avoid mistakes
+## 避免错误
 
-Do not show an error in a message box. Users are pulled out of the context, they need to close the dialog and locate the invalid field.
+请不要在消息框中显示错误。用户被迫脱离上下文，他们需要关闭对话框并重新找到无效字段。
 
 ![](message_box.png){width=472}
 
-Do not allow to click "OK" button if a form contains empty required fields. For this, the Cancel button should be used, and the OK button should be disabled. Otherwise, if users accidentally leave the field empty, they can expect that the value was entered correctly.
+如果表单包含空的必填字段，则不应允许单击“确定”按钮。为此，应启用取消按钮，并禁用确定按钮。否则，如果用户不小心将字段留空，他们会认为输入的值是正确的。
 
 ![](wildcard.png){width=521}
 
-Do not show an error message inside the empty required field. It looks like a prefilled field, not like an error message.
+请不要在空的必填字段中显示错误消息。这会看起来像一个预填充的字段，而不是一条错误消息。
 
 ![](goto_line.png){width=438}
 
-Do not underline the field label. It looks like a spell error and poorly visible.
+请不要为字段标签添加下划线。这会看起来像一个拼写错误，而且不清楚。
 
 ![](underline.png){width=278}
 
-Do not shake a form and show an error with a delay. A shaking form is distracting and time-consuming.
+请不要摇晃表单并延迟显示错误。晃动的表单会分散注意力，消耗更多时间。
 
 ![](new_class.png){width=445}
 
-Do not show an error immediately after opening a form. It distracts the user from filling the form.
+打开表单后请不要立即显示错误。这会分散用户填写表单的注意力。
 
 ![](add_tfs.png){width=350}
 
-Do not allow submitting the form with the error.
-When the form is opened again, the value is reset, so users don’t know if they entered incorrect data.
+请不要允许提交包含错误的表单。
+再次打开表单时，该值将被重置，这样用户不知道他们的输入是否正确。
 
 ![](save.png){width=471}
 
-## Insets and colors
+## 间距及颜色
 
 ![](tooltip_insets.png){width=534}
 

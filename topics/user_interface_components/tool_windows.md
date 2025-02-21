@@ -1,124 +1,124 @@
 <!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Tool Windows
+# 工具窗口
 
-<link-summary>Displaying additional information and controls in child windows of the IDE.</link-summary>
+<link-summary>在IDE的子窗口中展示额外的信息和控件</link-summary>
 
 <tldr>
 
-**Product Help:** [Tool windows](https://www.jetbrains.com/help/idea/tool-windows.html)
+**帮助：**[Tool windows](https://www.jetbrains.com/help/idea/tool-windows.html)
 
-**UI Guidelines:** [](tool_window.md)
+**UI指南：**[](tool_window.md)
 
 </tldr>
 
-_Tool windows_ are child windows of the IDE used to display information.
-These windows generally have their own toolbars (referred to as _tool window bars_) along the outer edges of the main window containing one or more _tool window buttons_, which activate panels displayed on the left, bottom, and right sides of the main IDE window.
+_工具窗口_ 是IDE用来展示信息的子窗口。
+这些窗口通常在主窗口的边缘有自己的工具栏（称为 _窗口工具栏_，_Tool window bars_），其中包含一个或多个 _工具窗口按钮_ (_Tool window buttons_)，这些按钮会激活窗口，而窗口会显示在主窗口的左边、底边或右边。
 
-Each side contains two tool window groups, the primary and the secondary one, and only one tool window from each group can be active at a time.
+每一边都有两个工具窗口分组，第一组(primary)和第二组(secondary)，每一组在同一时间内只能显示一个工具窗口。
 
-Each tool window can show multiple tabs (or "contents", as they are called in the API).
-For example, the <control>Run</control> tool window displays a tab for each active run configuration, and the Version Control related tool windows display a fixed set of tabs depending on the version control system used in the project.
+每个窗口都能显示多个标签页（在API中被称为“contents”）。
+例如，<control>运行</control>窗口为每一个正在运行的配置显示一个标签页，而版本控制相关的窗口则根据项目使用的版本控制系统显示一组固定的标签页。
 
-There are two main scenarios for the use of tool windows in a plugin.
-Using [declarative setup](#declarative-setup), a tool window button is always visible, and the user can activate it and interact with the plugin functionality at any time.
-Alternatively, using [programmatic setup](#programmatic-setup), the tool window is created to show the results of a specific operation, and can then be closed after the operation is completed.
+在插件中使用工具窗口有两种方法。
+使用[声明式配置](#declarative-setup)，这样工具窗口按钮则永远可见，用户可以随时激活它并使用插件的功能。
+另一种方式是[编程式配置](#programmatic-setup)，这样工具窗口可以显示某个特定操作的结果，并能在操作完成后关闭。
 
-### Declarative Setup
+### 声明式配置 {id="declarative-setup"}
 
-The tool window is registered in <path>[plugin.xml](plugin_configuration_file.md)</path> using the `com.intellij.toolWindow` extension point.
-The extension point attributes specify all the data which is necessary to display the tool window button:
+使用扩展点`com.intellij.toolWindow`在<path>[plugin.xml](plugin_configuration_file.md)</path>中注册工具窗口。
+该扩展点的属性指定了显示工具窗口按钮的必要数据：
 
-* The `id` attribute (required) of the tool window which corresponds to the text displayed on the tool window button.
-To provide a localized text, specify matching `toolwindow.stripe.[id]` message key (escape spaces with `_`) in the [resource bundle](plugin_configuration_file.md#idea-plugin__resource-bundle) (code insight supported in 2020.3 and later).
+* 与展示在按钮上的文字相关的工具窗口的`id`（必需）
+可以通过在[resource bundle](plugin_configuration_file.md#idea-plugin__resource-bundle)中指定相应的翻译键`toolwindow.stripe.[id]`（将空格替换为`_`）来进行本地化（代码洞察在2020.3及之后的版本中可用）。
 
-* The `icon` to display on the tool window button (13x13 pixels, grey and monochromatic; see [](tool_window.md) in UI Guidelines and [](icons.md))
+* 显示在按钮上的`icon`（13×13像素，灰色纯色，参见UI指南中的[](tool_window.md)和[](icons.md)）
 
-* The `anchor`, meaning the side of the screen on which the tool window is displayed ("left" (default), "right" or "bottom")
+* `anchor`属性，指定窗口停靠位置（“left”（默认），“right”或“bottom”）
 
-* The `secondary` attribute, specifying whether the tool window is displayed in the primary or the secondary group
+* `secondary`属性，指定窗口展示在第一组还是第二组
 
-* The `factoryClass` attribute (required), a class implementing [`ToolWindowFactory`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/wm/ToolWindowFactory.kt).
+* `factoryClass`属性（必需），由[`ToolWindowFactory`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/wm/ToolWindowFactory.kt)扩展来的工厂类。
 
-When the user clicks on the tool window button, the `createToolWindowContent()` method of the factory class is called, and initializes the UI of the tool window.
-This procedure ensures that unused tool windows don't cause any overhead in startup time or memory usage: if a user does not interact with the tool window, no plugin code will be loaded or executed.
+当用户按下工具窗口按钮时，工厂类的`createToolWindowContent()`方法被调用，并初始化窗口界面。
+这确保了没有用的工具窗口不会产生启动时间和内存上的开销；如果用户不与该窗口交互，则相关的代码不会被加载或调用。
 
-#### Conditional Display
+#### 选择性显示
 
-If the tool window of a plugin should not be displayed for all projects:
+如果该工具窗口不适用于所有项目：
 
 <tabs>
 
 <tab title="2023.3 and later">
 
-Implement `ToolwindowFactory.isApplicableAsync(Project)`.
+实现`ToolwindowFactory.isApplicableAsync(Project)`。
 
 </tab>
 
 <tab title="2021.1 and later">
 
-Implement `ToolwindowFactory.isApplicable(Project)`.
+实现`ToolwindowFactory.isApplicable(Project)`。
 
 </tab>
 
 <tab title="2019.3 and earlier">
 
-Specify the `conditionClass` attribute in <path>plugin.xml</path> with a class implementing [`Condition<Project>`](%gh-ic%/platform/util/src/com/intellij/openapi/util/Condition.java) (can be the same class as the `ToolWindowFactory` implementation).
+在<path>plugin.xml</path>中将属性`conditionClass`绑定到实现了[`Condition<Project>`](%gh-ic%/platform/util/src/com/intellij/openapi/util/Condition.java)的类上（可以与`ToolWindowFactory`的实现是同一个类）。
 
 </tab>
 
 </tabs>
 
-Note, the condition is evaluated only once when the project is loaded.
-To show and hide a tool window dynamically while the user is working with the project, use [programmatic setup](#programmatic-setup) for tool window registration.
+注意，该条件只会在项目加载时判断一次。
+如果要在用户工作时动态地显示、隐藏工具窗口，请使用[编程式配置](#programmatic-setup)来注册窗口。
 
-### Programmatic Setup
+### 编程式配置 {id="programmatic-setup"}
 
-For toolwindows shown only after invoking specific actions, use [`ToolWindowManager.registerToolWindow(String,RegisterToolWindowTaskBuilder)`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/wm/ToolWindowManager.kt).
+对于仅在特定操作后才展示的工具窗口，请使用[`ToolWindowManager.registerToolWindow(String,RegisterToolWindowTaskBuilder)`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/wm/ToolWindowManager.kt)。
 
-Always use [`ToolWindowManager.invokeLater()`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/wm/ToolWindowManager.kt) instead of "plain" `Application.invokeLater()` when scheduling EDT tasks related to tool windows (see [](threading_model.md)).
+在计划与工具窗口相关的EDT事件时，请始终使用[`ToolWindowManager.invokeLater()`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/wm/ToolWindowManager.kt)，而不是“普通的”`Application.invokeLater()`。
 
-## Contents (Tabs)
+## Contents（标签页）
 
-Displaying the contents of many tool windows requires access to [indexes](indexing_and_psi_stubs.md).
-Because of that, tool windows are normally disabled while building indexes unless the `ToolWindowFactory` is marked [dumb aware](indexing_and_psi_stubs.md#DumbAwareAPI).
+显示多个工具窗口的内容时需要使用[文件索引](indexing_and_psi_stubs.md)。
+因此，除非`ToolWindowFactory`工厂类被标记为[dumb aware](indexing_and_psi_stubs.md#DumbAwareAPI)，工具窗口在构建索引时会被禁用。
 
-As mentioned previously, tool windows can contain multiple contents (tabs).
-To manage the contents of a tool window, call [`ToolWindow.getContentManager()`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/wm/ToolWindow.java).
-To add a content (tab), first create it by calling [`ContentManager.getFactory().createContent()`](%gh-ic%/platform/ide-core/src/com/intellij/ui/content/ContentManager.java), and then to add it to the tool window using [`ContentManager.addContent()`](%gh-ic%/platform/ide-core/src/com/intellij/ui/content/ContentManager.java).
-Use `Content.setDisposer()` to register associated `Disposable` (see [](disposers.md)).
+正如先前提到的，工具窗口可以包含多个标签页。
+调用[`ToolWindow.getContentManager()`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/wm/ToolWindow.java)来管理工具窗口的内容。
+要添加标签页，首先调用[`ContentManager.getFactory().createContent()`](%gh-ic%/platform/ide-core/src/com/intellij/ui/content/ContentManager.java)创建它，再调用[`ContentManager.addContent()`](%gh-ic%/platform/ide-core/src/com/intellij/ui/content/ContentManager.java)将其添加到工具窗口中。
+调用`Content.setDisposer()`注册相关的`Disposable`（参考[](disposers.md)）。
 
-See [`SimpleToolWindowPanel`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/SimpleToolWindowPanel.java) as a convenient base class, supporting [Toolbars](basic_action_system.md#buildingToolbarPopupMenu) and both vertical/horizontal layout.
+[`SimpleToolWindowPanel`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/SimpleToolWindowPanel.java)是一个方便的基类，支持[工具栏](basic_action_system.md#buildingToolbarPopupMenu)和垂直或水平布局。
 
-### Closing Tabs
+### 关闭标签页
 
-A plugin can control whether the user is allowed to close tabs either globally or on a per-content basis.
-The former is done by passing the `canCloseContents` parameter to the `registerToolWindow()` function, or by specifying `canCloseContents="true"` in <path>plugin.xml</path>.
-The default value is `false`; calling `setClosable(true)` on `ContentManager` content will be ignored unless `canCloseContents` is explicitly set.
+插件可以决定用户能否全部或部分关闭标签页。
+前者可以通过向`registerToolWindow()`中传递`canCloseContents`参数，或在<path>plugin.xml</path>中指定`canCloseContents="true"`做到。
+默认值为`false`；通过`ContentManager`调用`setClosable(true)`会被忽略，除非`canCloseContents`被显式地设置。
 
-If closing tabs is enabled in general, a plugin can disable closing of specific tabs by calling [`Content.setCloseable(false)`](%gh-ic%/platform/ide-core/src/com/intellij/ui/content/Content.java).
+如果允许关闭标签页，插件可以通过[`Content.setCloseable(false)`](%gh-ic%/platform/ide-core/src/com/intellij/ui/content/Content.java)来阻止某个特定标签页被关闭。
 
-## Tool Window FAQ
+## 工具窗口FAQ
 
-### Accessing Tool Window
+### 访问工具窗口
 
-Use [`ToolWindowManager.getToolWindow()`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/wm/ToolWindowManager.kt) specifying the `id` used for [registration](#declarative-setup).
+调用[`ToolWindowManager.getToolWindow()`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/wm/ToolWindowManager.kt)，并指定[注册](#declarative-setup)时的`id`。
 
-### Tool Window Notification
+### 工具窗口消息
 
-[`ToolWindowManager.notifyByBalloon()`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/wm/ToolWindowManager.kt) allows showing a notification for the given tool window.
+可以通过[`ToolWindowManager.notifyByBalloon()`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/wm/ToolWindowManager.kt)为给定的窗口显示消息。
 
-### Events
+### 事件
 
-Project-level topic [`ToolWindowManagerListener`](%gh-ic%/platform/platform-impl/src/com/intellij/openapi/wm/ex/ToolWindowManagerListener.java) allows listening to tool window registration/show events (see [](plugin_listeners.md)).
+项目级别的[`ToolWindowManagerListener`](%gh-ic%/platform/platform-impl/src/com/intellij/openapi/wm/ex/ToolWindowManagerListener.java)允许你监听工具窗口的注册、显示事件（参考[](plugin_listeners.md)）。
 
-## Sample Plugin
+## 示例插件
 
-To clarify how to develop plugins that create tool windows, consider the **toolWindow** sample plugin available in the [code samples](%gh-sdk-samples-master%/tool_window).
+为了弄清如何创建工具窗口，请参考[示例](%gh-sdk-samples-master%/tool_window)中的**工具窗口**样例。
 
-See [](code_samples.md) on how to set up and run the plugin.
+关于如何配置并运行示例插件，请参考[](code_samples.md)。
 
-This plugin creates the <control>Sample Calendar</control> tool window that displays the system date, time and time zone.
-When opened, this tool window is similar to the following screen:
+该插件创建了一个<control>Sample Calendar</control>工具窗口，可以显示系统日期、时间以及时区。
+打开后，看起来应该是这样的：
 
 ![Sample Calendar](sample_calendar.png){width="403"}
