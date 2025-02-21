@@ -25,7 +25,7 @@ The _UI Inspector_ displays the icon details:
 
 ![Internal Icon Info](internal_ui_inspector_icon_info.png)
 
-## `added-at` Property
+## `added-at` Property {id="added-at-property"}
 
 Sometimes, inspecting complex component's properties is not enough to understand how the component was created and configured.
 _UI Inspector_ gives the possibility of finding the code where the selected component was added, which makes it much easier to understand which APIs can be used to build custom components with similar complexity.
