@@ -2,7 +2,7 @@
 
 # IntelliJ Platform Extension Point and Listener List
 
-<link-summary>IntelliJ 平台的扩展点和侦听器概述。</link-summary>
+<link-summary>IntelliJ 平台的扩展点和监听器概述。</link-summary>
 
 <tldr>
 

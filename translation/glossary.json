@@ -1,0 +1,220 @@
+[
+  {
+    "en": "IntelliJ Platform",
+    "zh": "IntelliJ 平台"
+  },
+  {
+    "en": "Plugin",
+    "zh": "插件"
+  },
+  {
+    "en": "Plugin Descriptor",
+    "zh": "插件描述文件"
+  },
+  {
+    "en": "Plugin Dependency",
+    "zh": "插件依赖项"
+  },
+  {
+    "en": "Plugin Class Loader",
+    "zh": "插件类加载器"
+  },
+  {
+    "en": "Plugin Verifier",
+    "zh": "插件验证器"
+  },
+  {
+    "en": "Plugin Signing",
+    "zh": "插件签名"
+  },
+  {
+    "en": "Extension Point",
+    "zh": "扩展点",
+    "avoid": [
+      "扩充点"
+    ]
+  },
+  {
+    "en": "Extension",
+    "zh": "扩展"
+  },
+  {
+    "en": "Service",
+    "zh": "服务"
+  },
+  {
+    "en": "Light Service",
+    "zh": "轻量级服务"
+  },
+  {
+    "en": "Listener",
+    "zh": "监听器",
+    "avoid": [
+      "侦听器"
+    ]
+  },
+  {
+    "en": "Action",
+    "zh": "操作"
+  },
+  {
+    "en": "Action System",
+    "zh": "操作机制（Action System）"
+  },
+  {
+    "en": "Tool Window",
+    "zh": "工具窗口"
+  },
+  {
+    "en": "Project Wizard",
+    "zh": "项目向导"
+  },
+  {
+    "en": "Run Configuration",
+    "zh": "运行配置"
+  },
+  {
+    "en": "Code Completion",
+    "zh": "代码补全",
+    "avoid": [
+      "代码完成"
+    ]
+  },
+  {
+    "en": "Code Inspection",
+    "zh": "代码检查"
+  },
+  {
+    "en": "Code Insight",
+    "zh": "代码洞察"
+  },
+  {
+    "en": "Inlay Hint",
+    "zh": "内联提示"
+  },
+  {
+    "en": "Intention Action",
+    "zh": "意图操作"
+  },
+  {
+    "en": "Quick Fix",
+    "zh": "快速修复"
+  },
+  {
+    "en": "Refactoring",
+    "zh": "重构"
+  },
+  {
+    "en": "Program Structure Interface (PSI)",
+    "zh": "程序结构接口（PSI）"
+  },
+  {
+    "en": "Virtual File System (VFS)",
+    "zh": "虚拟文件系统（VFS）"
+  },
+  {
+    "en": "Abstract Syntax Tree (AST)",
+    "zh": "抽象语法树（AST）"
+  },
+  {
+    "en": "Event Dispatch Thread (EDT)",
+    "zh": "事件分派线程（EDT）",
+    "avoid": [
+      "事件派发线程"
+    ]
+  },
+  {
+    "en": "Background Thread (BGT)",
+    "zh": "后台线程（BGT）"
+  },
+  {
+    "en": "Read Action",
+    "zh": "读操作"
+  },
+  {
+    "en": "Write Action",
+    "zh": "写操作"
+  },
+  {
+    "en": "Write Intent Lock",
+    "zh": "写意图锁"
+  },
+  {
+    "en": "Coroutine",
+    "zh": "协程"
+  },
+  {
+    "en": "Coroutine Scope",
+    "zh": "协程作用域"
+  },
+  {
+    "en": "Dumb Mode",
+    "zh": "索引模式（Dumb Mode）",
+    "avoid": [
+      "愚蠢模式"
+    ]
+  },
+  {
+    "en": "Smart Mode",
+    "zh": "智能模式"
+  },
+  {
+    "en": "Split Mode",
+    "zh": "分离模式",
+    "avoid": [
+      "分割模式"
+    ]
+  },
+  {
+    "en": "Remote Development",
+    "zh": "远程开发"
+  },
+  {
+    "en": "Persistent State",
+    "zh": "持久化状态"
+  },
+  {
+    "en": "Message Bus",
+    "zh": "消息总线"
+  },
+  {
+    "en": "Local History",
+    "zh": "本地历史记录"
+  },
+  {
+    "en": "Custom Language Support",
+    "zh": "自定义语言支持"
+  },
+  {
+    "en": "Live Template",
+    "zh": "实时模板"
+  },
+  {
+    "en": "UI Theme",
+    "zh": "界面主题"
+  },
+  {
+    "en": "Disposer",
+    "zh": "Disposer"
+  },
+  {
+    "en": "Disposable",
+    "zh": "Disposable"
+  },
+  {
+    "en": "JetBrains Marketplace",
+    "zh": "JetBrains Marketplace"
+  },
+  {
+    "en": "Plugin DevKit",
+    "zh": "Plugin DevKit"
+  },
+  {
+    "en": "IntelliJ Platform Gradle Plugin",
+    "zh": "IntelliJ Platform Gradle Plugin"
+  },
+  {
+    "en": "Gradle IntelliJ Plugin",
+    "zh": "Gradle IntelliJ Plugin"
+  }
+]

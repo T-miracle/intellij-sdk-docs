@@ -52,7 +52,7 @@
 
             <cards>
                 <title>工具</title>
-                <card href="https://jb.gg/ipe" summary="探索开源插件中的扩展和侦听器。">IntelliJ 平台资源管理器</card>
+                <card href="https://jb.gg/ipe" summary="探索开源插件中的扩展和监听器。">IntelliJ 平台资源管理器</card>
                 <card href="https://plugins.jetbrains.com/plugin-ideas/"
                    summary="浏览新插件的建议并对其进行投票。">插件创意</card>
             </cards>

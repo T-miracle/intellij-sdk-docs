@@ -1,0 +1,75 @@
+name: Chinese SDK documentation
+
+on:
+  pull_request:
+  push:
+    branches: [cn, 'codex/**']
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * 1'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  upstream:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare with JetBrains main without merging
+        run: |
+          python3 translation/manage.py plan --fetch | tee upstream.txt
+          head -n 100 upstream.txt >> "$GITHUB_STEP_SUMMARY"
+
+  validate:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test translation tools
+        run: python3 -m unittest discover -s translation/tests
+      - name: Check inventory, glossary and documentation
+        run: |
+          python3 translation/manage.py check --strict
+          python3 translation/manage.py progress --report
+          head -n 22 translation/reports/progress.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Check local changes with the upstream script
+        run: |
+          base=$(python3 -c "import json; print(json.load(open('translation/manifest.json'))['upstream'])")
+          flags=(--offline)
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then flags=(); fi
+          git diff --name-only -z --diff-filter=AMR "$base" HEAD -- 'topics/*.md' 'topics/*.topic' 'reference_guide/*.md' |
+            xargs -0 -r -n 4 -P 4 bash scripts/check_pages.sh "${flags[@]}"
+      - name: Build Writerside and verify the generated HTML
+        run: |
+          mkdir -p "$RUNNER_TEMP/sdk-source" "$RUNNER_TEMP/sdk-output"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/sdk-source"
+          # Writerside Builder 2026.11.0531
+          docker run --rm \
+            -v "$RUNNER_TEMP/sdk-source:/project" -v "$RUNNER_TEMP/sdk-output:/out" \
+            -e SOURCE_DIR=/project -e MODULE_INSTANCE=intellij-sdk/ijs -e OUTPUT_DIR=/out \
+            -e JAVA_TOOL_OPTIONS="-XX:ActiveProcessorCount=3 -XX:-UseBASE64Intrinsics" \
+            registry.jetbrains.team/p/writerside/builder/writerside-builder@sha256:7b17639c5184d7881bc174587e28840e7311c22e7a1158335dd58fcd4e9fa3ab
+          python3 translation/manage.py check --strict --build "$RUNNER_TEMP/sdk-output"
+      - name: Keep inspection reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: translation-checks
+          path: |
+            translation/reports/progress.md
+            ${{ runner.temp }}/sdk-output/report.json
+            ${{ runner.temp }}/sdk-output/report.html
+          if-no-files-found: ignore

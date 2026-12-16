@@ -1,0 +1,2166 @@
+{
+  "version": 1,
+  "upstream": "aea67e5f6a6222397fc27cbb275cd6ab843f17b4",
+  "pages": {
+    "reference_guide/api_changes_list.md": {
+      "source": "3fb5e0a9548b97f0af18a3b2507105553e945d8b",
+      "local": "3fb5e0a9548b97f0af18a3b2507105553e945d8b",
+      "state": "untranslated"
+    },
+    "reference_guide/api_changes_list_2020.md": {
+      "source": "ff6f493dfc324159a1be0e4ee9204a8583424035",
+      "local": "ff6f493dfc324159a1be0e4ee9204a8583424035",
+      "state": "untranslated"
+    },
+    "reference_guide/api_changes_list_2021.md": {
+      "source": "dd608c0db2bb1fb8ae919604cd483e9829e4abdd",
+      "local": "dd608c0db2bb1fb8ae919604cd483e9829e4abdd",
+      "state": "untranslated"
+    },
+    "reference_guide/api_changes_list_2022.md": {
+      "source": "685b92627ba3b5306c8cb4094da126303c1d356f",
+      "local": "685b92627ba3b5306c8cb4094da126303c1d356f",
+      "state": "untranslated"
+    },
+    "reference_guide/api_changes_list_2023.md": {
+      "source": "6847377d74d1bf823d91b5038412b5851cae0c57",
+      "local": "6847377d74d1bf823d91b5038412b5851cae0c57",
+      "state": "untranslated"
+    },
+    "reference_guide/api_changes_list_2024.md": {
+      "source": "526131d7bd7228f956f09be93d9dd8321d5bc17c",
+      "local": "526131d7bd7228f956f09be93d9dd8321d5bc17c",
+      "state": "untranslated"
+    },
+    "reference_guide/api_changes_list_2025.md": {
+      "source": "23c3f8ed740332ff28addc5d4a81a33aa0486d62",
+      "local": "23c3f8ed740332ff28addc5d4a81a33aa0486d62",
+      "state": "untranslated"
+    },
+    "reference_guide/api_changes_list_2026.md": {
+      "source": "5e0899d6a04f1988a6f1ba3ac2091feb5381410f",
+      "local": "5e0899d6a04f1988a6f1ba3ac2091feb5381410f",
+      "state": "untranslated"
+    },
+    "reference_guide/api_changes_list_2027.md": {
+      "source": "62a9ca090fa8e0022fc85d73959218880a18d42f",
+      "local": "62a9ca090fa8e0022fc85d73959218880a18d42f",
+      "state": "untranslated"
+    },
+    "topics/_generated/android_studio_releases.md": {
+      "source": "684175d1b1280834e64aae412706c4d17587e3e3",
+      "local": "684175d1b1280834e64aae412706c4d17587e3e3",
+      "state": "generated"
+    },
+    "topics/_shared/coroutines_snippets.md": {
+      "source": "128f7209f9cbd7acf07cd2f553c8ac5e5f2a9948",
+      "local": "128f7209f9cbd7acf07cd2f553c8ac5e5f2a9948",
+      "state": "untranslated"
+    },
+    "topics/_shared/custom_language_testing_snippets.md": {
+      "source": "74431d47304eeabf4991d92881387bdaa13db987",
+      "local": "74431d47304eeabf4991d92881387bdaa13db987",
+      "state": "untranslated"
+    },
+    "topics/_shared/snippets.topic": {
+      "source": "d7e55e20184e340c68084e78a2e7242283f1a315",
+      "local": "73c4ba27ef7494a6720825890c5a7124cb44d8fe",
+      "state": "partial"
+    },
+    "topics/appendix/api_internal/api_internal.md": {
+      "source": "92606812d5de6c0c0fe1237572e7d51b97357617",
+      "local": "92606812d5de6c0c0fe1237572e7d51b97357617",
+      "state": "untranslated"
+    },
+    "topics/appendix/api_notable/api_notable.md": {
+      "source": "97496f43e3973555074cb03fcee46ee7227aecd8",
+      "local": "97496f43e3973555074cb03fcee46ee7227aecd8",
+      "state": "untranslated"
+    },
+    "topics/appendix/api_notable/api_notable_list_2019.md": {
+      "source": "6685170b3783309e3512109611eed713a165b859",
+      "local": "6685170b3783309e3512109611eed713a165b859",
+      "state": "untranslated"
+    },
+    "topics/appendix/api_notable/api_notable_list_2020.md": {
+      "source": "a779fef1bb61a176d3c594e0c0f401636e9a768a",
+      "local": "a779fef1bb61a176d3c594e0c0f401636e9a768a",
+      "state": "untranslated"
+    },
+    "topics/appendix/api_notable/api_notable_list_2021.md": {
+      "source": "4f1196423736226d527209e0c00b277bee728154",
+      "local": "4f1196423736226d527209e0c00b277bee728154",
+      "state": "untranslated"
+    },
+    "topics/appendix/api_notable/api_notable_list_2022.md": {
+      "source": "dec4793d9b4721d08f834179f4e0f1e705298e35",
+      "local": "dec4793d9b4721d08f834179f4e0f1e705298e35",
+      "state": "untranslated"
+    },
+    "topics/appendix/api_notable/api_notable_list_2023.md": {
+      "source": "56b77f3b0d5bfd69ba260f41a94110eca47b0522",
+      "local": "56b77f3b0d5bfd69ba260f41a94110eca47b0522",
+      "state": "untranslated"
+    },
+    "topics/appendix/api_notable/api_notable_list_2024.md": {
+      "source": "72afcc20887e94acd9df28720f9977e1f07484f4",
+      "local": "72afcc20887e94acd9df28720f9977e1f07484f4",
+      "state": "untranslated"
+    },
+    "topics/appendix/api_notable/api_notable_list_2025.md": {
+      "source": "3885c60c343300c30936571759a82bc0718c54dd",
+      "local": "3885c60c343300c30936571759a82bc0718c54dd",
+      "state": "untranslated"
+    },
+    "topics/appendix/api_notable/api_notable_list_2026.md": {
+      "source": "61eb364e1ef6cdd5efdd9b4cfd9869c98b5cb95c",
+      "local": "61eb364e1ef6cdd5efdd9b4cfd9869c98b5cb95c",
+      "state": "untranslated"
+    },
+    "topics/appendix/glossary.md": {
+      "source": "771380715fc4624a62093b3880446a374e2b55fb",
+      "local": "b76db463031086471ef6203d4ffce4dbc78a1f6f",
+      "state": "partial"
+    },
+    "topics/appendix/plugin_repository_obsolete.md": {
+      "source": "836b63e66c735542454e066c1d0139077f43b5b5",
+      "local": "836b63e66c735542454e066c1d0139077f43b5b5",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/consulting.md": {
+      "source": "2f2345046b16a5b8359887438826a736ddf6fcfc",
+      "local": "2f2345046b16a5b8359887438826a736ddf6fcfc",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/custom_plugin_repository.md": {
+      "source": "7a474f1b2f627c71d689a1d50299c06b33441bbb",
+      "local": "7a474f1b2f627c71d689a1d50299c06b33441bbb",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_android_plugin_extension_point_list.md": {
+      "source": "8017c53c70a8b7165da74392329cae0c94f65744",
+      "local": "8017c53c70a8b7165da74392329cae0c94f65744",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_appcode_extension_point_list.md": {
+      "source": "172e25fc282d881d6a9aa318c7ac398706c832d8",
+      "local": "172e25fc282d881d6a9aa318c7ac398706c832d8",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_clion_extension_point_list.md": {
+      "source": "094b24e49ca5560b184ef91a21dfacaa9e1afd52",
+      "local": "094b24e49ca5560b184ef91a21dfacaa9e1afd52",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_data_grip_extension_point_list.md": {
+      "source": "191fd801401d9cfe82a19eb2f76cb78fe0d3aa42",
+      "local": "191fd801401d9cfe82a19eb2f76cb78fe0d3aa42",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_goland_extension_point_list.md": {
+      "source": "8d7b4f8cd8e2a396ccbd4345c3fb5d5fa6171c65",
+      "local": "8d7b4f8cd8e2a396ccbd4345c3fb5d5fa6171c65",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_intellij_community_plugins_extension_point_list.md": {
+      "source": "0ae4c28d67a60f54e48e5e1cd1982116da86c3e8",
+      "local": "0ae4c28d67a60f54e48e5e1cd1982116da86c3e8",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_intellij_platform_extension_point_list.md": {
+      "source": "b54dd241258aea181b90b5d5a76963d36588d957",
+      "local": "b54dd241258aea181b90b5d5a76963d36588d957",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_oss_plugins_extension_point_list.md": {
+      "source": "43bafadf52dbeb6190602467cb691f1855a75973",
+      "local": "43bafadf52dbeb6190602467cb691f1855a75973",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_php_extension_point_list.md": {
+      "source": "65a8137effb27863a7d7673b4b3a16be519cb6cb",
+      "local": "65a8137effb27863a7d7673b4b3a16be519cb6cb",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_rider_extension_point_list.md": {
+      "source": "444938706f22e4072fbfa6a0c2f6a4dcc7ddb1cb",
+      "local": "444938706f22e4072fbfa6a0c2f6a4dcc7ddb1cb",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_rubymine_extension_point_list.md": {
+      "source": "92cc9cfcaddd7c1d637541b40faea461507a050d",
+      "local": "92cc9cfcaddd7c1d637541b40faea461507a050d",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_spring_extension_point_list.md": {
+      "source": "fb11bda830a1156c0afb73b18119f64fc67d6731",
+      "local": "fb11bda830a1156c0afb73b18119f64fc67d6731",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/_generated/generated_webstorm_extension_point_list.md": {
+      "source": "6d00191829d59ea2a8fab7de3fa04b62eff9ab5b",
+      "local": "6d00191829d59ea2a8fab7de3fa04b62eff9ab5b",
+      "state": "generated"
+    },
+    "topics/appendix/resources/ep_lists/android_plugin_extension_point_list.md": {
+      "source": "368d526baff5bb288bd173dd055a3bc45e1f041a",
+      "local": "368d526baff5bb288bd173dd055a3bc45e1f041a",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/ep_lists/appcode_extension_point_list.md": {
+      "source": "2f0314da8a5e00dc7b8a10dbf1d7f5d751ce96ba",
+      "local": "2f0314da8a5e00dc7b8a10dbf1d7f5d751ce96ba",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/ep_lists/clion_extension_point_list.md": {
+      "source": "9784328830e4681bc0cc89bcc44082cd6dee2c64",
+      "local": "9784328830e4681bc0cc89bcc44082cd6dee2c64",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/ep_lists/data_grip_extension_point_list.md": {
+      "source": "cfc637f6d1131359c562e5bc415a88cee236b507",
+      "local": "cfc637f6d1131359c562e5bc415a88cee236b507",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/ep_lists/goland_extension_point_list.md": {
+      "source": "fdf1c41dd6e3697eb128098bef163b1969170859",
+      "local": "fdf1c41dd6e3697eb128098bef163b1969170859",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/ep_lists/intellij_community_plugins_extension_point_list.md": {
+      "source": "7d16e73fe217d6782448ec08764138d1ce545668",
+      "local": "7d16e73fe217d6782448ec08764138d1ce545668",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/ep_lists/intellij_platform_extension_point_list.md": {
+      "source": "071c606ebb2669e25cdfde8eef78b536c9068817",
+      "local": "220c9759bd7c1a9f9006fbc6a0818bcc94042ee7",
+      "state": "partial"
+    },
+    "topics/appendix/resources/ep_lists/oss_plugins_extension_point_list.md": {
+      "source": "b3811fb64f6a30c5feaf0df11306a460ea9e90a1",
+      "local": "b3811fb64f6a30c5feaf0df11306a460ea9e90a1",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/ep_lists/php_extension_point_list.md": {
+      "source": "65453a4d9d531212ce77747acbff41851a074257",
+      "local": "65453a4d9d531212ce77747acbff41851a074257",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/ep_lists/rider_extension_point_list.md": {
+      "source": "dbfb1650f137f141cb1962d2b7435dab58fdc26d",
+      "local": "dbfb1650f137f141cb1962d2b7435dab58fdc26d",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/ep_lists/rubymine_extension_point_list.md": {
+      "source": "ebb25a75d588e55d35215fdf0866848b67d1ba95",
+      "local": "ebb25a75d588e55d35215fdf0866848b67d1ba95",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/ep_lists/spring_extension_point_list.md": {
+      "source": "acde9da738e4127ad07ddfe8be2f2c942e61a2f9",
+      "local": "acde9da738e4127ad07ddfe8be2f2c942e61a2f9",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/ep_lists/webstorm_extension_point_list.md": {
+      "source": "6e6e1e809d42422c2308068f5cff7d53d15f30d1",
+      "local": "6e6e1e809d42422c2308068f5cff7d53d15f30d1",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/explore_api.md": {
+      "source": "1319ed64ffc79ce8dcfa9f7d6639a0f98aa219df",
+      "local": "9d3daf300ee7e044c90800fd1b3bd4640837a403",
+      "state": "partial"
+    },
+    "topics/appendix/resources/learning_resources.md": {
+      "source": "ecbcc06b3016c99df5b61d31977ab92091bd5cb7",
+      "local": "9329f316d3ecc4fd8abadf6de37aebe3868fa265",
+      "state": "partial"
+    },
+    "topics/appendix/resources/marketing.md": {
+      "source": "baef8eac04554acc85a7221ef1be399ff1f44e52",
+      "local": "baef8eac04554acc85a7221ef1be399ff1f44e52",
+      "state": "untranslated"
+    },
+    "topics/appendix/resources/useful_links.md": {
+      "source": "235e99159f00238ed4a3b495ba65a5456236a432",
+      "local": "9582e25db368c96ccbb847d63f57e90cf1e6beac",
+      "state": "partial"
+    },
+    "topics/appendix/tools/gradle_intellij_plugin/tools_gradle_intellij_plugin.md": {
+      "source": "3089c27ba1462baaec1358689c48e1e89a18d0ff",
+      "local": "3089c27ba1462baaec1358689c48e1e89a18d0ff",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/gradle_intellij_plugin/tools_gradle_intellij_plugin_build_features.md": {
+      "source": "c69c056c68f401a8279a62969b5cfd049994bb99",
+      "local": "c69c056c68f401a8279a62969b5cfd049994bb99",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/gradle_intellij_plugin/tools_gradle_intellij_plugin_examples.md": {
+      "source": "0d1468c6b75584dd100be3b78fbd714a9a89399e",
+      "local": "0d1468c6b75584dd100be3b78fbd714a9a89399e",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/gradle_intellij_plugin/tools_gradle_intellij_plugin_faq.md": {
+      "source": "441e94fcdda9416f9bb21b3d88d7f90a82dd7448",
+      "local": "441e94fcdda9416f9bb21b3d88d7f90a82dd7448",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/ide_tooling/internal_actions/enabling_internal.md": {
+      "source": "b3673f063b31e76d061520a2cab2d9c73c7d3d4b",
+      "local": "b3673f063b31e76d061520a2cab2d9c73c7d3d4b",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/ide_tooling/internal_actions/internal_actions_intro.md": {
+      "source": "3ef3525459106ae10c52884ee09320fa835aa6c5",
+      "local": "3ef3525459106ae10c52884ee09320fa835aa6c5",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/ide_tooling/internal_actions/internal_ui_inspector.md": {
+      "source": "a9e8a9f96d3feed14d6b88e543f7919f550aab6c",
+      "local": "a9e8a9f96d3feed14d6b88e543f7919f550aab6c",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/ide_tooling/internal_actions/internal_ui_laf_defaults.md": {
+      "source": "57f11c861b75eacc28e887182ea9342b1d28fb85",
+      "local": "57f11c861b75eacc28e887182ea9342b1d28fb85",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/ide_tooling/internal_actions/internal_ui_sub.md": {
+      "source": "aadae56939e0cc34297a085ca3349d232f112ffe",
+      "local": "aadae56939e0cc34297a085ca3349d232f112ffe",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin.md": {
+      "source": "c0c3e85cb3ad121ba6efed3e3eb9dc1381626d25",
+      "local": "c0c3e85cb3ad121ba6efed3e3eb9dc1381626d25",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_dependencies_extension.md": {
+      "source": "a01d2a652b420609850cb3e3063ad18ab3d460e7",
+      "local": "a01d2a652b420609850cb3e3063ad18ab3d460e7",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_extension.md": {
+      "source": "5e2c2642e7de75b6102f69e3d3865177bc47eaca",
+      "local": "5e2c2642e7de75b6102f69e3d3865177bc47eaca",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_faq.md": {
+      "source": "720e04f13491fdfe3b5fe7add8c6080e6176ec9a",
+      "local": "720e04f13491fdfe3b5fe7add8c6080e6176ec9a",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_gradle_properties.md": {
+      "source": "c0d39c42fcb71f119a1a9484f40a453f83472c89",
+      "local": "c0d39c42fcb71f119a1a9484f40a453f83472c89",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_jetbrains_runtime.md": {
+      "source": "e9e43e27c15e2cb07681f0e110858dd9bc54caad",
+      "local": "e9e43e27c15e2cb07681f0e110858dd9bc54caad",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_migration.md": {
+      "source": "85adc9354be021441c665a75f8ea27d1fb3533ff",
+      "local": "85adc9354be021441c665a75f8ea27d1fb3533ff",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_plugins.md": {
+      "source": "036c6a4e2d0f1b2b98650d650183740ad4892a54",
+      "local": "036c6a4e2d0f1b2b98650d650183740ad4892a54",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_recipes.md": {
+      "source": "dad5412d5db0097faf8fa3611616493cfedb7bb6",
+      "local": "dad5412d5db0097faf8fa3611616493cfedb7bb6",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_repositories_extension.md": {
+      "source": "12886e043d7c684f0d18316f519564203aaa6e54",
+      "local": "12886e043d7c684f0d18316f519564203aaa6e54",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_task_awares.md": {
+      "source": "b1616dfb4c09c8d2f4b675f720a8ae67924c5d55",
+      "local": "b1616dfb4c09c8d2f4b675f720a8ae67924c5d55",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_tasks.md": {
+      "source": "0b81a785ebc0fad0b83c3397e6fdcca88d12d68f",
+      "local": "0b81a785ebc0fad0b83c3397e6fdcca88d12d68f",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_testing_extension.md": {
+      "source": "132495d916d5c46a2c736a9f0584756b62fa5245",
+      "local": "132495d916d5c46a2c736a9f0584756b62fa5245",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/intellij_platform_gradle_plugin/tools_intellij_platform_gradle_plugin_types.md": {
+      "source": "2f28bb9e0aa588444dcf6cd4331d35a0d72b30d8",
+      "local": "2f28bb9e0aa588444dcf6cd4331d35a0d72b30d8",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/tools_gradle_grammar_kit_plugin.md": {
+      "source": "5b45efad357ef5d7a5455c4e637160cf9962ed77",
+      "local": "5b45efad357ef5d7a5455c4e637160cf9962ed77",
+      "state": "untranslated"
+    },
+    "topics/appendix/tools/tools_kotlin_notebook.md": {
+      "source": "7d58a9c621e18be68db4cb2b76446830219e7e9a",
+      "local": "7d58a9c621e18be68db4cb2b76446830219e7e9a",
+      "state": "untranslated"
+    },
+    "topics/appendix/verifying_plugin_compatibility.md": {
+      "source": "650a7687ab91e064c185f9ca923f0b3c27ef2d7e",
+      "local": "650a7687ab91e064c185f9ca923f0b3c27ef2d7e",
+      "state": "untranslated"
+    },
+    "topics/basics/action_system.md": {
+      "source": "6cc27d6ed1108cd65a0f2ac1fb6d16983664eed2",
+      "local": "6cc27d6ed1108cd65a0f2ac1fb6d16983664eed2",
+      "state": "untranslated"
+    },
+    "topics/basics/analyzing.md": {
+      "source": "c4ec0ad1c428f1ce2cf007ff57c579ce1033ca40",
+      "local": "c4ec0ad1c428f1ce2cf007ff57c579ce1033ca40",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/documents.md": {
+      "source": "5dfe82c2eb78ac10b075e69cd570477fed640a58",
+      "local": "5dfe82c2eb78ac10b075e69cd570477fed640a58",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/element_patterns.md": {
+      "source": "6f800dc8063bdb75a5192db17fe239049a1cd8cd",
+      "local": "6f800dc8063bdb75a5192db17fe239049a1cd8cd",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/file_view_providers.md": {
+      "source": "332ca38b716aca775ec2356de7a652cb366b0556",
+      "local": "332ca38b716aca775ec2356de7a652cb366b0556",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/modifying_psi.md": {
+      "source": "59c9ae095b2fdbdba92f6756ca0a43080957dc0d",
+      "local": "59c9ae095b2fdbdba92f6756ca0a43080957dc0d",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/navigating_psi.md": {
+      "source": "85bf3244695aa6f417d3fc07409cc6dd85fd56be",
+      "local": "85bf3244695aa6f417d3fc07409cc6dd85fd56be",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/psi.md": {
+      "source": "d98dd3896db6e94df8fd65cdd6fac1669901e2e5",
+      "local": "73df6986a229d286ad38a8f4b4de74f9ea1d613a",
+      "state": "partial"
+    },
+    "topics/basics/architectural_overview/psi_elements.md": {
+      "source": "b6eb886e162041cfd95c1e8e560a2d400f9cf4e2",
+      "local": "b6eb886e162041cfd95c1e8e560a2d400f9cf4e2",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/psi_files.md": {
+      "source": "41a98e7ac447ce54a380b1a64393b64920df8920",
+      "local": "41a98e7ac447ce54a380b1a64393b64920df8920",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/psi_performance.md": {
+      "source": "eb109170342e8d74665b79785cd07eb134e23c13",
+      "local": "eb109170342e8d74665b79785cd07eb134e23c13",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/psi_references.md": {
+      "source": "091dff00c170bcb059fd1a5556cfe9f5370a3ff5",
+      "local": "091dff00c170bcb059fd1a5556cfe9f5370a3ff5",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/threading/background_processes.md": {
+      "source": "c68c88fa4ad2546b2617a3c63573ce89db2278ae",
+      "local": "c68c88fa4ad2546b2617a3c63573ce89db2278ae",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/threading/coroutines/coroutine_dispatchers.md": {
+      "source": "e2631a163b6c9eb25223b1524598075cf24e7142",
+      "local": "e2631a163b6c9eb25223b1524598075cf24e7142",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/threading/coroutines/coroutine_dumps.md": {
+      "source": "ff58e2c29102567425624c450f4089e881476909",
+      "local": "ff58e2c29102567425624c450f4089e881476909",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/threading/coroutines/coroutine_edt_and_locks.md": {
+      "source": "a9e011abe5d6d6db3a251770dbd54ce2336cdfbf",
+      "local": "a9e011abe5d6d6db3a251770dbd54ce2336cdfbf",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/threading/coroutines/coroutine_read_actions.topic": {
+      "source": "0ab59a12ba434c9463c4d34b020c4563bdd5e077",
+      "local": "0ab59a12ba434c9463c4d34b020c4563bdd5e077",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/threading/coroutines/coroutine_scopes.md": {
+      "source": "ab7e29da7f839254772717b78a6d0277ee7a68e0",
+      "local": "eb1df001129d3456e0e6342cd119479937317bf6",
+      "state": "partial"
+    },
+    "topics/basics/architectural_overview/threading/coroutines/coroutine_tips_and_tricks.md": {
+      "source": "e1db5fce0d62dc2023890ef29e6d2cf1840b6ba4",
+      "local": "e1db5fce0d62dc2023890ef29e6d2cf1840b6ba4",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/threading/coroutines/kotlin_coroutines.md": {
+      "source": "4a80a29ebcc08ecc1dc5e2f11ddb8c23e4098538",
+      "local": "4a80a29ebcc08ecc1dc5e2f11ddb8c23e4098538",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/threading/coroutines/launching_coroutines.md": {
+      "source": "30e0fa7114ac60cebb6ce4a22a64d532ddbaf814",
+      "local": "30e0fa7114ac60cebb6ce4a22a64d532ddbaf814",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/threading/debounced_updates.md": {
+      "source": "2f51960d6b7527615e28f9fe6452e74223e836b4",
+      "local": "2f51960d6b7527615e28f9fe6452e74223e836b4",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/threading/execution_contexts.topic": {
+      "source": "edd05162f0db1c03acf3eb1faf230e1af28f16cb",
+      "local": "edd05162f0db1c03acf3eb1faf230e1af28f16cb",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/threading/threading_model.md": {
+      "source": "8a67664eade8883460ca586d1eaf5b2333587d7d",
+      "local": "4500192fe35bf6a561d6c4b2fe342d692f9c778a",
+      "state": "partial"
+    },
+    "topics/basics/architectural_overview/uast.md": {
+      "source": "4a55fc504d555ba213b164be289b6e446bbc3900",
+      "local": "4a55fc504d555ba213b164be289b6e446bbc3900",
+      "state": "untranslated"
+    },
+    "topics/basics/architectural_overview/virtual_file.md": {
+      "source": "bd87d946ab7c547a2f4db6e9a38070880e8da84f",
+      "local": "b781d3d527fe9e2a56519b282f8ab712b24f3517",
+      "state": "partial"
+    },
+    "topics/basics/architectural_overview/virtual_file_system.md": {
+      "source": "1c07744dd2c36c09c44828f86e2c49c1210af79a",
+      "local": "1c07744dd2c36c09c44828f86e2c49c1210af79a",
+      "state": "untranslated"
+    },
+    "topics/basics/bundling_plugin_openapi_sources.md": {
+      "source": "27065073529e11b1b234c7e616ceb1b445dd85ca",
+      "local": "a74e0f262cf209f13eaf6d81ac74d704c51aa6a8",
+      "state": "partial"
+    },
+    "topics/basics/component_model.md": {
+      "source": "605044b3c7124633ff0224ed278299cf45183bb0",
+      "local": "605044b3c7124633ff0224ed278299cf45183bb0",
+      "state": "untranslated"
+    },
+    "topics/basics/disposers.md": {
+      "source": "11deab6fc54cccbb768684a6e09e48eb5cb5ae9d",
+      "local": "0ffb763cd8ea80ac29273bb5d6422ec4fd8dfdd9",
+      "state": "partial"
+    },
+    "topics/basics/editing.md": {
+      "source": "05bcd628089d9b19a0ab2b2f817b75b5791411df",
+      "local": "05bcd628089d9b19a0ab2b2f817b75b5791411df",
+      "state": "untranslated"
+    },
+    "topics/basics/error_reporting.md": {
+      "source": "0cec44a0d717b3ddf5a151cb52a05fafa76621cf",
+      "local": "0cec44a0d717b3ddf5a151cb52a05fafa76621cf",
+      "state": "untranslated"
+    },
+    "topics/basics/execution/execution.md": {
+      "source": "2899dd3ec3db190eb0af54ef02c757db4000c8f9",
+      "local": "2899dd3ec3db190eb0af54ef02c757db4000c8f9",
+      "state": "untranslated"
+    },
+    "topics/basics/execution/run_configurations.md": {
+      "source": "112a4d6dbaf44ebce3f7a1e41e31b98aebda95b4",
+      "local": "112a4d6dbaf44ebce3f7a1e41e31b98aebda95b4",
+      "state": "untranslated"
+    },
+    "topics/basics/faq.md": {
+      "source": "ea0394449778241242c22de6bb220f8ccf8e22a1",
+      "local": "9e0af708201bd0e9ea3f3f9fc1bbe34c60d7042f",
+      "state": "partial"
+    },
+    "topics/basics/getting_started/build_number_ranges.md": {
+      "source": "005a76fe82472fdadf59eefde24c9e45cad91cc5",
+      "local": "005a76fe82472fdadf59eefde24c9e45cad91cc5",
+      "state": "untranslated"
+    },
+    "topics/basics/getting_started/plugin/configuring_split_mode.md": {
+      "source": "75fcaa5d75b5b695e7ad4f6d8a19ea8a02d34b30",
+      "local": "75fcaa5d75b5b695e7ad4f6d8a19ea8a02d34b30",
+      "state": "untranslated"
+    },
+    "topics/basics/getting_started/plugin/developing_plugins.md": {
+      "source": "6146b30418516176b246178791eeb7044b29a8ba",
+      "local": "263487760a167f5558ec83d2205f26833fdf69a1",
+      "state": "partial"
+    },
+    "topics/basics/getting_started/plugin/migrating_plugin_devkit_to_gradle.md": {
+      "source": "a8ca9bebfa7d39134d2c757b7792d3529555b6e2",
+      "local": "1b7edfbf6e9411df76a901bcda292a3bd892d511",
+      "state": "partial"
+    },
+    "topics/basics/getting_started/plugin/split_mode_and_remote_development.md": {
+      "source": "e80a22eed16c9d4324f6d161cabbd0e0ef6c9114",
+      "local": "e80a22eed16c9d4324f6d161cabbd0e0ef6c9114",
+      "state": "untranslated"
+    },
+    "topics/basics/getting_started/plugin_compatibility.md": {
+      "source": "e6f10e44d336fcda54942ed2c45d35e6d46f2016",
+      "local": "e6f10e44d336fcda54942ed2c45d35e6d46f2016",
+      "state": "untranslated"
+    },
+    "topics/basics/getting_started/publishing_plugin.md": {
+      "source": "486a51f4e9925cb0e18e87bad8e1b1d54d0306e8",
+      "local": "4ba9b81c8ff9da84096ed42b2877d2fb5df04f9c",
+      "state": "partial"
+    },
+    "topics/basics/getting_started/theme/creating_theme_project.md": {
+      "source": "4dafa9f5590bf06848c9893a07caa2e1a484b263",
+      "local": "1ea317822b72ff70cc8ae25aa0c24a764bbab482",
+      "state": "partial"
+    },
+    "topics/basics/getting_started/theme/deploying_theme.md": {
+      "source": "8c5d68e76f26b45652a3a1c1b116de088d9100f2",
+      "local": "8c5d68e76f26b45652a3a1c1b116de088d9100f2",
+      "state": "untranslated"
+    },
+    "topics/basics/getting_started/theme/developing_themes.md": {
+      "source": "7ab9f24cb3e40cb0122333e786a70780c4408d26",
+      "local": "54357ec7cb3b277171118730afef5f8315471d3a",
+      "state": "partial"
+    },
+    "topics/basics/getting_started/theme/running_and_debugging_a_theme.md": {
+      "source": "fd5e5f430f24046db30ce32c448c16c067f39751",
+      "local": "ffed975d34c43cf855f1534df8134ebe84260832",
+      "state": "partial"
+    },
+    "topics/basics/getting_started/theme/setting_up_theme_environment.md": {
+      "source": "1e62e0a1914e9360a25947030c3cc813733b6351",
+      "local": "9464813644208fc50ad5e82e7d588c58643ba17f",
+      "state": "partial"
+    },
+    "topics/basics/getting_started/theme/supporting_islands_theme.md": {
+      "source": "5ba1845eb312332bbea16b8e1502b27f1aad9b19",
+      "local": "5ba1845eb312332bbea16b8e1502b27f1aad9b19",
+      "state": "untranslated"
+    },
+    "topics/basics/getting_started/theme/theme_structure.md": {
+      "source": "ed410ef37398f2aba526e250635a6a88528f5e7e",
+      "local": "ed410ef37398f2aba526e250635a6a88528f5e7e",
+      "state": "untranslated"
+    },
+    "topics/basics/getting_started/theme/themes_customize.md": {
+      "source": "46bdb47d4e5b65663059cc02157a450edff9e809",
+      "local": "b2a4bb20bfc4639d95bf43666dfa17d2ad959a00",
+      "state": "partial"
+    },
+    "topics/basics/getting_started/theme/themes_extras.md": {
+      "source": "6c84ef592121618fd14fdb85d58abbfc84c3ce94",
+      "local": "6c84ef592121618fd14fdb85d58abbfc84c3ce94",
+      "state": "untranslated"
+    },
+    "topics/basics/getting_started/theme/themes_getting_started.md": {
+      "source": "1eacaa41a55dee5387af549f6a6c5d428e687b6b",
+      "local": "91ed8b01a0b3b9da9dcc85e9e22ca221f234b68b",
+      "state": "partial"
+    },
+    "topics/basics/ide_development_instance.md": {
+      "source": "71c263f270705cabf5a427a95e8a58c54463f2d1",
+      "local": "c6a8a5fd39075a57f8bbf976d96328325c1091da",
+      "state": "partial"
+    },
+    "topics/basics/ide_infrastructure.md": {
+      "source": "86e87cd73cce2beddb94e56aa0aeef61cfaa058c",
+      "local": "86e87cd73cce2beddb94e56aa0aeef61cfaa058c",
+      "state": "untranslated"
+    },
+    "topics/basics/indexing_and_psi_stubs.md": {
+      "source": "5680401993433c7e75185aedb71926d1786aa014",
+      "local": "5680401993433c7e75185aedb71926d1786aa014",
+      "state": "untranslated"
+    },
+    "topics/basics/indexing_and_psi_stubs/file_based_indexes.md": {
+      "source": "6831877d39d6c816da898bf827ad171094af6bf8",
+      "local": "6831877d39d6c816da898bf827ad171094af6bf8",
+      "state": "untranslated"
+    },
+    "topics/basics/indexing_and_psi_stubs/stub_indexes.md": {
+      "source": "48218cabeacee18d1f1b033ecf447e1f7ded5dd4",
+      "local": "48218cabeacee18d1f1b033ecf447e1f7ded5dd4",
+      "state": "untranslated"
+    },
+    "topics/basics/intellij_coding_guidelines.md": {
+      "source": "56c945971ea1ea4157d0360bb9d70262d34d8608",
+      "local": "aea238887da992aa289b5c5db1b6cc64cda65d87",
+      "state": "partial"
+    },
+    "topics/basics/persistence.md": {
+      "source": "bd5c32cf46957d31feff33f435ae198971b81282",
+      "local": "6e4e970ff60aade9ab477ec8782a4efb8129f5e9",
+      "state": "partial"
+    },
+    "topics/basics/persisting_sensitive_data.md": {
+      "source": "32034c09aa1390e6ddba9d3ff8da57fbd0fcc31e",
+      "local": "32034c09aa1390e6ddba9d3ff8da57fbd0fcc31e",
+      "state": "untranslated"
+    },
+    "topics/basics/persisting_state_of_components.md": {
+      "source": "935efced14d23f6dc7030392959428238d9b8637",
+      "local": "935efced14d23f6dc7030392959428238d9b8637",
+      "state": "untranslated"
+    },
+    "topics/basics/platform_contributions.md": {
+      "source": "21f22995b1ce349b7573f42b19d9fd2fc29977b3",
+      "local": "618ca4c4e5a672f287441a3119d63b3073bfe4cb",
+      "state": "partial"
+    },
+    "topics/basics/plugin_alternatives.md": {
+      "source": "0205adaf45507cb6b3ecf417ca03b9c74a7d5120",
+      "local": "1e5b09cf15778385f8f73a2ee50415bf76d774fd",
+      "state": "partial"
+    },
+    "topics/basics/plugin_required_experience.md": {
+      "source": "3bc7e7275b408f4455ba574ad129c3708354b582",
+      "local": "5a515b2e685e55ca334951533c436dc8e2582766",
+      "state": "partial"
+    },
+    "topics/basics/plugin_signing.md": {
+      "source": "757d7ac4573063b24fd8155f3ea5a11b3583c92d",
+      "local": "4c87250423abde05489e7935301a60b1ed2f74a1",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure.topic": {
+      "source": "86b491fec6d11d53a8689aca94746400732895ef",
+      "local": "f236b7d3d3211c39377547cfd0fd5f5390dd98ae",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure/dynamic_plugins.md": {
+      "source": "232dd341cab1b8bf5c15d58f5d279cfaf5b6fd4c",
+      "local": "dc3706dd349879e27a8d9c46c5bc76851f19a333",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure/plugin_actions.md": {
+      "source": "7803aa8bb6650b1d4c902d747a8031505b532bce",
+      "local": "2f6f0449ff7f22c766e2adbf8f353311f80cbe5e",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure/plugin_class_loaders.md": {
+      "source": "bf558102e4de4872d0563b72a4ab12faf51fde00",
+      "local": "e5526c1914732b3f2e760b6fb970303a05fcf2eb",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure/plugin_components.md": {
+      "source": "0f901ec0a7f084f77d1ad9288d2d45f1cd31c7c4",
+      "local": "d95a1ba89caaf1146ec46358946bb843fb401f5e",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure/plugin_configuration_file.md": {
+      "source": "6d038e7a43581e2fc296ebf8149d22fad1939515",
+      "local": "388e2163deb2b538011336ecd55ef32621f5c440",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure/plugin_content.md": {
+      "source": "0d220d67d6c1c3077d979394272d7f96c7ccf584",
+      "local": "1ba1b7722205345522aee100dabcec191322b3f7",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure/plugin_dependencies.md": {
+      "source": "a4c46532715df4f88139cd1eea24bd6db09cf762",
+      "local": "096bf872822d63fed2f3282df416d22158e33f1c",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure/plugin_extension_points.md": {
+      "source": "5e05d01f4951dc40e8e8d1c3338116efeeea9012",
+      "local": "c5d2e4e2d08195c1bd43aab3088dc89d70c3bf71",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure/plugin_extensions.md": {
+      "source": "9f4449b8945773681d6d351c510233d0ac33b262",
+      "local": "26b6ec16455e48cd42b6949851caacc6a361623d",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure/plugin_icon_file.md": {
+      "source": "65967c6ebf4d3802a8d66ee7ecb824af2bae65a5",
+      "local": "d0ef42d780f36cfaa2be712cf268339df9405cd7",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure/plugin_listeners.md": {
+      "source": "34d0dd75d3e82e0c87009bda80b5cbe09383fbb7",
+      "local": "ee2df575a99d336b60e9d75a274c489de1775336",
+      "state": "partial"
+    },
+    "topics/basics/plugin_structure/plugin_services.md": {
+      "source": "cdfd9f868617331b45862a515e11bea41e2e4cad",
+      "local": "8846b76872d4036e6a7b51fd3e6b5c09a9f905ad",
+      "state": "partial"
+    },
+    "topics/basics/plugin_types.md": {
+      "source": "4b0e42b4f0e73de88a2f84d8a67ea516ec035d35",
+      "local": "bf530c223df82f82843f097b70c6197c320add2a",
+      "state": "partial"
+    },
+    "topics/basics/plugin_user_experience.md": {
+      "source": "b62d30e9edc372cabe9f32666b010b4f6a24ac55",
+      "local": "74818f5ea9e8934af07490b40405aa9076070469",
+      "state": "partial"
+    },
+    "topics/basics/plugins_quick_start.md": {
+      "source": "a124a65e74226912c8a6fca2d5790f0fe35e9c05",
+      "local": "7b3e53acddf7d9418ceaa1accffcb785e97354f5",
+      "state": "partial"
+    },
+    "topics/basics/project_model.md": {
+      "source": "53205f63756f673c48dc43d8760c8f3633854634",
+      "local": "53205f63756f673c48dc43d8760c8f3633854634",
+      "state": "untranslated"
+    },
+    "topics/basics/project_view.md": {
+      "source": "ddf31f86fdcfe5b37c81510d25edf1302464ed3a",
+      "local": "ddf31f86fdcfe5b37c81510d25edf1302464ed3a",
+      "state": "untranslated"
+    },
+    "topics/basics/psi_cookbook.md": {
+      "source": "ac696fd90cf62b09f6c386ce10bbf9572967ff15",
+      "local": "ac696fd90cf62b09f6c386ce10bbf9572967ff15",
+      "state": "untranslated"
+    },
+    "topics/basics/queries_and_query_executors.md": {
+      "source": "f91ea42433c47e5bfce778fa69edb54547de9126",
+      "local": "f91ea42433c47e5bfce778fa69edb54547de9126",
+      "state": "untranslated"
+    },
+    "topics/basics/remote_development/frontend_backend_shared_apis.md": {
+      "source": "fe15e73e3de981e4116662cca711da87114fec6d",
+      "local": "fe15e73e3de981e4116662cca711da87114fec6d",
+      "state": "untranslated"
+    },
+    "topics/basics/remote_development/modular_plugins.md": {
+      "source": "c6c8aa297d359670b2d12c3dd43b757a2bc4e8dd",
+      "local": "c6c8aa297d359670b2d12c3dd43b757a2bc4e8dd",
+      "state": "untranslated"
+    },
+    "topics/basics/remote_development/persistent_state_in_split_mode.md": {
+      "source": "98693ceced7dc0a50f64c5abfb11806b8fa26962",
+      "local": "98693ceced7dc0a50f64c5abfb11806b8fa26962",
+      "state": "untranslated"
+    },
+    "topics/basics/remote_development/plugin_management_in_split_mode.md": {
+      "source": "f238d0e40a7daf7065fe65fab2b28f63ad8ba7a2",
+      "local": "f238d0e40a7daf7065fe65fab2b28f63ad8ba7a2",
+      "state": "untranslated"
+    },
+    "topics/basics/remote_development/remote_procedure_calls.md": {
+      "source": "14da57f0f00e01929ff688c0235292470d4ff31e",
+      "local": "14da57f0f00e01929ff688c0235292470d4ff31e",
+      "state": "untranslated"
+    },
+    "topics/basics/remote_development/split_mode_feature_development.md": {
+      "source": "00dc7af4d6dcc662a2f4bdc478995b16bc17790e",
+      "local": "00dc7af4d6dcc662a2f4bdc478995b16bc17790e",
+      "state": "untranslated"
+    },
+    "topics/basics/roaming_settings.md": {
+      "source": "5c994b5ecfd1f3301af9d8b08aef02f5701d4374",
+      "local": "5c994b5ecfd1f3301af9d8b08aef02f5701d4374",
+      "state": "untranslated"
+    },
+    "topics/basics/settings.md": {
+      "source": "dea17af4e66eb0bc25f8b1c25dce5fda4e5df2c6",
+      "local": "dea17af4e66eb0bc25f8b1c25dce5fda4e5df2c6",
+      "state": "untranslated"
+    },
+    "topics/basics/testing_plugins/integration_tests/integration_tests.md": {
+      "source": "a91334f40da45404fcf34287a4ff730150a6295a",
+      "local": "a91334f40da45404fcf34287a4ff730150a6295a",
+      "state": "untranslated"
+    },
+    "topics/basics/testing_plugins/integration_tests/integration_tests_api.md": {
+      "source": "6450fd90f427826bc60fecee3a5333bee89f0895",
+      "local": "6450fd90f427826bc60fecee3a5333bee89f0895",
+      "state": "untranslated"
+    },
+    "topics/basics/testing_plugins/integration_tests/integration_tests_intro.md": {
+      "source": "0026b4a8fcd8df9afcf6e8d0bde341cb3dc4a31d",
+      "local": "0026b4a8fcd8df9afcf6e8d0bde341cb3dc4a31d",
+      "state": "untranslated"
+    },
+    "topics/basics/testing_plugins/integration_tests/integration_tests_ui.md": {
+      "source": "67d7394094f62a43f993f1f11dddb27a9c3be831",
+      "local": "67d7394094f62a43f993f1f11dddb27a9c3be831",
+      "state": "untranslated"
+    },
+    "topics/basics/testing_plugins/light_and_heavy_tests.md": {
+      "source": "180a1303859bc52ff199d306c9753b5790022783",
+      "local": "180a1303859bc52ff199d306c9753b5790022783",
+      "state": "untranslated"
+    },
+    "topics/basics/testing_plugins/test_project_and_testdata_directories.md": {
+      "source": "af9745ebcb4d2a98a6f2b5c1a414d5faf3749213",
+      "local": "af9745ebcb4d2a98a6f2b5c1a414d5faf3749213",
+      "state": "untranslated"
+    },
+    "topics/basics/testing_plugins/testing_faq.md": {
+      "source": "bc1bd97934445c47d856ead3c15d47844a608a56",
+      "local": "bc1bd97934445c47d856ead3c15d47844a608a56",
+      "state": "untranslated"
+    },
+    "topics/basics/testing_plugins/testing_highlighting.md": {
+      "source": "cf8bd31d8ea88bb0e09d4dcaa2a09e6d68ac38b3",
+      "local": "cf8bd31d8ea88bb0e09d4dcaa2a09e6d68ac38b3",
+      "state": "untranslated"
+    },
+    "topics/basics/testing_plugins/testing_plugins.md": {
+      "source": "f4e7e4512f8cc6718bd7ee12950dfb5cb33cec12",
+      "local": "f4e7e4512f8cc6718bd7ee12950dfb5cb33cec12",
+      "state": "untranslated"
+    },
+    "topics/basics/testing_plugins/tests_and_fixtures.md": {
+      "source": "0e1de6ee4508da4f6289b2f8599a6f93d13ee7cd",
+      "local": "0e1de6ee4508da4f6289b2f8599a6f93d13ee7cd",
+      "state": "untranslated"
+    },
+    "topics/basics/testing_plugins/writing_tests.md": {
+      "source": "c0aff6c5746d55bea7a3bb9126a97ee0e8333278",
+      "local": "c0aff6c5746d55bea7a3bb9126a97ee0e8333278",
+      "state": "untranslated"
+    },
+    "topics/intellij-sdk-docs-original_CODE_OF_CONDUCT.md": {
+      "source": "505de028b5902a2c21e32ff6f3ace291efd711d4",
+      "local": "e42c137ab271c43febe14cf6cdae79a94aec2005",
+      "state": "partial"
+    },
+    "topics/intellij-sdk-docs-original_CONTRIBUTING.md": {
+      "source": "66ed4c96dd1b940ec7de2ddc8a7e62d1984bdcd7",
+      "local": "696cd75af97fdbc6b8dfd77de6c75eab581dfa92",
+      "state": "partial"
+    },
+    "topics/intro/about.md": {
+      "source": "971ba0ac055a87e42ee84a988c640451dd6adcd7",
+      "local": "83615d8e71b294c8494a841bbf766736051449ae",
+      "state": "partial"
+    },
+    "topics/intro/code_samples.md": {
+      "source": "913607b6396844694edf4dc5f1b540735945790d",
+      "local": "deb5ce104054629a4b9e77409d0318ac78a2d4e5",
+      "state": "partial"
+    },
+    "topics/intro/content_updates.md": {
+      "source": "912586812a8ff0da2aef8d541def8c7dfdabdd45",
+      "local": "3878a7ca35c8c9aeb7b175e8666d71cb0d01e59c",
+      "state": "partial"
+    },
+    "topics/intro/getting_help.topic": {
+      "source": "a0a1acf04e2f86d63301f7e0f9a4994d53b4d751",
+      "local": "0a87d84a13d0d5fbf7ef0cbc7560c43965a0198f",
+      "state": "partial"
+    },
+    "topics/intro/intellij_platform.md": {
+      "source": "85f4f96ee0797ef025572c4bfffe5e7b41c14570",
+      "local": "e2b8c84ec54e8d8d1c034cc9506d9f9fa334a2b4",
+      "state": "partial"
+    },
+    "topics/intro/key_topics.md": {
+      "source": "ccd67b14c657cad8e92392b38ebab77caba71b5c",
+      "local": "d3e86f88d084166337190c53b68cc0209484f384",
+      "state": "partial"
+    },
+    "topics/intro/sdk_code_guidelines.md": {
+      "source": "962d42a387e592f71e95a8d26ae94cfc244aca52",
+      "local": "8ffe3b95ccba1d45909c7d18685c20e230242a0b",
+      "state": "partial"
+    },
+    "topics/intro/sdk_style.md": {
+      "source": "086f2778f2872db199d1702da1d02b517257924f",
+      "local": "9b16c1264287f26228a3c291f6807fd453996d96",
+      "state": "partial"
+    },
+    "topics/intro/translator_reminds.md": {
+      "source": null,
+      "local": "32f32aaf845f16070ed85c7ae3a5caef4246cc39",
+      "state": "local-only"
+    },
+    "topics/intro/welcome.topic": {
+      "source": "85657b02d261602be306b311b1c38fdd2a3c208f",
+      "local": "4b7ecd871d44479818acadfb503a1a32983ed7a5",
+      "state": "partial"
+    },
+    "topics/platform/fundamentals.md": {
+      "source": "eb0a382eff7a50245432b07bd1ddebc42be31458",
+      "local": "c10abe08936fb40e5289b1e39826fe913dc8e718",
+      "state": "partial"
+    },
+    "topics/products/androidstudio/android_studio.md": {
+      "source": "17a34c5954ebbd56ba424f4a03fe07290ec3addb",
+      "local": "20c6125fe71c4ac5a3689f16404f1e641808dea4",
+      "state": "partial"
+    },
+    "topics/products/androidstudio/android_studio_releases_list.md": {
+      "source": "e72c0c424e10daaf2c589b8d566fd6f66934de58",
+      "local": "e72c0c424e10daaf2c589b8d566fd6f66934de58",
+      "state": "untranslated"
+    },
+    "topics/products/appcode/app_code.md": {
+      "source": "ff1a15791b922703264fbc0f6c68ad993e2c6713",
+      "local": "ff1a15791b922703264fbc0f6c68ad993e2c6713",
+      "state": "untranslated"
+    },
+    "topics/products/clion/clion.md": {
+      "source": "ec668199247a0c654e32493943a455e74b880b1f",
+      "local": "ec668199247a0c654e32493943a455e74b880b1f",
+      "state": "untranslated"
+    },
+    "topics/products/datagrip/data_grip.md": {
+      "source": "fcb9b77c4cf99060fe101f406b3620be852985db",
+      "local": "fcb9b77c4cf99060fe101f406b3620be852985db",
+      "state": "untranslated"
+    },
+    "topics/products/dev_alternate_products.md": {
+      "source": "175d39ad726b02f333c627aee9fb2b0b3cd653cf",
+      "local": "141e6048d498e5c28d64e52ddef8ef0388ed50aa",
+      "state": "partial"
+    },
+    "topics/products/goland/goland.md": {
+      "source": "53fcbaf78bd9f8f7eb8343956f3e7dd0a50c655d",
+      "local": "53fcbaf78bd9f8f7eb8343956f3e7dd0a50c655d",
+      "state": "untranslated"
+    },
+    "topics/products/idea/idea.md": {
+      "source": "915c04251f8847c1a769bdfb542425797d0008ed",
+      "local": "915c04251f8847c1a769bdfb542425797d0008ed",
+      "state": "untranslated"
+    },
+    "topics/products/idea/spring_api.md": {
+      "source": "5039a6da679135bf6dc294607b79ec55e7e070b0",
+      "local": "5039a6da679135bf6dc294607b79ec55e7e070b0",
+      "state": "untranslated"
+    },
+    "topics/products/idea/tomcat_integration.md": {
+      "source": "dd4c371f5a74dca1ac7b4c32de745f7fa5adead3",
+      "local": "dd4c371f5a74dca1ac7b4c32de745f7fa5adead3",
+      "state": "untranslated"
+    },
+    "topics/products/phpstorm/existing_plugins.md": {
+      "source": "ba771c0599c41d5291527e3eabebf52669d04a7a",
+      "local": "ba771c0599c41d5291527e3eabebf52669d04a7a",
+      "state": "untranslated"
+    },
+    "topics/products/phpstorm/php_open_api.md": {
+      "source": "66f8d57eaf5ff74ff35a6431a771b80b3644340c",
+      "local": "66f8d57eaf5ff74ff35a6431a771b80b3644340c",
+      "state": "untranslated"
+    },
+    "topics/products/phpstorm/php_open_api_breaking_changes.md": {
+      "source": "f501684723dd0f86f42e8550e6484a96479b3026",
+      "local": "f501684723dd0f86f42e8550e6484a96479b3026",
+      "state": "untranslated"
+    },
+    "topics/products/phpstorm/php_open_api_breaking_changes_202.md": {
+      "source": "bed695f015f5a0cba5c4e4ac7b82da0f3185cedf",
+      "local": "bed695f015f5a0cba5c4e4ac7b82da0f3185cedf",
+      "state": "untranslated"
+    },
+    "topics/products/phpstorm/php_open_api_breaking_changes_203.md": {
+      "source": "302f64c94b76ac58d2fc05a75d61225f8b81bfcf",
+      "local": "302f64c94b76ac58d2fc05a75d61225f8b81bfcf",
+      "state": "untranslated"
+    },
+    "topics/products/phpstorm/php_open_api_php_type_providers.md": {
+      "source": "1ada526f60d7b943c18bea081a3a9d157b199696",
+      "local": "1ada526f60d7b943c18bea081a3a9d157b199696",
+      "state": "untranslated"
+    },
+    "topics/products/phpstorm/phpstorm.md": {
+      "source": "6da2faa449718ce96f05ef2fca0a3971a8004dd2",
+      "local": "6da2faa449718ce96f05ef2fca0a3971a8004dd2",
+      "state": "untranslated"
+    },
+    "topics/products/pycharm/pycharm.md": {
+      "source": "0fc7d2898efd8be5d770ae849c4731203fbaebc9",
+      "local": "0fc7d2898efd8be5d770ae849c4731203fbaebc9",
+      "state": "untranslated"
+    },
+    "topics/products/rider/rider.md": {
+      "source": "e5f159198d4fb57515a7230487f1b8be7bd01729",
+      "local": "e5f159198d4fb57515a7230487f1b8be7bd01729",
+      "state": "untranslated"
+    },
+    "topics/products/rubymine/rubymine.md": {
+      "source": "739bc81f61029d165fd61058ed1672f49b588402",
+      "local": "739bc81f61029d165fd61058ed1672f49b588402",
+      "state": "untranslated"
+    },
+    "topics/products/webstorm/webstorm.md": {
+      "source": "4441152a0b202d35e94c81f2f566174d810a28dd",
+      "local": "4441152a0b202d35e94c81f2f566174d810a28dd",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/accessibility.md": {
+      "source": "fae4a1114da46206dc3aef5181719ca86914fab5",
+      "local": "fae4a1114da46206dc3aef5181719ca86914fab5",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/color_scheme_management.md": {
+      "source": "a033be98de5684111b4f8e43ed27f1081e1fc34c",
+      "local": "a033be98de5684111b4f8e43ed27f1081e1fc34c",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support.md": {
+      "source": "30664d41ee7155e40fd50b7b506eabf28f0af30a",
+      "local": "30664d41ee7155e40fd50b7b506eabf28f0af30a",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/additional_minor_features.md": {
+      "source": "7595fe6d20fa729be5c3d99e7c2ea42a9c880245",
+      "local": "7595fe6d20fa729be5c3d99e7c2ea42a9c880245",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/code_completion.md": {
+      "source": "4f06b2442d6545f815f3dfa3c2befd217a872231",
+      "local": "58416f8ae21e0f5014b2aa5d2a972ffef875c3df",
+      "state": "partial"
+    },
+    "topics/reference_guide/custom_language_support/code_formatting.md": {
+      "source": "a60f02f9ce870dd7701835e81649b4ef3d7b066c",
+      "local": "a60f02f9ce870dd7701835e81649b4ef3d7b066c",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/code_inspections_and_intentions.md": {
+      "source": "81a83c105111bc73a7508664a9042b6af97c1845",
+      "local": "81a83c105111bc73a7508664a9042b6af97c1845",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/declarations_and_references.md": {
+      "source": "c6fc49baec2736ae1e0f35f6d36911c58098d782",
+      "local": "c6fc49baec2736ae1e0f35f6d36911c58098d782",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/documentation.md": {
+      "source": "a95d0033d932eb53928a47d3334922fa6d957bc0",
+      "local": "a95d0033d932eb53928a47d3334922fa6d957bc0",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/find_usages.md": {
+      "source": "834c1a93259dca6adb07ee86acd4b46c455a2397",
+      "local": "834c1a93259dca6adb07ee86acd4b46c455a2397",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/go_to_class_and_go_to_symbol.md": {
+      "source": "5b88dfe2ebe3c9c36c01c157623db934b625e7e7",
+      "local": "5b88dfe2ebe3c9c36c01c157623db934b625e7e7",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/implementing_lexer.md": {
+      "source": "e062936efdad7b659d11e454310ac6d63bb458c9",
+      "local": "e062936efdad7b659d11e454310ac6d63bb458c9",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/implementing_parser_and_psi.md": {
+      "source": "c6030422995279893a2704622117703663f36f59",
+      "local": "c6030422995279893a2704622117703663f36f59",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/inlay_hints.md": {
+      "source": "f72e18c9888d57ccd9d71782af37a3e115ebab96",
+      "local": "fd51dee5c5c3ad64b13673f81694fc328ca63159",
+      "state": "partial"
+    },
+    "topics/reference_guide/custom_language_support/language_injection.md": {
+      "source": "e854b36b64cfffe23f9f7da68e9ddf1668db68f9",
+      "local": "e854b36b64cfffe23f9f7da68e9ddf1668db68f9",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/language_server_protocol.md": {
+      "source": "4425ad130ca605d57a53fb0191418935de9e214a",
+      "local": "4425ad130ca605d57a53fb0191418935de9e214a",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/navbar.md": {
+      "source": "c50272e902768e4b29425d1467f9ca97c8157c62",
+      "local": "c50272e902768e4b29425d1467f9ca97c8157c62",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/navigation.md": {
+      "source": "386218bd1376d3a203869e11a93adc64ecb695c6",
+      "local": "386218bd1376d3a203869e11a93adc64ecb695c6",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/parameter_info.md": {
+      "source": "47bd5f3ea9b3120c33bb4c9251d7ea483d029f9c",
+      "local": "47bd5f3ea9b3120c33bb4c9251d7ea483d029f9c",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/polysymbols.md": {
+      "source": "a3d3ab5410e0b9e1c7ff3fc19eab03fbe6af2250",
+      "local": "a3d3ab5410e0b9e1c7ff3fc19eab03fbe6af2250",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/polysymbols_context.md": {
+      "source": "9a20dcbac311080fc2fbbe5e576dff96d2229f9a",
+      "local": "9a20dcbac311080fc2fbbe5e576dff96d2229f9a",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/polysymbols_implementation.md": {
+      "source": "fdea09a9a84c653198681d7803f838b2fb867666",
+      "local": "fdea09a9a84c653198681d7803f838b2fb867666",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/polysymbols_integration.md": {
+      "source": "9804bccdcc6a26c70c2c6d7c28dac72c1d15b1f6",
+      "local": "9804bccdcc6a26c70c2c6d7c28dac72c1d15b1f6",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/polysymbols_web_types.md": {
+      "source": "89c8669ba48f7a34ef8dd8d0853150611258e2d0",
+      "local": "89c8669ba48f7a34ef8dd8d0853150611258e2d0",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/references_and_resolve.md": {
+      "source": "a50aa36b6341bcad4d1df07655db939dec696282",
+      "local": "a50aa36b6341bcad4d1df07655db939dec696282",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/registering_file_type.md": {
+      "source": "10bb6edf6ad7049f8c76202928183e34960da8da",
+      "local": "10bb6edf6ad7049f8c76202928183e34960da8da",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/rename_refactoring.md": {
+      "source": "c8162cfb14efdcff3d8bde5dc1558bfc713a34b1",
+      "local": "c8162cfb14efdcff3d8bde5dc1558bfc713a34b1",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/safe_delete_refactoring.md": {
+      "source": "2770d305572915957ee44b3099597101bc9949a5",
+      "local": "2770d305572915957ee44b3099597101bc9949a5",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/spell_checking.md": {
+      "source": "8bff9fb347616bf07001c95a59c4142d82cc65c5",
+      "local": "8bff9fb347616bf07001c95a59c4142d82cc65c5",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/structure_view.md": {
+      "source": "4a086de778e40e53780c33474366409df65ed35f",
+      "local": "4a086de778e40e53780c33474366409df65ed35f",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/surround_with.md": {
+      "source": "4a9b2514b925b6c1c3ab03218d025b44ac481442",
+      "local": "4a9b2514b925b6c1c3ab03218d025b44ac481442",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/symbols.md": {
+      "source": "8b8b9e5bff5ae43984d9613305df97e1d5b03d05",
+      "local": "8b8b9e5bff5ae43984d9613305df97e1d5b03d05",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/custom_language_support/syntax_highlighting_and_error_highlighting.md": {
+      "source": "e8d9b987f826062780f1cb7a4248925a94bdc76d",
+      "local": "e8d9b987f826062780f1cb7a4248925a94bdc76d",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/diff.md": {
+      "source": "a4c761dfca06b30ce3e85abfb2003f6d91ae7d1d",
+      "local": "a4c761dfca06b30ce3e85abfb2003f6d91ae7d1d",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/editors.md": {
+      "source": "64df75ecc9198e1da399c6c896bb807ae30671fb",
+      "local": "64df75ecc9198e1da399c6c896bb807ae30671fb",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/embedded_browser_jcef.md": {
+      "source": "3530951929b14a1647f94dba604500639a9a0453",
+      "local": "fa9efe8f68b8a5a29ff6eb3697dffbb769aacd7a",
+      "state": "partial"
+    },
+    "topics/reference_guide/embedded_terminal.md": {
+      "source": "080b8c71954d1b011af364f8b9425c005d5fd7b6",
+      "local": "080b8c71954d1b011af364f8b9425c005d5fd7b6",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/frameworks_and_external_apis/defining_dom_model.md": {
+      "source": "98df1eeee4e864c6c76ccff07b544f01bb130be0",
+      "local": "98df1eeee4e864c6c76ccff07b544f01bb130be0",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/frameworks_and_external_apis/dom_based_gui.md": {
+      "source": "9f562c8ce9910c421c1eefda1aca365e5b22b582",
+      "local": "9f562c8ce9910c421c1eefda1aca365e5b22b582",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/frameworks_and_external_apis/dom_highlighting_and_resolving.md": {
+      "source": "524b4a307defb94f83ba04cbb721fe50243b4358",
+      "local": "524b4a307defb94f83ba04cbb721fe50243b4358",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/frameworks_and_external_apis/external_builder_api.md": {
+      "source": "3bb6337992ac29e0b6dde69015efc1cbb9ed5a02",
+      "local": "3bb6337992ac29e0b6dde69015efc1cbb9ed5a02",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/frameworks_and_external_apis/external_system_integration.md": {
+      "source": "368235e2ff25b8387dbd4aa80567241017beffc0",
+      "local": "368235e2ff25b8387dbd4aa80567241017beffc0",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/frameworks_and_external_apis/working_with_dom_elements.md": {
+      "source": "80c443a97d5b32f3aea806f03c0659287e3b40d0",
+      "local": "80c443a97d5b32f3aea806f03c0659287e3b40d0",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/frameworks_and_external_apis/xml_models_dom.md": {
+      "source": "27f756de7d6bab2b3932ae8b41d111fe20c3358d",
+      "local": "27f756de7d6bab2b3932ae8b41d111fe20c3358d",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/icons.md": {
+      "source": "e3ab71c075357b3e06c4b72e6245df03fbe996a1",
+      "local": "e3ab71c075357b3e06c4b72e6245df03fbe996a1",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/inspection_options.md": {
+      "source": "d5644cb60de4dca69b36bff1d3d1ed40c291621d",
+      "local": "d5644cb60de4dca69b36bff1d3d1ed40c291621d",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/intellij_artifacts.md": {
+      "source": "ee4a12555a8ada3e70d63c3301e41f1d352a5b7c",
+      "local": "59abc99aaf23de694a952e1a7e925594853f3823",
+      "state": "partial"
+    },
+    "topics/reference_guide/legacy_project_wizard.md": {
+      "source": "782486a7b2cffab10b47bbfdd7208ea1cedd035d",
+      "local": "782486a7b2cffab10b47bbfdd7208ea1cedd035d",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/local_history.md": {
+      "source": "91f3a2798770bb64ec3748e1135ce72e5c5b8d27",
+      "local": "91f3a2798770bb64ec3748e1135ce72e5c5b8d27",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/localization/internationalization.md": {
+      "source": "6e587ff5e5daa36547be217ec7a4ad95cfb82d7d",
+      "local": "6e587ff5e5daa36547be217ec7a4ad95cfb82d7d",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/localization/providing_translations.md": {
+      "source": "247db09a8cb37e2c86a8daf93e6c6be17289b04e",
+      "local": "247db09a8cb37e2c86a8daf93e6c6be17289b04e",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/messaging_infrastructure.md": {
+      "source": "56d3d76eadfbc9a67a0834d8512ebc9b600bd2bd",
+      "local": "56d3d76eadfbc9a67a0834d8512ebc9b600bd2bd",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/mod_command.md": {
+      "source": "bc814f32f9f677d171227e1c68e7e28bcc40921f",
+      "local": "bc814f32f9f677d171227e1c68e7e28bcc40921f",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/multiple_carets.md": {
+      "source": "9931001df0896c463c7a7cec6f8cfdd564031627",
+      "local": "9931001df0896c463c7a7cec6f8cfdd564031627",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/new_project_wizard.md": {
+      "source": "615d578eb7ad350ab6de9448ff59ab78ca94ab5e",
+      "local": "615d578eb7ad350ab6de9448ff59ab78ca94ab5e",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/project_model/build_system.md": {
+      "source": "98995066538b26e2fc18684367c1989788239214",
+      "local": "98995066538b26e2fc18684367c1989788239214",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/project_model/facet.md": {
+      "source": "bd871f61e622b09603b34fce772a48f60e41995a",
+      "local": "bd871f61e622b09603b34fce772a48f60e41995a",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/project_model/library.md": {
+      "source": "b0dc5c582c3738cf97ecf269e06daecb23be8228",
+      "local": "b0dc5c582c3738cf97ecf269e06daecb23be8228",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/project_model/module.md": {
+      "source": "70677cdf4d55846ec30d9759fc328094ac223234",
+      "local": "70677cdf4d55846ec30d9759fc328094ac223234",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/project_model/project.md": {
+      "source": "64b8502ef740622da67a6533def8515443bf1910",
+      "local": "64b8502ef740622da67a6533def8515443bf1910",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/project_model/sdk.md": {
+      "source": "d854ca1f98ca8ae90978e298e23c7cf71b026fe1",
+      "local": "d854ca1f98ca8ae90978e298e23c7cf71b026fe1",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/project_model/trusted_projects.md": {
+      "source": "79e1338b5f179beb2c0abc042e1097d7a8e97f07",
+      "local": "79e1338b5f179beb2c0abc042e1097d7a8e97f07",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/project_wizards_intro.md": {
+      "source": "f9c57a2dae786ca46e22aaf1a1ba5f8d1d8fce7d",
+      "local": "f9c57a2dae786ca46e22aaf1a1ba5f8d1d8fce7d",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/settings_groups.md": {
+      "source": "42b1a7526fa1f791a3cd1c1f95ac17214a850786",
+      "local": "42b1a7526fa1f791a3cd1c1f95ac17214a850786",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/settings_guide.md": {
+      "source": "507afb20216bcc1f47d76c9077c3f13d0c3ac51b",
+      "local": "507afb20216bcc1f47d76c9077c3f13d0c3ac51b",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/text_selection.md": {
+      "source": "282ce8924f93d35c073fc74fc4a9b7d3ce8ca4a0",
+      "local": "282ce8924f93d35c073fc74fc4a9b7d3ce8ca4a0",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/themes_metadata.md": {
+      "source": "8ff13017007d2ece77df7268202bda6ecdfded93",
+      "local": "8ff13017007d2ece77df7268202bda6ecdfded93",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/vcs_integration_for_plugins.md": {
+      "source": "48107f73048a9a9fc006a28b316cb6a0e55eda05",
+      "local": "48107f73048a9a9fc006a28b316cb6a0e55eda05",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/workspace_model/workspace_model.md": {
+      "source": "3920756c02ca86b79e3e730f20acddb55b834747",
+      "local": "3920756c02ca86b79e3e730f20acddb55b834747",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/workspace_model/workspace_model_entity_declaration.md": {
+      "source": "9da58fcf5d2248b2924d723b8923e81de0b566a6",
+      "local": "9da58fcf5d2248b2924d723b8923e81de0b566a6",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/workspace_model/workspace_model_entity_mutation.md": {
+      "source": "f587e715035ad3eff0eecb6724ce023e98ab5433",
+      "local": "f587e715035ad3eff0eecb6724ce023e98ab5433",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/workspace_model/workspace_model_entity_properties.md": {
+      "source": "222bbb76e657fbebcbff4cf953cafeb440cdb124",
+      "local": "222bbb76e657fbebcbff4cf953cafeb440cdb124",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/workspace_model/workspace_model_entity_read.md": {
+      "source": "cd906ad0f612934a20931e3318485582ab476a5f",
+      "local": "cd906ad0f612934a20931e3318485582ab476a5f",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/workspace_model/workspace_model_event_listening.md": {
+      "source": "c9bac9aa5fdc72b45c5909247d53df79710f0a41",
+      "local": "c9bac9aa5fdc72b45c5909247d53df79710f0a41",
+      "state": "untranslated"
+    },
+    "topics/reference_guide/workspace_model/workspace_model_usages.md": {
+      "source": "f61df79d60611d1fe7892a21b28367a08acd14b1",
+      "local": "f61df79d60611d1fe7892a21b28367a08acd14b1",
+      "state": "untranslated"
+    },
+    "topics/tutorials/action_system/creating_actions_tutorial.md": {
+      "source": "ef3f3f728ece06c7213bdb3c82a27cbce3245d52",
+      "local": "ef3f3f728ece06c7213bdb3c82a27cbce3245d52",
+      "state": "untranslated"
+    },
+    "topics/tutorials/action_system/grouping_actions_tutorial.md": {
+      "source": "20fbde3a6860c1b835f82bd1cfb72ef130029371",
+      "local": "20fbde3a6860c1b835f82bd1cfb72ef130029371",
+      "state": "untranslated"
+    },
+    "topics/tutorials/actions_tutorial.md": {
+      "source": "a2a26eaf9f0d286772dd49be483ff0fa7ba393ff",
+      "local": "a2a26eaf9f0d286772dd49be483ff0fa7ba393ff",
+      "state": "untranslated"
+    },
+    "topics/tutorials/build_system/configuring_gradle.md": {
+      "source": "ae6fae9e7a698012ec64831e8854153739d99701",
+      "local": "ae6fae9e7a698012ec64831e8854153739d99701",
+      "state": "untranslated"
+    },
+    "topics/tutorials/build_system/configuring_plugin_project.md": {
+      "source": "8b8f4d8fd764031e56f37ac3b431085f50cdd6cb",
+      "local": "3c7f5f6ee2c6f97c54a71484b3cc909fc66fc59b",
+      "state": "partial"
+    },
+    "topics/tutorials/build_system/creating_plugin_project.md": {
+      "source": "dd1aa06e3c650c130d76d6a9de3097dfa402f507",
+      "local": "ee7c0bc186f0100ebc1b944179dd27e9de029e0d",
+      "state": "partial"
+    },
+    "topics/tutorials/code_documentation.md": {
+      "source": "9d1d5f4a037e62de104196c77c796166988bb078",
+      "local": "9d1d5f4a037e62de104196c77c796166988bb078",
+      "state": "untranslated"
+    },
+    "topics/tutorials/code_inspections.md": {
+      "source": "f5df768dd4fe28ca3a1a2c2e95953ce2bb9b53a7",
+      "local": "27066a6be12d7713881199f8da4c5fcde3d1a6a8",
+      "state": "partial"
+    },
+    "topics/tutorials/code_intentions.md": {
+      "source": "c89135769ab3af84d4a636ac2c1b0b389fef6c4c",
+      "local": "c89135769ab3af84d4a636ac2c1b0b389fef6c4c",
+      "state": "untranslated"
+    },
+    "topics/tutorials/code_intentions_preview.md": {
+      "source": "8b9b5781ae204e4ab3e0b2cc0db33ef01c9192ed",
+      "local": "8b9b5781ae204e4ab3e0b2cc0db33ef01c9192ed",
+      "state": "untranslated"
+    },
+    "topics/tutorials/controlling_highlighting.md": {
+      "source": "94f27b2662ccbf8b702765ea1ce04614571d064c",
+      "local": "94f27b2662ccbf8b702765ea1ce04614571d064c",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/annotator.md": {
+      "source": "2073bd315943c6926f9690c285585d87aedc6479",
+      "local": "2073bd315943c6926f9690c285585d87aedc6479",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/code_style_settings.md": {
+      "source": "b39b8c0f5942e3d219d6d73f573164792656fe95",
+      "local": "b39b8c0f5942e3d219d6d73f573164792656fe95",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/commenter.md": {
+      "source": "b0d5e501136b209af44ac707b353e53ef9fb4f88",
+      "local": "b0d5e501136b209af44ac707b353e53ef9fb4f88",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/completion_contributor.md": {
+      "source": "e0649f531bd472da5bf7adbec9cc82df542fc7fd",
+      "local": "e0649f531bd472da5bf7adbec9cc82df542fc7fd",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/custom_language_support_tutorial.md": {
+      "source": "dfa414499964ff59606c3f46ba0ac19d52475c8a",
+      "local": "dfa414499964ff59606c3f46ba0ac19d52475c8a",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/documentation_provider.md": {
+      "source": "05c98df8bfbd7583db4a3c020fc91a73ac528e64",
+      "local": "05c98df8bfbd7583db4a3c020fc91a73ac528e64",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/find_usages_provider.md": {
+      "source": "d7d4c7f4fecf3ef15c1f23285afd2b214050c24e",
+      "local": "d7d4c7f4fecf3ef15c1f23285afd2b214050c24e",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/folding_builder.md": {
+      "source": "1640a67eb283013d4b4e8b5bc3029d00c04e154e",
+      "local": "1640a67eb283013d4b4e8b5bc3029d00c04e154e",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/formatter.md": {
+      "source": "71e0277e8f0bc956dc10b166d8df3864de989af1",
+      "local": "71e0277e8f0bc956dc10b166d8df3864de989af1",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/go_to_symbol_contributor.md": {
+      "source": "013d26aea3730ea570e718bad8293d4972ba21ef",
+      "local": "013d26aea3730ea570e718bad8293d4972ba21ef",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/grammar_and_parser.md": {
+      "source": "4977bdda8cdcf600b154c0a3fc406e723dba1224",
+      "local": "4977bdda8cdcf600b154c0a3fc406e723dba1224",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/language_and_filetype.md": {
+      "source": "dd2c67121a453029b7cfc21ebaea5c413bc5b93d",
+      "local": "dd2c67121a453029b7cfc21ebaea5c413bc5b93d",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/lexer_and_parser_definition.md": {
+      "source": "1e39a13fa0e62edf2fd7765b368561cc020cad67",
+      "local": "1e39a13fa0e62edf2fd7765b368561cc020cad67",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/line_marker_provider.md": {
+      "source": "221f7d3ec53c4b29fafc9499543c3a398133333a",
+      "local": "221f7d3ec53c4b29fafc9499543c3a398133333a",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/prerequisites.md": {
+      "source": "e2b6af4d0adf4382fbbb80c98931a93ebbd268f4",
+      "local": "e2b6af4d0adf4382fbbb80c98931a93ebbd268f4",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/psi_helper_and_utilities.md": {
+      "source": "947cd922a8a92f86fd0231b5cee95e6f758725c9",
+      "local": "947cd922a8a92f86fd0231b5cee95e6f758725c9",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/quick_fix.md": {
+      "source": "937313fc2b56450a3ed3cc60a850297dd1a36285",
+      "local": "937313fc2b56450a3ed3cc60a850297dd1a36285",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/reference_contributor.md": {
+      "source": "097f06fabae9ff322fbf62322db01b0a7c151173",
+      "local": "097f06fabae9ff322fbf62322db01b0a7c151173",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/spell_checking_strategy.md": {
+      "source": "29f0596b262b5976bd5ea894f925494061085108",
+      "local": "29f0596b262b5976bd5ea894f925494061085108",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/structure_aware_navbar.md": {
+      "source": "43e8017a9ca4299993d82d479c055374df833c5d",
+      "local": "43e8017a9ca4299993d82d479c055374df833c5d",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/structure_view_factory.md": {
+      "source": "cae4f2c4f476f84172ad6898d8fd0e2ded864d08",
+      "local": "cae4f2c4f476f84172ad6898d8fd0e2ded864d08",
+      "state": "untranslated"
+    },
+    "topics/tutorials/custom_language_support/syntax_highlighter_and_color_settings_page.md": {
+      "source": "32f927140064a3c8119622100bd5a0086f4e19f3",
+      "local": "32f927140064a3c8119622100bd5a0086f4e19f3",
+      "state": "untranslated"
+    },
+    "topics/tutorials/editor_basics.md": {
+      "source": "ddaa0112aa5a539fbcd29ef38ece18346a9f422a",
+      "local": "ddaa0112aa5a539fbcd29ef38ece18346a9f422a",
+      "state": "untranslated"
+    },
+    "topics/tutorials/editor_basics/coordinates_system.md": {
+      "source": "d5ee440ef2c9373c02f60dadf32d61e7928cf32f",
+      "local": "d5ee440ef2c9373c02f60dadf32d61e7928cf32f",
+      "state": "untranslated"
+    },
+    "topics/tutorials/editor_basics/editor_events.md": {
+      "source": "63c029e2d9ff0a5e44733b7cc0f1fcc3eebf55dc",
+      "local": "63c029e2d9ff0a5e44733b7cc0f1fcc3eebf55dc",
+      "state": "untranslated"
+    },
+    "topics/tutorials/editor_basics/working_with_text.md": {
+      "source": "953a1b78872e95e5921e43f997b4a23b4e08cf8c",
+      "local": "953a1b78872e95e5921e43f997b4a23b4e08cf8c",
+      "state": "untranslated"
+    },
+    "topics/tutorials/file_and_code_templates.md": {
+      "source": "9a720e192e8b8580cfe806a76d55cb793359cf33",
+      "local": "9a720e192e8b8580cfe806a76d55cb793359cf33",
+      "state": "untranslated"
+    },
+    "topics/tutorials/file_and_code_templates/providing_file_templates.md": {
+      "source": "5002d453d37d6036919cb3facfc18f398d941eab",
+      "local": "5002d453d37d6036919cb3facfc18f398d941eab",
+      "state": "untranslated"
+    },
+    "topics/tutorials/file_and_code_templates/using_file_templates.md": {
+      "source": "dc5399ab8870f5770f5dbc257a5931047dd170b7",
+      "local": "dc5399ab8870f5770f5dbc257a5931047dd170b7",
+      "state": "untranslated"
+    },
+    "topics/tutorials/framework.md": {
+      "source": "f22b2dc0fa30987b22c10cab68b1331a256099a9",
+      "local": "f22b2dc0fa30987b22c10cab68b1331a256099a9",
+      "state": "untranslated"
+    },
+    "topics/tutorials/intro_project_wizard.md": {
+      "source": "fcfe58229624adc3ea4909a3c12d476ae39451e5",
+      "local": "fcfe58229624adc3ea4909a3c12d476ae39451e5",
+      "state": "untranslated"
+    },
+    "topics/tutorials/live_templates.md": {
+      "source": "5211f854879ce275665611e61a1d20f2d8ef4a4e",
+      "local": "5211f854879ce275665611e61a1d20f2d8ef4a4e",
+      "state": "untranslated"
+    },
+    "topics/tutorials/live_templates/creating_live_template_functions.md": {
+      "source": "e924881177146c876bfe54355d1e7e92d14b84c7",
+      "local": "e924881177146c876bfe54355d1e7e92d14b84c7",
+      "state": "untranslated"
+    },
+    "topics/tutorials/live_templates/live_templates_configuration_file.md": {
+      "source": "cccdb9b54dc62b7c1ecfd5788086b5711ea5b956",
+      "local": "cccdb9b54dc62b7c1ecfd5788086b5711ea5b956",
+      "state": "untranslated"
+    },
+    "topics/tutorials/live_templates/providing_live_templates.md": {
+      "source": "7b1c067dfb37beb1152e02d3d6eff721ec137fd9",
+      "local": "7b1c067dfb37beb1152e02d3d6eff721ec137fd9",
+      "state": "untranslated"
+    },
+    "topics/tutorials/notification_balloons.md": {
+      "source": "3dbbe5a1216355ffb750df6a1a5914e92aa42047",
+      "local": "3dbbe5a1216355ffb750df6a1a5914e92aa42047",
+      "state": "untranslated"
+    },
+    "topics/tutorials/postfix_completion.md": {
+      "source": "0f8049af1e4127b530ecb56d3469ecf46d0f94fe",
+      "local": "0f8049af1e4127b530ecb56d3469ecf46d0f94fe",
+      "state": "untranslated"
+    },
+    "topics/tutorials/postfix_completion/advanced_postfix_templates.md": {
+      "source": "579bfc8c01d21165968a0cbe7effa6522c63cefd",
+      "local": "579bfc8c01d21165968a0cbe7effa6522c63cefd",
+      "state": "untranslated"
+    },
+    "topics/tutorials/postfix_completion/postfix_templates.md": {
+      "source": "75be79fb93e97f02cc55561c57735feb31b1d7c7",
+      "local": "75be79fb93e97f02cc55561c57735feb31b1d7c7",
+      "state": "untranslated"
+    },
+    "topics/tutorials/project_wizard/adding_new_steps.md": {
+      "source": "9f8e17b836e47f933b82885a39a0942afb593ade",
+      "local": "9f8e17b836e47f933b82885a39a0942afb593ade",
+      "state": "untranslated"
+    },
+    "topics/tutorials/project_wizard/module_types.md": {
+      "source": "0a3e26410b8347c08ec24918763eebd61b973337",
+      "local": "0a3e26410b8347c08ec24918763eebd61b973337",
+      "state": "untranslated"
+    },
+    "topics/tutorials/run_configurations_tutorial.md": {
+      "source": "6d15b39786c8e776f08b1258364c9996152167ab",
+      "local": "6d15b39786c8e776f08b1258364c9996152167ab",
+      "state": "untranslated"
+    },
+    "topics/tutorials/settings_tutorial.md": {
+      "source": "733c4ee80cb816a00797f9c964d620c5ff58e76f",
+      "local": "733c4ee80cb816a00797f9c964d620c5ff58e76f",
+      "state": "untranslated"
+    },
+    "topics/tutorials/syntax_errors.md": {
+      "source": "55890b4f7e069cdde5d4f9e2725ad075626fd389",
+      "local": "55890b4f7e069cdde5d4f9e2725ad075626fd389",
+      "state": "untranslated"
+    },
+    "topics/tutorials/tree_structure_view.md": {
+      "source": "5e732b6b3ee47a823efdf8084ff07b172ee0ccd9",
+      "local": "5e732b6b3ee47a823efdf8084ff07b172ee0ccd9",
+      "state": "untranslated"
+    },
+    "topics/tutorials/using_kotlin.md": {
+      "source": "0c9bea6828e2a7979db1be6d5d4b24cdafff0f8c",
+      "local": "d111676f46c97dabcbdb93488a39d84f8f8a3fda",
+      "state": "partial"
+    },
+    "topics/tutorials/writing_tests_for_plugins/annotator_test.md": {
+      "source": "2af57879cf41181165a8d2182a5ac1eb4d4230af",
+      "local": "2af57879cf41181165a8d2182a5ac1eb4d4230af",
+      "state": "untranslated"
+    },
+    "topics/tutorials/writing_tests_for_plugins/commenter_test.md": {
+      "source": "f2a7ade02008af12ad3cbd52ca4be8eec6b755b6",
+      "local": "f2a7ade02008af12ad3cbd52ca4be8eec6b755b6",
+      "state": "untranslated"
+    },
+    "topics/tutorials/writing_tests_for_plugins/completion_test.md": {
+      "source": "ea6fac35ea9540e73b4df63f519bb7075068c7e2",
+      "local": "ea6fac35ea9540e73b4df63f519bb7075068c7e2",
+      "state": "untranslated"
+    },
+    "topics/tutorials/writing_tests_for_plugins/documentation_test.md": {
+      "source": "7212f446d232c8643207450348b9da90e8dde2c2",
+      "local": "7212f446d232c8643207450348b9da90e8dde2c2",
+      "state": "untranslated"
+    },
+    "topics/tutorials/writing_tests_for_plugins/find_usages_test.md": {
+      "source": "5488db87778e003e4619c2b582ecd169cf6fc242",
+      "local": "5488db87778e003e4619c2b582ecd169cf6fc242",
+      "state": "untranslated"
+    },
+    "topics/tutorials/writing_tests_for_plugins/folding_test.md": {
+      "source": "35d9696a2899b58e358380b4acaa322f20dbae3e",
+      "local": "35d9696a2899b58e358380b4acaa322f20dbae3e",
+      "state": "untranslated"
+    },
+    "topics/tutorials/writing_tests_for_plugins/formatter_test.md": {
+      "source": "4c9025ceb97dfdaad909a8d7bd3ae854c4e258ba",
+      "local": "4c9025ceb97dfdaad909a8d7bd3ae854c4e258ba",
+      "state": "untranslated"
+    },
+    "topics/tutorials/writing_tests_for_plugins/parsing_test.md": {
+      "source": "3854363ce80d0f38d3e463eb8b406abcbbaab95d",
+      "local": "3854363ce80d0f38d3e463eb8b406abcbbaab95d",
+      "state": "untranslated"
+    },
+    "topics/tutorials/writing_tests_for_plugins/reference_test.md": {
+      "source": "58439cc984f40ed735bafba5dbfb9c56a66b81c0",
+      "local": "58439cc984f40ed735bafba5dbfb9c56a66b81c0",
+      "state": "untranslated"
+    },
+    "topics/tutorials/writing_tests_for_plugins/rename_test.md": {
+      "source": "ada77071268a663dbae8895d3b051a0960f7d2d7",
+      "local": "ada77071268a663dbae8895d3b051a0960f7d2d7",
+      "state": "untranslated"
+    },
+    "topics/tutorials/writing_tests_for_plugins/tests_prerequisites.md": {
+      "source": "c64e73840fd8ec979bc51d00ac329ee82720086f",
+      "local": "c64e73840fd8ec979bc51d00ac329ee82720086f",
+      "state": "untranslated"
+    },
+    "topics/tutorials/writing_tests_for_plugins/writing_tests_for_plugins.md": {
+      "source": "d842d0b6f4b21ce40ddb277f268d011aa11d2a7d",
+      "local": "d842d0b6f4b21ce40ddb277f268d011aa11d2a7d",
+      "state": "untranslated"
+    },
+    "topics/ui/Components.topic": {
+      "source": "b14e057e792ff9aef2cf59fb86bb574fb0e64a24",
+      "local": "b14e057e792ff9aef2cf59fb86bb574fb0e64a24",
+      "state": "untranslated"
+    },
+    "topics/ui/Principles.md": {
+      "source": "842879c46971f24a1af32d7a357fff72c417d89f",
+      "local": "842879c46971f24a1af32d7a357fff72c417d89f",
+      "state": "untranslated"
+    },
+    "topics/ui/components/tool_window.md": {
+      "source": "f89cf224dfbd596bf66aa9afe29aa41745309772",
+      "local": "ec96af91438ceb760973035080e4eeab5dce4df4",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/balloon.md": {
+      "source": "4246dccf715095fabcfefca9e028bdd4b8b3f1b2",
+      "local": "4246dccf715095fabcfefca9e028bdd4b8b3f1b2",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/banner.md": {
+      "source": "9853a84d575a5905e69c9905a498f47a115bca8c",
+      "local": "9853a84d575a5905e69c9905a498f47a115bca8c",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/built_in_button.md": {
+      "source": "b7f6dcff3f1d603de7b32e60a60bacc010e45b9c",
+      "local": "b7f6dcff3f1d603de7b32e60a60bacc010e45b9c",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/button.topic": {
+      "source": "d7cd4406de6566f9acbd3264dc894d9ad8e69a25",
+      "local": "d7cd4406de6566f9acbd3264dc894d9ad8e69a25",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/checkbox.topic": {
+      "source": "b46a0725798d3cd425ebeda574db000ee9a166e7",
+      "local": "b46a0725798d3cd425ebeda574db000ee9a166e7",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/combo_box.md": {
+      "source": "6acc3d7cf820ee0e4d277c65b212ae7658504a57",
+      "local": "6acc3d7cf820ee0e4d277c65b212ae7658504a57",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/description_text.md": {
+      "source": "c0324192d386af8084ac717255d19dcb2a97073d",
+      "local": "c0324192d386af8084ac717255d19dcb2a97073d",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/drop_down.md": {
+      "source": "c47d64a5b01f6295b6abafe7fb2a0e26dc0a1e3d",
+      "local": "c47d64a5b01f6295b6abafe7fb2a0e26dc0a1e3d",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/got_it_tooltip.md": {
+      "source": "4ca637cc7b9095bd4dc0cf633ab047f990578b5e",
+      "local": "4ca637cc7b9095bd4dc0cf633ab047f990578b5e",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/group_header.md": {
+      "source": "fe40539c25eee757b179f6c3559c2c8b340e7e1a",
+      "local": "fe40539c25eee757b179f6c3559c2c8b340e7e1a",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/icon_button.md": {
+      "source": "6e26fa27a0067cd8f6b1c1498e662628f0c0052d",
+      "local": "6e26fa27a0067cd8f6b1c1498e662628f0c0052d",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/inline_help_text.md": {
+      "source": "571c73a1120ed284dff0de9ff64496ef255ec0b9",
+      "local": "571c73a1120ed284dff0de9ff64496ef255ec0b9",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/input_field.md": {
+      "source": "c978fff0935cbfeb346a1fe988139e136d331e17",
+      "local": "c978fff0935cbfeb346a1fe988139e136d331e17",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/link.md": {
+      "source": "236ffd8f733759ae103bfa8d78569949e07acd4c",
+      "local": "236ffd8f733759ae103bfa8d78569949e07acd4c",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/loader.md": {
+      "source": "7a605da57da650c55a08fbb234c6209f787c30c0",
+      "local": "7a605da57da650c55a08fbb234c6209f787c30c0",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/notification_types.md": {
+      "source": "3985ed242d7a4a52e51fb7c7193ce658ca2265a1",
+      "local": "3985ed242d7a4a52e51fb7c7193ce658ca2265a1",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/progress_bar.md": {
+      "source": "929baea7c5a84e8e556b69febb23cd396b104890",
+      "local": "929baea7c5a84e8e556b69febb23cd396b104890",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/progress_indicators.md": {
+      "source": "d111008dedc9d02d31df4ae049bfa703b2ff94c6",
+      "local": "d111008dedc9d02d31df4ae049bfa703b2ff94c6",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/progress_text.md": {
+      "source": "009ff7cc0e4f84b54be1ebdca8d3dd4c34312cb3",
+      "local": "009ff7cc0e4f84b54be1ebdca8d3dd4c34312cb3",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/radio_button.md": {
+      "source": "c0d5e4a948c5360774b6ed5c83e2f70716abd9cf",
+      "local": "c0d5e4a948c5360774b6ed5c83e2f70716abd9cf",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/scrollbar.md": {
+      "source": "6fcfba8b77e195342e0990cacfdc5371b76a973d",
+      "local": "6fcfba8b77e195342e0990cacfdc5371b76a973d",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/search_field.md": {
+      "source": "a5693d338448c1dad889a0462c2a1400c2dccfd2",
+      "local": "a5693d338448c1dad889a0462c2a1400c2dccfd2",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/split_button.md": {
+      "source": "5a1c8136cf8c0427618061826054195feb6fec4c",
+      "local": "5a1c8136cf8c0427618061826054195feb6fec4c",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/split_icon_button.md": {
+      "source": "23dc97daa0e8975a82601d332aba226477354a60",
+      "local": "23dc97daa0e8975a82601d332aba226477354a60",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/table.md": {
+      "source": "3454d5d8af4362d4532bcf523bafeb3f3e364cc9",
+      "local": "3454d5d8af4362d4532bcf523bafeb3f3e364cc9",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/tabs.md": {
+      "source": "1f4d6e8e5e073f0c802030f2a34878cb2393f6ad",
+      "local": "1f4d6e8e5e073f0c802030f2a34878cb2393f6ad",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/text_area.md": {
+      "source": "c77d8b0408efefa29b4c800e1d1a7a33555dd7cf",
+      "local": "c77d8b0408efefa29b4c800e1d1a7a33555dd7cf",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/toggle_button.md": {
+      "source": "9f64b06369199f45570c23684c76bd3edd35fcad",
+      "local": "9f64b06369199f45570c23684c76bd3edd35fcad",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/toolbar.md": {
+      "source": "afc12ec7c8f111c6485aa2d8eb15172bca079e77",
+      "local": "afc12ec7c8f111c6485aa2d8eb15172bca079e77",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/toolbar_drop_down.md": {
+      "source": "0014746255000936bde7b0503cc7bca011c0e7ca",
+      "local": "0014746255000936bde7b0503cc7bca011c0e7ca",
+      "state": "untranslated"
+    },
+    "topics/ui/controls/tooltip.md": {
+      "source": "39c9ccf6c7b97014e4bb5d024df3cdff87c12ee2",
+      "local": "39c9ccf6c7b97014e4bb5d024df3cdff87c12ee2",
+      "state": "untranslated"
+    },
+    "topics/ui/principles/Window-sizes.md": {
+      "source": "1e0be2b5cc371b097001da8782f476ef001c75e4",
+      "local": "1e0be2b5cc371b097001da8782f476ef001c75e4",
+      "state": "untranslated"
+    },
+    "topics/ui/principles/context_help.md": {
+      "source": "567d368af91ef1af58c60d668fdd8357b6626ea7",
+      "local": "567d368af91ef1af58c60d668fdd8357b6626ea7",
+      "state": "untranslated"
+    },
+    "topics/ui/principles/data_formats.md": {
+      "source": "c85051f7252a378d06f3031481a3eabcc6086e46",
+      "local": "c85051f7252a378d06f3031481a3eabcc6086e46",
+      "state": "untranslated"
+    },
+    "topics/ui/principles/empty_state.md": {
+      "source": "0c8f1b1e36303dd3de62318811bdea3d6238ea8f",
+      "local": "0c8f1b1e36303dd3de62318811bdea3d6238ea8f",
+      "state": "untranslated"
+    },
+    "topics/ui/principles/groups_of_controls.md": {
+      "source": "6d4c5bbf3a6397697ac837be4d415e0b84c35179",
+      "local": "6d4c5bbf3a6397697ac837be4d415e0b84c35179",
+      "state": "untranslated"
+    },
+    "topics/ui/principles/icons_style.md": {
+      "source": "cbb8749b0ec1053eea6e56dd402d9476bb682697",
+      "local": "cbb8749b0ec1053eea6e56dd402d9476bb682697",
+      "state": "untranslated"
+    },
+    "topics/ui/principles/layout.md": {
+      "source": "c7984c9a1284444dd3fbd71ca30aa3d9138fb7d8",
+      "local": "c7984c9a1284444dd3fbd71ca30aa3d9138fb7d8",
+      "state": "untranslated"
+    },
+    "topics/ui/principles/mnemonics.md": {
+      "source": "16ceb26b657f454566fe45f6e4eed55116545e0e",
+      "local": "16ceb26b657f454566fe45f6e4eed55116545e0e",
+      "state": "untranslated"
+    },
+    "topics/ui/principles/platform_theme_colors.md": {
+      "source": "ccec9ebe6a71706f3774ac64633b811c19b416de",
+      "local": "ccec9ebe6a71706f3774ac64633b811c19b416de",
+      "state": "untranslated"
+    },
+    "topics/ui/principles/typography.md": {
+      "source": "c73443da9aa5c36f0120542eaa1b7aeebf4e7cd4",
+      "local": "c73443da9aa5c36f0120542eaa1b7aeebf4e7cd4",
+      "state": "untranslated"
+    },
+    "topics/ui/principles/validation_errors.md": {
+      "source": "c8ceac213808ffb1bc16482e4af5747bfeaf127b",
+      "local": "c8ceac213808ffb1bc16482e4af5747bfeaf127b",
+      "state": "untranslated"
+    },
+    "topics/ui/resources/UI_kit.md": {
+      "source": "f1dfec3ea32188ec8d835f20e1e7c1cb8546fe61",
+      "local": "f1dfec3ea32188ec8d835f20e1e7c1cb8546fe61",
+      "state": "untranslated"
+    },
+    "topics/ui/resources/how_to_write_guidelines.topic": {
+      "source": "1b4a881a2716864835dd7b5bb3e3ca6bdfa89e7f",
+      "local": "1b4a881a2716864835dd7b5bb3e3ca6bdfa89e7f",
+      "state": "untranslated"
+    },
+    "topics/ui/resources/icons_list.md": {
+      "source": "49b2938c97f1623db85d453d80e2e10059b58d02",
+      "local": "49b2938c97f1623db85d453d80e2e10059b58d02",
+      "state": "untranslated"
+    },
+    "topics/ui/text/capitalization.md": {
+      "source": "2fa9a962ea667f81a83cd51475483baa87446c2e",
+      "local": "2fa9a962ea667f81a83cd51475483baa87446c2e",
+      "state": "untranslated"
+    },
+    "topics/ui/text/inspections.md": {
+      "source": "7fd487232572fd32aa9392c7386f37b7e2ac3f24",
+      "local": "7fd487232572fd32aa9392c7386f37b7e2ac3f24",
+      "state": "untranslated"
+    },
+    "topics/ui/text/punctuation.md": {
+      "source": "35682930c6c003bc7ec0f2952f9a4af8156efa83",
+      "local": "35682930c6c003bc7ec0f2952f9a4af8156efa83",
+      "state": "untranslated"
+    },
+    "topics/ui/text/writing_short.md": {
+      "source": "81103b554c85e264d6f915b75d29f28ef91baa78",
+      "local": "81103b554c85e264d6f915b75d29f28ef91baa78",
+      "state": "untranslated"
+    },
+    "topics/ui/ui_guidelines_welcome.topic": {
+      "source": "5541e0a913923b36e57aab928b9f66fec950d98d",
+      "local": "5541e0a913923b36e57aab928b9f66fec950d98d",
+      "state": "untranslated"
+    },
+    "topics/ui/ui_overview.md": {
+      "source": "ecdb4aa27dfc33d1ce8e562f83910217e8e5c3ca",
+      "local": "ecdb4aa27dfc33d1ce8e562f83910217e8e5c3ca",
+      "state": "untranslated"
+    },
+    "topics/user_interface_components/dialog_wrapper.md": {
+      "source": "c5f3d0d5afa5eb5aecb055462cff6d0fc0ad8918",
+      "local": "def04cbae23fbb174020a3fc2783b93957d52aa1",
+      "state": "partial"
+    },
+    "topics/user_interface_components/editor_components.md": {
+      "source": "c566ddd47698d708290dfb89ab52162a67190bf7",
+      "local": "c566ddd47698d708290dfb89ab52162a67190bf7",
+      "state": "untranslated"
+    },
+    "topics/user_interface_components/file_and_class_choosers.md": {
+      "source": "69eb188f6bb73918998fba2c11901d3eb9f82455",
+      "local": "69eb188f6bb73918998fba2c11901d3eb9f82455",
+      "state": "untranslated"
+    },
+    "topics/user_interface_components/informing_users.md": {
+      "source": "7dcea7ee1f220831992e2fb8e497d29c4b0e2f1a",
+      "local": "7dcea7ee1f220831992e2fb8e497d29c4b0e2f1a",
+      "state": "untranslated"
+    },
+    "topics/user_interface_components/kotlin_ui_dsl.md": {
+      "source": "ba8e520ae665ed6122f751c9e3bf436309309605",
+      "local": "ba8e520ae665ed6122f751c9e3bf436309309605",
+      "state": "untranslated"
+    },
+    "topics/user_interface_components/kotlin_ui_dsl_old_version.md": {
+      "source": "8291cb1fec662f9fef5ccf67ed03d41da166591a",
+      "local": "8291cb1fec662f9fef5ccf67ed03d41da166591a",
+      "state": "untranslated"
+    },
+    "topics/user_interface_components/lists_and_trees.md": {
+      "source": "728d301c3e5eb376c08f7b40d8208a0aa5e072c3",
+      "local": "728d301c3e5eb376c08f7b40d8208a0aa5e072c3",
+      "state": "untranslated"
+    },
+    "topics/user_interface_components/misc_swing_components.md": {
+      "source": "7d28054ed2dc7ffa6273db0828b52c74c625d8b6",
+      "local": "7d28054ed2dc7ffa6273db0828b52c74c625d8b6",
+      "state": "untranslated"
+    },
+    "topics/user_interface_components/popups.md": {
+      "source": "bff743468b39e805c0c1fab2f71d86e7e576ebf1",
+      "local": "bff743468b39e805c0c1fab2f71d86e7e576ebf1",
+      "state": "untranslated"
+    },
+    "topics/user_interface_components/status_bar_widgets.md": {
+      "source": "12df245ea3de9166d4eb9830523427a6a4a34af5",
+      "local": "12df245ea3de9166d4eb9830523427a6a4a34af5",
+      "state": "untranslated"
+    },
+    "topics/user_interface_components/tool_windows.md": {
+      "source": "b33de5354e268c92b39c2fb07ef5adb06d1ce774",
+      "local": "b33de5354e268c92b39c2fb07ef5adb06d1ce774",
+      "state": "untranslated"
+    },
+    "topics/user_interface_components/ui_faq.md": {
+      "source": "bdbf5506d41a3fa4868e32dcb2533ad81bbd0f4a",
+      "local": "bdbf5506d41a3fa4868e32dcb2533ad81bbd0f4a",
+      "state": "untranslated"
+    },
+    "topics/user_interface_components/user_interface_components.md": {
+      "source": "e8b07104e587921166c1d3928d9a6c9fa2c84c42",
+      "local": "e8b07104e587921166c1d3928d9a6c9fa2c84c42",
+      "state": "untranslated"
+    }
+  }
+}

@@ -179,7 +179,7 @@ Do not break lines in table cells or headings.
     注意扩展名为 <path>.md</path>，_不是_ <path>.html</path>。
   * SDK文档页面上的具体 _部分_ 可以通过使用部分锚点进行链接。
     锚点名称将全部小写，并且空格会被替换为 `-`，例如 `## 页面设置` 变为 `#page-setup`。
-    输入链接的锚点（`#`）字符后，IDE代码完成功能会显示可用的部分。
+    输入链接的锚点（`#`）字符后，IDE 代码补全功能会显示可用的部分。
     * `[链接到当前页面上的一个部分](#another-section)`{disable-links} 链接到当前页面上的一个标题。
     * `[链接到另一页上的一个部分](other_page.md#another-section)`{disable-links} 链接到另一页上的一个标题。
 

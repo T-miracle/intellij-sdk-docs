@@ -1,8 +1,8 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 侦听器
+# 监听器
 
-<link-summary>侦听器允许订阅应用程序和项目事件。</link-summary>
+<link-summary>监听器允许订阅应用程序和项目事件。</link-summary>
 
 **监听器** 允许插件通过消息总线订阅事件（详见 [消息基础设施](messaging_infrastructure.md)）。
 

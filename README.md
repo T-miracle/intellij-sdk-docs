@@ -13,6 +13,12 @@
 > [!TIP]
 > The code samples can also be found in the [IntelliJ SDK Code Samples](https://github.com/JetBrains/intellij-sdk-code-samples) mirror repository.
 
+## 中文翻译维护
+
+参阅[维护指南](translation/README.md)了解翻译进度、[术语库](translation/glossary.json)、上游同步和文档检查。
+在仓库根目录运行 `python translation/manage.py progress --report` 生成进度表，
+运行 `python translation/manage.py check --strict` 检查本地修改。
+
 ## 反馈
 
 请使用[获取帮助](https://docs.namichong.com/intellij-platform-sdk/getting-help.html)中列出的渠道，报告给我们任何内容不一致、过时资料、外观的问题和其他缺陷。

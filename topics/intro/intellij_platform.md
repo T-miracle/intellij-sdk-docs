@@ -21,7 +21,7 @@ IntelliJ 平台有一个全文[编辑器](editors.md)，其中包含[语法突�
 但 IntelliJ 平台的真正厉害的地方来自程序结构接口 ([PSI](psi.md))。
 它是一组用于解析文件、构建丰富的代码语法和语义模型以及根据这些数据构建[索引](indexing_and_psi_stubs.md)的功能。
 PSI 提供许多功能，从快速导航到[文件](psi_files.md)、类型和[符号](symbols.md)，
-到[代码完成](code_completion.md) 弹出窗口和[查找用法] 的内容](find_usages.md)、[代码检查](code_inspections.md) 和代码重写，
+到[代码补全](code_completion.md)弹窗和[查找用法](find_usages.md)的结果、[代码检查](code_inspections.md) 和代码重写，
 用于快速修复或[重构](rename_refactoring.md) 以及许多其他功能。
 
 IntelliJ 平台包括许多语言的[解析器](implementing_parser_and_psi.md) 和 PSI 模型，其可扩展性意味着可以[添加对其他语言的支持](custom_language_support.md)。
@@ -86,7 +86,7 @@ IntelliJ 平台是许多 JetBrains IDE 的基础。
 
 JetBrains [Rider](rider.md) 使用 IntelliJ 平台的方式与其他基于 IntelliJ 的 IDE 不同。
 它使用 IntelliJ 平台为 C# 和 .NET IDE 提供用户界面，以及标准的 IntelliJ 编辑器、工具窗口、调试体验等。
-它还集成到标准的 “查找用法（Find）” 和 “搜索各处（everywhere）” UI 中，并使用代码完成、语法突出显示等。
+它还集成到标准的 “查找用法（Find）” 和 “搜索各处（everywhere）” UI 中，并使用代码补全、语法突出显示等。
 
 但是，Rider 不会为 C# 文件创建完整的 [PSI](psi.md)（语法和语义）模型。
 相反，它重用 [ReSharper](https://www.jetbrains.com/resharper/) 来提供语言功能。
@@ -94,4 +94,4 @@ JetBrains [Rider](rider.md) 使用 IntelliJ 平台的方式与其他基于 Intel
 这意味着为 Rider 创建插件涉及两个部分 - 一个位于 IntelliJ “前端” 以显示用户界面的插件，以及一个位于 ReSharper “后端” 以分析和使用 C# PSI 的插件。
 
 幸运的是，许多插件可以简单地与 ReSharper 后端配合使用。
-Rider 负责显示检查和代码完成的结果，并且不需要 IntelliJ UI 组件即可实现许多插件。
+Rider 负责显示检查和代码补全的结果，并且不需要 IntelliJ UI 组件即可实现许多插件。
