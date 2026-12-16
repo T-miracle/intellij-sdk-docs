@@ -1,15 +1,16 @@
-<!-- Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 配置 Gradle IntelliJ Plugin
+# Configuring Gradle IntelliJ Plugin (1.x)
+<primary-label ref="Obsolete"/>
 
 <link-summary>配置 Gradle IntelliJ 插件的基本属性和任务。</link-summary>
 
 本节将引导你了解 Gradle 插件属性，以实现常见的功能需求。  
 欲了解更多高级选项，请参阅完整的 [](tools_gradle_intellij_plugin.md) 参考。
 
-<include from="creating_plugin_project.md" element-id="gradle1xOnly"/>
+<include from="tools_gradle_intellij_plugin.md" element-id="gradlePluginObsolete"/>
 
-<include from="snippets.md" element-id="gradlePluginVersion"/>
+<include from="snippets.topic" element-id="gradlePluginVersion"/>
 
 ## 保持最新 {id=keep-up-to-date}
 
@@ -20,14 +21,9 @@ Gradle IntelliJ 插件和 [Gradle](https://gradle.org/install/) 构建系统在�
 > 当前 Gradle IntelliJ 插件版本为 %gradle-intellij-plugin-version%
 {style="note"}
 
-## 目标平台和依赖项
+## 目标平台和依赖项 {id="target-platform-and-dependencies"}
 
-<snippet id="whichPlatformVersion">
-
-> 您的插件应该支持哪些版本？我们根据 [统计：使用中的产品版本](https://plugins.jetbrains.com/docs/marketplace/product-versions-in-use-statistics.html) 中的下载统计数据收集了一些见解。
->
-
-</snippet>
+<include from="configuring_gradle.md" element-id="whichPlatformVersion"/>
 
 默认情况下，Gradle 插件将针对由 IntelliJ IDEA 社区版的最新 EAP 快照定义的 IntelliJ 平台构建一个插件项目。
 
@@ -36,7 +32,7 @@ Gradle IntelliJ 插件和 [Gradle](https://gradle.org/install/) 构建系统在�
 
 要为多个目标平台版本构建插件，请参阅 [](build_number_ranges.md#multipleIDEVersions) 了解重要说明。
 
-### IntelliJ 平台配置 {id="intellij平台配置"}
+### IntelliJ 平台配置 {id="intellij-platform-configuration"}
 
 显式设置 [`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version) 和 [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type) 属性会告诉 Gradle 插件使用该 IntelliJ 平台的配置来创建插件项目。
 
@@ -48,7 +44,7 @@ Gradle IntelliJ 插件和 [Gradle](https://gradle.org/install/) 构建系统在�
 如果存储库中没有所选的平台版本，或者需要使用目标IDE的所需类型和版本的 IntelliJ 平台的本地安装，请使用 [`intellij.localPath`](tools_gradle_intellij_plugin.md#intellij-extension-localpath) 来指向该安装路径。
 如果设置了 `intellij.localPath` 属性，请不要设置 `intellij.version` 和 `intellij.type` 属性，因为这可能导致未定义的行为。
 
-### 插件依赖项 {id="插件依赖项"}
+### 插件依赖项 {id="plugin-dependencies"}
 
 IntelliJ 平台插件项目可以依赖于捆绑的或第三方的插件。
 在这种情况下，项目应该针对与用于构建插件项目的 IntelliJ 平台版本相匹配的那些插件版本构建。
@@ -58,18 +54,18 @@ Gradle 插件将获取由 [`intellij.plugins`](tools_gradle_intellij_plugin.md#i
 请注意，此属性描述了依赖项，以便 Gradle 插件可以获取所需的工件。  
 运行时依赖项必须按照 [插件依赖项](plugin_dependencies.md#dependency-declaration-in-pluginxml) 中的描述添加到 [插件配置](plugin_configuration_file.md)（<path>plugin.xml</path>）文件中。
 
-## 运行 IDE 任务
+## 运行 IDE 任务 {id="run-ide-task"}
 
 默认情况下，Gradle 插件将使用与用于构建插件的 IntelliJ 平台版本相同的版本来启动 IDE 开发实例。
 同时，默认情况下，也会使用相应的 JJetBrains Runtime，因此对于这种用例，无需进一步配置。
 
-### 运行不同版本和类型的基于 IntelliJ 平台的 IDE
+### 运行不同版本和类型的基于 IntelliJ 平台的 IDE {id="running-against-alternate-versions-and-types-of-intellij-platform-based-ides"}
 
 用于 [开发实例](ide_development_instance.md) 的 IntelliJ 平台 IDE 可能与用于构建插件项目的 IDE 不同。
 设置 [`runIde.ideDir`](tools_gradle_intellij_plugin.md#tasks-runide-idedir) 属性将定义用于开发实例的 IDE。
-在 [基于 IntelliJ 平台的替代 IDE](intellij_platform.md#基于IntelliJ平台的IDE) 中运行或调试插件时，通常会使用此属性。
+在 [基于 IntelliJ 平台的替代 IDE](intellij_platform.md#ides-based-on-the-intellij-platform) 中运行或调试插件时，通常会使用此属性。
 
-### 运行在不同版本的 JetBrains Runtime 上
+### 运行在不同版本的 JetBrains Runtime 上 {id="running-against-alternate-versions-of-the-jetbrains-runtime"}
 
 每个 IntelliJ 平台版本都有对应的 [JetBrains Runtime](ide_development_instance.md#using-a-jetbrains-runtime-for-the-development-instance) 版本。
 可以通过指定 [`runIde.jbrVersion`](tools_gradle_intellij_plugin.md#tasks-runide-jbrversion) 属性来使用不同版本的 Runtime，该属性描述了 IDE 开发实例应该使用的 JetBrains Runtime 版本。
@@ -95,14 +91,14 @@ Gradle 插件会在修补过程中添加必要的元素。
 > 为了维护并生成最新的变更日志，您可以尝试使用 [Gradle Changelog Plugin](https://github.com/JetBrains/gradle-changelog-plugin)。这个插件可以帮助您有效地管理和生成变更日志，以便跟踪项目的演化和版本历史。
 >
 
-如在 [](creating_plugin_project.md#creating-a-plugin-with-new-project-wizard) 中所讨论的，Gradle 属性 `project.version`、`project.group` 和 `rootProject.name` 都是基于向导输入生成的。
+The Gradle properties `project.version`, `project.group`, and `rootProject.name` are all generated based on the input to the Wizard.
 然而，在 [Gradle IntelliJ 插件文档](tools_gradle_intellij_plugin.md) 中，并没有在 `<path>plugin.xml</path>` 文件中将这些 Gradle 属性合并并替代成默认的 [`<id>`](plugin_configuration_file.md#idea-plugin__id) 和 [`<name>`](plugin_configuration_file.md#idea-plugin__name) 元素。
 
 最佳实践是保持 `project.version` 始终保持最新。
-默认情况下，如果您在 Gradle 构建脚本中修改了 `project.version`，Gradle 插件会自动更新 `<path>plugin.xml</path>` 文件中的 [`<version>`](plugin_configuration_file.md#idea-plugin__version) 值。
+By default, the Gradle plugin will automatically update the [`<version>`](plugin_configuration_file.md#idea-plugin__version) value in the <path>plugin.xml</path> file to match `project.version` from the Gradle build script.
 这种做法确保了所有版本声明的同步性。
 
-## 验证插件
+## 验证插件 {id="verifying-plugin"}
 
 Gradle 插件提供了一些任务，允许运行完整性和兼容性测试：
 * [`verifyPluginConfiguration`](tools_gradle_intellij_plugin.md#tasks-verifypluginconfiguration) - 验证在插件项目中配置的 SDK、目标平台、API 等版本是否正确，
@@ -112,7 +108,7 @@ Gradle 插件提供了一些任务，允许运行完整性和兼容性测试：
 插件验证器集成任务允许配置要检查您的插件的确切 IDE 版本。
 更多信息请参阅 [插件兼容性验证](verifying_plugin_compatibility.md#plugin-verifier)。
 
-## 发布插件
+## 发布插件 {id="publishing-plugin"}
 
 在使用 [`publishPlugin`](tools_gradle_intellij_plugin.md#tasks-publishplugin) 任务之前，请查阅 [发布插件文档](publishing_plugin.md) 页面。
 该文档解释了在不暴露账户凭据的情况下，使用 Gradle 进行插件上传的不同方法。

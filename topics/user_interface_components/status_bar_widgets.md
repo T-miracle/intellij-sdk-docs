@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Status Bar Widgets
 
@@ -6,7 +6,7 @@
 
 <tldr>
 
-**Product Help:** [Status bar](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html#status-bar)
+**Product Help**: [Status bar](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html#status-bar)
 
 </tldr>
 
@@ -19,7 +19,7 @@ Due to the prominent presentation and limited space, they should be used only fo
 
 The starting point for extending the status bar with new widgets is the
 [`StatusBarWidgetFactory`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/wm/StatusBarWidgetFactory.java)
-interface, which is registered in the `com.intellij.statusBarWidgetFactory` extension point.
+interface, which is registered in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.statusBarWidgetFactory"/></include>.
 Note: `id` attribute must be provided in <path>plugin.xml</path> registration and match value from `StatusBarWidgetFactory.getId()`.
 
 In case a widget provides information or functionality related to the editor files, consider extending the
@@ -34,7 +34,7 @@ Any widget must implement the
 [`StatusBarWidget`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/wm/StatusBarWidget.kt)
 interface.
 
-To reuse the IntelliJ Platform implementation, you can extend one of two classes:
+To reuse the IntelliJ Platform implementation, extend one of two classes:
 
 - [`EditorBasedWidget`](%gh-ic%/platform/platform-impl/src/com/intellij/openapi/wm/impl/status/EditorBasedWidget.kt)
 - [`EditorBasedStatusBarPopup`](%gh-ic%/platform/platform-impl/src/com/intellij/openapi/wm/impl/status/EditorBasedStatusBarPopup.kt)
@@ -59,7 +59,7 @@ Use one of the existing predefined widget appearance options:
   Widget with only a text.
 
   Example:
-  [`PositionPanel`](%gh-ic%/platform/platform-impl/src/com/intellij/openapi/wm/impl/status/PositionPanel.kt)
+  [`SkipWindowDeactivationEventsAction`](%gh-ic%/plugins/dev/intellij.dev.core/src/SkipWindowDeactivationEventsAction.kt)
 
 - `com.intellij.openapi.wm.StatusBarWidget.MultipleTextValuesPresentation`
 
@@ -89,12 +89,12 @@ For example, the encoding widget of the current file.
 
 The component to display is returned from `createComponent()`.
 Each update of the widget IDE calls `updateComponent()` to update this component.
-In `updateComponent()` implementation, you can describe how the widget should change depending on the current state.
+In `updateComponent()` implementation, describe how the widget should change depending on the current state.
 
 Implement `getWidgetState()` to return the current state of the widget.
 This state will be passed to the `updateComponent()` when the widget is updated.
 The method accepts a file currently opened in the editor.
-To create your own state class, inherit it from `EditorBasedStatusBarPopup.WidgetState.WidgetState`.
+To create a custom state class, inherit it from `EditorBasedStatusBarPopup.WidgetState.WidgetState`.
 
 Implement `ID()` and return the unique ID of the widget.
 This identifier may be necessary to later get a widget instance.
@@ -112,7 +112,7 @@ To update a widget, use `update()`.
 By default, widgets aren't shown in [LightEdit](https://www.jetbrains.com/help/idea/lightedit-mode.html) mode.
 To show a widget, implement
 [`LightEditCompatible`](%gh-ic%/platform/core-api/src/com/intellij/ide/lightEdit/LightEditCompatible.java)
-in your factory.
+in the widget factory.
 
 ## FAQ
 

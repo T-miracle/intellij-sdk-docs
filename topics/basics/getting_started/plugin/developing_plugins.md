@@ -1,51 +1,41 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 开发插件
+# 插件开发入门
 
-<link-summary>使用 Gradle 和 Gradle IntelliJ 插件开发 IntelliJ 平台插件。</link-summary>
+<link-summary>使用 IntelliJ IDEA 和 IntelliJ Platform Gradle Plugin 开发插件。</link-summary>
 
-IntelliJ 平台插件可以使用 [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/download/) 或 [IntelliJ IDEA Ultimate](https://www.jetbrains.com/idea/download/) 作为您的集成开发环境（IDE）来开发。
-强烈建议始终使用最新可用版本，因为从 _Plugin DevKit_ 提供的插件开发工具支持新功能的持续更新。
+<include from="intellij_platform.md" element-id="pluginAlternatives"></include>
 
-在开始实际开发之前，请确保了解实现最佳效果的所有要求[](plugin_user_experience.md)。
+在 [IntelliJ IDEA](https://www.jetbrains.com/idea/download/) 中安装 [Plugin DevKit](https://plugins.jetbrains.com/plugin/22851-plugin-devkit) 即可开发 IntelliJ 平台插件。
+插件开发工具一直在改进，建议使用最新版 IDE 和 Plugin DevKit。
 
-<include from="intellij_platform.md" element-id="pluginAlternatives"/>
+开始开发前，请先了解实现良好[插件用户体验](plugin_user_experience.md)的各项要求。
 
-## Gradle 插件 {id=gradle-plugin}
+## Gradle 构建系统 {id="gradle-build-system"}
 
-构建 IntelliJ 平台插件的推荐方案是使用 [Gradle](https://www.gradle.org) 并配合专门的 Gradle 插件：
-[](tools_intellij_platform_gradle_plugin.md) 或
-[](tools_gradle_intellij_plugin.md)。
+推荐使用 [Gradle 构建系统](https://www.gradle.org) 和专用的 [IntelliJ Platform Gradle Plugin](tools_intellij_platform_gradle_plugin.md) 构建 IntelliJ 平台插件。
 
-<include from="snippets.md" element-id="gradlePluginVersion"/>
+IntelliJ IDEA 提供了开发所需的 _Gradle_ 和 _Plugin DevKit_ 插件。
+请按照[安装插件](https://www.jetbrains.com/help/idea/managing-plugins.html)中的说明确认两者均已安装并启用。
 
-IntelliJ IDEA Ultimate 和 Community 版本提供必要的插件来支持 **Gradle** 和 **Plugin DevKit** 的插件开发。
-要验证这些插件是否已安装并启用，请参阅关于 [管理插件](https://www.jetbrains.com/help/idea/managing-plugins.html) 的帮助部分。
+### IntelliJ Platform Gradle Plugin
 
-<include from="snippets.md" element-id="pluginDevKitAvailability"/>
+IntelliJ Platform Gradle Plugin 管理插件项目的依赖，包括基础 IDE 和其他[插件依赖项](plugin_dependencies.md)。
+它提供了运行安装了插件的 IDE、打包插件以及将插件[发布](publishing_plugin.md#publishing-plugin-with-gradle)到 [JetBrains Marketplace](https://plugins.jetbrains.com) 的任务。
+还可以用它检查[平台 API 变更](api_changes_list.md)对插件的影响并验证向后兼容性。
 
-Gradle 插件管理插件项目的依赖关系——包括基础 IDE 和其他 [插件依赖](plugin_dependencies.md)。  
-它提供了运行 IDE 与插件一起工作、打包并 [发布](publishing_plugin.md#publishing-plugin-with-gradle) 插件到 [JetBrains Marketplace](https://plugins.jetbrains.com) 的任务。  
-为了确保插件不受 [API 变更](api_changes_list.md) 的影响（这些变更可能会在平台的重大版本更新之间发生），你可以快速验证你的插件是否兼容其他 IDE 和版本。
+### Gradle 的替代方案 {id="alternatives-to-gradle"}
 
-创建一个基于 Gradle 的 IntelliJ 平台插件项目的主要方法有两种：
-- 在 [新建项目向导](https://www.jetbrains.com/help/idea/new-project-wizard.html) 中提供的专用生成器——它会创建一个包含所有必需文件的最小插件项目
-- [](plugin_github_template.md) 可在 GitHub 上获取——除了必需的项目文件外，还包括 GitHub Actions CI 工作流的配置
+现有项目仍支持旧版 _DevKit_ 项目模型和工作流，官方也推荐使用它们[创建主题插件](developing_themes.md)。
+请参阅[将 DevKit 插件迁移到 Gradle](migrating_plugin_devkit_to_gradle.md)。
 
-本部分文档描述了通过 <control>新建项目</control> 向导生成的插件结构，但通过 _IntelliJ 平台插件模板_ 生成的项目涵盖了所有描述的文件和目录。  
-请参阅 [](plugin_github_template.md) 了解这种方法的优势以及如何使用的说明。
+使用 Scala 实现的插件可以选用专门的 [SBT 插件](https://github.com/JetBrains/sbt-idea-plugin)。
 
-### 备择方案 {id=alternatives}
-
-旧的 **DevKit** 项目模型和工作流仍然支持现有项目，并建议用于 [creating theme plugins](developing_themes.md)。查看如何将 **DevKit** 插件 [migrate a DevKit plugin to Gradle](migrating_plugin_devkit_to_gradle.md)。
-
-一个专门的 [SBT plugin](https://github.com/JetBrains/sbt-idea-plugin) 可用于用 **Scala** 实现的插件。
-
-## 插件开发工作流程
+## 插件开发工作流程 {id="plugin-development-workflow"}
 
 * [](creating_plugin_project.md)
-  * [](plugin_github_template.md)
-* [](configuring_plugin_project.md)
-* [](using_kotlin.md)
+* [](configuring_gradle.md) （可选）
+* [](configuring_split_mode.md) （可选）
+* [](using_kotlin.md) （可选）
 * [](plugin_signing.md)
 * [](publishing_plugin.md)

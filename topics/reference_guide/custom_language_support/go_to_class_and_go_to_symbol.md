@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Go to Class and Go to Symbol
 
@@ -6,19 +6,20 @@
 
 <tldr>
 
-**Product Help:** [Searching Everywhere](https://www.jetbrains.com/help/idea/searching-everywhere.html)
+**Product Help**: [Searching Everywhere](https://www.jetbrains.com/help/idea/searching-everywhere.html)
 
 </tldr>
 
 A custom language plugin can provide its items to be included in the lists shown when the user chooses the <ui-path>Navigate | Class</ui-path> or <ui-path>Navigate | Symbol</ui-path> action.
 
-Provide implementations of [`ChooseByNameContributorEx`](%gh-ic%/platform/lang-impl/src/com/intellij/navigation/ChooseByNameContributorEx.java) interface (separate implementations need to be provided for <control>Class</control> and <control>Symbol</control>, respectively), and register them in the `com.intellij.gotoClassContributor` and `com.intellij.gotoSymbolContributor` extension points.
+Provide implementations of [`ChooseByNameContributorEx`](%gh-ic%/platform/lang-impl/src/com/intellij/navigation/ChooseByNameContributorEx.java) (separate implementations need to be provided for <control>Class</control> and <control>Symbol</control>, respectively),
+and register them in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.gotoClassContributor"/></include> or <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.gotoSymbolContributor"/></include>.
 
 Each `ChooseByNameContributorEx` implementation must provide the following methods:
 * `processNames(@NotNull Processor<? super String> processor, @NotNull GlobalSearchScope scope, @Nullable IdFilter filter)`
 
   Feeds the processor with a complete list of names available in a specified scope, which the IDE will then filter according to the text typed by the user in the dialog.
-  Using [](indexing_and_psi_stubs.md) to obtain matching candidates is highly recommended to improve performance.
+  Using [indexes](indexing_and_psi_stubs.md) to obtain matching candidates is highly recommended to improve performance.
 * `processElementsWithName(String name, Processor<? super NavigationItem> processor, FindSymbolParameters parameters)`
 
   Feeds the processor with a list of [`NavigationItem`](%gh-ic%/platform/core-api/src/com/intellij/navigation/NavigationItem.java) instances (typically [`PsiElement`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiElement.java)) matching the given name and parameters.

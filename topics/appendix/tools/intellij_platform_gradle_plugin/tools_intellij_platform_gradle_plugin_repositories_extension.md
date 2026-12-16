@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Repositories Extension
 
@@ -62,6 +62,7 @@ repositories {
 </snippet>
 
 ## Default Repositories
+{#default-repositories}
 
 The default repository definition is suitable for most plugins.
 
@@ -73,8 +74,46 @@ It includes:
 - `jetbrainsIdeInstallers()` and `androidStudioInstallers()` – IntelliJ Platform and Android Studio installer releases channels required for development and running the IntelliJ Plugin Verifier
 - `releases()` and `snapshots()` – IntelliJ Platform releases channels
 - `localPlatformArtifacts()` – required to use plugins bundled with IntelliJ Platform or refer to a local IDE
+- `jetbrainsRuntime()` – JetBrains Runtime releases
 - `marketplace()` – JetBrains Marketplace plugins repository
 - `intellijDependencies()` – required for resolving extra IntelliJ Platform dependencies used for running specific tasks
+
+## Working in Isolated Networks
+{#mirrored-repositories}
+
+When Gradle runs in an isolated network, it cannot reach the public repositories used by IntelliJ Platform artifacts, plugins, and additional dependencies.
+In such setups, avoid using `defaultRepositories()` and replace it with internal mirror repositories.
+Even with mirrors, keep `localPlatformArtifacts()` in `repositories {}` because it is a local Ivy repository required for bundled plugins, local IDEs, and other local artifacts.
+
+The `defaultRepositories()` helper adds the following remote repositories.
+Mirror or proxy these endpoints internally:
+
+Cache redirector endpoints (used by default):
+- IntelliJ Platform releases: `https://cache-redirector.jetbrains.com/www.jetbrains.com/intellij-repository/releases`
+- IntelliJ Platform snapshots: `https://cache-redirector.jetbrains.com/www.jetbrains.com/intellij-repository/snapshots`
+- IntelliJ Platform dependencies: `https://cache-redirector.jetbrains.com/intellij-dependencies`
+- JetBrains Marketplace (Maven): `https://cache-redirector.jetbrains.com/plugins.jetbrains.com/maven`
+- JetBrains Runtime (Ivy): `https://cache-redirector.jetbrains.com/intellij-jbr`
+
+Direct endpoints (when cache redirector is disabled):
+- IntelliJ Platform releases: `https://www.jetbrains.com/intellij-repository/releases`
+- IntelliJ Platform snapshots: `https://www.jetbrains.com/intellij-repository/snapshots`
+- IntelliJ Platform dependencies: `https://packages.jetbrains.team/maven/p/ij/intellij-dependencies`
+- JetBrains Marketplace (Maven): `https://plugins.jetbrains.com/maven`
+
+Installer repositories (Ivy):
+- JetBrains IDE installers: `https://download.jetbrains.com`
+- Android Studio installers: `https://redirector.gvt1.com/edgedl/android/studio`
+
+Most repository helpers accept a configuration action to override the URL, credentials, or content filters of the created repository.
+For example, `releases { url = uri("https://example.com/intellij-releases") }` replaces the release repository URL without changing the other repositories.
+The `customPluginRepository()` helper is an exception; see [Plugin Repositories](#plugin-repositories) for its local shim and authentication constraints.
+
+Repository mirrors do not redirect separate metadata requests, such as IDE release listings or the plugin update check.
+For these requests, see the [`productsReleasesCdnBuildsUrl`](tools_intellij_platform_gradle_plugin_gradle_properties.md#productsReleasesCdnBuildsUrl),
+[`productsReleasesAndroidStudioUrl`](tools_intellij_platform_gradle_plugin_gradle_properties.md#productsReleasesAndroidStudioUrl),
+and [`selfUpdateCheck`](tools_intellij_platform_gradle_plugin_gradle_properties.md#selfUpdateCheck) properties.
+See also [](tools_intellij_platform_gradle_plugin_faq.md#offline-mode).
 
 ## IntelliJ Platform Installers
 
@@ -122,13 +161,13 @@ To refer to its plugins, use the [`plugin(id, version)`](tools_intellij_platform
 It is also possible to resolve plugins from regular Maven repositories other than JetBrains Marketplace.
 In such a case, refer to them using [`plugin(id, version, group)`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#plugins), which will build `group:id:version` plugin coordinates.
 
-The third possibility is to use the [](custom_plugin_repository.md) with optional authorization credentials provided by defining the URL to the XML listing file, like:
+The third possibility is to use a [custom plugin repository](custom_plugin_repository.md) with optional authorization credentials provided by defining the URL to the XML listing file, like:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
 
 ```kotlin
-import com.jetbrains.plugin.structure.intellij.repository.CustomPluginRepositoryListingType
+import org.jetbrains.intellij.platform.gradle.CustomPluginRepositoryType
 
 repositories {
   intellijPlatform {
@@ -136,6 +175,9 @@ repositories {
       credentials<HttpHeaderCredentials> {
         name = "Authorization"
         value = "Automation amFrdWJfdGVzdDotX...MkV2UkFwekFWTnNwZjA="
+      }
+      authentication {
+        create<HttpHeaderAuthentication>("header")
       }
     }
   }
@@ -146,14 +188,17 @@ repositories {
 <tab title="Groovy" group-key="groovy">
 
 ```groovy
-import com.jetbrains.plugin.structure.intellij.repository.CustomPluginRepositoryListingType
+import org.jetbrains.intellij.platform.gradle.CustomPluginRepositoryType
 
 repositories {
   intellijPlatform {
-    customPluginRepository('https://example.com/plugins.xml', CustomPluginRepositoryListingType.SIMPLE) { repository ->
+    customPluginRepository('https://example.com/plugins.xml', CustomPluginRepositoryType.SIMPLE) { repository ->
       repository.credentials(HttpHeaderCredentials) {
         name = 'Authorization'
         value = 'Automation amFrdWJfdGVzdDotX...MkV2UkFwekFWTnNwZjA='
+      }
+      repository.authentication {
+        header(HttpHeaderAuthentication)
       }
     }
   }
@@ -163,17 +208,22 @@ repositories {
 </tab>
 </tabs>
 
+`customPluginRepository()` exposes the XML listing and plugin downloads to Gradle through a local HTTP shim server.
+Pass the upstream listing URL as the `url` argument; the configuration action cannot change it.
+The action configures the local Ivy repository after its shim URL is assigned; changing `url` replaces that endpoint, not the upstream URL.
+The helper does not reset the URL afterward, so overriding it can break plugin resolution.
+Only `PasswordCredentials` and `HttpHeaderCredentials` configured by the action are forwarded upstream, not arbitrary Gradle authentication settings.
+For the shim server's port configuration, see [`shimServerPort`](tools_intellij_platform_gradle_plugin_gradle_properties.md#shimServerPort).
 
 The final plugin archive is eventually resolved using the same credentials used for resolving the listing.
 
+| Function                            | Description                                                                                                                                                              |
+|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `marketplace()`                     | Adds a repository for accessing plugins hosted on [JetBrains Marketplace](https://plugins.jetbrains.com).                                                                |
+| `customPluginRepository(url, type)` | Creates a custom plugin repository from which plugins can be resolved. Supports optional credentials (e.g., HttpHeaderCredentials). See [](custom_plugin_repository.md). |
 
-| Function                            | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `localPlatformArtifacts()`          | Certain dependencies, such as the [local IntelliJ Platform instance](tools_intellij_platform_gradle_plugin.md#dependenciesLocalPlatform) and bundled IDE plugins, need extra pre-processing before they can be correctly used by the IntelliJ Platform Gradle Plugin and loaded by Gradle. <p>This pre-processing involves generating XML files that detail these specific artifacts. Once created, these are stored in a unique custom [Ivy](https://ant.apache.org/ivy/) repository directory.</p> |
-| `intellijDependencies()`            | Adds a repository for accessing IntelliJ Platform dependencies.                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `jetbrainsRuntime()`                | Adds a repository for accessing [JetBrains Runtime](ide_development_instance.md#using-a-jetbrains-runtime-for-the-development-instance) releases.                                                                                                                                                                                                                                                                                                                                                    |
-| `marketplace()`                     | Adds a repository for accessing plugins hosted on [JetBrains Marketplace](https://plugins.jetbrains.com).                                                                                                                                                                                                                                                                                                                                                                                            |
-| `customPluginRepository(url, type)` | Creates a custom plugin repository from which plugins                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+> If using macOS and [Configuration Cache](https://docs.gradle.org/current/userguide/configuration_cache.html) is enabled, see [this FAQ entry](tools_intellij_platform_gradle_plugin_faq.md#external-process-unsupported-macos).
+{style="note"}
 
 
 ## Additional Repositories
@@ -191,11 +241,10 @@ See also:
 <snippet id="localPlatformArtifacts_required">
 
 > Note that unless using recommended default [`defaultRepositories()`](tools_intellij_platform_gradle_plugin_repositories_extension.md#default-repositories),
-> the [`localPlatformArtifacts()`](tools_intellij_platform_gradle_plugin_repositories_extension.md#additional-repositories) entry needs to be added to the `repositories {}` block
-> explicitly to use local dependencies (bundled plugins, local IDE, custom plugin repositories, etc.).
+> the [`localPlatformArtifacts()`](tools_intellij_platform_gradle_plugin_repositories_extension.md#additional-repositories) entry needs to be added to the `repositories {}` block explicitly to use local dependencies (bundled plugins, local IDE, custom plugin repositories, etc.).
 >
 {style="tip" title="localPlatformArtifacts() and defaultRepositories()"}
 
 </snippet>
 
-<include from="snippets.md" element-id="missingContent"/>
+<include from="snippets.topic" element-id="missingContent"/>

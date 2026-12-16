@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 发布插件
 
@@ -15,7 +15,7 @@
 在发布插件之前，请确保它：
 
 - 符合 [](plugin_user_experience.md) 的所有建议
-- 符合 [插件概述页面](https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html) 的所有要求
+- 符合 [插件概述页面](https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html) 的所有要求
 
 网络研讨会 _繁忙的插件开发者。第二集_ 更详细地讨论了 [优化 JetBrains Marketplace 插件页面的 5 个技巧](https://youtu.be/oB1GA9JeeiY?t=52)。
 
@@ -51,17 +51,19 @@ To upload a plugin to [JetBrains Marketplace](https://plugins.jetbrains.com):
 
 </procedure>
 
-### 上传新版本 {id=upload-new-version}
+### 上传新版本 {id=uploading-a-new-version}
 
 新版本可以通过插件的详细页面手动上传，详情请参见 [Marketplace 文档](https://plugins.jetbrains.com/docs/marketplace/plugin-updates.html)。  
-有关如何使用 Gradle 发布新版本，请参见 [](#deploying-plugin-with-gradle)。
+有关如何使用 Gradle 发布新版本，请参见 [](#deploying-a-plugin-with-gradle)。
 
 ## 使用 Gradle 发布插件 {id=publishing-plugin-with-gradle}
 
 一旦 [Gradle 支持](creating_plugin_project.md) 配置完成，并且插件至少被 [手动上传](#uploading-a-plugin-to-jetbrains-marketplace) 至插件仓库一次，  
 就可以使用专用的 Gradle 任务自动构建并部署到 [JetBrains Marketplace](https://plugins.jetbrains.com)。
 
-> **2.x** 指的是 [](tools_intellij_platform_gradle_plugin.md)，**1.x** 指的是 [](tools_gradle_intellij_plugin.md) 在以下章节中。
+> In the following sections
+> - **2.x** refers to [](tools_intellij_platform_gradle_plugin.md)
+> - **1.x** refers to [](tools_gradle_intellij_plugin.md)
 >
 
 ### 构建分发包 {id=building-distribution}
@@ -74,7 +76,7 @@ To upload a plugin to [JetBrains Marketplace](https://plugins.jetbrains.com):
 生成的 ZIP 文件位于 <path>build/distributions</path>，然后可以通过 [<ui-path>Install Plugin from Disk...</ui-path>](https://www.jetbrains.com/help/idea/managing-plugins.html#install_plugin_from_disk) 操作安装到 IDE 中，  
 或上传到 [](custom_plugin_repository.md)。
 
-### 提供个人访问令牌给 Gradle {id=providing-personal-access-token-to-gradle}
+### 提供个人访问令牌给 Gradle {id=providing-the-personal-access-token-to-gradle}
 
 要将插件部署到 JetBrains Marketplace，提供个人访问令牌（Personal Access Token），该令牌可以在您的个人资料页面的 [My Tokens](https://plugins.jetbrains.com/author/me/tokens) 部分找到。
 
@@ -137,8 +139,6 @@ tasks {
 
 请注意，仍然需要在 Gradle 属性中设置一些默认值（可以为空）。否则可能会出现编译错误。
 
-#### 使用 Gradle 任务的参数
-
 #### 使用 Gradle 任务的参数 {id=using-parameters-for-the-gradle-task}
 
 与使用环境变量类似，令牌也可以作为参数传递给 Gradle 任务。  
@@ -150,7 +150,7 @@ tasks {
 
 请注意，在这种情况下，仍然需要在 Gradle 属性中设置一些默认值（可以为空）。
 
-### 使用 Gradle 部署插件 {id=deploying-plugin-with-gradle}
+### 使用 Gradle 部署插件 {id="deploying-a-plugin-with-gradle"}
 
 在部署插件时的第一步是确认其能够正确运行。
 通过在目标IDE的新实例中[从磁盘安装插件](https://www.jetbrains.com/help/idea/managing-plugins.html)，来验证插件的正确性。

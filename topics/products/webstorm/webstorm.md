@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # WebStorm Plugin Development
 
@@ -6,7 +6,7 @@
 
 <var name="productID" value="webstorm"/>
 <var name="marketplaceProductID" value="webstorm"/>
-<include from="snippets.md" element-id="jetbrainsIDE_TLDR"/>
+<include from="snippets.topic" element-id="jetbrainsIDE_TLDR"/>
 
 [WebStorm](https://www.jetbrains.com/webstorm/) is an IntelliJ Platform-based product.
 Plugin projects for WebStorm can be developed using [IntelliJ IDEA](idea.md).
@@ -60,7 +60,7 @@ To see how these attributes appear in a similar Gradle build script for PhpStorm
 
 | `gradle-intellij-plugin` Attribute                                               | Attribute Value                                                                                                                                                                                                                 |
 |----------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type)       | `IU` for [](idea_ultimate.md).                                                                                                                                                                                                  |
+| [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type)       | `IU` for [](idea.md).                                                                                                                                                                                                           |
 | [`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version) | `192.7142.36` Set to the same BRANCH.BUILD as the WebStorm target version.                                                                                                                                                      |
 | [`intellij.plugins`](tools_gradle_intellij_plugin.md#intellij-extension-plugins) | Dependency on the `JavaScript` plugin.                                                                                                                                                                                          |
 | [`runIde.ideDir`](tools_gradle_intellij_plugin.md#tasks-runide-idedir)           | <p>Path to locally installed target version of WebStorm. For example, for macOS:</p><p><path>/Users/\$USERNAME\$/Library/Application Support/JetBrains/Toolbox/apps/WebStorm/ch-0/192.7142.35/WebStorm.app/Contents</path>.</p> |
@@ -71,7 +71,7 @@ To see how these attributes appear in a similar Gradle build script for PhpStorm
 ### plugin.xml
 
 The dependency on the WebStorm APIs must be declared in the <path>[plugin.xml](plugin_configuration_file.md)</path> file.
-As described in [Modules Specific to Functionality](plugin_compatibility.md#modules-specific-to-functionality) table, the [`<depends>`](plugin_configuration_file.md#idea-plugin__depends) tags must declare `JavaScript`.
+As described in the [Modules Specific to Functionality](plugin_compatibility.md#modules-specific-to-functionality) table, the [`<depends>`](plugin_configuration_file.md#idea-plugin__depends) tags must declare `JavaScript`.
 
 Note that for WebStorm, the <path>plugin.xml</path> file must also declare a dependency on `com.intellij.modules.platform` because `JavaScript` is not recognized as a module.
 Otherwise, the plugin is assumed to be a [legacy plugin](plugin_compatibility.md#declaring-plugin-dependencies) and will not load in WebStorm.
@@ -83,9 +83,9 @@ Otherwise, the plugin is assumed to be a [legacy plugin](plugin_compatibility.md
 {style="note"}
 
 See [Exploring APIs as a Consumer](plugin_compatibility.md#exploring-apis-as-a-consumer).
-Test your plugin with any version of WebStorm you wish to support.
+Test the plugin with every supported version of WebStorm.
 
-### Javascript Test Framework
+### JavaScript Test Framework
 
 <primary-label ref="2020.3"/>
 
@@ -97,8 +97,11 @@ Alternatively, specify `com.jetbrains.intellij.javascript:javascript-test-framew
 
 When learning new plugin development, it is helpful to have some representative projects for reference:
 
-* [Vue.js](https://github.com/JetBrains/intellij-plugins/tree/master/vuejs)
+* [Vue.js](%gh-ij-plugins%/vuejs)
 * [JS Toolbox](https://github.com/andresdominguez/jsToolbox)
-* [Require.js](https://github.com/Fedott/WebStormRequireJsPlugin)
 * [deep-js-completion](https://github.com/klesun/deep-js-completion)
-* [Run Configuration for TypeScript](https://plugins.jetbrains.com/plugin/10841-run-configuration-for-typescript)
+* [Run Configuration for TypeScript](https://github.com/bluelovers/idea-run-typescript)
+
+## Getting Help
+
+<include from="snippets.topic" element-id="implementationSupport"></include>

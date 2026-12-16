@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 插件 Logo
 
@@ -28,7 +28,7 @@ _插件徽标_ 旨在成为插件功能、技术或公司的独特代表。
 
 ## 插件徽标要求 {id=plugin-logo-requirements}
 
-> 请参阅 [JetBrains Marketplace 的重要要求](https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-logo)。
+> 请参阅 [JetBrains Marketplace 的重要要求](https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-logo)。
 >
 {style="note"}
 

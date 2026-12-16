@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # IDE 开发实例
 
@@ -48,7 +48,7 @@ JetBrains Runtime 的一个版本与所有基于 IntelliJ 平台的 IDE 捆绑�
 </tab>
 </tabs>
 
-### 确定 JetBrains Runtime 版本 {id="确定jetbrains-runtime版本"}
+### 确定 JetBrains Runtime 版本 {id="determining-a-jetbrains-runtime-version"}
 
 JetBrains Runtime 是由用于构建插件项目的 JDK 版本确定的，无论它是在 macOS、Windows 还是 Linux 上构建的。
 
@@ -68,13 +68,13 @@ JetBrains Runtime 是由用于构建插件项目的 JDK 版本确定的，无论
 
 </procedure>
 
-### JetBrains Runtime 变种 {id="jetbrains-runtime变种"}
+### JetBrains Runtime 变种 {id="jetbrains-runtime-variants"}
 
 JetBrains Runtime 以不同的版本发布，用于不同的目的，如调试、开发运行或与 IDE 捆绑。
 
 可用的 JBR 变体有：
 
-- `jcef` - 带有 [JCEF](jcef.md) 浏览器引擎的发布捆绑包。
+- `jcef` - 带有 [JCEF](embedded_browser_jcef.md) 浏览器引擎的发布捆绑包。
 - `sdk` - 用于开发目的的 JBR SDK 捆绑包
 - `fd` - fastdebug 捆绑包，其中还包括 `jcef` 模块。
 - `dcevm` - 包含DCEVM（Dynamic Code Evolution Virtual Machine（动态代码演进虚拟机））的捆绑包。

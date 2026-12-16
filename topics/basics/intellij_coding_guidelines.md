@@ -1,27 +1,28 @@
-<!-- Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # IntelliJ 平台编码指南
 
 <link-summary>为 IntelliJ 平台贡献的代码的编码指南。</link-summary>
 
-如果您正在编写想要贡献给 IntelliJ 平台的代码，遵循这些指南将使 JetBrains 开发团队更容易审查并接受您的更改。
+Following these guidelines when writing code intended for contribution to the IntelliJ Platform makes it easier for the JetBrains development team to review and accept the changes.
 
-## 遵循最新的源代码
+## 遵循最新的源代码 {id="following-the-latest-source-code"}
 
-如果您提交补丁，我们强烈建议您根据 [intellij-community Git 存储库](intellij_platform.md#开源) 中的最新版本代码构建补丁。
+如果您提交补丁，我们强烈建议您根据 [intellij-community Git 存储库](intellij_platform.md#open-source) 中的最新版本代码构建补丁。
 最简单的方法是克隆存储库，在 Git 中跟踪您的工作，并按照 [](platform_contributions.md#submit-a-patch) 中所述提供更改。
 
-## 一般架构原则
+## 一般架构原则 {id="general-architectural-principles"}
 
-请尽量遵循常见的 Java 架构原则，Joshua Bloch 的《Effective Java》是一个好的开始。
+Follow common Java architectural principles as closely as possible.
+"Effective Java" by Joshua Bloch is the right place to start.
 
-## 测试
+## 测试 {id="tests"}
 
 功能测试涵盖了 IntelliJ IDEA 的大部分现有功能。
 如果测试覆盖了您正在修改的区域，则必须运行测试并确保您的更改不会引入任何新的问题。
 强烈建议您提供新的功能测试，以涵盖您修复的错误或添加的新功能。
 
-## 代码格式化
+## 代码格式化 {id="code-formatting"}
 
 我们通常对代码格式相当宽松，但至少必须遵守以下约定：
 
@@ -31,17 +32,17 @@
 
 遵循我们的代码格式化指南的最简单方法是使用共享代码样式重新格式化您的代码提交，该样式包含在 IntelliJ IDEA 社区版 项目目录中。
 
-## 检查
+## 检查 {id="inspections"}
 
 IntelliJ IDEA 社区版 项目包括共享检查配置文件。
 我们强烈建议您确保提交的代码中，不包含该检查配置文件配置的检查突出显示的任何警告。
 
-## Javadoc 注释
+## Javadoc 注释 {id="javadoc-comments"}
 
 如果您的代码添加了新的 OpenAPI 接口、类、方法或扩展点，则必须提供描述 API 参数和预期用途的 Javadoc 注释。
 为代码的其他部分提供 Javadoc 或其他注释是一个好主意，但不是必需的。
 
-## 提交
+## 提交 {id="commits"}
 
 为了避免在检查更改时进行不必要的工作，请遵循以下准则：
 

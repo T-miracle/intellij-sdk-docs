@@ -8,7 +8,7 @@ In most cases, the results of theme plugin can be previewed by running the <cont
 Sometimes, when more advanced styling options are implemented, the previewing theme may not be enough to see all the changes.
 This page explains how to run or debug the theme plugin in the IDE configured as a part of [project SDK](setting_up_theme_environment.md).
 
-## 创建插件运行配置 { id="创建插件运行配置" }
+## 创建插件运行配置 {id="create-plugin-run-configuration"}
 
 To run and debug a plugin directly from a theme plugin project, a _Plugin_ run configuration must be added.
 

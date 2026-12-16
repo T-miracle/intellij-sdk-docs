@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Providing Live Templates
 
@@ -35,6 +35,10 @@ There are many [predefined functions](https://www.jetbrains.com/help/idea/templa
 Once the Live Template produces the expected result, [export the Live Template](https://www.jetbrains.com/help/idea/sharing-live-templates.html).
 The export produces a file called <path>Markdown.xml</path> with the following contents:
 
+> See [](live_templates_configuration_file.md) for a detailed description of the templates XML file structure and elements.
+>
+{style="note"}
+
 ```xml
 <templateSet group="Markdown">
   <template
@@ -57,7 +61,8 @@ The export produces a file called <path>Markdown.xml</path> with the following c
 </templateSet>
 ```
 
-> To [localize](providing_translations.md) the description, instead of the `description` attribute, use `key` and `resource-bundle` attributes pointing to a key in a [message bundle](internationalization.md#message-bundles) (code insight is available in 2020.3 and later).
+> To [localize](providing_translations.md) the description, instead of the `description` attribute,
+> use `key` and `resource-bundle` attributes pointing to a key in a [message bundle](internationalization.md#message-bundles).
 > A quick fix to extract the localized key is available since 2024.2.
 
 Copy this file into the [plugin's resources folder](%gh-sdk-samples-master%/live_templates/src/main/resources/liveTemplates).
@@ -66,7 +71,7 @@ Copy this file into the [plugin's resources folder](%gh-sdk-samples-master%/live
 
 A [`TemplateContextType`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/template/TemplateContextType.java) tells the IntelliJ Platform where the Live Template is applicable: Markdown files.
 Every context must have a unique `TemplateContextType` defined for it, and the Platform defines many context types out of the box.
-The `MarkdownContext` class defines it for Markdown files.
+`MarkdownContext` defines it for Markdown files.
 Ultimately, a file's extension determines the applicable Markdown context.
 
 ```java
@@ -88,8 +93,8 @@ Within the `<template>...</template>` elements in the <path>Markdown.xml</path> 
 </template>
 ```
 
-It is not always necessary to define your own `TemplateContextType`, as there are many existing template contexts already defined in the IntelliJ Platform.
-Consider reusing one of the many existing template context types that inherit from `TemplateContextType` if you are augmenting language support to an existing area.
+It is not always necessary to define a custom `TemplateContextType`, as there are many existing template contexts already defined in the IntelliJ Platform.
+Consider reusing one of the many existing template context types that inherit from `TemplateContextType` if the plugin augments language support to an existing area.
 
 ## Completing the Live Template Implementation
 
@@ -97,12 +102,12 @@ Depending on the version of the IntelliJ Platform, different steps are used to c
 
 <tabs>
 
-<tab title="2022.3 and later">
+<tab title="2022.3+">
 
-Using the `com.intellij.defaultLiveTemplates` and `com.intellij.liveTemplateContext` extension points, register the implementations with the IntelliJ Platform.
-The `file` attribute in `com.intellij.defaultLiveTemplates` EP specifies `path/filename` under the <path>src/main/resources</path> folder.
+Using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultLiveTemplates"/></include> and <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.liveTemplateContext"/></include>, register the implementations with the IntelliJ Platform.
+The `file` attribute in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultLiveTemplates"/></include> specifies `path/filename` under the <path>src/main/resources</path> folder.
 
-Specify required `contextId` attribute in `com.intellij.liveTemplateContext` EP instead of [`TemplateContextType`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/template/TemplateContextType.java) constructor (existing declarations will continue working).
+Specify required `contextId` attribute in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.liveTemplateContext"/></include> instead of [`TemplateContextType`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/template/TemplateContextType.java) constructor (existing declarations will continue working).
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -115,10 +120,10 @@ Specify required `contextId` attribute in `com.intellij.liveTemplateContext` EP 
 
 </tab>
 
-<tab title="Versions since 2020.1 till 2022.3">
+<tab title="Earlier versions">
 
-Using the `com.intellij.defaultLiveTemplates` and `com.intellij.liveTemplateContext` extension points, register the implementations with the IntelliJ Platform.
-The `file` attribute in the `com.intellij.defaultLiveTemplates` EP specifies `path/filename` under the <path>src/main/resources</path> folder.
+Using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultLiveTemplates"/></include> and <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.liveTemplateContext"/></include>, register the implementations with the IntelliJ Platform.
+The `file` attribute in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultLiveTemplates"/></include> specifies `path/filename` under the <path>src/main/resources</path> folder.
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -130,43 +135,6 @@ The `file` attribute in the `com.intellij.defaultLiveTemplates` EP specifies `pa
 
 </tab>
 
-<tab title="Versions 2019.3 and Earlier">
-
-The `MarkdownTemplateProvider` implementing [`DefaultLiveTemplatesProvider`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/template/impl/DefaultLiveTemplatesProvider.java) tells the Platform where to find the Live Template settings file.
-Make sure to include the full path to the file, relative to the <path>src/main/resources</path> directory, excluding the file extension.
-
-```java
-package org.intellij.sdk.liveTemplates;
-
-import com.intellij.codeInsight.template.impl.DefaultLiveTemplatesProvider;
-import org.jetbrains.annotations.Nullable;
-
-final class MarkdownTemplateProvider implements DefaultLiveTemplatesProvider {
-  @Override
-  public String[] getDefaultLiveTemplateFiles() {
-    return new String[]{"liveTemplates/Markdown"};
-  }
-
-  @Nullable
-  @Override
-  public String[] getHiddenLiveTemplateFiles() {
-    return null;
-  }
-}
-```
-
-Using the `com.intellij.defaultLiveTemplatesProvider` and `com.intellij.liveTemplateContext` extension points, register the implementations with the IntelliJ Platform.
-
-```xml
-<extensions defaultExtensionNs="com.intellij">
-  <defaultLiveTemplatesProvider
-      implementation="org.intellij.sdk.liveTemplates.MarkdownTemplateProvider"/>
-  <liveTemplateContext
-      implementation="org.intellij.sdk.liveTemplates.MarkdownContext"/>
-</extensions>
-```
-
-</tab>
 </tabs>
 
 ## Check Plugin

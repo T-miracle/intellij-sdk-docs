@@ -1,10 +1,11 @@
-# PSI References
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-<!-- Copyright 2000-2022 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+# PSI References
 
 <link-summary>PSI Reference represents a link from a usage of a particular element in the code to the corresponding declaration.</link-summary>
 
-A *reference* in a PSI tree is an object that represents a link from a *usage* of a particular element in the code to the corresponding *declaration*. *Resolving* a reference means locating the declaration to which a specific usage refers.
+A *reference* in a PSI tree is an object that represents a link from a *usage* of a particular element in the code to the corresponding *declaration*.
+*Resolving* a reference means locating the declaration to which a specific usage refers.
 
 The most common type of reference is defined by language semantics.
 For example, consider a simple Java method:
@@ -23,7 +24,7 @@ Note that `String message` is not a reference and cannot be resolved.
 Instead, it's a _declaration_.
 It does not refer to any name defined elsewhere; instead, it defines a name by itself.
 
-A reference is an instance of a class implementing the [`PsiReference`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiReference.java) interface.
+A reference is an instance of [`PsiReference`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiReference.java).
 Note that references are distinct from PSI elements.
 References created by a PSI element are returned from `PsiElement.getReferences()`, the underlying PSI element of a reference can be obtained from `PsiReference.getElement()`.
 
@@ -56,12 +57,12 @@ Typically, references can be contributed to elements that don't have their own r
 References are also often contributed to non-code files, such as XML or JSON.
 
 Contributing references is one of the most common ways to extend an existing language.
-For example, your plugin can contribute references to Java code, even though the Java PSI is part of the platform and not defined in your plugin.
+For example, a plugin can contribute references to Java code, even though the Java PSI is part of the platform and not defined in the plugin.
 
-Implement [`PsiReferenceContributor`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiReferenceContributor.java) registered in `com.intellij.psi.referenceContributor` extension point.
+Implement [`PsiReferenceContributor`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiReferenceContributor.java) registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.psi.referenceContributor"/></include>.
 
 Attribute `language` should be set to the Language ID where this contributor applies to.
-The exact places to contribute references to are then specified using [](element_patterns.md) in calls to `PsiReferenceRegistrar.registerReferenceProvider()`.
+The exact places to contribute references to are then specified using [element patterns](element_patterns.md) in calls to `PsiReferenceRegistrar.registerReferenceProvider()`.
 
 See also [Reference Contributor tutorial](reference_contributor.md).
 
@@ -79,13 +80,13 @@ The second case is *polyvariant references*.
 Consider the case of a JavaScript program.
 JavaScript is a dynamically typed language, so the IDE cannot always precisely determine which method is being called at a particular location.
 To handle this, it provides a reference that can be resolved to multiple possible elements.
-Such references implement the [`PsiPolyVariantReference`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiPolyVariantReference.java) interface.
+Such references implement [`PsiPolyVariantReference`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiPolyVariantReference.java).
 
-For resolving a `PsiPolyVariantReference`, you call its `multiResolve()` method.
+To resolve a `PsiPolyVariantReference`, call its `multiResolve()` method.
 The call returns an array of [`ResolveResult`](%gh-ic%/platform/core-api/src/com/intellij/psi/ResolveResult.java) objects.
 Each of the objects identifies a PSI element and also specifies whether the result is valid.
-For example, suppose you have multiple Java method overloads and a call with arguments not matching any of the overloads.
-In that case, you will get back `ResolveResult` objects for all the overloads, and `isValidResult()` returns `false` for all of them.
+For example, suppose there are multiple Java method overloads and a call with arguments not matching any of the overloads.
+In that case, `multiResolve()` returns `ResolveResult` objects for all the overloads, and `isValidResult()` returns `false` for all of them.
 
 ## Searching for References
 
@@ -93,8 +94,9 @@ Resolving a reference means going from usage to the corresponding declaration.
 To perform the navigation in the opposite direction - from a declaration to its usages - perform a _references search_.
 
 To perform a search using [`ReferencesSearch`](%gh-ic%/platform/indexing-api/src/com/intellij/psi/search/searches/ReferencesSearch.java), specify the element to search for, and optionally other parameters such as the scope in which the reference needs to be searched.
-The created [`Query`](%gh-ic%/platform/core-api/src/com/intellij/util/Query.java) allows obtaining all results at once or iterating over the results one by one.
+The created [`Query`](%gh-ic%/platform/core-api/src/com/intellij/util/Query.kt) allows obtaining all results at once or iterating over the results one by one.
 The latter allows stopping processing as soon as the first (matching) result has been found.
+See [](queries_and_query_executors.md) for details and for contributing additional references to the search.
 
 ## Implementing References
 

@@ -1,12 +1,12 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Exposing Theme Metadata
 
-<link-summary>Exposing plugin's UI components' customization keys allowing theme developers to change your components look.</link-summary>
+<link-summary>Exposing plugin's UI components' customization keys allowing theme developers to change the components' look.</link-summary>
 
-All available UI Customization Keys that can be used in [Custom Themes](themes_customize.md) must be defined in a dedicated <path>*.themeMetadata.json</path> file which is registered via `com.intellij.themeMetadataProvider` extension point.
+All available UI Customization Keys that can be used in [Custom Themes](themes_customize.md) must be defined in a dedicated <path>*.themeMetadata.json</path> file which is registered via <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.themeMetadataProvider"/></include>.
 
-The following minimal sample demonstrates all details required when exposing UI customization keys of your plugin's UI.
+The following minimal sample demonstrates all details required when exposing UI customization keys of a plugin's UI.
 
 <path>/resources/META-INF/plugin.xml</path>:
 
@@ -41,15 +41,15 @@ The following minimal sample demonstrates all details required when exposing UI 
 ### Attributes
 
 * `name` - Human-readable name, e.g., plugin name
-* `fixed` - Specifies whether metadata describes external elements, e.g., an UI library. Default:&nbsp;`false`.
+* `fixed` - Specifies whether metadata describes external elements, e.g., an UI library.
+  Default:&nbsp;`false`.
 * `ui` - Root element listing all customization keys:
   * `key` - Customization key name (see [Key Naming Scheme](#key-naming-scheme))
   * `description` - Description to be shown to Theme authors editing <path>*.theme.json</path> files
-  * `deprecated` - `true` when the key is deprecated. It is highly recommended to provide explanation and/or replacement in `description` if available.
+  * `deprecated` - `true` when the key is deprecated.
+    It is highly recommended to provide explanation and/or replacement in `description` if available.
   * `source` - Fully qualified name of the underlying UI component implementation, e.g.,&nbsp;`javax.swing.JPasswordField`
   * `since` - The release number when this UI customization key was exposed, e.g.,&nbsp;`2021.1`
-
-    Note: The `since` attribute is supported starting with the 2019.2 release and it is not displayed in versions prior to 2019.2.
 
 > It is highly recommended to always provide a `description` entry, so Theme authors can understand usages.
 >
@@ -121,22 +121,27 @@ Notable examples of common parts:
 #### SubObject
 
 Use a subobject when creating keys for one of the following:
-* An implementation variation. Usually has a similar set of UI property keys as the parent object. Examples:
+* An implementation variation.
+  Usually has a similar set of UI property keys as the parent object.
+  Examples:
   * Default button: `Button.Default.background`
   * Tool window notification: `Notification.ToolWindow.errorBackground`
-* An internal smaller component of a complex component with its own UI and behavior. Examples:
+* An internal smaller component of a complex component with its own UI and behavior.
+  Examples:
   * Tool window tab: `ToolWindow.HeaderTab.inactiveBackground`
   * The hint text at the bottom of a popup: `Popup.Advertiser.background`
 
 #### Gradient Color
 
-If a component has a gradient color, add the words "start" and "end" for the beginning and ending of a gradient. Examples:
+If a component has a gradient color, add the words "start" and "end" for the beginning and ending of a gradient.
+Examples:
 * `Button.startBorderColor` / `Button.endBorderColor`
 * `SearchMatch.startBackground` / `SearchMatch.endBackground`
 
 #### Capitalization
 
-Capitalize Object and SubObject. Use lowerCamelCase for property.
+Capitalize Object and SubObject.
+Use lowerCamelCase for property.
 
 #### Do Not Use
 

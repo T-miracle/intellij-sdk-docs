@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
 # 实现插件的替代方案
 
@@ -10,7 +10,7 @@
 在开始 IntelliJ 平台插件开发之前，请定义您的需求并验证它们是否可以通过下面描述的任何替代方案来满足。
 仅当所描述的解决方案不足以满足您的情况并且有大量开发人员可以从中受益时，才考虑实现实际的插件。
 
-## 结构搜索和替换检查 { id="结构搜索和替换检查" }
+## 结构搜索和替换检查 {id="structural-search-and-replace-inspections"}
 
 [结构搜索和替换 (SSR)](https://www.jetbrains.com/help/idea/structural-search-and-replace.html) 功能允许定义搜索模式，
 该模式不仅基于文本信息，还基于搜索到的代码片段的结构，无论其格式或注释是怎么样的。
@@ -28,7 +28,7 @@ SSR 模板可以用于[创建自定义检查](https://www.jetbrains.com/help/ide
 >
 {style="note"}
 
-## IDE 脚本控制台
+## IDE 脚本控制台 {id="ide-scripting-console"}
 
 [IDE 脚本控制台](https://www.jetbrains.com/help/idea/ide-scripting-console.html) 可用于自动化 IDE 的功能并提取所需的信息，例如有关当前项目的信息。
 脚本可以访问 IntelliJ 平台 API，并且默认可以用 Kotlin、JavaScript 或 Groovy 实现，但也可以使用符合 [JCR-223 规范](https://www.jcp.org/en/jsr/detail?id=223)。
@@ -68,3 +68,19 @@ Flora 扩展可以访问所有可用的 IntelliJ 平台 API，就像常规插件
 元数据文件可以是
 [项目文件的一部分](https://www.jetbrains.com/help/phpstorm/ide-advanced-metadata.html#create-metadata-files-inside-your-project)，
 这使得通过版本控制轻松在团队成员之间共享。
+
+## Kotlin Notebook Integration
+<primary-label ref="2025.2"/>
+
+<include from="tools_kotlin_notebook.md" element-id="kotlinNotebookSunset"/>
+
+[](tools_kotlin_notebook.md) offers an interactive environment for testing IntelliJ Platform APIs directly within the IDE.
+By declaring `%use intellij-platform` in a notebook cell and switching to "Run in IDE Process" mode, you can run IntelliJ Platform code within the active IDE runtime without needing to create a full plugin project.
+
+This integration is especially helpful for:
+- Quickly prototyping IDE features and UI components
+- Testing platform APIs and behaviors
+- Building interactive documentation and tutorials
+- Trying out plugin ideas before formal development
+
+The notebook environment provides direct access to the IntelliJ Platform APIs, UI rendering features, resource management via the Disposer mechanism, and the ability to load and interact with installed plugins.

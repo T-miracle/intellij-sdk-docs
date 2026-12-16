@@ -1,9 +1,11 @@
-# 译者提醒！！！
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-## 注意
+# 译者提醒
 
-<b>本中文翻译文档会尽量及时同步官方文档，但是不保证每次都能及时更新，如果您介意这一点，请以 [官方文档](https://plugins.jetbrains.com/docs/intellij/) 为准！</b>
+<link-summary>了解中文版的同步范围和翻译问题反馈方式。</link-summary>
 
-如果您觉得本文档有错误，或者有晦涩难懂的地方，请提交 [issue](https://github.com/T-miracle/intellij-sdk-docs/issues)。
+中文版会尽量及时同步官方文档。若内容有出入，请以 [官方文档](https://plugins.jetbrains.com/docs/intellij/) 为准。
 
-您也可以 Clone [本文档项目](https://github.com/T-miracle/intellij-sdk-docs/tree/cn) 进行本地修改，然后给我的分支推送请求。
+如果发现翻译错误或难以理解的表述，请[提交问题](https://github.com/T-miracle/intellij-sdk-docs/issues)。
+
+也可以克隆[中文文档仓库](https://github.com/T-miracle/intellij-sdk-docs/tree/cn)，修改后向 cn 分支提交拉取请求。

@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # DataGrip Plugin Development
 
@@ -6,7 +6,7 @@
 
 <var name="productID" value="datagrip"/>
 <var name="marketplaceProductID" value="dbe"/>
-<include from="snippets.md" element-id="jetbrainsIDE_TLDR"/>
+<include from="snippets.topic" element-id="jetbrainsIDE_TLDR"/>
 
 [DataGrip](https://www.jetbrains.com/datagrip/) is an IntelliJ Platform-based product.
 Plugin projects targeting DataGrip can be developed using [IntelliJ IDEA](idea.md).
@@ -77,4 +77,8 @@ Consequently, without the `com.intellij.modules.platform` declaration the plugin
 {style="note"}
 
 Use the [Exploring APIs as a Consumer](plugin_compatibility.md#exploring-apis-as-a-consumer) process to identify the libraries in `DatabaseTools`.
-Test your plugin with any version of DataGrip you wish to support.
+Test the plugin with every supported version of DataGrip.
+
+## Getting Help
+
+<include from="snippets.topic" element-id="implementationSupport"></include>

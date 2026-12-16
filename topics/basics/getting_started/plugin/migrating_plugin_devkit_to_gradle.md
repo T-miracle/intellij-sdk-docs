@@ -1,10 +1,10 @@
-# 将 DevKit 插件迁移到 Gradle
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-<!-- Copyright 2000-2022 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+# 将 DevKit 插件迁移到 Gradle
 
 <link-summary>将现有的基于 DevKit 的插件迁移到 Gradle 设置。</link-summary>
 
-> 请参阅[改进插件 #3 – 从 DevKit 迁移到 Gradle 构建系统](https://blog.jetbrains.com/platform/2021/12/migration-from-devkit-to-the-gradle-build-system/)逐步演练的博客文章。
+> 请参阅[改进插件 #3 – 从 DevKit 迁移到 Gradle 构建系统](https://blog.jetbrains.com/platform/2021/12/migrating-from-devkit-to-the-gradle-build-system/)逐步演练的博客文章。
 
 将使用旧 DevKit 方法创建的插件（可用于[创建主题](creating_theme_project.md)）转换为基于 Gradle 的插件项目，
 可以使用 <control>New Project（新建项目）</control> 向导来创建围绕现有基于 DevKit 的项目的基于 Gradle 的项目：

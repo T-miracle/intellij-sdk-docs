@@ -1,10 +1,10 @@
-<!-- Copyright 2000-2023 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
 # Module
 
 <tldr>
 
-**Product Help:** [Modules](https://www.jetbrains.com/help/idea/modules.html)
+**Product Help**: [Modules](https://www.jetbrains.com/help/idea/modules.html)
 
 </tldr>
 
@@ -17,13 +17,20 @@ Modules include such things as source code, build scripts, unit tests, deploymen
 
 ### Content Roots
 
-The directories where the files belonging to the module (source code, resources, etc.) are stored.
-Each directory can belong to one and only one module; it's not possible to share a content root between multiple modules.
+A content root ([`ContentEntry`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ContentEntry.java)) is a directory whose files belong to the module (source code, resources, etc.).
+A content root defines the filesystem boundary for the module — only files under a content root are considered part of the module.
+Each directory can belong to one and only one module; it is not possible to share a content root between multiple modules.
+A module may have multiple content roots.
 
-### Source roots
+Within each content root, specific subdirectories can be designated as [source roots](#source-roots) or [exclude roots](#exclude-roots).
+Both are represented as subinterfaces of [`ContentFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ContentFolder.java).
 
+### Source Roots
+
+A source root ([`SourceFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/SourceFolder.java)) marks a directory within a content root that contains source or resource files.
 A content root can have multiple source roots underneath it.
-Source roots can have different types: regular source roots, test source roots, resource roots, etc.
+Source roots can have different types: regular source roots, test source roots, resource roots, test resource roots, etc.
+There is a single `SourceFolder` interface for all root types — they are distinguished by their [`JpsModuleSourceRootType`](%gh-ic%/jps/model-api/src/org/jetbrains/jps/model/module/JpsModuleSourceRootType.java), not by separate classes.
 
 In IntelliJ IDEA, source roots are used as roots of the package hierarchy structure.
 Java classes directly under a source root will be in the root package.
@@ -32,6 +39,11 @@ Code under a regular source root cannot depend on code under a test source root.
 
 > Not all other IntelliJ Platform-based IDEs use source roots.
 
+### Exclude Roots
+
+An exclude root ([`ExcludeFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ExcludeFolder.java)) marks a directory within a content root whose contents are excluded from indexing, code completion, search, navigation, and compilation.
+Typical uses include build output directories, generated files, or large data directories that should not be processed by the IDE.
+
 ### Order Entries
 
 The dependencies of a module, which are stored in an ordered list.
@@ -39,7 +51,7 @@ A dependency can be a reference to an [SDK](sdk.md), a [library](library.md), or
 
 ### Facets
 
-The list of framework-specific configuration entries represented in a dedicated [](facet.md).
+The list of framework-specific configuration entries represented in a dedicated [facet](facet.md).
 
 ### Other
 
@@ -50,7 +62,7 @@ Plugins can store additional data associated with a module by creating facets or
 
 <include from="project.md" element-id="useWorkspaceModelAPI"/>
 
-The IntelliJ Platform provides a number of classes and interfaces you can use to work with modules:
+The IntelliJ Platform provides a number of classes and interfaces to work with modules:
 
 * [`Module`](%gh-ic%/platform/core-api/src/com/intellij/openapi/module/Module.java)
 * [`ModuleUtil`](%gh-ic%/platform/lang-api/src/com/intellij/openapi/module/ModuleUtil.java) and [`ModuleUtilCore`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/module/ModuleUtilCore.java)
@@ -59,6 +71,10 @@ The IntelliJ Platform provides a number of classes and interfaces you can use to
 * [`ModuleRootModel`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootModel.java)
 * [`ModifiableModuleModel`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/module/ModifiableModuleModel.java)
 * [`ModifiableRootModel`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModifiableRootModel.java)
+* [`ContentEntry`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ContentEntry.java)
+* [`ContentFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ContentFolder.java)
+* [`SourceFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/SourceFolder.java)
+* [`ExcludeFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ExcludeFolder.java)
 
 This section discusses how to complete some common tasks related to management of modules.
 
@@ -71,11 +87,11 @@ Use the `ModuleManager.getModules()` method.
 ### How do I get dependencies and classpath of a module?
 
 _Order entries_ include SDK, libraries and other modules the module uses.
-With the IntelliJ IDEA UI, you can view order entries for a module on the <control>Dependencies</control> tab of the <control>Project Structure</control> dialog box.
+In the IntelliJ IDEA UI, order entries for a module are shown on the <control>Dependencies</control> tab of the <control>Project Structure</control> dialog box.
 
-To explore the module dependencies, use the [`OrderEnumerator`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/OrderEnumerator.java) class.
+To explore the module dependencies, use [`OrderEnumerator`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/OrderEnumerator.java).
 
-The following code snippet illustrates how you can get classpath (classes root of all dependencies) for a module:
+The following code snippet illustrates how to get classpath (classes root of all dependencies) for a module:
 
 ```java
 VirtualFile[] roots = ModuleRootManager.getInstance(module).orderEntries().classes().getRoots();
@@ -86,7 +102,7 @@ VirtualFile[] roots = ModuleRootManager.getInstance(module).orderEntries().class
 Use the `ModuleRootManager.getSdk()` method.
 This method returns a value of the [`Sdk`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/projectRoots/Sdk.java) type.
 
-The following code snippet illustrates how you can get detailed information on SDK the specified module uses:
+The following code snippet illustrates how to get detailed information on SDK the specified module uses:
 
 ```java
 ModuleRootManager moduleRootManager = ModuleRootManager.getInstance(module);
@@ -112,7 +128,7 @@ String[] dependentModulesNames = moduleRootManager.getDependencyModuleNames();
 
 Use the `ModuleManager.getModuleDependentModules(module)` method.
 
-Note that you can also check whether a module (*module1*) depends on another specified module (*module2*) using the `ModuleManager.isModuleDependent()` method in the following way:
+Note that `ModuleManager.isModuleDependent()` also checks whether a module (*module1*) depends on another specified module (*module2*), in the following way:
 
 ```java
 boolean isDependent = ModuleManager.getInstance(project).isModuleDependent(module1, module2);
@@ -175,4 +191,4 @@ project.getMessageBus().connect().subscribe(
     });
 ```
 
-If targeting 2019.3 or later, [declarative registration](plugin_listeners.md) is available as well.
+[Declarative registration](plugin_listeners.md) is available as well.

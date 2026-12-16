@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE topic
         SYSTEM "https://resources.jetbrains.com/writerside/1.0/html-entities.dtd">
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 <topic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
        title="IntelliJ Platform SDK" id="welcome">
+
+    <link-summary>使用插件、自定义语言和主题扩展 IntelliJ 平台。</link-summary>
 
     <section-starting-page>
         <title>IntelliJ 平台 SDK（逐步翻译中...）</title>
@@ -12,46 +15,46 @@
         </description>
 
         <spotlight>
-            <a href="plugins_quick_start.md" type="start"
+            <card href="plugins_quick_start.md" badge="start"
                summary="使用 IntelliJ 平台和创建插件的基础知识。"/>
-            <a href="about.md" type="library" summary="内容介绍和概述。">IntelliJ 平台 SDK</a>
+            <card href="about.md" badge="library" summary="内容介绍和概述。">IntelliJ 平台 SDK</card>
         </spotlight>
 
         <primary>
             <title>开始使用</title>
-            <a href="developing_plugins.md" type="development" summary="开始构建 IDE 插件。"/>
-            <a href="themes_getting_started.md" type="creative" summary="自定义 IDE 外观。">开发一个主题</a>
+            <card href="developing_plugins.md" badge="development" summary="开始构建 IDE 插件。"/>
+            <card href="themes_getting_started.md" badge="creative" summary="自定义 IDE 外观。">开发一个主题</card>
         </primary>
 
         <secondary>
             <title>探索和学习</title>
-            <a href="getting_help.topic" type="community" summary="加入我们的插件开发者社区，提出问题并提供反馈。"/>
-            <a href="explore_api.md" type="search" summary="探索 API 的策略和工具。"/>
-            <a href="useful_links.md" summary="实用的工具、插件和存储库。"/>
-            <a href="learning_resources.md" summary="有关插件开发的文章和网络研讨会。"/>
-            <a href="https://blog.jetbrains.com/platform/" summary="有关 JetBrains 产品的插件和扩展开发的所有信息。">JetBrains 平台博客</a>
-            <a href="https://www.youtube.com/playlist?list=PLQ176FUIyIUZRWGCFY7G9V5zaM00THymY" summary="包含录制的网络研讨会的 YouTube 播放列表。">忙碌的插件开发人员 - 播放列表</a>
+            <card href="getting_help.topic" badge="community" summary="加入我们的插件开发者社区，提出问题并提供反馈。"/>
+            <card href="explore_api.md" badge="search" summary="探索 API 的策略和工具。"/>
+            <card href="useful_links.md" summary="实用的工具、插件和存储库。"/>
+            <card href="learning_resources.md" summary="有关插件开发的文章和网络研讨会。"/>
+            <card href="https://blog.jetbrains.com/platform/" summary="有关 JetBrains 产品的插件和扩展开发的所有信息。">JetBrains 平台博客</card>
+            <card href="https://www.youtube.com/playlist?list=PLQ176FUIyIUZRWGCFY7G9V5zaM00THymY" summary="包含录制的网络研讨会的 YouTube 播放列表。">忙碌的插件开发人员 - 播放列表</card>
         </secondary>
 
         <misc>
             <cards>
                 <title>保持最新状态</title>
-                <a href="content_updates.md" summary="文档的最新更新。"/>
-                <a href="https://jb.gg/mp-updates" summary="订阅以接收新闻和公告。">市场开发者新闻</a>
+                <card href="content_updates.md" summary="文档的最新更新。"/>
+                <card href="https://jb.gg/mp-updates" summary="订阅以接收新闻和公告。">Marketplace 开发者新闻</card>
             </cards>
 
             <cards narrow="true">
                 <title>跟踪 API 更改</title>
-                <a href="verifying_plugin_compatibility.md" summary="使用插件验证器和 IDE 功能。">兼容性工具</a>
-                <a href="api_changes_list.md" summary="已知的重大变更。">不兼容的 API 更改</a>
-                <a href="api_notable.md" summary="显着的变化和新功能。">显着的 API 变化</a>
+                <card href="verifying_plugin_compatibility.md" summary="使用插件验证器和 IDE 功能。">兼容性工具</card>
+                <card href="api_changes_list.md" summary="已知的重大变更。">不兼容的 API 更改</card>
+                <card href="api_notable.md" summary="重要的变化和新功能。">重要的 API 变化</card>
             </cards>
 
             <cards>
                 <title>工具</title>
-                <a href="https://jb.gg/ipe" summary="探索开源插件中的扩展和侦听器。">IntelliJ 平台资源管理器</a>
-                <a href="https://plugins.jetbrains.com/plugin-ideas/"
-                   summary="浏览新插件的建议并对其进行投票。">插件创意</a>
+                <card href="https://jb.gg/ipe" summary="探索开源插件中的扩展和侦听器。">IntelliJ 平台资源管理器</card>
+                <card href="https://plugins.jetbrains.com/plugin-ideas/"
+                   summary="浏览新插件的建议并对其进行投票。">插件创意</card>
             </cards>
         </misc>
 

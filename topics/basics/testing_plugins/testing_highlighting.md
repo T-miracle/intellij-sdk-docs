@@ -1,8 +1,10 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Testing Highlighting
 
 <link-summary>Testing highlighting the code highlighted with various APIs.</link-summary>
+
+<include from="testing_plugins.md" element-id="testSamples"/>
 
 <include from="tests_and_fixtures.md" element-id="testFrameworkDependencies"/>
 
@@ -20,8 +22,8 @@ Alternatively, you can use `CodeInsightTestFixture.testHighlighting()`, which lo
 
 ### Inspections
 
-If you need to test inspections, they must be enabled explicitly.
-This is done by calling `CodeInsightTestFixture.enableInspections()` in the setup method of your test or directly in a test method, before the call to `CodeInsightTestFixture.checkHighlighting()`.
+Inspections to be tested must be enabled explicitly.
+This is done by calling `CodeInsightTestFixture.enableInspections()` in the setup method of the test or directly in a test method, before the call to `CodeInsightTestFixture.checkHighlighting()`.
 
 ### Syntax Highlighting
 
@@ -29,7 +31,8 @@ To test syntax highlighting provided by [Lexer](implementing_lexer.md), use [`Ed
 
 This method takes the tested file and the answer file describing expected highlighting information for each token.
 The answer file format is as follows:
-```
+
+```text
 token_value
     EXPECTED_TEXT_ATTRIBUTE_KEY => FALLBACK_KEY
 string␣value
@@ -78,7 +81,8 @@ The following severities are supported:
 The tag can also have the following optional attributes.
 
 **Message**
-* `descr` expected message associated with the highlighter (if not specified, any text will match). If the message contains a quotation mark, it can be escaped by putting two backslash characters before it.
+* `descr` expected message associated with the highlighter (if not specified, any text will match).
+  If the message contains a quotation mark, it can be escaped by putting two backslash characters before it.
 * `tooltip` expected tooltip message
 
 **Visual**
@@ -90,11 +94,13 @@ The tag can also have the following optional attributes.
 ### Special Cases
 
 *Nested* tags are supported:
+
 ```xml
 <warning>warning_highlight<info>warning_and_info_highlight</info>warning_highlight</warning>
 ```
 
 *Overlapping* tags (annotations) are currently **not supported** in the test framework (but displayed correctly in the editor, albeit this is not an officially supported scenario):
+
 ```xml
 <warning>warning_highlight<info>warning-and_info_highlight</warning>info_highlight</info>
 ```

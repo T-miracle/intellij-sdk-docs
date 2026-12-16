@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Banner
 
@@ -6,13 +6,14 @@
 
 <tldr>
 
-**Implementation:** [`EditorNotificationProvider`](%gh-ic%/platform/platform-api/src/com/intellij/ui/EditorNotificationProvider.java)
+**Implementation**: [`EditorNotificationProvider`](%gh-ic%/platform/platform-api/src/com/intellij/ui/EditorNotificationProvider.java)
 
-**Related:** [](notifications.md#editor-banner)
+**Related**: [](informing_users.md#editor-banner)
 
 </tldr>
 
-A banner notification informs the user about the state of a specific context in the project. For example, when there is a missing or broken configuration for some file.
+A banner notification informs the user about the state of a specific context in the project.
+For example, when there is a missing or broken configuration for some file.
 
 ![](banner_error.png){width=796}
 
@@ -26,7 +27,8 @@ Use a banner if user actions should attract attention in a file tab, tool window
 ![](dialog-example.png){width=500 style=block}
 *The component needs to be installed to run the available virtual devices.*
 
-Do **not** use a banner if there is no particular UI component it can be tied to. Use a [balloon notification](balloon.md) in the main window instead.
+Do **not** use a banner if there is no particular UI component it can be tied to.
+Use a [balloon notification](balloon.md) in the main window instead.
 
 For all other cases, choose another notification type.
 
@@ -71,7 +73,7 @@ Use to suggest actions that are required to unblock the user’s workflow.
 
 ### Icon (optional)
 
-* 16x16 icons can be used to complement the message, e.g., a gift icon to advertise functionality.
+* 16&times;16 icons can be used to complement the message, e.g., a gift icon to advertise functionality.
 
 ### Placement
 

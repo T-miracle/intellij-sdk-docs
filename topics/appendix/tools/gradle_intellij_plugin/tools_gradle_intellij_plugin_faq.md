@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Gradle IntelliJ Plugin (1.x) – FAQ
 <primary-label ref="Obsolete"/>
@@ -9,7 +9,7 @@
 
 ### How to target 2022.3 platform?
 
-<include from="snippets.md" element-id="gradlePluginVersion"/>
+<include from="snippets.topic" element-id="gradlePluginVersion"/>
 
 ### How to modify JVM arguments of runIde task?
 
@@ -121,7 +121,7 @@ buildSearchableOptions.enabled = false
 </tab>
 </tabs>
 
-As a result of disabling building searchable options, the [Settings](settings.md) that your plugin provides won't be searchable in the <ui-path>Settings</ui-path> dialog.
+As a result of disabling building searchable options, the [Settings](settings.md) that the plugin provides won't be searchable in the <ui-path>Settings</ui-path> dialog.
 Disabling of the task is suggested for plugins that are not intended to provide custom settings.
 
 ### How to show log file of sandbox instance?
@@ -168,7 +168,7 @@ To achieve that, the [`gradle-idea-ext-plugin`](https://github.com/JetBrains/gra
 
 Unfortunately, this entry remains even after disabling the `org.jetbrains.intellij` plugin in a project – the [`setupDependencies`](tools_gradle_intellij_plugin.md#tasks-setupdependencies) task won't be resolved appropriately, which produces the following exception:
 
-```
+```text
 Task 'setupDependencies' not found in root project 'projectName'.
 ```
 
@@ -181,9 +181,9 @@ See the [](bundling_plugin_openapi_sources.md) section for details.
 ### The Plugin Verifier download directory is set to [...], but downloaded IDEs were also found in [...]
 
 With the `1.10.0` release, the [`runPluginVerifier`](tools_gradle_intellij_plugin.md#tasks-runpluginverifier) task uses the `XDG_CACHE_HOME` environment variable (see [XDG Base Directory](https://wiki.archlinux.org/title/XDG_Base_Directory) for more details) to resolve the default directory for downloaded IDEs – instead of the user's home directory.
-We recommend moving your existing IDEs stored i.e., in <path>~/.pluginVerifier/ides/</path> directory into <path>\$XDG_CACHE_HOME\$/pluginVerifier/ides</path> to avoid downloading them once again.
+It is recommended to move the existing IDEs stored, e.g., in <path>~/.pluginVerifier/ides/</path> directory into <path>\$XDG_CACHE_HOME\$/pluginVerifier/ides</path> to avoid downloading them once again.
 
-In case you want to keep the downloaded archives in the previous location, specify the given path explicitly to the [`runPluginVerifier.downloadDir`](tools_gradle_intellij_plugin.md#tasks-runpluginverifier-downloaddir) property:
+To keep the downloaded archives in the previous location, specify the given path explicitly to the [`runPluginVerifier.downloadDir`](tools_gradle_intellij_plugin.md#tasks-runpluginverifier-downloaddir) property:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -213,7 +213,7 @@ runPluginVerifier {
 
 The Gradle IntelliJ Plugin, when targeting the IntelliJ SDK `2022.1+`, uses the `PathClassLoader` class loader by the following system property:
 
-```
+```text
 -Djava.system.class.loader=com.intellij.util.lang.PathClassLoader
 ```
 
@@ -221,7 +221,7 @@ Because of that, JaCoCo – and other external tools that rely on classes availa
 
 In addition, if the code instrumentation is enabled (see [`intellij.instrumentCode`](tools_gradle_intellij_plugin.md#intellij-extension-instrumentcode)), it's required to switch to the compiled and instrumented output instead of a default compiled classes.
 
-The following changes to your Gradle configuration file:
+The following changes to the Gradle configuration file:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -273,11 +273,11 @@ jacocoTestCoverageVerification {
 
 When using Java `11.0.2` for building plugins, resolving dependencies (or making any other network requests) in Gradle IntelliJ Plugin fails due to the [JDK-8220723](https://bugs.openjdk.org/browse/JDK-8220723) issue with the following exception:
 
-```
+```text
 Exception in thread "main" javax.net.ssl.SSLPeerUnverifiedException: peer not authenticated
 ```
 
-To fix that issue, upgrade the Java version to the latest patch available of the major version of your choice.
+To fix that issue, upgrade the Java version to the latest patch available of the chosen major version.
 
 
 ### How to add a dependency on a plugin available in the file system?
@@ -312,7 +312,8 @@ It is also possible to refer to the sandbox directory of another Gradle project 
 
 ### Kotlin compiler throws `Out of memory. Java heap space` error
 
-Please upgrade to Kotlin 1.9.0. See the [](using_kotlin.md#incremental-compilation) section if using Kotlin 1.8.20.
+Please upgrade to Kotlin 1.9.0.
+See the [](using_kotlin.md#incremental-compilation) section if using Kotlin 1.8.20.
 
-<include from="snippets.md" element-id="missingContent"/>
+<include from="snippets.topic" element-id="missingContent"/>
 

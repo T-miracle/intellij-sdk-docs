@@ -18,7 +18,7 @@
 
 无法将插件分发目标指定为特定的操作系统（[问题](https://youtrack.jetbrains.com/issue/MP-1896)）。
 
-### 无依赖插件
+### 无依赖插件 {id="plugin-without-dependencies"}
 
 由一个单一的 `<path>.jar</path>` 文件组成的插件被放置在 `<path>/plugins</path>` 目录中。
 

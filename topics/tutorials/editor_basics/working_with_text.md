@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 1. Working with Text
 
@@ -8,7 +8,7 @@ This tutorial shows how to use actions to access a caret placed in a document op
 Using information about the caret, replace selected text in a document with a string.
 
 The approach in this tutorial relies heavily on creating and registering actions.
-To review the fundamentals of creating and registering actions, refer to the [Actions Tutorial](action_system.md).
+To review the fundamentals of creating and registering actions, refer to the [](action_system.md) tutorial.
 
 Multiple examples are used from the [editor_basics](%gh-sdk-samples-master%/editor_basics) plugin code sample from the IntelliJ Platform SDK.
 It may be helpful to open that project in an IntelliJ Platform-based IDE, build the project, run it, select some text in the editor, and invoke the **Editor Replace Text** menu item on the editor context menu.
@@ -17,12 +17,12 @@ It may be helpful to open that project in an IntelliJ Platform-based IDE, build 
 
 ## Creating a New Menu Action
 
-In this example, we access the `Editor` from an action.
+This example accesses the `Editor` from an action.
 The source code for the Java class in this example is [EditorIllustrationAction](%gh-sdk-samples-master%/editor_basics/src/main/java/org/intellij/sdk/editor/EditorIllustrationAction.java).
 
-To register the action, we must add the corresponding elements to the [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) section of the plugin configuration file [plugin.xml](%gh-sdk-samples-master%/editor_basics/src/main/resources/META-INF/plugin.xml).
-For more information, refer to the [Registering Actions](working_with_custom_actions.md#registering-a-custom-action) section of the Actions Tutorial.
-The `EditorIllustrationAction` action is registered in the group `EditorPopupMenu` so it will be available from the context menu when focus is on the editor:
+To register the action, add the corresponding elements to the [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) section of the plugin configuration file [plugin.xml](%gh-sdk-samples-master%/editor_basics/src/main/resources/META-INF/plugin.xml).
+For more information, refer to the [](creating_actions_tutorial.md#registering-a-custom-action) section.
+The `EditorIllustrationAction` action is registered in the group `EditorPopupMenu` so it will be available from the context menu when the focus is on the editor:
 
 ```xml
 <action
@@ -37,20 +37,20 @@ The `EditorIllustrationAction` action is registered in the group `EditorPopupMen
 
 ## Defining the Menu Action's Visibility
 
-To determine conditions by which the action will be visible and available requires `EditorIllustrationAction` to override the `AnAction.update()` method.
-For more information, refer to [Extending the Update Method](working_with_custom_actions.md#extending-the-update-method) section of the Actions Tutorial.
+Determining conditions by which the action will be visible and available requires `EditorIllustrationAction` to override the `AnAction.update()` method.
+For more information, refer to [](action_system.md#overriding-the-anactionupdate-method).
 
 To work with a selected part of the text, it's reasonable to make the menu action available only when the following requirements are met:
 * There is a [`Project`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java) object,
 * There is an instance of [`Editor`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/Editor.java) available,
 * There is a text selection in `Editor`.
 
-Additional steps will show how to check these conditions through obtaining instances of `Project` and `Editor` objects, and how to show or hide the action's menu items based on them.
+Additional steps will show how to check these conditions through getting instances of `Project` and `Editor` objects, and how to show or hide the action's menu items based on them.
 
 ### Getting an Instance of the Active Editor from an Action Event
 
 Using the [`AnActionEvent`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnActionEvent.java) event passed into the `update` method, a reference to an instance of the `Editor` can be obtained by calling `getData(CommonDataKeys.EDITOR)`.
-Similarly, to obtain a project reference, we use the `getProject()` method.
+Similarly, to get a project reference, use the `getProject()` method.
 
 ```java
 public class EditorIllustrationAction extends AnAction {
@@ -69,11 +69,11 @@ There are other ways to access an `Editor` instance:
 * If a [`DataContext`](%gh-ic%/platform/core-ui/src/openapi/actionSystem/DataContext.java) object is available: `CommonDataKeys.EDITOR.getData(context);`
 * If only a `Project` object is available, use `FileEditorManager.getInstance(project).getSelectedTextEditor()`
 
-### Obtaining a Caret Model and Selection
+### Getting a Caret Model and Selection
 
-After making sure a project is open, and an instance of the `Editor` is obtained, we need to check if any selection is available.
-The [`SelectionModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/SelectionModel.java) interface is accessed from the `Editor` object.
-Determining whether some text is selected is accomplished by calling the `SelectionModel.hasSelection()` method.
+After making sure a project is open, and an instance of the `Editor` is obtained, check if any selection is available.
+[`SelectionModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/SelectionModel.java) is accessed from the `Editor` object.
+Determining whether some text is selected is achieved by calling the `SelectionModel.hasSelection()` method.
 Here's how the `EditorIllustrationAction.update(AnActionEvent event)` method should look:
 
 ```java
@@ -86,15 +86,17 @@ public class EditorIllustrationAction extends AnAction {
 
     // Set visibility only in the case of
     // existing project editor, and selection
-    event.getPresentation().setEnabledAndVisible(project != null
-        && editor != null && editor.getSelectionModel().hasSelection());
+    event.getPresentation().setEnabledAndVisible(
+        project != null && editor != null &&
+            editor.getSelectionModel().hasSelection()
+    );
   }
 }
 ```
 
 **Note:**
 `Editor` also allows access to different models of text representation.
-The model classes are located in [editor](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor), and include:
+The model classes are located in the [editor](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor) and include:
 * [`CaretModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/CaretModel.java),
 * [`FoldingModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/FoldingModel.java),
 * [`IndentsModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/IndentsModel.java),
@@ -104,13 +106,13 @@ The model classes are located in [editor](%gh-ic%/platform/editor-ui-api/src/com
 ## Safely Replacing Selected Text in the Document
 
 Based on the evaluation of conditions by `EditorIllustrationAction.update()`, the `EditorIllustrationAction` action menu item is visible.
-To make the menu item do something, the `EditorIllustrationAction` class must override the `AnAction.actionPerformed()` method.
+To make the menu item do something, `EditorIllustrationAction` must override the `AnAction.actionPerformed()` method.
 As explained below, this will require the `EditorIllustrationAction.actionPerformed()` method to:
 * Gain access to the document.
 * Get the character locations defining the selection.
 * Safely replace the contents of the selection.
 
-Modifying the selected text requires an instance of the [`Document`](%gh-ic%/platform/core-api/src/com/intellij/openapi/editor/Document.java) object, which is accessed from the `Editor` object.
+Modifying the selected text requires an instance of [`Document`](%gh-ic%/platform/core-api/src/com/intellij/openapi/editor/Document.java), which is accessed from the `Editor` object.
 The [Document](documents.md) represents the contents of a text file loaded into memory and opened in an IntelliJ Platform-based IDE editor.
 An instance of the `Document` will be used later when a text replacement is performed.
 
@@ -124,15 +126,17 @@ This example changes the document within a [`WriteCommandAction`](%gh-ic%/platfo
 
 The complete `EditorIllustrationAction.actionPerformed()` method is shown below:
 * Note the selection in the document is replaced by a string using a method on the `Document` object, but the method call is wrapped in a write action.
-* After the document change, the new text is de-selected by a call to the primary caret.
+* After the document changes, the new text is deselected by a call to the primary caret.
 
 ```java
 public class EditorIllustrationAction extends AnAction {
   @Override
   public void actionPerformed(@NotNull AnActionEvent event) {
     // Get all the required data from data keys
-    Editor editor = event.getRequiredData(CommonDataKeys.EDITOR);
-    Project project = event.getRequiredData(CommonDataKeys.PROJECT);
+    Editor editor = event.getData(CommonDataKeys.EDITOR);
+    if (editor == null) return;
+    Project project = event.getData(CommonDataKeys.PROJECT);
+    if (project == null) return;
     Document document = editor.getDocument();
 
     // Work off of the primary caret to get the selection info

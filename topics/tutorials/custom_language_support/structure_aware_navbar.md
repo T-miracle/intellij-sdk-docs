@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 15. Structure Aware Navigation Bar
 
@@ -22,7 +22,7 @@ For example, in Java this is used to display the class and method in which the c
 ## Define a Structure-Aware Navbar
 
 The [`SimpleStructureAwareNavbar`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleStructureAwareNavbar.java) implements
-[`StructureAwareNavBarModelExtension`](%gh-ic%/platform/lang-impl/src/com/intellij/ide/navigationToolbar/StructureAwareNavBarModelExtension.kt).
+[`StructureAwareNavBarModelExtension`](%gh-ic%/platform/structure-view-impl/src/com/intellij/ide/navigationToolbar/StructureAwareNavBarModelExtension.kt).
 
 ```java
 ```
@@ -30,8 +30,7 @@ The [`SimpleStructureAwareNavbar`](%gh-sdk-samples-master%/simple_language_plugi
 
 ## Register the Structure-Aware Navbar
 
-The `SimpleStructureAwareNavbar` implementation is registered with the IntelliJ Platform in the plugin
-configuration file using the `com.intellij.navbar` extension point.
+The `SimpleStructureAwareNavbar` implementation is registered with the IntelliJ Platform in the plugin configuration file using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.navbar"/></include>.
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -41,7 +40,7 @@ configuration file using the `com.intellij.navbar` extension point.
 
 ## Run the Project
 
-Run the project by using the Gradle [`runIde`](creating_plugin_project.md#running-a-plugin-with-the-runide-gradle-task) task.
+[Run](creating_plugin_project.md#running-the-plugin) the plugin.
 
 Open the <path>test.simple</path> file and position the caret on any property.
 The navigation bar displays the name and icon of this property.

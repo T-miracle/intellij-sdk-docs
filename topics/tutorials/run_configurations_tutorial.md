@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Run Configurations Tutorial
 
@@ -6,7 +6,7 @@
 
 <tldr>
 
-**Product Help:** [Run/Debug Configuration](https://www.jetbrains.com/idea/help/run-debug-configuration.html)
+**Product Help**: [Run/Debug Configuration](https://www.jetbrains.com/idea/help/run-debug-configuration.html)
 
 </tldr>
 
@@ -30,7 +30,7 @@ Implement [`ConfigurationType`](%gh-ic%/platform/execution/src/com/intellij/exec
 
 ## Register the `ConfigurationType`
 
-Register implemented configuration type in `com.intellij.configurationType` extension point in the [plugin.xml](%gh-sdk-samples-master%/run_configuration/src/main/resources/META-INF/plugin.xml):
+Register implemented configuration type in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.configurationType"/></include> in the [plugin.xml](%gh-sdk-samples-master%/run_configuration/src/main/resources/META-INF/plugin.xml):
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -55,10 +55,10 @@ Implement corresponding configuration options class extending [`RunConfiguration
 
 ## Implement a `RunConfiguration`
 
-To make your changes visible from the UI, implement a new run configuration.
+To make the changes visible from the UI, implement a new run configuration.
 
 > In most of the cases it is sufficient derive a custom run configuration class from the [`RunConfigurationBase`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RunConfigurationBase.java).
-> If implementing specific settings externalization rules and I/O behaviour is required, use [`RunConfiguration`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RunConfiguration.java) interface.
+> If implementing specific settings externalization rules and I/O behaviour is required, use [`RunConfiguration`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RunConfiguration.java).
 >
 {style="note"}
 
@@ -76,7 +76,7 @@ To make your changes visible from the UI, implement a new run configuration.
 
 <procedure>
 
-1. [Execute](creating_plugin_project.md#executing-the-plugin) the plugin.
+1. [Run](creating_plugin_project.md#running-the-plugin) the plugin.
 2. Go to <ui-path>Run \| Edit Configurations...</ui-path>, click to <control>Add</control> button (<control>+</control> icon), and select <control>Demo</control>.
 3. In the <control>Script file</control> field provide the path to an example script (e.g. displaying "Hello world" message).
 4. Click the <control>Apply</control> button and close the dialog.

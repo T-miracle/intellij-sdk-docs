@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors.
+Use of this source code is governed by the Apache 2.0 license. -->
 
 <!DOCTYPE instance-profile
         SYSTEM "https://resources.jetbrains.com/writerside/1.0/product-profile.dtd">
@@ -13,8 +14,7 @@
     </toc-element>
     <toc-element topic="about.md">
       <toc-element topic="key_topics.md"/>
-      <toc-element topic="intellij-sdk-docs-original_CONTRIBUTING.md" toc-title="为 SDK 做出贡献"
-                   accepts-web-file-names="intellij-sdk-docs-original-contributing.html">
+      <toc-element topic="intellij-sdk-docs-original_CONTRIBUTING.md" toc-title="为 SDK 做出贡献">
         <toc-element topic="sdk_style.md" accepts-web-file-names="CONTRIBUTING.html"/>
         <toc-element topic="sdk_code_guidelines.md"/>
       </toc-element>
@@ -30,18 +30,30 @@
       <toc-element topic="plugin_required_experience.md"/>
       <toc-element topic="plugin_types.md" accepts-web-file-names="types-of-plugins.html"/>
     </toc-element>
-    <toc-element topic="developing_plugins.md"
+    <toc-element topic="developing_plugins.md" toc-title="开发插件"
                  accepts-web-file-names="getting-started.html,gradle-build-system.html,build_system.html">
       <toc-element topic="creating_plugin_project.md" accepts-web-file-names="gradle-prerequisites.html">
-        <toc-element topic="plugin_github_template.md" toc-title="插件 GitHub 模板"
-                     accepts-web-file-names="github-template.html"/>
         <toc-element topic="migrating_plugin_devkit_to_gradle.md"/>
       </toc-element>
-      <toc-element topic="configuring_plugin_project.md" accepts-web-file-names="gradle-guide.html"/>
-      <toc-element topic="using_kotlin.md" accepts-web-file-names="kotlin.html"/>
-      <toc-element topic="ide_development_instance.md" accepts-web-file-names="settings_caches_logs.html"/>
+      <toc-element toc-title="配置插件项目">
+        <toc-element topic="configuring_gradle.md">
+          <toc-element topic="configuring_plugin_project.md" accepts-web-file-names="gradle-guide.html" hidden="true"/>
+        </toc-element>
+        <toc-element topic="configuring_split_mode.md"/>
+        <toc-element topic="using_kotlin.md" accepts-web-file-names="kotlin.html"/>
+        <toc-element topic="ide_development_instance.md" accepts-web-file-names="settings_caches_logs.html"/>
+      </toc-element>
       <toc-element topic="plugin_signing.md"/>
       <toc-element topic="publishing_plugin.md" accepts-web-file-names="deployment.html"/>
+    </toc-element>
+    <toc-element topic="split_mode_and_remote_development.md"
+                 accepts-web-file-names="split-mode-for-remote-development.html">
+      <toc-element topic="modular_plugins.md"/>
+      <toc-element topic="split_mode_feature_development.md"/>
+      <toc-element topic="remote_procedure_calls.md"/>
+      <toc-element topic="frontend_backend_shared_apis.md"/>
+      <toc-element topic="persistent_state_in_split_mode.md"/>
+      <toc-element topic="plugin_management_in_split_mode.md"/>
     </toc-element>
     <toc-element topic="plugin_structure.topic">
       <toc-element topic="plugin_content.md"/>
@@ -63,32 +75,38 @@
   </toc-element>
   <toc-element toc-title="基础平台">
     <toc-element topic="fundamentals.md" accepts-web-file-names="reference_guide.html,architectural_overview.html">
-      <toc-element toc-title="组件模型"/>
+      <toc-element topic="component_model.md"/>
       <toc-element topic="disposers.md"/>
       <toc-element topic="threading_model.md" accepts-web-file-names="general-threading-rules.html">
+        <toc-element topic="kotlin_coroutines.md">
+          <toc-element topic="coroutine_scopes.md"/>
+          <toc-element topic="coroutine_dispatchers.md"/>
+          <toc-element topic="launching_coroutines.md"/>
+          <toc-element topic="coroutine_read_actions.topic"/>
+          <toc-element topic="coroutine_edt_and_locks.md"/>
+          <toc-element topic="coroutine_tips_and_tricks.md"/>
+          <toc-element topic="coroutine_dumps.md"/>
+        </toc-element>
         <toc-element topic="background_processes.md"/>
-      </toc-element>
-      <toc-element topic="kotlin_coroutines.md">
-        <toc-element topic="coroutine_scopes.md"/>
-        <toc-element topic="coroutine_dispatchers.md"/>
-        <toc-element topic="launching_coroutines.md"/>
-        <toc-element topic="coroutine_execution_contexts.md"/>
-        <toc-element topic="coroutine_read_actions.topic"/>
-        <toc-element topic="coroutine_tips_and_tricks.md"/>
-        <toc-element topic="coroutine_dumps.md"/>
+        <toc-element topic="execution_contexts.topic" accepts-web-file-names="coroutine-execution-contexts.html"/>
+        <toc-element topic="debounced_updates.md"/>
       </toc-element>
       <toc-element topic="messaging_infrastructure.md"/>
-      <toc-element toc-title="查询和查询执行器"/>
+      <toc-element topic="queries_and_query_executors.md"/>
     </toc-element>
-    <toc-element topic="ide_infrastructure.md"/>
+    <toc-element topic="ide_infrastructure.md">
+      <toc-element topic="error_reporting.md"/>
+    </toc-element>
     <toc-element topic="user_interface_components.md">
       <toc-element topic="tool_windows.md"/>
       <toc-element topic="dialog_wrapper.md"/>
-      <toc-element topic="kotlin_ui_dsl_version_2.md">
-        <toc-element topic="kotlin_ui_dsl.md"/>
+      <toc-element topic="kotlin_ui_dsl.md" accepts-web-file-names="kotlin-ui-dsl-version-2.html">
+        <toc-element topic="kotlin_ui_dsl_old_version.md" hidden="true"/>
       </toc-element>
       <toc-element topic="popups.md"/>
-      <toc-element topic="notifications.md"/>
+      <toc-element topic="informing_users.md" accepts-web-file-names="notifications.html">
+        <toc-element topic="notification_balloons.md"/>
+      </toc-element>
       <toc-element topic="file_and_class_choosers.md"/>
       <toc-element topic="editor_components.md"/>
       <toc-element topic="lists_and_trees.md"/>
@@ -96,19 +114,20 @@
       <toc-element topic="misc_swing_components.md"/>
       <toc-element topic="icons.md" toc-title="图标" accepts-web-file-names="work-with-icons-and-images.html"/>
       <toc-element topic="ui_faq.md"/>
-      <toc-element topic="jcef.md"/>
+      <toc-element topic="embedded_browser_jcef.md" accepts-web-file-names="jcef.html"/>
       <toc-element topic="color_scheme_management.md"/>
       <toc-element topic="themes_metadata.md"/>
     </toc-element>
-    <toc-element topic="basic_action_system.md" accepts-web-file-names="action_system.html">
-      <toc-element topic="action_system.md">
-        <toc-element topic="working_with_custom_actions.md"/>
-        <toc-element topic="grouping_action.md"/>
+    <toc-element topic="action_system.md" accepts-web-file-names="action_system.html,basic-action-system.html">
+      <toc-element topic="actions_tutorial.md">
+        <toc-element topic="creating_actions_tutorial.md" accepts-web-file-names="working-with-custom-actions.html"/>
+        <toc-element topic="grouping_actions_tutorial.md" accepts-web-file-names="grouping-action.html"/>
       </toc-element>
     </toc-element>
     <toc-element topic="persistence.md" toc-title="持久化">
       <toc-element topic="persisting_state_of_components.md"/>
       <toc-element topic="persisting_sensitive_data.md"/>
+      <toc-element topic="roaming_settings.md"/>
     </toc-element>
     <toc-element topic="settings.md">
       <toc-element topic="settings_guide.md"/>
@@ -133,26 +152,31 @@
       <toc-element topic="run_configurations.md" accepts-web-file-names="run-configuration-management.html"/>
       <toc-element topic="run_configurations_tutorial.md"/>
     </toc-element>
-    <toc-element topic="vcs_integration_for_plugins.md">
-      <toc-element toc-title="差异"/>
-      <toc-element toc-title="本地历史"/>
-    </toc-element>
-    <toc-element toc-title="任务和上下文"/>
+    <toc-element topic="diff.md"/>
+    <toc-element topic="local_history.md"/>
+    <toc-element topic="vcs_integration_for_plugins.md"/>
+    <!--<toc-element toc-title="任务和上下文"/>--> <!--TODO-->
     <toc-element topic="internationalization.md">
       <toc-element topic="providing_translations.md" accepts-web-file-names="localization-guide.html"/>
     </toc-element>
-    <toc-element toc-title="图表"/>
+    <toc-element topic="accessibility.md"/>
+    <!--<toc-element toc-title="图表"/>--> <!--TODO-->
   </toc-element>
   <toc-element toc-title="Project Structure">
     <toc-element topic="project_model.md" accepts-web-file-names="project-structure.html">
       <toc-element topic="project.md">
         <toc-element topic="trusted_projects.md"/>
-        <toc-element topic="project_wizard.md" toc-title="项目向导"/>
-        <toc-element topic="intro_project_wizard.md" accepts-web-file-names="project_wizard.html">
-          <toc-element topic="adding_new_steps.md"/>
-          <toc-element topic="module_types.md"/>
+        <toc-element topic="project_wizards_intro.md">
+          <toc-element topic="new_project_wizard.md"/>
+          <toc-element topic="legacy_project_wizard.md">
+            <toc-element topic="intro_project_wizard.md"
+                         accepts-web-file-names="project_wizard.html,project-wizard.html">
+              <toc-element topic="adding_new_steps.md"/>
+              <toc-element topic="module_types.md"/>
+            </toc-element>
+            <toc-element topic="framework.md"/>
+          </toc-element>
         </toc-element>
-        <toc-element topic="framework.md"/>
       </toc-element>
       <toc-element topic="module.md"/>
       <toc-element topic="sdk.md"/>
@@ -169,7 +193,7 @@
     </toc-element>
     <toc-element topic="external_system_integration.md"/>
   </toc-element>
-  <toc-element toc-title="PSI">
+  <toc-element toc-title="程序结构接口 (PSI)">
     <toc-element topic="psi.md" toc-title="什么是 PSI？"/>
     <toc-element topic="psi_files.md"/>
     <toc-element topic="file_view_providers.md"/>
@@ -185,10 +209,15 @@
     </toc-element>
     <toc-element topic="element_patterns.md"/>
     <toc-element topic="uast.md" toc-title="统一的 AST"/>
-    <toc-element topic="xml_dom_api.md"/>
+    <toc-element topic="xml_models_dom.md" accepts-web-file-names="xml_dom_api.html">
+      <toc-element topic="defining_dom_model.md"/>
+      <toc-element topic="working_with_dom_elements.md"/>
+      <toc-element topic="dom_highlighting_and_resolving.md"/>
+      <toc-element topic="dom_based_gui.md"/>
+    </toc-element>
   </toc-element>
   <toc-element toc-title="Features">
-    <toc-element toc-title="导航"/>
+    <!--<toc-element toc-title="导航"/>--> <!--TODO-->
     <toc-element topic="editing.md">
       <toc-element toc-title="代码补全"/>
       <toc-element topic="postfix_completion.md">
@@ -196,7 +225,9 @@
         <toc-element topic="advanced_postfix_templates.md"/>
       </toc-element>
       <toc-element topic="live_templates.md">
-        <toc-element topic="providing_live_templates.md" accepts-web-file-names="template-support.html"/>
+        <toc-element topic="providing_live_templates.md" accepts-web-file-names="template-support.html">
+          <toc-element topic="live_templates_configuration_file.md"/>
+        </toc-element>
         <toc-element topic="creating_live_template_functions.md" accepts-web-file-names="new-macros.html"/>
       </toc-element>
       <toc-element topic="file_and_code_templates.md" accepts-web-file-names="templates.html">
@@ -206,6 +237,7 @@
       <toc-element topic="code_documentation.md"/>
       <toc-element topic="code_intentions.md">
         <toc-element topic="code_intentions_preview.md"/>
+        <toc-element topic="mod_command.md"/>
       </toc-element>
     </toc-element>
     <toc-element topic="analyzing.md" toc-title="分析">
@@ -220,11 +252,12 @@
       </toc-element>
       <toc-element topic="controlling_highlighting.md"/>
     </toc-element>
-    <toc-element toc-title="重构"/>
+    <!--<toc-element toc-title="重构"/>--> <!--TODO-->
     <toc-element topic="project_view.md">
       <toc-element topic="tree_structure_view.md"/>
     </toc-element>
-    <toc-element toc-title="单元测试"/>
+    <toc-element topic="embedded_terminal.md"/>
+    <!--<toc-element toc-title="单元测试"/>--> <!--TODO-->
     <toc-element topic="build_system.md">
       <toc-element topic="external_builder_api.md"/>
     </toc-element>
@@ -237,6 +270,11 @@
     <toc-element topic="writing_tests.md"/>
     <toc-element topic="testing_highlighting.md"/>
     <toc-element topic="testing_faq.md"/>
+    <toc-element topic="integration_tests.md">
+      <toc-element topic="integration_tests_intro.md" toc-title="介绍"/>
+      <toc-element topic="integration_tests_ui.md" toc-title="UI 测试"/>
+      <toc-element topic="integration_tests_api.md" toc-title="API 交互"/>
+    </toc-element>
   </toc-element>
   <toc-element toc-title="自定义语言">
     <toc-element topic="custom_language_support.md">
@@ -247,11 +285,11 @@
       <toc-element topic="references_and_resolve.md"/>
       <toc-element topic="symbols.md">
         <toc-element topic="declarations_and_references.md"/>
-        <toc-element topic="websymbols.md">
-          <toc-element topic="websymbols_implementation.md"/>
-          <toc-element topic="websymbols_integration.md"/>
-          <toc-element topic="websymbols_context.md"/>
-          <toc-element topic="websymbols_web_types.md" accepts-web-file-names="websymbols-static-symbols.html"/>
+        <toc-element topic="polysymbols.md" accepts-web-file-names="websymbols.html">
+          <toc-element topic="polysymbols_implementation.md" accepts-web-file-names="websymbols-implementation.html"/>
+          <toc-element topic="polysymbols_integration.md" accepts-web-file-names="websymbols-integration.html"/>
+          <toc-element topic="polysymbols_context.md" accepts-web-file-names="websymbols-context.html"/>
+          <toc-element topic="polysymbols_web_types.md" accepts-web-file-names="websymbols-static-symbols.html"/>
         </toc-element>
       </toc-element>
       <toc-element topic="navigation.md"/>
@@ -310,9 +348,9 @@
     </toc-element>
     <toc-element topic="language_injection.md"/>
     <toc-element topic="language_server_protocol.md"/>
-    <toc-element toc-title="构建系统"/>
-    <toc-element toc-title="编译器"/>
-    <toc-element toc-title="调试器"/>
+    <!--<toc-element toc-title="构建系统"/>--> <!--TODO-->
+    <!--<toc-element toc-title="编译器"/>--> <!--TODO-->
+    <!--<toc-element toc-title="调试器"/>--> <!--TODO-->
   </toc-element>
   <toc-element toc-title="产品特定">
     <toc-element topic="dev_alternate_products.md" toc-title="开发多种产品"/>
@@ -325,10 +363,8 @@
     <toc-element topic="data_grip.md" toc-title="DataGrip"/>
     <toc-element topic="goland.md" toc-title="GoLand"/>
     <toc-element topic="idea.md" toc-title="IntelliJ IDEA">
-      <toc-element topic="idea_ultimate.md">
-        <toc-element topic="spring_api.md"/>
-        <toc-element topic="tomcat_integration.md"/>
-      </toc-element>
+      <toc-element topic="spring_api.md"/>
+      <toc-element topic="tomcat_integration.md"/>
     </toc-element>
     <toc-element topic="phpstorm.md"
                  toc-title="PhpStorm">
@@ -348,10 +384,11 @@
     <toc-element topic="rubymine.md" toc-title="RubyMine"/>
     <toc-element topic="webstorm.md" toc-title="WebStorm"/>
   </toc-element>
-  <toc-element toc-title="自定义 IDEs">
+  <!--TODO-->
+  <!--<toc-element toc-title="自定义 IDEs">
     <toc-element toc-title="构建您自己的 IDE"/>
     <toc-element toc-title="许可"/>
-  </toc-element>
+  </toc-element>-->
   <toc-element toc-title="主题">
     <toc-element topic="themes_getting_started.md" accepts-web-file-names="themes-intro.html"/>
     <toc-element topic="developing_themes.md" accepts-web-file-names="using-dev-kit.html">
@@ -364,17 +401,17 @@
     <toc-element topic="theme_structure.md" accepts-web-file-names="themes.html">
       <toc-element topic="themes_customize.md" toc-title="定制主题"/>
       <toc-element topic="themes_extras.md" toc-title="添加主题方案和图像"/>
+      <toc-element topic="supporting_islands_theme.md"/>
     </toc-element>
   </toc-element>
-  <toc-element toc-title="资源">
+  <toc-element toc-title="Resources">
     <toc-element topic="glossary.md"/>
     <toc-element topic="explore_api.md" toc-title="探索 API"/>
     <toc-element topic="build_number_ranges.md"/>
-    <toc-element topic="intellij_artifacts.md"/>
     <toc-element toc-title="扩展点和监听器">
       <toc-element toc-title="IntelliJ 平台" topic="intellij_platform_extension_point_list.md"
                    accepts-web-file-names="extension-point-list.html"/>
-      <toc-element toc-title="IntelliJ 社区插件" topic="intellij_community_plugins_extension_point_list.md"/>
+      <toc-element toc-title="IntelliJ 平台插件" topic="intellij_community_plugins_extension_point_list.md"/>
       <toc-element toc-title="Android 插件" topic="android_plugin_extension_point_list.md"/>
       <toc-element toc-title="AppCode" topic="appcode_extension_point_list.md"/>
       <toc-element toc-title="CLion" topic="clion_extension_point_list.md"/>
@@ -391,6 +428,7 @@
     <toc-element topic="learning_resources.md"/>
     <toc-element topic="marketing.md"/>
     <toc-element topic="consulting.md"/>
+    <toc-element topic="intellij_artifacts.md"/>
     <toc-element topic="custom_plugin_repository.md" accepts-web-file-names="update-plugins-format.html"/>
     <toc-element topic="plugin_repository_obsolete.md"
                  accepts-web-file-names="api_reference.html,feature_extractor.html,plugin_details.html,custom_channels.html,plugins_list.html,maven_interface.html,plugin_upload.html,plugin_developers.html"/>
@@ -399,23 +437,25 @@
     <toc-element topic="verifying_plugin_compatibility.md"/>
     <toc-element topic="api_changes_list.md" toc-title="不兼容的 API 更改"
                  accepts-web-file-names="api-changes-list-2016.html,api-changes-list-2017.html,api-changes-list-2018.html">
+      <toc-element topic="api_changes_list_2027.md" toc-title="2027.*"/>
+      <toc-element topic="api_changes_list_2026.md" toc-title="2026.*"/>
       <toc-element topic="api_changes_list_2025.md" toc-title="2025.*"/>
       <toc-element topic="api_changes_list_2024.md" toc-title="2024.*"/>
-      <toc-element topic="api_changes_list_2023.md" toc-title="2023.*"/>
-      <toc-element topic="api_changes_list_2022.md" toc-title="2022.*"/>
       <toc-element toc-title="旧版本">
+        <toc-element topic="api_changes_list_2023.md" toc-title="2023.*"/>
+        <toc-element topic="api_changes_list_2022.md" toc-title="2022.*"/>
         <toc-element topic="api_changes_list_2021.md" toc-title="2021.*"/>
         <toc-element topic="api_changes_list_2020.md" toc-title="2020.*"/>
-        <toc-element topic="api_changes_list_2019.md" toc-title="2019.*"/>
       </toc-element>
     </toc-element>
     <toc-element topic="api_notable.md" toc-title="显着的 API 变化"
                  accepts-web-file-names="api-notable-list-2018.html">
+      <toc-element topic="api_notable_list_2026.md" toc-title="2026.*"/>
       <toc-element topic="api_notable_list_2025.md" toc-title="2025.*"/>
       <toc-element topic="api_notable_list_2024.md" toc-title="2024.*"/>
       <toc-element topic="api_notable_list_2023.md" toc-title="2023.*"/>
-      <toc-element topic="api_notable_list_2022.md" toc-title="2022.*"/>
       <toc-element toc-title="旧版本">
+        <toc-element topic="api_notable_list_2022.md" toc-title="2022.*"/>
         <toc-element topic="api_notable_list_2021.md" toc-title="2021.*"/>
         <toc-element topic="api_notable_list_2020.md" toc-title="2020.*"/>
         <toc-element topic="api_notable_list_2019.md" toc-title="2019.*"/>
@@ -437,7 +477,7 @@
       <toc-element topic="tools_intellij_platform_gradle_plugin_jetbrains_runtime.md"/>
       <toc-element topic="tools_intellij_platform_gradle_plugin_migration.md"/>
       <toc-element topic="tools_intellij_platform_gradle_plugin_recipes.md"/>
-      <toc-element topic="tools_intellij_platform_gradle_plugin_faq.md" toc-title="常问问题"/>
+      <toc-element topic="tools_intellij_platform_gradle_plugin_faq.md" toc-title="Frequently Asked Questions"/>
     </toc-element>
     <toc-element topic="tools_gradle_intellij_plugin.md">
       <toc-element topic="tools_gradle_intellij_plugin_examples.md" toc-title="Usage Examples"/>
@@ -456,14 +496,17 @@
         </toc-element>
       </toc-element>
     </toc-element>
+    <toc-element topic="tools_kotlin_notebook.md"/>
   </toc-element>
   <toc-element topic="ui_guidelines_welcome.topic">
+    <toc-element topic="ui_overview.md"/>
     <toc-element topic="Components.topic">
       <toc-element topic="button.topic">
         <toc-element topic="built_in_button.md"/>
         <toc-element topic="split_button.md"/>
+        <toc-element toc-title="分段按钮"/> <!--TODO-->
       </toc-element>
-      <toc-element topic="checkbox.md"/>
+      <toc-element topic="checkbox.topic"/>
       <toc-element topic="combo_box.md"/>
       <toc-element topic="context_help.md">
         <toc-element topic="inline_help_text.md"/>
@@ -481,13 +524,11 @@
       <toc-element toc-title="Menu">
         <toc-element toc-title="Context Menu"/> <!--TODO-->
         <toc-element toc-title="Main Menu"/> <!--TODO-->
-        <toc-element toc-title="Menu List"/> <!--TODO-->
       </toc-element>
       <toc-element topic="notification_types.md">
         <toc-element toc-title="Alert"/> <!--TODO-->
         <toc-element topic="balloon.md"/>
         <toc-element topic="banner.md"/>
-        <toc-element toc-title="Tool Window Balloon"/> <!--TODO-->
       </toc-element>
       <toc-element toc-title="Popup"/> <!--TODO-->
       <toc-element topic="progress_indicators.md">
@@ -513,10 +554,10 @@
       <toc-element toc-title="Tree"/> <!--TODO-->
     </toc-element>
     <toc-element topic="Principles.md">
-      <toc-element toc-title="Accessibility"/> <!--TODO-->
       <toc-element toc-title="Dangerous Actions"/> <!--TODO-->
       <toc-element topic="data_formats.md"/>
-      <toc-element toc-title="Default Values"/> <!--TODO-->
+      <toc-element toc-title="Default Values"/>
+      <!--TODO-->
       <toc-element toc-title="Discoverability"/> <!--TODO-->
       <toc-element topic="icons_style.md"/>
       <!--      <toc-element topic="icons.md"/>-->
@@ -533,8 +574,10 @@
       </toc-element>
       <toc-element toc-title="Sharing Settings"/> <!--TODO-->
       <toc-element topic="typography.md"/>
-      <toc-element toc-title="UI Feedback"/> <!--TODO-->
+      <toc-element toc-title="UI Feedback"/>
+      <!--TODO-->
       <toc-element topic="validation_errors.md"/>
+      <toc-element topic="Window-sizes.md"/>
     </toc-element>
     <toc-element toc-title="Writing UI Texts">
       <toc-element topic="capitalization.md"/>

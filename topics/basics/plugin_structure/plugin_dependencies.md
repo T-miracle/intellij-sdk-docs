@@ -1,8 +1,13 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 插件依赖
 
 <!-- https://jb.gg/ij-plugin-dependencies -->
+
+<web-summary>
+Declaring dependencies on other IntelliJ Platform-based plugins.
+Locating plugin IDs required to set up dependencies.
+</web-summary>
 
 <link-summary>声明对其他基于 IntelliJ 平台的插件的依赖。</link-summary>
 
@@ -74,7 +79,7 @@
 
 </tabs>
 
-#### 捆绑插件的 ID
+#### 捆绑插件的 ID {id="ids-of-bundled-plugins"}
 
 下表列出了一些常用的捆绑插件及其 ID。  
 另请参阅 [](plugin_compatibility.md#modules-specific-to-functionality)。
@@ -82,21 +87,23 @@
 <!-- 请不要添加更多条目，除非它明显是一个流行的插件 -->
 
 | 插件名称               | 插件 ID                       | 相关文档         |
-|---------------------------|---------------------------------|-------------------------------|
-| Copyright                 | `com.intellij.copyright`        |                               |
-| CSS                       | `com.intellij.css`              | [](webstorm.md)               |
-| Database Tools and SQL    | `com.intellij.database`         | [](data_grip.md)              |
-| Gradle                    | `com.intellij.gradle`           |                               |
-| Groovy                    | `org.intellij.groovy`           |                               |
-| IntelliLang               | `org.intellij.intelliLang`      | [](language_injection.md)     |
-| Java                      | `com.intellij.java`             | [](idea.md#java)              |
-| JavaScript and TypeScript | `JavaScript`                    | [](webstorm.md)               |
-| Kotlin                    | `org.jetbrains.kotlin`          | [](idea.md#kotlin)            |
-| Markdown                  | `org.intellij.plugins.markdown` |                               |
-| Maven                     | `org.jetbrains.idea.maven`      |                               |
-| Spring                    | `com.intellij.spring`           | [](spring_api.md)             |
-| Spring Boot               | `com.intellij.spring.boot`      | [](spring_api.md#spring-boot) |
-| YAML                      | `org.jetbrains.plugins.yaml`    |                               |
+|---------------------------|----------------------------------|----------------------------------------------------------------------------------|
+| Copyright                 | `com.intellij.copyright`         |                                                                                  |
+| CSS                       | `com.intellij.css`               | [](webstorm.md)                                                                  |
+| Database Tools and SQL    | `com.intellij.database`          | [](data_grip.md)                                                                 |
+| Gradle                    | `com.intellij.gradle`            |                                                                                  |
+| Groovy                    | `org.intellij.groovy`            |                                                                                  |
+| IntelliLang               | `org.intellij.intelliLang`       | [](language_injection.md)                                                        |
+| Java                      | `com.intellij.java`              | [](idea.md#java-plugin)                                                          |
+| JavaScript and TypeScript | `JavaScript`                     | [](webstorm.md)                                                                  |
+| JSON                      | `com.intellij.modules.json`      | [JSON plugin introduction notes](api_changes_list_2024.md#json-plugin-new-20243) |
+| Kotlin                    | `org.jetbrains.kotlin`           | [](idea.md#kotlin-plugin)                                                        |
+| Markdown                  | `org.intellij.plugins.markdown`  |                                                                                  |
+| Maven                     | `org.jetbrains.idea.maven`       |                                                                                  |
+| Spring                    | `com.intellij.spring`            | [](spring_api.md)                                                                |
+| Spring Boot               | `com.intellij.spring.boot`       | [](spring_api.md#spring-boot)                                                    |
+| Terminal                  | `org.jetbrains.plugins.terminal` | [](embedded_terminal.md)                                                         |
+| YAML                      | `org.jetbrains.plugins.yaml`     |                                                                                  |
 
 ### 准备沙盒 {id=preparing-sandbox}
 
@@ -160,7 +167,7 @@ intellij {
 </tab>
 </tabs>
 
-> 目前，测试所需的传递依赖必须[显式指定](https://github.com/JetBrains/gradle-intellij-plugin/issues/38)。
+> 目前，测试所需的传递依赖必须[显式指定](https://github.com/JetBrains/intellij-platform-gradle-plugin/issues/38)。
 >
 {style="note"}
 
@@ -185,9 +192,7 @@ intellij {
 3. 点击 <control>Classpath</control> 选项卡中的 <control>+</control> 按钮。
 4. 根据插件是捆绑还是非捆绑插件选择插件 JAR：
     - 对于捆绑插件，插件 JAR 文件位于主安装目录下的 <path>plugins/\$PLUGIN_NAME\$</path> 或 <path>plugins/\$PLUGIN_NAME\$/lib</path>。
-    - 对于非捆绑插件，根据平台版本，插件 JAR 文件位于：
         - [2020.1+ 版本的插件目录](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html#plugins-directory)
-        - [2020.1 之前版本的插件目录](https://www.jetbrains.com/help/idea/2019.3/tuning-the-ide.html#plugins-directory)
 
 </procedure>
 
@@ -206,7 +211,7 @@ intellij {
 <depends>com.example.another-plugin</depends>
 ```
 
-## 可选插件依赖
+## 可选插件依赖 {id="optional-plugin-dependencies"}
 
 插件还可以指定可选插件依赖。
 在这种情况下，即使依赖的插件未安装或未启用，插件也会加载，但部分功能将不可用。

@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 4. Lexer and Parser Definition
 
@@ -49,7 +49,7 @@ After that, the IDE generates the lexer under the <path>gen</path> directory, fo
 ## Define a Lexer Adapter
 
 The JFlex lexer needs to be adapted to the IntelliJ Platform Lexer API.
-Implement [`SimpleLexerAdapter`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleLexerAdapter.java) by subclassing [`FlexAdapter`](%gh-ic%/platform/core-api/src/com/intellij/lexer/FlexAdapter.java).
+Implement [`SimpleLexerAdapter`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleLexerAdapter.java) by subclassing [`FlexAdapter`](%gh-ic%/platform/core-impl/src/com/intellij/lexer/FlexAdapter.java).
 
 ```java
 ```
@@ -84,7 +84,7 @@ To avoid unnecessary classloading when initializing the extension point implemen
 ## Register the Parser Definition
 
 Registering the parser definition in the <path>[plugin.xml](plugin_configuration_file.md)</path> file makes it available to the IntelliJ Platform.
-Use the `com.intellij.lang.parserDefinition` extension point for registration.
+Use the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.parserDefinition"/></include> for registration.
 For example, see <path>simple_language_plugin/src/main/resources/META-INF/plugin.xml</path>.
 
 ```xml
@@ -97,7 +97,7 @@ For example, see <path>simple_language_plugin/src/main/resources/META-INF/plugin
 
 ## Run the Project
 
-Run the plugin by using the Gradle [`runIde`](creating_plugin_project.md#running-a-plugin-with-the-runide-gradle-task) task.
+[Run](creating_plugin_project.md#running-the-plugin) the plugin.
 
 Create a <path>test.simple</path>  file with the following content:
 

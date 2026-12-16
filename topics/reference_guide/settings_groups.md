@@ -1,6 +1,6 @@
-# Custom Settings Groups
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-<!-- Copyright 2000-2023 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
+# Custom Settings Groups
 
 <link-summary>Defining groups of related settings.</link-summary>
 
@@ -75,7 +75,7 @@ The example below demonstrates a nested `configurable` declaration:
         id="com.intellij.sdk.tasks"
         displayName="Tasks"
         nonDefaultProject="true"
-        instance="com.intellij.sdk.TaskConfigurable"/>
+        instance="com.intellij.sdk.TaskConfigurable">
     <configurable
         id="com.intellij.sdk.tasks.servers"
         displayName="Servers"
@@ -108,6 +108,6 @@ For more information about creating Settings implementations, see [](settings_gu
 
 ### Configurable Marker Interfaces
 
-The `Configurable.Composite` interface indicates a configurable component has child components.
+`Configurable.Composite` indicates a configurable component has child components.
 The preferred approach is to specify child components in the [EP declaration](#extension-points-for-parent-child-settings-relationships).
-Using the `Composite` interface incurs the penalty of loading child classes while building the tree of Settings Swing components.
+Using `Composite` incurs the penalty of loading child classes while building the tree of Settings Swing components.

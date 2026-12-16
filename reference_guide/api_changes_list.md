@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Incompatible Changes in IntelliJ Platform and Plugins API
 
@@ -7,7 +7,7 @@
 
 Before documenting a breaking API change, please make sure that the change cannot be avoided in an alternative way.
 
-APIs marked with @Deprecated(forRemoval=true), @ApiStatus.Experimental, @ApiStatus.Internal/IntellijInternalApi, or @ApiStatus.ScheduledForRemoval don't need to be documented.
+APIs marked with @Deprecated(forRemoval=true), @ApiStatus.Experimental, @ApiStatus.Internal, or @ApiStatus.ScheduledForRemoval don't need to be documented.
 
 To document a new incompatible change, add a new line with the problem pattern followed by a 2nd line with ": "-prefixed human-readable description
 and recommended fix/action (REQUIRED, please write full sentence ending with '.', see existing entries as reference).
@@ -69,19 +69,25 @@ IntelliJ API may be occasionally changed between releases, leading to existing p
 
 See [](verifying_plugin_compatibility.md) on how to use Plugin Verifier and IDE inspections to check such problems.
 
-## Known Breaking Changes
+<include from="snippets.topic" element-id="subscribeNews"/>
 
-<include from="snippets.md" element-id="subscribeNews"/>
+## Known Breaking Changes
 
 The following pages list the breaking changes in IDE and plugin releases with required/recommended steps to take by plugin authors.
 
+* [Changes in 2027.*](api_changes_list_2027.md)
+* [Changes in 2026.*](api_changes_list_2026.md)
 * [Changes in 2025.*](api_changes_list_2025.md)
 * [Changes in 2024.*](api_changes_list_2024.md)
 * [Changes in 2023.*](api_changes_list_2023.md)
+
+### Older Versions
+
+{collapsible="true" default-state="collapsed"}
+
 * [Changes in 2022.*](api_changes_list_2022.md)
 * [Changes in 2021.*](api_changes_list_2021.md)
 * [Changes in 2020.*](api_changes_list_2020.md)
-* [Changes in 2019.*](api_changes_list_2019.md)
 
 ## Bundled Library Updates
 

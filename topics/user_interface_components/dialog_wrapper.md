@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 <link-summary>创建、显示和获取用户在对话框中提供的输入。</link-summary>
 
@@ -6,7 +6,7 @@
 
 <tldr>
 
-**UI Guidelines:** [](layout.md), [](validation_errors.md)
+**UI Guidelines**: [](layout.md), [](validation_errors.md)
 
 </tldr>
 
@@ -45,9 +45,9 @@
 
 #### Dialog Content
 
-Use [Kotlin UI DSL](kotlin_ui_dsl_version_2.md) to provide the dialog's contents (see [samples](#kotlin)).
-Alternatively or when using Java, the `DialogWrapper` class can be used together with [GUI Designer forms](https://www.jetbrains.com/help/idea/gui-designer-basics.html).
-In this case, bind a GUI Designer form to the class extending `DialogWrapper`, bind the top-level panel of the form to a field and return that field from the `createCenterPanel()` method.
+Use [Kotlin UI DSL](kotlin_ui_dsl.md) to provide the dialog's contents (see [samples](#kotlin)).
+Alternatively or when using Java, `DialogWrapper` can be used together with [GUI Designer forms](https://www.jetbrains.com/help/idea/gui-designer-basics.html).
+In this case, bind a GUI Designer form to the class extending `DialogWrapper`, bind the top-level panel of the form to a field, and return that field from the `createCenterPanel()` method.
 
 > 请查看 [UI Guidelines](layout.md) 主题，获取关于如何在对话框中布置 UI 控件的建议。
 >
@@ -56,8 +56,16 @@ In this case, bind a GUI Designer form to the class extending `DialogWrapper`, b
 
 #### Displaying the Dialog
 
-要显示对话框，请调用 `show()` 方法，然后使用 `getExitCode()` 方法来检查对话框如何关闭（参见 `DialogWrapper#OK_EXIT_CODE, CANCEL_EXIT_CODE, CLOSE_EXIT_CODE`）。
+To display the dialog, call the `show()` method.
+
+To get the exit code of a modal dialog, use the `getExitCode()` method to check how the dialog was closed (see `DialogWrapper#OK_EXIT_CODE, CANCEL_EXIT_CODE, CLOSE_EXIT_CODE`).
 可以使用 `showAndGet()` 方法来结合这两个调用。
+
+To execute some code after a non-modal dialog is closed, override the `doOKAction()`, `doCancelAction()`, or register a [disposable](disposers.md), for example:
+
+```java
+Disposer.register(dialog.getDisposable(), () -> action());
+```
 
 #### Customizing Buttons
 
@@ -72,8 +80,10 @@ Use `action.putValue(DialogWrapper.DEFAULT_ACTION, true)` to set the default but
 
 See also [](validation_errors.md) topic in UI Guidelines.
 
-要验证输入到对话框中的数据，请重写 `doValidate()` 方法。
+To validate the data entered into the dialog, call `initValidation()` in the dialog's constructor
+and override the `doValidate()` method to perform the actual validation.
 该方法将由定时器自动调用。
+
 如果当前输入的数据有效，请返回 `null`。
 否则，返回一个 [`ValidationInfo`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/ui/ValidationInfo.java) 对象，其中封装了错误消息和与无效数据关联的可选组件。
 在指定组件时，将在其旁边显示错误图标，并在用户尝试调用 <control>OK</control> 操作时将其聚焦。
@@ -118,7 +128,7 @@ testButton.addActionListener(actionEvent -> {
 
 ### Kotlin
 
-使用 [Kotlin UI DSL](kotlin_ui_dsl_version_2.md) 创建对话框：
+使用 [Kotlin UI DSL](kotlin_ui_dsl.md) 创建对话框：
 
 - [`AddActionDialog`](%gh-ic%/platform/platform-impl/src/com/intellij/ide/ui/customization/AddActionDialog.kt)
 - [`InvalidateCachesDialog`](%gh-ic%/platform/platform-impl/src/com/intellij/ide/actions/InvalidateCachesDialog.kt)

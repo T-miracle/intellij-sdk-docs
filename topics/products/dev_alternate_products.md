@@ -1,8 +1,8 @@
 <!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Plugins Targeting IntelliJ Platform-Based IDEs
+# 面向 IntelliJ 平台系列 IDE 开发插件
 
-<link-summary>Configuring plugin projects for targeting IntelliJ Platform-based IDEs other than IntelliJ IDEA.</link-summary>
+<link-summary>配置插件项目，使其支持 IntelliJ IDEA 以外的 IntelliJ 平台系列 IDE。</link-summary>
 
 Plugin projects can target any (custom) IDEs, as long as the products are based on the [IntelliJ Platform](intellij_platform.md).
 Such plugins are developed much like plugin projects that target IntelliJ IDEA.
@@ -83,7 +83,7 @@ intellij {
 ### Using the IntelliJ IDEA Product Attribute
 
 If the [](tools_gradle_intellij_plugin.md) does not directly support an IntelliJ Platform-based product, the Gradle build script can still be configured to target the desired product.
-In this case, the build script is configured to use IntelliJ IDEA (Community or Ultimate Edition) as the basis for the available APIs.
+In this case, the build script is configured to use IntelliJ IDEA as the basis for the available APIs.
 This does have the drawback that APIs not specific to the target product might accidentally be included in the plugin project.
 However, testing the plugin project in the target product itself helps to find such mistakes.
 
@@ -92,8 +92,8 @@ Understanding the relationship between build numbers is critical when using this
 
 * _targetIDE_ is the (version-specific) IntelliJ Platform-based IDE in which the plugin is intended to run, such as Android Studio or PhpStorm.
 * _baseIntelliJPlatformVersion_ is the (version-specific) IntelliJ Platform used in the build of the _targetIDE_.
-  The IntelliJ Platform is defined by a specific build of the IntelliJ IDEA Community Edition.
-  The Gradle plugin attribute [`intellij.version`](configuring_plugin_project.md#intellij平台配置) is set to be _baseIntelliJPlatformVersion_.
+  The IntelliJ Platform is defined by a specific build of the IntelliJ IDEA.
+  The Gradle plugin attribute [`intellij.version`](configuring_plugin_project.md#intellij-platform-configuration) is set to be _baseIntelliJPlatformVersion_.
 
 For API compatibility, the IntelliJ Platform version used in the _targetIDE_ dictates the _baseIntelliJPlatformVersion_ used for developing a plugin.
 
@@ -112,13 +112,13 @@ The version of the IntelliJ Platform used to build this product version is *BRAN
 If the product version isn't clear on the <control>About</control> screen, consult the individual product pages in _Product Specific_.
 
 The [Other IntelliJ IDEA Versions](https://www.jetbrains.com/idea/download/other.html) page is a way to find build numbers for every product version.
-Additional ways include hovering over the version number for a product in [Toolbox App](https://www.jetbrains.com/toolbox-app/) or examining the <control>About</control> screen for IntelliJ IDEA Community.
-In this example, IntelliJ IDEA Community Edition (which defines the IntelliJ Platform) for `2019.2.4` is build number `192.7142.36`.
+Additional ways include hovering over the version number for a product in [Toolbox App](https://www.jetbrains.com/toolbox-app/) or examining the <control>About</control> screen for IntelliJ IDEA.
+In this example, IntelliJ IDEA for `2019.2.4` is build number `192.7142.36`.
 Although the *FIX* versions are different, this is not uncommon between products, and the builds are still compatible.
-The *BRANCH* and *BUILD* numbers match, therefore in this PhpStorm example:
+The *BRANCH* and *BUILD* numbers match, therefore, in this PhpStorm example:
 
 * The _targetIDE_ is PhpStorm, build `192.7142.41`,
-* The _baseIntelliJPlatformVersion_ (IntelliJ IDEA Community Edition) is build `192.7142.36`
+* The _baseIntelliJPlatformVersion_ is build `192.7142.36`
 
 This information is used to configure the plugin project's Gradle build script and <path>plugin.xml</path> file.
 
@@ -127,11 +127,11 @@ This information is used to configure the plugin project's Gradle build script a
 Configuring a Gradle plugin project for using _baseIntelliJPlatformVersion_ requires changing some default settings in the Gradle build script.
 Changes need to be made in two places: [`intellij`](tools_gradle_intellij_plugin.md#configuration-intellij-extension) extension and [`runIde`](tools_gradle_intellij_plugin.md#tasks-runide) task.
 
-The Gradle plugin attributes describing the configuration of the [IntelliJ Platform used to build the plugin project](configuring_plugin_project.md#intellij平台配置) must be explicitly set in the `intellij` task.
-The [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type) is `IU` because although the IntelliJ IDEA Community Edition defines the IntelliJ Platform, the PHP plugin is only compatible with IntelliJ IDEA Ultimate.
+The Gradle plugin attributes describing the configuration of the [IntelliJ Platform used to build the plugin project](configuring_plugin_project.md#intellij-platform-configuration) must be explicitly set in the `intellij` task.
+The [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type) is `IU` because although the IntelliJ IDEA defines the IntelliJ Platform, the PHP plugin is only compatible with IntelliJ IDEA Ultimate.
 The [`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version) is _baseIntelliJPlatformVersion_.
 
-Any [dependencies](configuring_plugin_project.md#插件依赖项) on _targetIDE_-specific plugins or modules must be declared in the [`intellij`](tools_gradle_intellij_plugin.md#configuration-intellij-extension) extension.
+Any [dependencies](configuring_plugin_project.md#plugin-dependencies) on _targetIDE_-specific plugins or modules must be declared in the [`intellij`](tools_gradle_intellij_plugin.md#configuration-intellij-extension) extension.
 Use the Gradle plugin attribute [`intellij.plugins`](tools_gradle_intellij_plugin.md#intellij-extension-plugins) to declare a dependency.
 See the specific product pages in _Product Specific_ for the _targetIDE_ plugin or module name.
 

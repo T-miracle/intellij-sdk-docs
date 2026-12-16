@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # User Interface FAQ
 
@@ -33,7 +33,7 @@ A number of hardcoded colors is defined in `JBColor`, [`Gray`](%gh-ic%/platform/
 
 <tldr>
 
-**UI Guidelines:** [](data_formats.md)
+**UI Guidelines**: [](data_formats.md)
 
 </tldr>
 
@@ -65,19 +65,42 @@ To determine the current [Theme](themes_getting_started.md)'s style, use [`JBCol
 
 <tldr>
 
-**UI Guidelines:** [](layout.md)
+**UI Guidelines**: [](layout.md)
 
 </tldr>
 
 Always create borders and insets via factory methods from [`JBUI.Borders`](%gh-ic%/platform/util/ui/src/com/intellij/util/ui/JBUI.java) and [`JBUI.Insets`](%gh-ic%/platform/util/ui/src/com/intellij/util/ui/JBUI.java), which create DPI-aware instances.
-Using standard DPI-agnostic instances (reported by inspection <ui-path>Plugin DevKit | Code | Use DPI-aware borders</ui-path> and <ui-path>Plugin DevKit | Code | Use DPI-aware insets</ui-path>)
-can result in UI layout problems.
+Using standard DPI-agnostic instances (reported by inspection <ui-path>Plugin DevKit | Code | Use DPI-aware borders</ui-path> and <ui-path>Plugin DevKit | Code | Use DPI-aware insets</ui-path>) can result in UI layout problems.
 
-If you use DPI-aware insets in an empty border (`JBUI.Borders.empty()`), then the insets will be updated automatically, for example, if scaling is changed because the <ui-path>IDE Zoom</ui-path> action was performed or for any other reason.
-If you use the insets elsewhere, you need to manually call `JBInsets.update()` in your component's `updateUI()` method to update the insets accordingly.
+If DPI-aware insets are used in an empty border (`JBUI.Borders.empty()`), then the insets will be updated automatically, for example, if scaling is changed because the <ui-path>IDE Zoom</ui-path> action was performed or for any other reason.
+If the insets are used elsewhere, manually call `JBInsets.update()` in the component's `updateUI()` method to update the insets accordingly.
 
-## Manipulating Icons
+## Icons
+
+### Customizing Existing Icons
+
+Plugins may need to override icons for existing elements, for example, for XML/JSON configuration files related its functionality.
+
+Use [`FileIconProvider`](%gh-ic%/platform/core-api/src/com/intellij/ide/FileIconProvider.java)
+registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileIconProvider"/></include>
+to provide custom icons for [virtual files](virtual_file.md).
+
+For [PSI elements](psi.md), implement [`IconProvider`](%gh-ic%/platform/core-api/src/com/intellij/ide/IconProvider.java)
+and register in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.iconProvider"/></include>.
+
+### Progress Placeholder
+
+[`LoadingDecorator`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/LoadingDecorator.kt) provides "loading" placeholder panel.
+
+### Manipulating Icons
 
 Use [`IconUtil`](%gh-ic%/platform/core-ui/src/util/IconUtil.kt) to scale/colorize/darken/desaturate existing [icons](icons.md) as needed.
 
-<include from="snippets.md" element-id="missingContent"/>
+### Combining Icons
+
+Use [`RowIcon`](%gh-ic%/platform/core-ui/src/ui/RowIcon.kt) to combine icons horizontally (_\$modifier\$_ _\$element\$_).
+
+To stack icons, use [`LayeredIcon`](%gh-ic%/platform/core-ui/src/ui/LayeredIcon.kt).
+[`IconWithOverlay`](%gh-ic%/platform/core-ui/src/ui/icons/IconWithOverlay.java) additionally allows controlling the shape of the overlay icon.
+
+<include from="snippets.topic" element-id="missingContent"/>

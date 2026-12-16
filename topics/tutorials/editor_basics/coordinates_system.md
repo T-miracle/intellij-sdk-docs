@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 2. Editor Coordinates System. Positions and Offsets
 
@@ -20,11 +20,11 @@ A keyboard shortcut can also initiate the action.
 
 The source code for the Java class behind the menu action is [EditorAreaIllustration](%gh-sdk-samples-master%/editor_basics/src/main/java/org/intellij/sdk/editor/EditorAreaIllustration.java).
 The focus of discussion will be the `EditorAreaIllustration.actionPerformed()` method.
-For more information about creating action classes, see the [Actions Tutorial](action_system.md), which covers the topic in depth.
+For more information about creating action classes, see the [](action_system.md), which covers the topic in depth.
 
 ## Caret Positions from the `CaretModel` and `Caret` Objects
 
-The properties of a caret can be accessed by obtaining an instance of the [`CaretModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/CaretModel.java) object.
+The properties of a caret can be accessed by obtaining an instance of [`CaretModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/CaretModel.java).
 As in the [Working with Text](working_with_text.md) tutorial, the `AnActionEvent` is used to get the `Editor` object.
 The `Editor` object provides access to the `CaretModel` object, as shown below:
 
@@ -33,7 +33,8 @@ public class EditorAreaIllustration extends AnAction {
   @Override
   public void actionPerformed(@NotNull AnActionEvent event) {
     // Get access to the editor and caret model. update() validated editor's existence.
-    Editor editor = event.getRequiredData(CommonDataKeys.EDITOR);
+    Editor editor = event.getData(CommonDataKeys.EDITOR);
+    if (editor == null) return;
     CaretModel caretModel = editor.getCaretModel();
   }
 }
@@ -83,7 +84,7 @@ This means that caret Logical Position is not changed by Code Folding:
 However, note that applying Code Folding _does change the reported Visual Position_ of the caret even if the Logical Position stays constant.
 More about [Visual Position](#caret-visual-position) is discussed below.
 However, it's clear combinations of Code Folding and Soft Wrap means that one Logical Position of a caret could map to multiple Visual Positions.
-The `Editor` interface provides methods to work with a caret Logical and Visual Position, such as the method `Editor.logicalToVisualPosition()`.
+`Editor` provides methods to work with a caret Logical and Visual Position, such as the method `Editor.logicalToVisualPosition()`.
 
 ### Caret Visual Position
 
@@ -106,7 +107,8 @@ public class EditorAreaIllustration extends AnAction {
   @Override
   public void actionPerformed(@NotNull AnActionEvent event) {
     // Get access to the editor and caret model.
-    Editor editor = event.getRequiredData(CommonDataKeys.EDITOR);
+    Editor editor = event.getData(CommonDataKeys.EDITOR);
+    if (editor == null) return;
     CaretModel caretModel = editor.getCaretModel();
     Caret primaryCaret = caretModel.getPrimaryCaret();
     LogicalPosition logicalPos = primaryCaret.getLogicalPosition();
@@ -132,10 +134,10 @@ The Column Position of a caret is the boundary between two characters.
 A caret can be associated with either a preceding or succeeding character.
 The association is important in bidirectional text, where mapping from Logical Column Position to Visual Column Position is not continuous.
 
-As defined in the [`LogicalPosition`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/LogicalPosition.java) class, if a caret position is associated with a succeeding character it _Leans Forward_.
+As defined in [`LogicalPosition`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/LogicalPosition.java), if a caret position is associated with a succeeding character it _Leans Forward_.
 Otherwise, it is associated with the preceding character.
 
-As defined in the [`VisualPosition`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/VisualPosition.java) class, if a caret position is associated with a succeeding character it _Leans Right_.
+As defined in [`VisualPosition`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/VisualPosition.java), if a caret position is associated with a succeeding character it _Leans Right_.
 Otherwise, it is associated with the preceding character.
 
 #### Examples of Caret Lean
@@ -153,7 +155,7 @@ Be sure to use the keyboard shortcut to invoke the action so that the caret posi
 The line containing the `String` variable declaration contains bidirectional text.
 Starting on the left end of the line, and using the arrow key to advance a line-shaped cursor to between the `("` characters reveals discontinuities in caret coordinate column positions.
 * After the caret first moves from between `g(` to between `("`, the Logical and Visual Positions have equal column positions of 26, and neither leans.
-  Note the value of the caret positions you measure may have different starting values because of line indentation, but the sign and magnitude of the changes in position will be the same.
+  Note the measured caret position values may have different starting values because of line indentation, but the sign and magnitude of the changes in position will be the same.
 * Advancing the caret once more does not appear to visually move the cursor.
   However, the Logical Position column increases to 59, and although the Visual Position column does not change, it leans right.
 * Continuing to advance the cursor (to the right) through the string causes the Logical Position column to _decrease_, and the Visual Position column to _increase_.
@@ -201,7 +203,8 @@ public class EditorAreaIllustration extends AnAction {
 
   public void actionPerformed(@NotNull AnActionEvent event) {
     // Get access to the editor and caret model.
-    Editor editor = event.getRequiredData(CommonDataKeys.EDITOR);
+    Editor editor = event.getData(CommonDataKeys.EDITOR);
+    if (editor == null) return;
     CaretModel caretModel = editor.getCaretModel();
 
     // Getting the primary caret ensures we get the correct one of a possible many.

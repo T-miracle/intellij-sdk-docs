@@ -1,6 +1,11 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Testing FAQ
+
+<web-summary>
+Common FAQ, techniques, and issues for testing plugins.
+Writing automated tests, avoid flaky tests, debug, and handle common scenarios.
+</web-summary>
 
 <link-summary>Common questions and issues for testing plugins.</link-summary>
 
@@ -22,7 +27,7 @@ This page lists a number of common questions/issues and techniques useful for te
 
 ### UI
 
-See [](testing_plugins.md#ui-tests) for UI integration tests.
+See the [plugin UI test example](integration_tests_ui.md#plugin-ui-test-example) for an end-to-end UI integration test that installs and exercises a plugin.
 
 - [`ProjectViewTestUtil`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/ProjectViewTestUtil.java)
 - [`TestLookupElementPresentation`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/fixtures/TestLookupElementPresentation.java)
@@ -40,11 +45,11 @@ See [](testing_plugins.md#ui-tests) for UI integration tests.
 ### "No Tests Found" targeting 2021.3+
 <primary-label ref="2021.3"/>
 
-Please see [notes](api_changes_list_2021.md#20213).
+See [notes](api_changes_list_2021.md#20213).
 
 ### How to avoid flaky tests?
 
-Always call `super.tearDown()` inside `finally {..}` block of your test class to avoid leaks and side effects from previously run (failed) tests:
+Always call `super.tearDown()` inside the `finally {}` block of the test class to avoid leaks and side effects from previously run (failed) tests:
 
 <tabs>
 <tab title="Java" group-key="java">
@@ -52,7 +57,7 @@ Always call `super.tearDown()` inside `finally {..}` block of your test class to
 ```java
 protected void tearDown() throws Exception {
   try {
-    // test specific tear down calls
+    // test specific tear-down calls
   } catch (Exception e) {
     addSuppressedException(e);
   } finally {
@@ -67,7 +72,7 @@ protected void tearDown() throws Exception {
 ```kotlin
 override fun tearDown() {
   try {
-    // test specific tear down calls
+    // test specific tear-down calls
   } catch (e: Throwable) {
     addSuppressedException(e)
   } finally {
@@ -82,20 +87,20 @@ Avoid OS-specific assumptions (e.g., filesystem case-sensitivity, hardcoded sepa
 
 Use _ordered_ collections or [`UsefulTestCase.assertUnorderedCollection()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/UsefulTestCase.java).
 
-Code deferring execution (e.g., via `Application.invokeLater()`) might not run during test execution (and possibly fails in production, too).
+Code-deferring execution (e.g., via `Application.invokeLater()`) might not run during test execution (and possibly fails in production, too).
 Use `Application.invokeLater(runnable, myProject.getDisposed())`.
 
 When targeting 2024.2 or later, see also [](#how-to-handle-projectactivity).
 
 ### How to avoid test failure when using resources?
 
-In some situations, added or changed files (e.g. XML DTDs provided by a plugin) are not refreshed in [](virtual_file_system.md).
-In such cases, simply delete <path>test-system/caches</path> in your [sandbox directory](ide_development_instance.md#the-development-instance-sandbox-directory) and try again.
+In some situations, added or changed files (e.g. XML DTDs provided by a plugin) are not refreshed in the [Virtual File System](virtual_file_system.md).
+In such cases, delete the <path>test-system/caches</path> folder in the [sandbox directory](ide_development_instance.md#the-development-instance-sandbox-directory) and try again.
 
 ### How to enable DEBUG/TRACE logging?
 
 Provide JVM system properties `idea.log.debug.categories` or `idea.log.trace.categories` to specify logger category name, respectively.
-Multiple categories can be set using a comma separated value list.
+Multiple categories can be set using a comma-separated value list.
 
 **Sample** Set DEBUG level for categories `com.my.plugin.ui` and `com.my.plugin.backend`:
 
@@ -125,7 +130,7 @@ test {
 ### How to get separate logs for failing tests?
 <primary-label ref="2021.3"/>
 
-Set system property `idea.split.test.logs` to `true` to generate separate test log files in <path>splitTestLogs</path> subdirectory for failing tests (WARN/ERROR level messages).
+Set system property `idea.split.test.logs` to `true` to generate separate test log files in the <path>splitTestLogs</path> subdirectory for failing tests (WARN/ERROR level messages).
 
 ## Techniques
 
@@ -141,7 +146,7 @@ Use [`FileBasedTestCaseHelper`](%gh-ic%/platform/testFramework/src/com/intellij/
 
 ### How to modify setup on a per-test basis?
 
-Use `UsefulTestCase.getTestName()` or create your own annotation(s) which can be checked via `UsefulTestCase.annotatedWith()`.
+Use `UsefulTestCase.getTestName()` or create a custom annotation which can be checked via `UsefulTestCase.annotatedWith()`.
 
 ### How to run a performance test?
 
@@ -157,11 +162,12 @@ Use [`DefaultLogger.disableStderrDumping()`](%gh-ic%/platform/util/src/com/intel
 
 ### How to register a resource (DTD, XSD) temporarily?
 
-Use [`ExternalResourceManagerExImpl.registerResourceTemporarily()`](%gh-ic%/xml/xml-psi-impl/src/com/intellij/javaee/ExternalResourceManagerExImpl.kt) passing `getTestRootDisposable()`.
 
-### How to replace component/service in tests?
+Use [`ExternalResourceManagerExBase.registerResourceTemporarily()`](%gh-ic%/xml/xml-psi-impl/src/com/intellij/javaee/ExternalResourceManagerExBase.kt) passing `getTestRootDisposable()`.
 
-Provide dedicated test implementation via `testServiceImplementation` in [service declaration](plugin_services.md#retrieving-a-service), or use [`ServiceContainerUtil`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/ServiceContainerUtil.kt).
+### How to replace a component/service in tests?
+
+Provide dedicated test implementation via `testServiceImplementation` in [service declaration](plugin_services.md#declaring-a-service), or use [`ServiceContainerUtil`](%gh-ic%/platform/testFramework/common/src/ServiceContainerUtil.kt).
 
 ### How to replace extension points in tests?
 
@@ -169,7 +175,8 @@ Use [`ExtensionTestUtil`](%gh-ic%/platform/testFramework/src/com/intellij/testFr
 
 ### How to wait for a specified amount of time?
 
-If possible, use [](#how-to-wait-for-condition-with-timeout) approach. Otherwise, call `com.intellij.util.TimeoutUtil.sleep()`.
+If possible, use the [](#how-to-wait-for-condition-with-timeout) approach.
+Otherwise, call `com.intellij.util.TimeoutUtil.sleep()`.
 
 ### How to wait for condition with timeout?
 
@@ -179,10 +186,9 @@ Use [`WaitFor`](%gh-ic%/platform/util/src/com/intellij/util/WaitFor.java).
 <primary-label ref="IntelliJIDEA"/>
 
 Plugins supporting a JVM language may require JDK and language standard library to be set up in a test project, so that classes like `java.lang.String` can be correctly resolved during tests.
-Tests extending [`LightJavaCodeInsightFixtureTestCase`](%gh-ic%/java/testFramework/src/com/intellij/testFramework/fixtures/LightJavaCodeInsightFixtureTestCase.java) use one of the mock JDKs distributed with the [IntelliJ Community project](https://github.com/JetBrains/intellij-community) sources (notice <path>java/mockJDK-\$JAVA_VERSION\$</path> directories).
-These JAR files are not available in plugin project dependencies, so the IntelliJ Community sources must be checked out to the machine running the tests, and sources' location must be provided to the test framework.
+Tests extending [`LightJavaCodeInsightFixtureTestCase`](%gh-ic%/java/testFramework/src/com/intellij/testFramework/fixtures/LightJavaCodeInsightFixtureTestCase.java) use one of the mock JDKs in the [Java plugin](%gh-ic%/java) sources (notice <path>mockJDK-\$JAVA_VERSION\$</path> directories).
+These JAR files are not available in plugin project dependencies, so the IntelliJ Platform sources must be checked out to the machine running the tests, and sources' location must be provided to the test framework.
 It's done by setting the `idea.home.path` system property to the absolute path of the checked-out sources in the `test` task configuration:
-
 
 <tabs group="gradle">
 <tab title="Kotlin" group-key="kotlin">
@@ -208,10 +214,10 @@ test {
 
 The default JDK version used by the test framework depends on the target platform version and is the latest supported version.
 The easiest way to change the JDK version to a custom one is by overriding `LightJavaCodeInsightFixtureTestCase.getProjectDescriptor()` and using one of the predefined project descriptors in `LightJavaCodeInsightFixtureTestCase`.
-If a project descriptor requires more customizations, its `getSdk()` method can use one of the [`IdeaTestUtil.getMockJdk*()`](%gh-ic%/java/testFramework/src/com/intellij/testFramework/IdeaTestUtil.java) methods.
+If a project descriptor requires more customizations, its `getSdk()` method can use one of the [`IdeaTestUtil.getMockJdk*()`](%gh-ic%/java/testFramework/shared/src/com/intellij/testFramework/IdeaTestUtil.java) methods.
 
 Sometimes, testing a JVM language requires adding standard or other libraries to a test project.
-If a required library is available in the Maven repository, use [`MavenDependencyUtil`](%gh-ic%/java/testFramework/src/com/intellij/testFramework/fixtures/MavenDependencyUtil.java), e.g.:
+If a required library is available in the Maven repository, use [`MavenDependencyUtil`](%gh-ic%/java/testFramework/shared/src/com/intellij/testFramework/fixtures/MavenDependencyUtil.java), e.g.:
 
 ```java
 MavenDependencyUtil.addFromMaven(model,
@@ -231,7 +237,7 @@ PsiTestUtil.addLibrary(model,
 ### How to handle `ProjectActivity`?
 <primary-label ref="2024.2"/>
 
-[`ProjectActivity`](%gh-ic%/platform/core-api/src/com/intellij/openapi/startup/StartupActivity.kt) are no longer awaited on project open in tests.
+[`ProjectActivity`](%gh-ic%/platform/core-api/src/com/intellij/openapi/startup/StartupActivity.kt) is no longer awaited when opening a project in tests.
 If tests depend on some job done in `ProjectActivity` (e.g., automatic project re-import), implement a dedicated [event/listener](messaging_infrastructure.md) and wait for it explicitly.
 As a workaround, use [`StartupActivityTestUtil.waitForProjectActivitiesToComplete()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/StartupActivityTestUtil.kt).
 
@@ -242,4 +248,4 @@ Indexing is now run asynchronously in a background thread.
 Use [`IndexingTestUtil.waitUntilIndexesAreReady()/suspendUntilIndexesAreReady()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/IndexingTestUtil.kt)
 to wait for fully populated indexes.
 
-<include from="snippets.md" element-id="missingContent"/>
+<include from="snippets.topic" element-id="missingContent"/>

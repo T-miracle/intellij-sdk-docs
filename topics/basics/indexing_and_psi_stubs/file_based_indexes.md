@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # File-Based Indexes
 
@@ -19,7 +19,7 @@ In the simplest case, when one needs to know in what files some data is present,
 
 When the index implementation indexes a file, it receives a file's content and returns a map from the keys found in the file to the associated values.
 
-When accessing an index, specify the key you're interested in and get back the list of files in which the key occurs, and the value associated with each file.
+When accessing an index, specify the key of interest and get back the list of files in which the key occurs, and the value associated with each file.
 
 > In some cases, using [Gists](indexing_and_psi_stubs.md#gists) can be considered as an alternative.
 >
@@ -29,7 +29,7 @@ When accessing an index, specify the key you're interested in and get back the l
 > A relatively simple file-based index implementation is the [UI Designer bound forms index](%gh-ic%/plugins/ui-designer/src/com/intellij/uiDesigner/binding/FormClassIndex.java), storing FQN of bound implementation class for [GUI Designer](https://www.jetbrains.com/help/idea/gui-designer-basics.html) <path>.form</path> files.
 >
 
-Each specific index implementation is a class extending [`FileBasedIndexExtension`](%gh-ic%/platform/indexing-api/src/com/intellij/util/indexing/FileBasedIndexExtension.java) registered via `com.intellij.fileBasedIndex` extension point.
+Each specific index implementation is a class extending [`FileBasedIndexExtension`](%gh-ic%/platform/indexing-api/src/com/intellij/util/indexing/FileBasedIndexExtension.java) registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileBasedIndex"/></include>.
 
 An implementation of a file-based index consists of the following main parts:
 
@@ -54,7 +54,7 @@ Please see also [Improving indexing performance](indexing_and_psi_stubs.md#impro
 > Value class must implement `equals()` and `hashCode()` properly, so a value deserialized from binary data should be equal to original one.
 >
 > The data returned by `DataIndexer.map()` must depend only on input data passed to the method, and must not depend on any external files.
-> Otherwise, your index will not be correctly updated when the external data changes, and you will have stale data in your index.
+> Otherwise, the index will not be correctly updated when the external data changes, and it will contain stale data.
 >
 > Please set system property `intellij.idea.indices.debug`/`intellij.idea.indices.debug.extra.sanity` to `true` to enable additional debugging assertions during development to assert correct index implementation.
 >
@@ -62,7 +62,7 @@ Please see also [Improving indexing performance](indexing_and_psi_stubs.md#impro
 
 ## Accessing a File-Based Index
 
-Access to file-based indexes is performed through the [`FileBasedIndex`](%gh-ic%/platform/indexing-api/src/com/intellij/util/indexing/FileBasedIndex.java) class.
+Access to file-based indexes is performed through [`FileBasedIndex`](%gh-ic%/platform/indexing-api/src/com/intellij/util/indexing/FileBasedIndex.java).
 
 > Please note index access is restricted during [dumb mode](indexing_and_psi_stubs.md#dumb-mode).
 >
@@ -111,7 +111,7 @@ The IntelliJ Platform contains several standard file-based indexes.
 The most useful indexes for plugin developers are:
 
 ### Word Index
-Generally, the word index should be accessed indirectly by using helper methods of the [`PsiSearchHelper`](%gh-ic%/platform/indexing-api/src/com/intellij/psi/search/PsiSearchHelper.java) class.
+Generally, the word index should be accessed indirectly by using helper methods of [`PsiSearchHelper`](%gh-ic%/platform/indexing-api/src/com/intellij/psi/search/PsiSearchHelper.java).
 
 ### File Name Index
 [`FilenameIndex`](%gh-ic%/platform/indexing-api/src/com/intellij/psi/search/FilenameIndex.java) provides a quick way to find all files matching a specific file name.
@@ -121,4 +121,5 @@ Generally, the word index should be accessed indirectly by using helper methods 
 
 ## Additional Index Roots
 
-To add additional files/directories to be indexed, implement [`IndexableSetContributor`](%gh-ic%/platform/indexing-api/src/com/intellij/util/indexing/IndexableSetContributor.java) and register in [`com.intellij.indexedRootsProvider`](https://jb.gg/ipe?extensions=com.intellij.indexedRootsProvider) extension point.
+To add additional files/directories to be indexed, implement [`IndexableSetContributor`](%gh-ic%/platform/indexing-api/src/com/intellij/util/indexing/IndexableSetContributor.java)
+and register in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.indexedRootsProvider"/></include>.

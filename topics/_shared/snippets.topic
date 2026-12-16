@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic SYSTEM "https://resources.jetbrains.com/writerside/1.0/xhtml-entities.dtd">
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<topic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
+       id="snippets" title="Snippets" is-library="true">
+
+    <snippet id="missingContent">
+        <note title="缺少什么吗？">
+            <p>如果上述部分未涵盖您感兴趣的主题，请通过<a href="getting_help.topic" anchor="problems-with-the-guide">文档反馈渠道</a>告诉我们。</p>
+            <p>请说明希望添加的主题和原因，并留下电子邮件地址，方便我们进一步了解详情。感谢您的反馈！</p>
+        </note>
+    </snippet>
+
+    <snippet id="implementationSupport">
+        <p>
+            For plugin implementation support and questions, see the
+            <a href="getting_help.topic" anchor="problems-with-code-support-issues">Getting Help</a> section.
+        </p>
+    </snippet>
+
+    <snippet id="subscribeNews">
+        <tip title="保持最新状态">
+            <p><a href="https://jb.gg/mp-updates">订阅 Marketplace 开发者新闻</a>，接收新闻和公告。
+                也可以在 Bluesky 上关注 <a href="https://bsky.app/profile/platform.jetbrains.com">@platform.jetbrains.com</a>，
+                在 X 上关注 <a href="https://x.com/JBPlatform">JBPlatform</a>，
+                并访问 <a href="https://blog.jetbrains.com/platform/">JetBrains 平台博客</a>和
+                <a href="https://www.linkedin.com/showcase/jetbrains-marketplace/">LinkedIn 上的 JetBrains Marketplace</a>。</p>
+        </tip>
+    </snippet>
+    <snippet id="pluginDevKitAvailability">
+        <warning title="安装 Plugin DevKit 插件">
+            <p>从 IntelliJ IDEA 2023.3 起，IDE 不再捆绑 <emphasis>Plugin DevKit</emphasis> 插件。
+                必须从 JetBrains Marketplace 安装该插件（<a href="https://plugins.jetbrains.com/plugin/22851-plugin-devkit">插件主页</a>）。</p>
+        </warning>
+    </snippet>
+    <snippet id="jetbrainsIDE_TLDR">
+        <tldr>
+            <p>
+                <control>IDE</control>
+                : <a href="https://www.jetbrains.com/%productID%">主页</a>, <a
+                    href="https://www.jetbrains.com/%productID%/download/other.html">版本</a></p>
+            <p>
+                <control>插件</control>
+                : <a href="https://plugins.jetbrains.com/%marketplaceProductID%">JetBrains Marketplace</a></p>
+        </tldr>
+    </snippet>
+    <snippet id="apiChangesHeader">
+        <p>请参阅 <a href="verifying_plugin_compatibility.md"/>，了解如何使用插件验证器和 IDE 检查来排查此类问题。</p>
+        <p>即将发布的版本的<emphasis>早期访问计划</emphasis> (EAP) 构建可在<a href="https://eap.jetbrains.com">此处</a>获取。</p>
+        <note title="未列出的变更">
+            <p>标记为 <code>@Deprecated(forRemoval=true)</code> 或带有
+                <a href="%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/ApiStatus.java"><code>ApiStatus</code></a>
+                注解 <code>@Experimental</code>、<code>@ScheduledForRemoval</code> 或 <code>@Internal</code> 的 API 可能发生不兼容变更，因此未在此列出。</p>
+            <p>对于标记为 <code>@ApiStatus.Internal</code> 的 API，请参阅 <a href="api_internal.md"/> 获取更多详情和替代方案。</p>
+        </note>
+    </snippet>
+    <snippet id="apiChangesJavaVersion">
+        <note title="IDE 和 Java 版本">
+            <p>Java 版本必须根据目标
+                <a href="build_number_ranges.md" anchor="platformVersions">平台版本</a>选择。</p>
+            <deflist type="narrow">
+                <def id="java_2026.2" title="2026.2+">
+                    Java 25
+                </def>
+                <def id="java_2024.2" title="2024.2+">
+                    Java 21
+                </def>
+            </deflist>
+        </note>
+    </snippet>
+    <snippet id="gradlePluginVersion">
+        <warning title="Gradle Plugin">
+            <p>Gradle 插件必须根据目标
+                <a href="build_number_ranges.md" anchor="platformVersions">平台版本</a>选择。
+            </p>
+            <deflist type="narrow">
+                <def id="gradlePluginVersion_2024.2" title="2024.2+">
+                    <p>
+                        <control>需要</control>
+                        <a href="tools_intellij_platform_gradle_plugin.md"/>
+                    </p>
+                </def>
+                <def id="gradlePluginVersion_2022.3" title="2022.3+">
+                    <p>
+                        <control>推荐</control>
+                        <a href="tools_intellij_platform_gradle_plugin.md"/>
+                    </p>
+                    <p>
+                        <control>需要</control>
+                        <a href="tools_gradle_intellij_plugin.md" anchor="usage">Gradle IntelliJ Plugin</a>
+                        <emphasis>（已废弃）</emphasis>
+                        1.10.1+
+                    </p>
+                </def>
+            </deflist>
+        </warning>
+    </snippet>
+    <snippet id="ep_list_legend">
+        <chapter title="图例" id="legend" collapsible="true" default-state="collapsed">
+            <tip>
+                <p>更多信息和策略请参阅 <a href="explore_api.md"/>。</p>
+            </tip>
+            <chapter title="监听器" id="listeners">
+                <p>
+                    <control>Topic</control>
+                    可通过以下工具搜索开源 IntelliJ 平台插件中的用例： <a
+                        href="https://jb.gg/ipe">IntelliJ Platform Explorer</a>.
+                </p>
+                <p>
+                    <control>Listener</control>
+                    链接到需要实现的监听器。
+                </p>
+                <p>注册监听器的方法请参阅 <a href="plugin_listeners.md"/>。</p>
+            </chapter>
+            <chapter title="扩展点" id="extension-points">
+                <p>
+                    <control>Extension Point</control>
+                    可通过以下工具搜索开源 IntelliJ 平台插件中的用例： <a
+                        href="https://jb.gg/ipe">IntelliJ Platform Explorer</a>.
+                </p>
+                <p>
+                    <control>Implementation</control>
+                    是对应的扩展点类。
+                </p>
+                <p>在插件中声明扩展的方法请参阅 <a href="plugin_extensions.md"/>。</p>
+            </chapter>
+            <chapter title="标签" id="tags">
+                <p>API 状态概述请参阅 <a href="verifying_plugin_compatibility.md"/>。</p>
+                <table>
+                    <tr>
+                        <td>标签</td>
+                        <td>描述</td>
+                        <td>详情</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://img.shields.io/badge/-Deprecated-lightgrey?style=flat-square"
+                                 alt="Deprecated"/></td>
+                        <td>已弃用的 API</td>
+                        <td>请参阅代码文档了解替代方案。</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://img.shields.io/badge/-Removal-red?style=flat-square" alt="Removal"/></td>
+                        <td>计划移除的 API</td>
+                        <td>带有以下注解：<a
+                                href="%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/ApiStatus.java"><code>@ApiStatus.ScheduledForRemoval</code></a>.
+                            <p>请参阅代码文档了解替代方案。</p></td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://img.shields.io/badge/-Obsolete-grey?style=flat-square" alt="Obsolete"/>
+                        </td>
+                        <td>已废弃的 API</td>
+                        <td>带有以下注解：<a
+                                href="%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/ApiStatus.java"><code>@ApiStatus.Obsolete</code></a>.
+                            <p>请勿在新代码中使用，请参阅代码文档了解替代方案。</p></td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://img.shields.io/badge/-Experimental-violet?style=flat-square"
+                                 alt="Experimental API"/>     
+                        </td>
+                        <td>实验性 API</td>
+                        <td>带有以下注解：<a
+                                href="%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/ApiStatus.java"><code>@ApiStatus.Experimental</code></a>.
+                            <p>API 可能随时更改或移除，恕不另行通知。</p></td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://img.shields.io/badge/-Internal-darkred?style=flat-square"
+                                 alt="Internal API"/></td>
+                        <td>内部 API</td>
+                        <td>带有以下注解：<a
+                                href="%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/ApiStatus.java"><code>@ApiStatus.Internal</code></a>.
+                            <p>第三方插件不得使用，请参阅 <a href="api_internal.md"/>.</p></td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://img.shields.io/badge/-Project--Level-blue?style=flat-square"
+                                 alt="Project-Level"/></td>
+                        <td>项目级别<p>扩展点或主题</p></td>
+                        <td><p>可以将 <a
+                                href="%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java"><code>Project</code></a>
+                            作为构造函数参数。</p>
+                            <p>- 扩展点：使用以下属性声明 <code>area=&quot;IDEA_PROJECT&quot;</code></p>
+                            <p>- 监听器：注册位置为 <a href="plugin_configuration_file.md"
+                                                            anchor="idea-plugin__projectListeners"><code>&lt;projectListeners&gt;</code></a>
+                            </p></td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://img.shields.io/badge/-DumbAware-darkgreen?style=flat-square"
+                                 alt="DumbAware"/></td>
+                        <td><code>DumbAware</code>
+                            <p>扩展点</p></td>
+                        <td>标记为 <a
+                                href="%gh-ic%/platform/core-api/src/com/intellij/openapi/project/DumbAware.java"><code>DumbAware</code></a>
+                            的实现会在 <a href="indexing_and_psi_stubs.md" anchor="dumb-mode">索引模式（Dumb Mode）</a>期间处理。
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://img.shields.io/badge/-Non--Dynamic-orange?style=flat-square"
+                                 alt="Non-Dynamic"/></td>
+                        <td>非动态<p>扩展点</p></td>
+                        <td>安装或更新插件需要重启 IDE，请参阅 <a
+                                href="dynamic_plugins.md"/>.
+                        </td>
+                    </tr>
+                </table>
+            </chapter>
+        </chapter>
+    </snippet>
+    <snippet id="descriptorDocumentationProviderNote">
+        <note>
+            <p>Elements described on this page are available in <a
+                    href="https://www.jetbrains.com/help/idea/viewing-reference-information.html#inline-quick-documentation">quick
+                documentation</a> since IntelliJ IDEA 2025.1.</p>
+            <p>The <a href="https://plugins.jetbrains.com/plugin/22851-plugin-devkit">Plugin DevKit</a> plugin must be
+                installed and enabled.</p>
+        </note>
+    </snippet>
+    <snippet id="ep"><a href="https://jb.gg/ipe?extensions=%ep%"
+                        summary="Browse usages in existing implementations of open-source plugins">
+        <code>%ep%</code></a> extension point
+    </snippet>
+    <snippet id="epLink"><a href="https://jb.gg/ipe?extensions=%ep%"
+                            summary="Browse usages in existing implementations of open-source plugins">
+        <code>%ep%</code></a>
+    </snippet>
+</topic>

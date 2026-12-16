@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2023 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
 # Element Patterns
 
@@ -13,8 +13,8 @@ Their two main applications inside the IntelliJ Platform are:
 1. Specifying where auto-completion should occur when implementing [a completion contributor](completion_contributor.md) for a custom language.
 2. Specifying PSI elements that provide further references via [a PSI reference contributor](psi_references.md#contributed-references).
 
-However, plugin authors rarely implement the [`ElementPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/ElementPattern.java) interface directly.
-Instead, we recommend using the high-level pattern classes provided by the IntelliJ Platform:
+However, plugin authors rarely implement [`ElementPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/ElementPattern.java) directly.
+Instead, use the high-level pattern classes provided by the IntelliJ Platform:
 
 | Class                                                                                               | Main Contents                                                                                                             | Notable Examples                                                                                                                                                                                                                                                                          |
 |-----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -30,7 +30,7 @@ Some built-in languages in the IntelliJ Platform implement their own pattern cla
 
 - [`XmlPatterns`](%gh-ic%/xml/xml-psi-api/src/com/intellij/patterns/XmlPatterns.java) provides patterns for XML attributes, values, entities, and texts.
 - [`PsiJavaPatterns`](%gh-ic%/java/java-psi-api/src/com/intellij/patterns/PsiJavaPatterns.java) provides patterns for literals, strings, arguments, and function/method arguments for Java.
-- [`DomPatterns`](%gh-ic%/xml/dom-openapi/src/com/intellij/patterns/DomPatterns.java) builds upon `XmlPatterns` and acts as a wrapper to provide further patterns for [DOM-API](xml_dom_api.md).
+- [`DomPatterns`](%gh-ic%/xml/dom-openapi/src/com/intellij/patterns/DomPatterns.java) builds upon `XmlPatterns` and acts as a wrapper to provide further patterns for [DOM API](xml_models_dom.md).
 
 ## Examples
 
@@ -49,7 +49,7 @@ XmlAttributeValuePattern attributeValueInFxml =
 ```
 
 As shown in the code above, element patterns can be stacked and combined to create more complex conditions.
-[`JsonCompletionContributor`](%gh-ic%/json/src/com/intellij/json/codeinsight/JsonCompletionContributor.java) contains another example with more requirements on the PSI element.
+[`JsonCompletionContributor`](%gh-ic%/json/backend/src/com/intellij/json/codeinsight/JsonCompletionContributor.java) contains another example with more requirements on the PSI element.
 
 ```java
 PsiElementPattern.Capture<PsiElement> AFTER_COMMA_OR_BRACKET_IN_ARRAY =
@@ -84,7 +84,7 @@ Therefore, finding the correct locations in the IntelliJ Platform for debugging 
 
 However, setting breakpoints inside `ElementPattern` will result in many false-positives since element patterns are used extensively throughout the IDE.
 One way to filter out these false-positives is to use a condition on the breakpoints.
-The following steps can help you investigate where patterns are checked:
+To find where patterns are checked, follow these steps:
 
 1. Set breakpoints at the `ElementPattern.accepts()` methods.
 2. Set a condition on the breakpoints that checks whether the string representation of the pattern contains an _identifiable part_ of the pattern.
@@ -95,7 +95,7 @@ Note that finding an identifiable part of a pattern can be achieved by setting a
 
 ### Debugging Example
 
-Using the Markdown code example from above, we note that the `MarkdownLinkDestinationImpl` class is used in the element pattern.
+In the Markdown code example from above, `MarkdownLinkDestinationImpl` is used in the element pattern.
 Now, set a breakpoint at:
 
 ```text

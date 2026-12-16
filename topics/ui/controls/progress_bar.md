@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Progress Bar
 
@@ -6,127 +6,153 @@
 
 <tldr>
 
-**Implementation:** [`JProgressBar`](https://docs.oracle.com/javase/tutorial/uiswing/components/progress.html)
+**Implementation**: [`JProgressBar`](https://docs.oracle.com/javase/tutorial/uiswing/components/progress.html)
 
 </tldr>
 
 A progress bar informs users about the progress of a lengthy operation.
 
-![](determinate_example.png){width=308}
+![](01 progress_bar.png){width=706}
 
 ## When to use
 
-Follow the rules for [progress indicators](progress_indicators.md).
+### Long-running background operations
+Use a progress bar to indicate long-running operations that don’t block the user interface but require visual tracking.
+
+![](14 in_status_bar.png){width=706}
+
+### Background content update
+When it is important to show that content is being updated, use an inline progress bar for background updates.
+The user can continue working with the content while a background process is performed.
+Do not show a process name for an inline progress.
+
+![](09 inline_processes.png){width=706}
+
+### Downloading and installing
+Display a progress bar near the button while the action is being performed.
+
+![](17 downloading.png){width=706}
 
 ## How to use
 
 ### Types
-
-Use **determinate** progress bar, if the process duration is known:
-
-![](determinate_example.png){width=308}
-
+Use a determinate progress bar if the process duration is known.
 Otherwise, use **indeterminate** progress bar:
 
-![](indeterminate_example.png){width=308}
+![](02 determinate_and_ indeterminate.png){width=706}
 
-If an indeterminate process reaches a point where its duration can be determined, switch to a determinate progress bar. For example:
+If an indeterminate process reaches a point where its duration can be determined, switch to a determinate progress bar:
 
-![](progress_bar_indeterminate.png){width=308}
-
-![](progress_bar_determinate.png){width=308}
+![](04 determinate_to_indeterminate.png){width=706}
 
 ### Process name and details
 
-A progress bar can have a process name and process details. For wording, follow the rules for [progress text](progress_text.md).
+A progress bar can have a process name and process details.
 
 #### Process name
+Show the name of an operation being performed above the progress bar.
+Use the continuous form of the verb that describes the operation.
+Add an ellipsis at the end to indicate that the process is ongoing.
 
-Place a process name above the progress bar:
-
-![](label_above.png){width=308}
+![](05_process name.png){width=706}
 
 If the vertical space is limited, place the process name with a colon on the left:
 
-![](progress_bar_label_left.png){width=308}
-
-If there are several processes in a group, add a bold header. The header is a noun.
-
-![](several_progresses.png){width=308}
-
-Do **not** show a process name for inline processes:
-
-![](progress_bar_tool_window.png){width=605}
+![](07 process_name_on_the_left.png){width=706}
 
 #### Process details
+Show information about the current stage of an operation to make long-running tasks more predictable and manageable.
 
-Place process details under the progress bar in one line:
 
-![](comment.png){width=308}
+Show details below the progress bar on a single line.
+The length of details is limited by the width of the progress bar.
 
-The length of the comment is limited by the progress bar:
+![](05_process details.png){width=706}
 
-![](comment_long.png){width=308}
+Details example:
+* The current step: “Uploading file 3 of 10”
+* The name of a file, module, or library: “Fetching guava-31.1.jar”
+* Remaining time or percentage completed.
+* Round the remaining time to one of the following values: 1, 2, 3, 5, 10, 15, 20, or 30 seconds (or minutes).
+  For example, if 7 minutes and 50 seconds remain, show “About 10 minutes left.”
+  If less than 5 seconds remain, show “About 5 seconds left.”
+* If the user can control the process (for example, stop it after a certain time), update the timer dynamically every second.
 
-If space is limited, show percentage completed:
 
-![](horizontaly.png){width=342}
+### Process controls
 
-#### In dialog
+Place process controls on the right next to the progress bar.
+On hover over the icon, show the name of the control under the progress bar instead of process details.
 
-Use a process name as a dialog header, capitalize the title and remove ellipsis. Process details appear above the progress bar:
+![](17 stop_button.png){width=706}
 
-![](dialog.png){width=544}
+#### Cancel or Stop button
+Add a Cancel button if the process can be safely interrupted.
+If interrupting the process does not restore the system to its previous state, name the button Stop.
 
-#### In status bar
+![](17 cancel_button.png){width=706}
 
-Place a process name under the progress bar in the Status bar:
+#### Pause button
 
-![](status_bar.png){width=238}
+If the process takes a long time and can prevent the user from performing tasks, provide an option to pause a process.
 
-### Process status
+> It is recommended to run the process in the background so it doesn’t interrupt the user, instead of offering a pause option.
+>
+{style="note"}
 
-If a process consists of substeps that can fail but do not terminate the process, then use green and red colors to show the intermediate status.
+<table style="none" border="false">
+  <tr>
+    <td width="378">
+      <img src="18 pause_button.png" alt="Pause button"/>
+    </td>
+    <td>
+      <p>Replace process details with the "Pause" comment on hover over the Pause icon.</p>
+    </td>
+  </tr>
+  <tr>
+     <td width="378">
+         <img src="19 resume_button.png" alt="Process on pause"/>
+        </td>
+        <td>
+        <p>If a user pauses the process, show "Paused" under the progress bar.
+        Replace the Pause icon with Resume.</p>
+     </td>
+  </tr>
+  <tr>
+     <td width="378">
+         <img src="20 resume_button.png" alt="Resume button"/>
+        </td>
+        <td>
+        <p>Show "Resume" under the progress bar and when hovered over the Resume button.</p>
+     </td>
+  </tr>
+</table>
+
+#### Process status
+
+If a process consists of substeps that can fail but do not terminate the process, then use green and red colors to show the intermediate status.
 For example, show the status of the running tests:
 
-![](progress_color.png){width=390}
+![](15 process_status.png){width=706}
 
-Do **not** color progress bar to show the final result of the task, use [notifications](notification_types.md).
-In case of success, show notification for the user-initiated tasks, in case of failure — for all tasks.
+### Placement in dialog or popup
+> Place the progress bar in a modal dialog if the IDE cannot function properly until  the process is completed.
+>
+{style="note"}
 
-### Process control
+Use a process name as a dialog or popup header, capitalize the title and remove the ellipsis.
+Process details appear above the progress bar.
+For a single progress bar, use a button to cancel or pause the process instead of an icon:
 
-Provide the Cancel button in the progress dialog if the process can be interrupted (see [Loading Project dialog](#in-dialog)).
-Use the Stop button if interrupting does not return the environment to its previous state.
+![](13 in_dialog.png){width=706}
 
-Use the Stop icon if there are several processes running at the same time in one dialog or there is not enough space for the button (e.g., [Status bar](#in-status-bar)):
 
-![](tasks_dialog.png){width=700}
+For several processes in a group, add a common header and use icons for process controls:
 
-Always place the Stop icon on the right next to the progress bar. On hover over the Stop icon, show the "Stop" or "Cancel" comment under the progress bar instead of process details:
+![](16 process_control.png){width=706}
 
-![](hover_stop_icon.png){width=332}
 
-If the process takes a long time and can prevent the user from performing tasks, provide an option to pause a process using the Pause button or the Pause icon.
-Replace process details with the "Pause" comment on hover over the Pause icon:
-
-![](pause.png){width=331}
-
-It is **not** recommended providing an option to pause the process. It is preferable that the process runs in the background and does not interfere with a user.
-
-If a user pauses the process, show "Paused" under the progress bar.
-Replace the Pause icon with Resume, show "Resume" under the progress bar and when hovered over the Resume button:
-
-![](resume.png){width=330}
+#### Process completion
 
 Hide the progress bar as soon as the process completes.
-
-## Sizes and placement
-
-The progress form and sizes are the same in all themes.
-
-![](progress_bar_sizes.png){width=586}
-
-
-
 

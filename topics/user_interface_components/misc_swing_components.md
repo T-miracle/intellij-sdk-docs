@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Miscellaneous Swing Components
 
@@ -6,20 +6,21 @@
 
 ### `Messages`
 
-[`Messages`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/Messages.java) provides a way to show simple
-message boxes, input dialogs (modal dialogs with a text field), and chooser dialogs (modal dialogs with a combo box).
+[`Messages`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/Messages.java)
+provides a way to show simple message boxes, input dialogs (modal dialogs with a text field), and chooser dialogs (modal dialogs with a combo box).
 On macOS, the message boxes use the native UI.
 
 The `showCheckboxMessageDialog()` function provides an easy way to implement a <control>Do not show this again</control> checkbox on messages.
 
 > It is recommended to use non-modal notifications instead of modal message boxes whenever appropriate.
-> Refer to the [](notifications.md) topic for more information.
+> Refer to the [](notification_balloons.md) topic for more information.
 >
 {title="Avoid Modal Dialogs"}
 
 ### `JBSplitter`
 
-[`JBSplitter`](%gh-ic%/platform/platform-api/src/com/intellij/ui/JBSplitter.java) is a replacement for the standard [`JSplitPane`](https://docs.oracle.com/javase/8/docs/api/javax/swing/JSplitPane.html) class.
+[`JBSplitter`](%gh-ic%/platform/platform-api/src/com/intellij/ui/JBSplitter.java) is a replacement for the standard
+[Swing `JSplitPane`](https://docs.oracle.com/en/java/javase/24/docs/api/java.desktop/javax/swing/JSplitPane.html).
 Unlike some other JetBrains-enhanced Swing components, it is not a drop-in replacement and has a different API.
 However, to achieve a consistent user experience, it is recommended to use `JBSplitter` instead of the standard `JSplitPane`.
 
@@ -38,4 +39,4 @@ so it's up to the developer to choose which tab control would be more appropriat
 
 See [](toolbar.md) in the UI Guidelines for an overview.
 
-[](basic_action_system.md#buildingToolbarPopupMenu) covers creating `AnAction`-based toolbars.
+[](action_system.md#buildingToolbarPopupMenu) covers creating `AnAction`-based toolbars.

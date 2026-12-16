@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Disposer 和 Disposable
 
@@ -86,7 +86,7 @@ projectServices -- projectService2
 
 当 _My Project_ 关闭并由平台触发其释放时，Disposer API 将在释放 _My Project_ 之前释放 _My Listener_ 和 _My Alarm_，并在释放 _Services of My Project_ 之前释放 _Project Service A_ 和 _Project Service B_。
 
-有关创建 `Disposable` 类的更多信息，请参阅 [The Disposable Interface](#implementing-the-disposable-interface)。
+有关创建 `Disposable` 类的更多信息，请参阅 [The Disposable Interface](#implementing-disposable)。
 
 注册 disposable 是通过调用 `Disposer.register()` 来完成的：
 
@@ -154,21 +154,21 @@ Disposer.register(parentDisposable, childDisposable);
 例如：
 
 ```java
-public abstract class EditorFactory {
+public interface PomModel {
   // ...
-  public abstract void addEditorFactoryListener(@NotNull EditorFactoryListener listener);
-  public abstract void addEditorFactoryListener(@NotNull EditorFactoryListener listener, @NotNull Disposable parentDisposable);
-  public abstract void removeEditorFactoryListener(@NotNull EditorFactoryListener listener);
+  void addModelListener(PomModelListener listener);
+  void addModelListener(PomModelListener listener, Disposable parentDisposable);
+  void removeModelListener(PomModelListener listener);
 }
 ```
 
 带有 `parentDisposable` 参数的方法在相应的父级 disposable 被释放时自动取消订阅监听器。
 使用此类方法总是比从 `dispose` 方法中显式移除监听器更可取，因为它需要更少的代码并且更容易验证正确性。
 
-要选择正确的父级 disposable，请使用上一节中的指南。
+The same rules apply to [message bus](messaging_infrastructure.md) connections.
 
-同样的规则适用于 [消息总线](messaging_infrastructure.md) 连接。
-始终将父级 disposable 传递给 `MessageBus.connect()`，并确保其生命周期尽可能短。
+Always pass a parent disposable to `MessageBus.connect(parentDisposable)`, and make sure it has the shortest possible lifetime.
+To choose the correct parent disposable, use the guidelines from the [previous section](#choosing-a-disposable-parent).
 
 ### 确定释放状态 {id=determining-disposal-status}
 你可以使用 `Disposer.isDisposed()` 来检查 `Disposable` 是否已被释放。
@@ -184,7 +184,7 @@ public abstract class EditorFactory {
 插件可以通过调用 `Disposer.dispose(Disposable)` 手动结束 `Disposable` 的生命周期。
 此方法还会递归释放所有 `Disposable` 子级。
 
-## 实现 `Disposable` 接口 {id=implementing-the-disposable-interface}
+## Implementing `Disposable`
 
 创建一个类需要实现 `Disposable` 接口并定义 `dispose()` 方法。
 
@@ -239,7 +239,7 @@ public class Foo<T> extends JBFoo implements Disposable {
 
 ```text
     java.lang.RuntimeException:
-    Memory leak detected: <Instance> of class <com.example.classtype>
+    Memory leak detected: <instance> of class com.example.ClassType
     See the cause for the corresponding Disposer.register() stacktrace:
         at ObjectTree.assertIsEmpty(ObjectTree.java:209)
         at Disposer.assertIsEmpty(Disposer.java:125)

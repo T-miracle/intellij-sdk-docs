@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 插件用户体验 (UX)
 
@@ -35,7 +35,7 @@ _本次会议涵盖了处理功能请求、处理错误报告、应对不同的�
 理想情况下，所有功能在安装后应该开箱即用，无需任何特殊的用户交互，例如手动启用关键的插件功能。
 默认设置应反映标准项目中的典型插件使用情况。
 
-所有设置和操作应易于找到，并放置在适当的 [设置](settings.md) 或 [操作组](grouping_action.md) 中，例如：
+所有设置和操作应易于找到，并放置在适当的 [设置](settings.md) 或 [操作组](grouping_actions_tutorial.md) 中，例如：
 
 * 框架插件设置应放置在 <ui-path>设置 | 语言和框架</ui-path> 下
 * 将目录标记为插件特定根类型的操作应添加到 <ui-path>标记目录为...</ui-path> 组中
@@ -60,6 +60,22 @@ _本次会议涵盖了处理功能请求、处理错误报告、应对不同的�
 始终尝试遵循相关主题页面上描述的性能提示，例如 [](psi_performance.md)、[](threading_model.md#avoiding-ui-freezes)、[](indexing_and_psi_stubs.md#improving-indexing-performance)。
 
 尽可能使功能在 [哑模式](indexing_and_psi_stubs.md#dumb-mode) 下工作，也可以提高感知性能。
+For [split plugins](split_mode_and_remote_development.md), perceived performance also depends on where feature logic runs.
+Tool windows, dialogs, editor interactions, and other latency-sensitive behavior should be designed for frontend and backend separation from the start.
+See [](split_mode_and_remote_development.md) and [](split_mode_feature_development.md).
+
+### Optimal UX in Split Mode
+
+An IDE working in [Split Mode](split_mode_and_remote_development.md) has separate frontend and backend processes that likely work on physically different machines.
+
+If a plugin is installed on the backend and provides interactive UI, the feature may still work, but every meaningful interaction crosses the frontend and backend boundary.
+The result can be laggy tool windows, dialogs, popups, typing assistance, other editor reactions.
+
+If a plugin is installed on the frontend and assumes direct access to project-local resources, it can end up working with the wrong machine or without the required backend state.
+Typical problem areas include file system access, VFS events, PSI, indexes, project model, and external process execution.
+
+The best UX usually comes from keeping UI and immediate interactions on the frontend, project-local and heavy logic on the backend, and exchanging only the required data between them.
+See [](split_mode_and_remote_development.md) and [](split_mode_feature_development.md).
 
 ## 分发大小 {id=distribution-size}
 
@@ -99,7 +115,7 @@ _本次会议涵盖了处理功能请求、处理错误报告、应对不同的�
 ## 插件描述和展示 {id=plugin-description-and-presentation}
 
 插件页面上的描述是用户与插件的第一次接触，其内容帮助他们决定这是否是他们正在寻找的插件。
-描述应清晰、精炼，并遵循 JetBrains Marketplace [文档](https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-description) 中描述的规则。
+描述应清晰、精炼，并遵循 JetBrains Marketplace [文档](https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description) 中描述的规则。
 另请参阅关于 [优化 JetBrains Marketplace 插件页面的 5 个技巧](https://youtu.be/oB1GA9JeeiY?t=52) 的网络研讨会。
 
 ## 提供翻译 {id=providing-translations}

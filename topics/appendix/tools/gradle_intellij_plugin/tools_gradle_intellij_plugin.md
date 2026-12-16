@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Gradle IntelliJ Plugin (1.x)
 <primary-label ref="Obsolete"/>
@@ -7,7 +7,7 @@
 
 **Current Release**: %gradle-intellij-plugin-version%
 
-**GitHub**: [Releases & Changelog](https://github.com/JetBrains/gradle-intellij-plugin/releases), [Issue Tracker](https://github.com/JetBrains/gradle-intellij-plugin/issues)
+**GitHub**: [Releases & Changelog](https://github.com/JetBrains/intellij-platform-gradle-plugin/releases), [Issue Tracker](https://github.com/JetBrains/intellij-platform-gradle-plugin/issues)
 
 </tldr>
 
@@ -23,9 +23,9 @@
 
 </snippet>
 
-The Gradle IntelliJ Plugin is a plugin for the Gradle build system to help configure your environment for building, testing, verifying, and publishing plugins for IntelliJ-based IDEs.
+The Gradle IntelliJ Plugin is a plugin for the Gradle build system to help configure the environment for building, testing, verifying, and publishing plugins for IntelliJ-based IDEs.
 
-This plugin allows you to build plugins for IntelliJ Platform using specified IntelliJ SDK and bundled or third-party plugins.
+This plugin builds plugins for IntelliJ Platform using specified IntelliJ SDK and bundled or third-party plugins.
 
 The plugin provides functionalities like:
 - adding extra IntelliJ-specific dependencies
@@ -35,15 +35,15 @@ The plugin provides functionalities like:
 
 > Please see also [](tools_gradle_intellij_plugin_faq.md) and [](tools_gradle_intellij_plugin_examples.md).
 >
-> Before visiting the [Issue Tracker](https://github.com/JetBrains/gradle-intellij-plugin/issues), update both plugin and Gradle to the latest versions.
-> Please see [CONTRIBUTING](https://github.com/JetBrains/gradle-intellij-plugin/blob/master/CONTRIBUTING.md) on how to submit feedback and contribute to this project.
+> Before visiting the [Issue Tracker](https://github.com/JetBrains/intellij-platform-gradle-plugin/issues), update both plugin and Gradle to the latest versions.
+> Please see [CONTRIBUTING](https://github.com/JetBrains/intellij-platform-gradle-plugin/blob/master/CONTRIBUTING.md) on how to submit feedback and contribute to this project.
 >
 
 ## Usage
 
-<include from="snippets.md" element-id="gradlePluginVersion"/>
+<include from="snippets.topic" element-id="gradlePluginVersion"/>
 
-To enable this plugin in your Gradle-based project, register the plugin in the Gradle build script's `plugins` section:
+To enable this plugin in a Gradle-based project, register the plugin in the Gradle build script's `plugins` section:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -66,7 +66,7 @@ plugins {
 </tab>
 </tabs>
 
-When upgrading to `1.x` version, please make sure to follow the [migration guide](https://lp.jetbrains.com/gradle-intellij-plugin) to adjust your existing build script.
+When upgrading to `1.x` version, please make sure to follow the [migration guide](https://lp.jetbrains.com/gradle-intellij-plugin) to adjust the existing build script.
 
 > This project requires Gradle 7.3 or newer.
 > However, it is recommended to use the latest Gradle available.
@@ -120,7 +120,7 @@ To switch to the snapshot release, point Gradle to the dedicated snapshot reposi
 
 > The current Gradle IntelliJ Plugin Snapshot version is ![GitHub Snapshot Release](https://img.shields.io/nexus/s/org.jetbrains.intellij/org.jetbrains.intellij.gradle.plugin?server=https://oss.sonatype.org&label=)
 >
-> To make sure you obtain the latest snapshot version, invoke Gradle using `--refresh-dependencies` option.
+> To ensure the latest snapshot version is used, invoke Gradle using `--refresh-dependencies` option.
 >
 {style="note"}
 
@@ -184,7 +184,7 @@ gradle buildPlugin --configuration-cache
 
 or by enabling it in the <path>gradle.properties</path> file:
 
-```
+```properties
 org.gradle.unsafe.configuration-cache = true
 ```
 
@@ -192,10 +192,10 @@ See [Using the configuration cache](https://docs.gradle.org/current/userguide/co
 
 
 ### Multi-Module Project
-Sometimes, you may want to split your plugin into multiple modules — i.e., to separate the core plugin code from the code related to other third-party plugin dependencies.
+Sometimes, it is useful to split the plugin into multiple modules — i.e., to separate the core plugin code from the code related to other third-party plugin dependencies.
 The most common way to do this is to use the [Gradle Multi-Project Build](https://docs.gradle.org/current/userguide/multi_project_builds.html) feature.
 
-This approach allows you to declare dependencies between subprojects, like:
+With this approach, subprojects can declare dependencies on each other, like:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -218,7 +218,7 @@ dependencies {
 </tab>
 </tabs>
 
-Because the Gradle IntelliJ Plugin introduces the code instrumentation, and the default `implementation` configuration is not compatible with it, you need to specify the `instrumentedJar` configuration explicitly to refer to the instrumented JAR file produced by the plugin instead of the default JAR file:
+Because the Gradle IntelliJ Plugin introduces the code instrumentation, and the default `implementation` configuration is not compatible with it, specify the `instrumentedJar` configuration explicitly to refer to the instrumented JAR file produced by the plugin instead of the default JAR file:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -287,7 +287,7 @@ All available JetBrains IDEs versions can be found in the repositories described
 The version of the IntelliJ Platform IDE that will be used to build the plugin.
 Please see [](plugin_compatibility.md) and [](build_number_ranges.md) for more details.
 
-{style="narrow"}
+{type="narrow"}
 Required
 : `true`
 
@@ -301,7 +301,7 @@ Acceptable values
 - snapshot: `221-EAP-SNAPSHOT` or `LATEST-EAP-SNAPSHOT`
 
 > The _version number_ format is the most common option for specifying the version of the IntelliJ Platform.
-> Other formats should be used only when your plugin relies on specific parts of the targeted IDE or early-adopting EAP releases.
+> Other formats should be used only when the plugin relies on specific parts of the targeted IDE or early-adopting EAP releases.
 
 
 #### `type`
@@ -310,7 +310,7 @@ Acceptable values
 The type of the IntelliJ-based IDE distribution.
 The type may also be specified as a prefix of the value for the [`intellij.version`](#intellij-extension-version) property instead.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -319,11 +319,9 @@ Default value
 
 Acceptable values
 :
-- `IC` - [IntelliJ IDEA Community Edition](idea.md)
 - `IU` - [IntelliJ IDEA Ultimate Edition](idea.md)
 - `CL` - [CLion](clion.md)
 - `PY` - [PyCharm Professional Edition](pycharm.md)
-- `PC` - [PyCharm Community Edition](pycharm.md)
 - `PS` - [PhpStorm](phpstorm.md)
 - `RD` - [Rider](rider.md)
 - `GO` - [GoLand](goland.md)
@@ -339,7 +337,7 @@ To build against IDEs not supported directly by `type`, please see their corresp
 
 The plugin name part used in the generated ZIP distribution: <path>build/distributions/PluginName-1.0.0.zip</path>, and the name of the plugin directory in the sandbox directory.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -353,7 +351,7 @@ Default value
 The path to the locally installed IDE distribution that should be used to build the plugin.
 Using `intellij.localPath` allows building the plugin using an IDE that is not available in [](intellij_artifacts.md).
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -377,7 +375,7 @@ Samples
 The path to local archive with IDE sources.
 Used for resolving source files of the locally installed IDE distribution when [`intellij.localPath`](#intellij-extension-localpath) is specified.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -394,14 +392,14 @@ Please see [](plugin_dependencies.md) for more details.
 
 Notes:
 - For plugins from [JetBrains Marketplace](https://plugins.jetbrains.com), use the `pluginId:version` format, like `org.intellij.plugins.markdown:231.8109.126`.
-  The version of your choice must be compatible with the version of the IDE you're building against.
+  The chosen version must be compatible with the version of the target IDE.
 - For bundled plugins, use the plugin ID with the version part omitted, like: `org.intellij.groovy`.
 - For subprojects, use project reference `project(':subproject', 'instrumentedJar')`.
 - For plugin built locally, pass the path to the <path>lib/</path> directory of the extracted plugin archive, like: `file("/path/to/plugin/lib/")` or `file("/projects/plugin-name/build/idea-sandbox/plugins/plugin-name/lib/")`.
   See [](tools_gradle_intellij_plugin_faq.md#how-to-add-a-dependency-on-a-plugin-available-in-the-file-system).
-- If you need to refer plugin's classes from your project, you also have to define a dependency in your <path>[plugin.xml](plugin_configuration_file.md)</path> file, see [](plugin_dependencies.md).
+- To refer to the plugin's classes from the project, also define a dependency in the <path>[plugin.xml](plugin_configuration_file.md)</path> file, see [](plugin_dependencies.md).
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<Any>`
 
@@ -428,7 +426,7 @@ Acceptable values
 
 Enables patching <path>[plugin.xml](plugin_configuration_file.md)</path> with the values of [`patchPluginXml.sinceBuild`](#tasks-patchpluginxml-sincebuild) and [`patchPluginXml.untilBuild`](#tasks-patchpluginxml-untilbuild) properties.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -445,7 +443,7 @@ Notes:
 - Useful for building plugins against EAP builds.
 - If [`patchPluginXml.untilBuild`](#tasks-patchpluginxml-untilbuild) has a value set, then [`intellij.sameSinceUntilBuild`](#intellij-extension-samesinceuntilbuild) is ignored.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -458,7 +456,7 @@ Default value
 
 Enables the instrumentation of Java classes with [nullability](https://www.jetbrains.com/help/idea/nullable-and-notnull-annotations.html) assertions and compilation of forms created by [IntelliJ GUI Designer](https://www.jetbrains.com/help/idea/gui-designer-basics.html).
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -471,7 +469,7 @@ Default value
 
 The path of [sandbox directory](ide_development_instance.md#the-development-instance-sandbox-directory) that is used for running IDE with developed plugin.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -484,7 +482,7 @@ Default value
 
 The IntelliJ-based IDE distributions repository URL.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -498,7 +496,7 @@ Default value
 Configures repositories for downloading plugin dependencies.
 See [Maven Interface](https://plugins.jetbrains.com/docs/marketplace/maven-interface.html) for details on Maven repository format.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `PluginsRepositoryConfiguration`
 
@@ -509,8 +507,8 @@ Acceptable values
 :
 - `marketplace()` - use Maven repository with plugins listed in [JetBrains Marketplace](https://plugins.jetbrains.com)
 - `maven(repositoryUrl)` - use custom Maven repository with plugins
-- `maven { repositoryUrl }` - use custom Maven repository with plugins where you can configure additional parameters (credentials, authentication, etc.)
-- `custom(pluginsXmlUrl)` - use [](custom_plugin_repository.md)
+- `maven { repositoryUrl }` - use custom Maven repository with plugins and configurable additional parameters (credentials, authentication, etc.)
+- `custom(pluginsXmlUrl)` - use a [custom plugin repository](custom_plugin_repository.md)
 
 
 #### `jreRepository`
@@ -518,7 +516,7 @@ Acceptable values
 
 URL of repository for downloading [JetBrains Runtime](ide_development_instance.md#using-a-jetbrains-runtime-for-the-development-instance).
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -532,7 +530,7 @@ Default value
 Path to the directory where the IDE dependency cache is stored.
 If not set, the dependency will be extracted next to the downloaded ZIP archive in [Gradle cache](https://docs.gradle.org/current/userguide/directory_layout.html#dir:gradle_user_home) directory.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -546,7 +544,7 @@ Default value
 Enables downloading the IntelliJ Platform sources.
 It is enabled by default if the `CI` environment variable is not set – which is present in Continuous Integration environments, like GitHub Actions, TeamCity, and others.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -560,7 +558,7 @@ Default value
 Enables configuration of the default IntelliJ Platform dependencies in the current project.
 Otherwise, the `DependenciesUtils.intellij()`, `DependenciesUtils.intellijPlugin()`, and `DependenciesUtils.intellijPlugins()` functions could be used for an explicit configuration.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -574,7 +572,7 @@ Default value
 Configure extra dependency artifacts from the IntelliJ repository.
 The dependencies on them could be configured only explicitly using the `DependenciesUtils.intellijExtra()` function in the `dependencies` block.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<String>`
 
@@ -587,7 +585,7 @@ Default value
 
 List of dependencies on external plugins.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<PluginDependency>`
 
@@ -614,7 +612,7 @@ The base name of the ZIP archive.
 
 This task is preconfigured automatically and takes the output artifacts of [`prepareSandbox`](#tasks-preparesandbox) and [`jarSearchableOptions`](#tasks-jarsearchableoptions) tasks as an input.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -626,11 +624,11 @@ Default value
 {#tasks-buildsearchableoptions}
 
 Builds an index of UI components (searchable options) for the plugin.
-This task runs a headless IDE instance to collect all the available options provided by the plugin's [](settings.md).
+This task runs a headless IDE instance to collect all the available options provided by the plugin's [settings](settings.md).
 
 Note, this is a [`runIde`](#tasks-runide)-based task with predefined arguments and all properties of the [`runIde`](#tasks-runide) task are also applied to [`buildSearchableOptions`](#tasks-buildsearchableoptions) tasks.
 
-> If your plugin doesn't implement custom settings, it is recommended to [disable it](tools_gradle_intellij_plugin_faq.md#how-to-disable-building-searchable-options).
+> If the plugin doesn't implement custom settings, it is recommended to [disable it](tools_gradle_intellij_plugin_faq.md#how-to-disable-building-searchable-options).
 > See also [`noSearchableOptionsWarning`](tools_gradle_intellij_plugin_build_features.md#nosearchableoptionswarning) build feature.
 >
 
@@ -638,7 +636,7 @@ Note, this is a [`runIde`](#tasks-runide)-based task with predefined arguments a
 #### `outputDir`
 {#tasks-buildsearchableoptions-outputdir}
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -659,7 +657,7 @@ Task is enabled if [`intellij.version`](#intellij-extension-version) is set to `
 
 The list of `classpath.index` files to be removed.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `ConfigurableFileCollection`
 
@@ -679,7 +677,7 @@ The `robot-server` plugin is required for running the UI tests using the [`runId
 
 The version of the Robot Server Plugin to download.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -692,7 +690,7 @@ Default value
 
 The Robot Server Plugin archive, downloaded by default to the [Gradle cache](https://docs.gradle.org/current/userguide/directory_layout.html#dir:gradle_user_home).
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -705,7 +703,7 @@ Default value
 
 Location of the extracted archive.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -724,7 +722,7 @@ Resolves and downloads Marketplace ZIP Signer CLI tool used by the [`signPlugin`
 
 Version of the ZIP Signer CLI tool to download.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -737,7 +735,7 @@ Default value
 
 Path to the ZIP Signer CLI tool.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -750,7 +748,7 @@ Default value
 
 The output of the ZIP Signer CLI tool.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -767,7 +765,7 @@ Initializes the Gradle IntelliJ Plugin and performs various checks, like if the 
 ### `instrumentCode`
 {#tasks-instrumentcode}
 
-The following attributes help you to tune instrumenting behavior in the `instrumentCode { ... }` block.
+The following attributes tune instrumenting behavior in the `instrumentCode { ... }` block.
 
 
 #### `ideaDependency`
@@ -775,7 +773,7 @@ The following attributes help you to tune instrumenting behavior in the `instrum
 
 The dependency on IntelliJ IDEA.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `IdeaDependency`
 
@@ -788,7 +786,7 @@ Default value
 
 Path to the <path>javac2.jar</path> file of IntelliJ IDEA.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -802,7 +800,7 @@ Default value
 A version of instrumenting compiler.
 It's used in cases when targeting non-IntelliJ IDEA IDEs (e.g., [CLion](clion.md) or [Rider](rider.md)).
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -815,7 +813,7 @@ Default value
 
 The list of directories with compiled classes.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `FileCollection`
 
@@ -828,7 +826,7 @@ Default value
 
 The list of directories with GUI Designer form files.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `FileCollection`
 
@@ -841,7 +839,7 @@ Default value
 
 The output directory for instrumented classes.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -854,7 +852,7 @@ Default value
 
 The classpath for Java instrumentation compiler.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `FileCollection`
 
@@ -876,7 +874,7 @@ Create a JAR file with searchable options to be distributed with the plugin.
 
 The output directory where the JAR file will be created.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -889,7 +887,7 @@ Default value
 
 The name of the plugin.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -902,7 +900,7 @@ Default value
 
 The sandbox output directory.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -914,7 +912,7 @@ Default value
 {#tasks-listbundledplugins}
 
 Lists all IDs of plugins bundled within the currently targeted IDE.
-This can be used to determine Plugin ID for setting up [](plugin_dependencies.md).
+This can be used to determine Plugin ID for setting up [plugin dependencies](plugin_dependencies.md).
 
 See also [](#tasks-printBundledPlugins).
 
@@ -925,7 +923,7 @@ See also [](#tasks-printBundledPlugins).
 The IDE dependency sources path.
 Configured automatically with the [`setupDependencies.idea`](#tasks-setupdependencies-idea) dependency.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -938,7 +936,7 @@ Default value
 
 Path to the file, where the output list will be stored.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -952,7 +950,7 @@ Default value
 List all available IntelliJ-based IDE releases with their updates.
 The result list is used for testing the plugin with Plugin Verifier using the [`runPluginVerifier`](#tasks-runpluginverifier) task.
 
-Plugin Verifier requires a list of the IDEs that will be used for verifying your plugin build against.
+Plugin Verifier requires a list of the IDEs that will be used for verifying the plugin build against.
 The availability of the releases may change in time, i.e., due to security issues in one version – which will be later removed and replaced with an updated IDE release.
 
 With the [`listProductsReleases`](#tasks-listproductsreleases) task, it is possible to list the currently available IDEs matching given conditions, like platform types, since/until release versions.
@@ -966,9 +964,10 @@ See also [](#tasks-printproductsreleases).
 #### `productsReleasesUpdateFiles`
 {#tasks-listproductsreleases-productsreleasesupdatefiles}
 
-Path to the products releases update files. By default, one is downloaded from `IntelliJPluginConstants.IDEA_PRODUCTS_RELEASES_URL`.
+Path to the products releases update files.
+By default, one is downloaded from `IntelliJPluginConstants.IDEA_PRODUCTS_RELEASES_URL`.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `FileCollection`
 
@@ -981,7 +980,7 @@ Default value
 
 List of types of IDEs that will be listed in results.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<String>`
 
@@ -995,7 +994,7 @@ Default value
 Lower boundary of the listed results in product marketing version format, e.g., `2020.2.1`.
 It takes precedence over the [`listProductsReleases.sinceBuild`](#tasks-listproductsreleases-sincebuild) property.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1009,7 +1008,7 @@ Default value
 Upper boundary of the listed results in product marketing version format, e.g., `2020.2.1`.
 It takes precedence over the [`listProductsReleases.untilBuild`](#tasks-listproductsreleases-untilbuild) property.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1022,7 +1021,7 @@ Default value
 
 Lower boundary of the listed results in build number format, like `192`.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1035,7 +1034,7 @@ Default value
 
 Upper boundary of the listed results in build number format, like `192`.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1048,7 +1047,7 @@ Default value
 
 Release channels that product updates will be filtered with.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Channel`
 
@@ -1061,7 +1060,7 @@ Default value
 
 Path to the file, where the output list will be stored.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -1074,7 +1073,7 @@ Default value
 
 For [Android Studio releases](android_studio_releases_list.md), a separated storage for the updates is used.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1096,7 +1095,7 @@ Patches <path>[plugin.xml](plugin_configuration_file.md)</path> files with value
 
 The directory where the patched <path>[plugin.xml](plugin_configuration_file.md)</path> will be written.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1109,7 +1108,7 @@ Default value
 
 The list of <path>[plugin.xml](plugin_configuration_file.md)</path> files to patch.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<File>`
 
@@ -1122,7 +1121,7 @@ Default value
 
 The description of the plugin used in the [`<description>`](plugin_configuration_file.md#idea-plugin__description) tag.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1135,7 +1134,7 @@ Default value
 
 The lower bound of the [version range](build_number_ranges.md) to be patched used in the `since-build` attribute of the [`<idea-version>`](plugin_configuration_file.md#idea-plugin__idea-version) tag.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1148,7 +1147,7 @@ Default value
 
 The upper bound of the [version range](build_number_ranges.md) to be patched used in the `until-build` attribute of the [`<idea-version>`](plugin_configuration_file.md#idea-plugin__idea-version) tag.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1161,7 +1160,7 @@ Default value
 
 The version of the plugin used in the [`<version>`](plugin_configuration_file.md#idea-plugin__version) tag.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1174,7 +1173,7 @@ Default value
 
 The change notes of the plugin used in the [`<change-notes>`](plugin_configuration_file.md#idea-plugin__change-notes) tag.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1187,7 +1186,7 @@ Default value
 
 The ID of the plugin used in the [`<id>`](plugin_configuration_file.md#idea-plugin__id) tag.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1206,7 +1205,7 @@ Prepares the sandbox directory with the installed plugin and its dependencies.
 
 The name of the plugin.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1219,7 +1218,7 @@ Default value
 
 The directory with the plugin configuration.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1232,7 +1231,7 @@ Default value
 
 The input plugin JAR file used to prepare the sandbox.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -1246,7 +1245,7 @@ Default value
 Libraries that will be ignored when preparing the sandbox.
 By default, it excludes all libraries that are a part of the [`setupDependenciesTask.idea`](#tasks-setupdependencies-idea) dependency.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<File>`
 
@@ -1259,7 +1258,7 @@ Default value
 
 List of dependencies on external plugins.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<PluginDependency>`
 
@@ -1313,7 +1312,7 @@ Output file provided by the [`listBundledPlugins`](#tasks-listbundledplugins) ta
 Publishes plugin to the remote [JetBrains Marketplace](https://plugins.jetbrains.com) repository.
 
 The following attributes are a part of the Publishing DSL `publishPlugin { ... }` in which allows Gradle to upload plugin to [JetBrains Marketplace](https://plugins.jetbrains.com).
-Note that you need to [upload the plugin](publishing_plugin.md#uploading-a-plugin-to-jetbrains-marketplace) to the repository at least once manually (to specify options like the license, repository URL, etc.) before uploads through Gradle can be used.
+Note that the plugin must be [uploaded](publishing_plugin.md#uploading-a-plugin-to-jetbrains-marketplace) to the repository at least once manually (to specify options like the license, repository URL, etc.) before uploads through Gradle can be used.
 
 See the instruction on [how to generate authentication token](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html).
 
@@ -1327,7 +1326,7 @@ Authentication token.
 
 **Required**
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1340,7 +1339,7 @@ Default value
 
 List of channel names to upload plugin to.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<String>`
 
@@ -1353,7 +1352,7 @@ Default value
 Mark the release as hidden to prevent public release after approval.
 See [Hidden release](https://plugins.jetbrains.com/docs/marketplace/hidden-plugin.html) in JetBrains Marketplace docs.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -1366,7 +1365,7 @@ Default value
 
 URL host of a plugin repository.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1379,7 +1378,7 @@ Default value
 
 ZIP file of plugin to upload.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -1387,13 +1386,13 @@ Default value
 : output of the [`buildPlugin`](#tasks-buildplugin) task
 
 
-#### `toolboxEnterprise`
-{#tasks-publishplugin-toolboxenterprise}
+#### `ideServices`
+{#tasks-publishplugin-ideServices}
 
-Specify if the Toolbox Enterprise plugin repository service should be used.
+Specifies if the IDE Services plugin repository service should be used.
 This feature is still in the incubating phase and is not yet available for public use.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -1414,7 +1413,7 @@ Run the IDE instance with the developed plugin installed.
 The IDE dependency sources path.
 Configured automatically with the [`setupDependencies.idea`](#tasks-setupdependencies-idea) dependency.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -1427,7 +1426,7 @@ Default value
 
 Custom JetBrains Runtime (JBR) version to use for running the IDE.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1450,7 +1449,7 @@ Accepted values
 
 JetBrains Runtime (JBR) variant to use when running the IDE with the plugin.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1464,7 +1463,7 @@ Default value
 JetBrains Runtime architecture.
 By default, it's resolved based on the current OS and JRE architecture.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1478,7 +1477,7 @@ Default value
 Path to the `plugins` directory within the sandbox prepared with the [`prepareSandbox`](#tasks-preparesandbox) task.
 Provided to the `idea.plugins.path` system property.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Directory`
 
@@ -1496,7 +1495,7 @@ Enabled by default in 2020.2 and higher.
 
 See [Enabling Auto-Reload](ide_development_instance.md#enabling-auto-reload) for more details.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -1529,7 +1528,7 @@ Currently, the task is under adaptation; more documentation will be added in the
 
 Path to directory with test projects and <path>.ijperf</path> files.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1543,7 +1542,7 @@ Default value
 Path to the directory where performance test artifacts (IDE logs, snapshots, screenshots, etc.) will be stored.
 If the directory doesn't exist, it will be created.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1556,7 +1555,7 @@ Default value
 
 Name of the profiler which will be used during execution.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `ProfilerName`
 
@@ -1589,7 +1588,7 @@ Plugin Verifier DSL `runPluginVerifier { ... }` allows to define the list of IDE
 The IDEs to be checked in [`intellij.version`](#intellij-extension-version) format, i.e.: `["IC-2019.3.5", "PS-2019.3.2"]`.
 Check the available build versions on [IntelliJ Platform Builds list](https://jb.gg/intellij-platform-builds-list).
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<String>`
 
@@ -1603,7 +1602,7 @@ Default value
 IntelliJ Plugin Verifier version.
 Do not change unless absolutely required.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1617,7 +1616,7 @@ Default value
 Local path to the pre-downloaded IntelliJ Plugin Verifier JAR file.
 If set, [`runPluginVerifier.verifierVersion`](#tasks-runpluginverifier-verifierversion) is ignored.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1630,7 +1629,7 @@ Default value
 
 A list of the paths to locally installed IDE distributions that should be used for verification in addition to those specified in [`runPluginVerifier.ideVersions`](#tasks-runpluginverifier-ideversions).
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<File>`
 
@@ -1644,7 +1643,7 @@ Default value
 ZIP file of the plugin to verify.
 If empty, the task will be skipped.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -1656,9 +1655,9 @@ Default value
 {#tasks-runpluginverifier-failurelevel}
 
 Defines the verification level at which the task should fail if any reported issue matches.
-Can be set as `FailureLevel` enum or `EnumSet<FailureLevel>`.
+Can be set as `FailureLevel` or `EnumSet<FailureLevel>`.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `org.jetbrains.intellij.tasks.RunPluginVerifierTask.FailureLevel`
 
@@ -1688,7 +1687,7 @@ Accepted values
 
 The path to the directory where verification reports will be saved.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1700,7 +1699,7 @@ Default value
 
 The output formats of the verification reports that will be emitted.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<String>`
 
@@ -1719,7 +1718,7 @@ Acceptable values
 The path to the directory where IDEs used for the verification will be downloaded.
 By default, it relies on the `plugin.verifier.home.dir` system property and falls back to the `XDG_CACHE_HOME` environment variable – see [XDG Base Directory](https://wiki.archlinux.org/title/XDG_Base_Directory) for more details.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1732,7 +1731,7 @@ Default value
 
 Custom JetBrains Runtime (JBR) version to use for running the verification.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1755,7 +1754,7 @@ Acceptable values
 
 JetBrains Runtime (JBR) variant to use when running the verification.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1769,7 +1768,7 @@ Default value
 JetBrains Runtime architecture.
 By default, it's resolved based on the current OS and JRE architecture.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1780,9 +1779,10 @@ Default value
 #### `runtimeDir`
 {#tasks-runpluginverifier-runtimedir}
 
-The path to the directory containing the JVM runtime. Overrides [`runPluginVerifier.jbrVersion`](#tasks-runpluginverifier-jbrversion).
+The path to the directory containing the JVM runtime.
+Overrides [`runPluginVerifier.jbrVersion`](#tasks-runpluginverifier-jbrversion).
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1796,7 +1796,7 @@ Default value
 The list of class prefixes from the external libraries.
 The Plugin Verifier will not report `No such class` for classes of these packages.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<String>`
 
@@ -1809,7 +1809,7 @@ Default value
 A file that contains a list of problems that will be ignored in the verification report.
 It must contain lines in form `<plugin_xml_id>:<plugin_version>:<problem_description_regexp_pattern>`.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -1821,7 +1821,7 @@ Default value
 
 A flag that controls the output format - if set to `true`, the [TeamCity Tests Format](https://www.jetbrains.com/help/teamcity/service-messages.html) – the TeamCity compatible output will be returned to stdout.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -1834,7 +1834,7 @@ Default value
 
 Specify which subsystems of the IDE should be checked.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1854,7 +1854,7 @@ Arbitrary command line arguments that are passed to the IntelliJ Plugin Verifier
 
 Arguments that require a value must be provided in the separate elements of the list.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `List<String>`
 
@@ -1872,7 +1872,7 @@ Acceptable values
 Setup required dependencies for building and running the project.
 This task is automatically added to the ["After Sync" Gradle trigger](https://www.jetbrains.com/help/idea/work-with-gradle-tasks.html#config_triggers_gradle) to make the IntelliJ SDK dependency available for IntelliJ IDEA right after the Gradle synchronization.
 
-> After removing the Gradle IntelliJ Plugin from your project, the `Task 'setupDependencies' not found in root project` exception may occur.
+> After removing the Gradle IntelliJ Plugin from the project, the `Task 'setupDependencies' not found in root project` exception may occur.
 > See [Frequently Asked Questions](tools_gradle_intellij_plugin_faq.md#task-setupdependencies-not-found-in-root-project) for more details.
 >
 {style="warning"}
@@ -1896,7 +1896,7 @@ Prepares code instrumentation tasks.
 
 A flag that controls whether code instrumentation is enabled.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -1909,7 +1909,7 @@ Default value
 
 The path to the directory where instrumented classes will be saved.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Directory`
 
@@ -1940,7 +1940,7 @@ Refers to `cert` CLI option.
 >
 {style="note"}
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1955,7 +1955,7 @@ A file containing X509 certificates.
 The first certificate from the chain will be used as a certificate authority (CA).
 Refers to `cert-file` CLI option.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -1973,7 +1973,7 @@ Refers to `key` CLI option.
 >
 {style="note"}
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -1987,7 +1987,7 @@ Default value
 A file with the encoded private key in PEM format.
 Refers to `key-file` CLI option.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -2001,7 +2001,7 @@ Default value
 Password required to decrypt the private key.
 Refers to `key-pass` CLI option.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -2014,7 +2014,7 @@ Default value
 
 Returns the version of [JetBrains Marketplace ZIP Signer CLI](https://github.com/JetBrains/marketplace-zip-signer) that will be used.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -2028,7 +2028,7 @@ Default value
 Path to [JetBrains Marketplace ZIP Signer CLI](https://github.com/JetBrains/marketplace-zip-signer) file.
 Takes precedence over [`signPlugin.cliVersion`](#tasks-signplugin-cliversion).
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -2042,7 +2042,7 @@ Default value
 KeyStore file path.
 Refers to `ks` CLI option.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -2055,7 +2055,7 @@ Default value
 
 KeyStore password.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -2069,7 +2069,7 @@ Default value
 KeyStore key alias.
 Refers to `ks-key-alias` CLI option.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -2082,7 +2082,7 @@ Default value
 
 KeyStore type.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -2096,7 +2096,7 @@ Default value
 JCA KeyStore Provider name.
 Refers to `ks-provider-name` CLI option.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -2120,7 +2120,7 @@ Refers to `out` CLI option.
 
 Predefined with the name of the ZIP archive file with `-signed` name suffix attached.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -2136,7 +2136,7 @@ Validates completeness and contents of <path>[plugin.xml](plugin_configuration_f
 
 Specify whether the build should fail when the verifications performed by this task fail.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -2149,7 +2149,7 @@ Default value
 
 Specify whether the build should fail when the verifications performed by this task emit warnings.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -2162,7 +2162,7 @@ Default value
 
 Specify whether the build should fail when the verifications performed by this task emit unacceptable warnings.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -2175,7 +2175,7 @@ Default value
 
 The location of the built plugin file which will be used for verification.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 
@@ -2201,7 +2201,8 @@ Validates the plugin project configuration:
 
 > Read more about controlling this behavior on [](using_kotlin.md#kotlin-standard-library).
 
-- An old default [`runPluginVerifier.downloadDir`][#tasks-runpluginverifier-downloaddir] path contains downloaded IDEs, but another default is in use. Links to the [FAQ section](tools_gradle_intellij_plugin_faq.md#the-plugin-verifier-download-directory-is-set-to-but-downloaded-ides-were-also-found-in)
+- An old default [`runPluginVerifier.downloadDir`](#tasks-runpluginverifier-downloaddir) path contains downloaded IDEs, but another default is in use.
+  Links to the [FAQ section](tools_gradle_intellij_plugin_faq.md#the-plugin-verifier-download-directory-is-set-to-but-downloaded-ides-were-also-found-in)
 
 
 ### `verifyPluginSignature`
@@ -2218,7 +2219,7 @@ For more details, see [Plugin Signing](plugin_signing.md) article.
 >
 {style="note"}
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -2236,7 +2237,7 @@ Refers to `cert` CLI option.
 By default, the certificate chain file is set to the value of the [`signPlugin.certificateChainFile`](#tasks-signplugin-certificatechainfile) property.
 If absent, the [`signPlugin.certificateChain`](#tasks-signplugin-certificatechain) property is used instead, but due to the CLI tool limitations, a temporary file is created and the certificate chain is written to it.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `File`
 

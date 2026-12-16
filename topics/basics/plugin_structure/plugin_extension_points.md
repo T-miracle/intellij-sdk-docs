@@ -1,10 +1,14 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 扩展点
 
-<link-summary>允许通过其他插件扩展插件的功能。</link-summary>
+<web-summary>
+Extend a plugin's functionality by defining extension points for other plugins.
+</web-summary>
 
-> 请参阅 [插件扩展](plugin_extensions.md) 了解插件中_使用_扩展点。
+<link-summary>Allowing extending a plugin's functionality by other plugins.</link-summary>
+
+> See [Plugin Extensions](plugin_extensions.md) for _using_ extension points in a plugin.
 >
 {style="note"}
 
@@ -15,52 +19,25 @@
   提供插件随后可以调用该接口上的方法。
   在大多数情况下，接口可以使用 `@ApiStatus.OverrideOnly` 注解（见 [](verifying_plugin_compatibility.md#override-only-api)）。
 
-* _Bean_ 扩展点允许其他插件用 _数据_ 扩展插件。
-  指定扩展类的全限定名，其他插件将提供数据，这些数据会被转换为该类的实例。
+* _Bean_ 扩展点允许其他插件通过 _数据_ 扩展插件。
+  指定扩展类的完全限定名后，其他插件提供的数据将转换成该类的实例。
 
-## 声明扩展点 {id=declaring-extension-points}
+<procedure title="声明扩展点" id="declaring-extension-points">
 
-你可以在插件配置文件 <path>[plugin.xml](plugin_configuration_file.md)</path> 中声明扩展和扩展点，位于 [`<extensions>`](plugin_configuration_file.md#idea-plugin__extensions) 和 [`<extensionPoints>`](plugin_configuration_file.md#idea-plugin__extensionPoints) 部分。
+1. 如果 <path>plugin.xml</path> 中还没有 [`<extensionPoints>`](plugin_configuration_file.md#idea-plugin__extensionPoints)，请添加该元素。
+2. 添加子元素 [`<extensionPoint>`](plugin_configuration_file.md#idea-plugin__extensionPoints__extensionPoint)。
+3. 通过 `name` 或 `qualifiedName` 属性指定扩展点名称。
+4. 根据扩展点类型，指定 `interface` 或 `beanClass` 属性。
+5. 如有需要，指定 `area` 属性。
 
-要在插件中声明扩展点，向 <path>plugin.xml</path> 中添加一个 `<extensionPoints>` 部分。
-然后插入一个子元素 [`<extensionPoint>`](plugin_configuration_file.md#idea-plugin__extensionPoints__extensionPoint)，该元素定义扩展点的名称，以及允许扩展插件功能的 bean 类或接口的名称，分别在 `name`、`beanClass` 和 `interface` 属性中指定。
+详见[示例](#example)和 [`<extensionPoint>`](plugin_configuration_file.md#idea-plugin__extensionPoints__extensionPoint) 的属性说明。
 
-<path>myPlugin/META-INF/plugin.xml</path>
-
-```xml
-<idea-plugin>
-  <id>my.plugin</id>
-
-  <extensionPoints>
-    <extensionPoint
-            name="myExtensionPoint1"
-            beanClass="com.example.MyBeanClass"/>
-
-    <extensionPoint
-            name="myExtensionPoint2"
-            interface="com.example.MyInterface"/>
-  </extensionPoints>
-
-</idea-plugin>
-```
-
-`name` 属性为此扩展点分配一个唯一名称。  
-其完全限定名（在 [使用扩展点](#using-extension-points) 中需要）通过在插件的 [`<id>`](plugin_configuration_file.md#idea-plugin__id) 前加上 "namespace" 前缀，并后跟 `.` 分隔符构成：`my.plugin.myExtensionPoint1` 和 `my.plugin.myExtensionPoint2`。
-
-`beanClass` 属性设置一个 bean 类，该类指定一个或多个使用 [`@Attribute`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/Attribute.java) 注解标记的属性。  
-需要注意的是，bean 类不遵循 JavaBean 标准。  
-实现 [`PluginAware`](%gh-ic%/platform/extensions/src/com/intellij/openapi/extensions/PluginAware.java) 可以获取提供实际扩展的插件信息（见 [](#error-handling)）。
-
-另外，`interface` 属性设置插件必须实现的接口，以便为扩展点贡献扩展。
-
-`area` 属性确定扩展实例化的范围。  
-由于扩展应该是无状态的，因此**不建议**使用非默认值。  
-该值必须是 `IDEA_APPLICATION` 表示应用级别（默认），`IDEA_PROJECT` 表示项目级别，或 `IDEA_MODULE` 表示模块级别。
+</procedure>
 
 贡献扩展点的插件将从 <path>plugin.xml</path> 文件中读取这些属性。
 
-如果扩展实现根据 [愚蠢模式](indexing_and_psi_stubs.md#dumb-mode) 进行过滤，则基类应标记为 [`PossiblyDumbAware`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/PossiblyDumbAware.java) 以突出显示这一点。  
-使用 [`DumbService.getDumbAwareExtensions()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/DumbService.kt) 来检索支持愚蠢模式的实现。
+如果扩展实现根据 [索引模式（Dumb Mode）](indexing_and_psi_stubs.md#dumb-mode) 进行过滤，则基类应标记为 [`PossiblyDumbAware`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/PossiblyDumbAware.java) 以突出显示这一点。  
+使用 [`DumbService.getDumbAwareExtensions()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/DumbService.kt) 来检索支持索引模式（Dumb Mode）的实现。
 
 需要键的扩展的基类：
 
@@ -73,9 +50,30 @@
 >
 {style="note"}
 
-### 示例 {id=sample}
+## 示例 {id="example"}
 
-为了说明这一点，考虑以下示例 `MyBeanClass` bean 类，它在上述 <path>plugin.xml</path> 文件中使用：
+以下示例展示了如何声明扩展点：
+
+<path>myPlugin/META-INF/plugin.xml</path>
+
+```xml
+<idea-plugin>
+  <id>my.plugin</id>
+
+  <extensionPoints>
+    <extensionPoint
+        name="myExtensionPoint1"
+        interface="com.example.MyInterface"/>
+
+    <extensionPoint
+        name="myExtensionPoint2"
+        beanClass="com.example.MyBeanClass"/>
+  </extensionPoints>
+
+</idea-plugin>
+```
+
+The `com.example.MyBeanClass` bean class used in the above `plugin.xml` file is implemented as follows:
 
 <path>myPlugin/src/com/myplugin/MyBeanClass.java</path>
 
@@ -99,7 +97,7 @@ public final class MyBeanClass extends AbstractExtensionPointBean {
 }
 ```
 
-> 请参见 [扩展属性代码洞察](plugin_extensions.md#扩展属性代码洞察)，了解如何提供智能补全/验证。
+> 请参见 [扩展属性代码洞察](plugin_extensions.md#extension-properties-code-insight)，了解如何提供智能补全/验证。
 >
 
 对于上述扩展点，在 _anotherPlugin_ 中的使用方式如下（另见 [声明扩展](plugin_extensions.md#declaring-extensions)）：
@@ -117,7 +115,7 @@ public final class MyBeanClass extends AbstractExtensionPointBean {
   <extensions defaultExtensionNs="my.plugin">
     <myExtensionPoint1
             key="someKey"
-            implementationClass="another.some.implementation.class"/>
+            implementationClass="com.example.MyImplementation"/>
 
     <myExtensionPoint2
             implementation="another.MyInterfaceImpl"/>
@@ -166,6 +164,7 @@ public final class MyExtensionUsingService {
 - [`InspectionProfileEntry.getDisplayName()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/InspectionProfileEntry.java)
 
 ## 动态扩展点 {id=dynamic-extension-points}
+<primary-label ref="2020.1"/>
 
 为了支持 [动态插件](dynamic_plugins.md)，扩展点必须遵循特定的使用规则：
 

@@ -1,8 +1,13 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # IntelliJ Platform Gradle Plugin – FAQ
 
-<link-summary>FAQ for using IntelliJ Platform Gradle Plugin</link-summary>
+<link-summary>FAQ for using IntelliJ Platform Gradle Plugin (2.x)</link-summary>
+
+### How to diagnose Gradle configuration problems?
+
+Start with [Diagnose Gradle Configuration](tools_intellij_platform_gradle_plugin_recipes.md#diagnose-gradle-configuration).
+Run `intellijPlatformInfo` first to inspect the declared setup without resolving an IDE; use `intellijPlatformDoctor` when deeper checks are needed.
 
 ### How to modify system properties of the `runIde` task?
 
@@ -41,20 +46,22 @@ tasks {
 
 ### Task `runIdeForUiTests` not found
 
-The [`runIdeForUiTests`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeForUiTests) is no longer registered by default.
-Follow the task documentation for more details.
+The legacy [`runIdeForUiTests`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeForUiTests) task was removed.
+For UI tests using Robot Server, register a custom [`runIde`](tools_intellij_platform_gradle_plugin_testing_extension.md#intellijPlatformTesting) configuration and add `robotServerPlugin()` to its plugin dependencies.
+Starter-based UI tests use a separate testing workflow; see [](tools_intellij_platform_gradle_plugin_tasks.md#testIdeUi).
+For a UI-test CI workflow, see [Run UI Tests in CI](tools_intellij_platform_gradle_plugin_recipes.md#run-ui-tests-in-ci).
 
 ### Missing `opentest4j` dependency in Test Framework
 
-Due to the [IJPL-157292](https://youtrack.jetbrains.com/issue/IJPL-157292/lib-testFramework.jar-is-missing-library-opentest4j) issue, the `opentest4j` dependency is not resolved when using `TestFrameworkType.Platform` or `TestFrameworkType.JUnit5`.
+On IntelliJ Platform versions affected by [IJPL-157292](https://youtrack.jetbrains.com/issue/IJPL-157292/lib-testFramework.jar-is-missing-library-opentest4j), the `opentest4j` dependency is not resolved when using `TestFrameworkType.Platform` or `TestFrameworkType.JUnit5`.
 
 This results in the `NoClassDefFoundError` exception:
 
-```
+```text
 java.lang.NoClassDefFoundError: org/opentest4j/AssertionFailedError
 ```
 
-To apply the workaround, add the missing `org.opentest4j:opentest4j` test dependency to your Gradle build configuration:
+To apply the workaround, add the missing `org.opentest4j:opentest4j` test dependency to the Gradle build configuration:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -82,17 +89,17 @@ dependencies {
 
 ### JUnit5 Test Framework refers to JUnit4
 
-Due to the [IJPL-159134](https://youtrack.jetbrains.com/issue/IJPL-159134/JUnit5-Test-Framework-refers-to-JUnit4-java.lang.NoClassDefFoundError-junit-framework-TestCase) issue, the JUnit5 Test Framework refers to JUnit4 classes when running test.
+On IntelliJ Platform versions affected by [IJPL-159134](https://youtrack.jetbrains.com/issue/IJPL-159134/JUnit5-Test-Framework-refers-to-JUnit4-java.lang.NoClassDefFoundError-junit-framework-TestCase), the JUnit5 Test Framework refers to JUnit4 classes when running tests.
 
 This results in the `NoClassDefFoundError` exceptions:
 
-```
+```text
 Caused by: java.lang.NoClassDefFoundError: junit/framework/TestCase
 
 Caused by: java.lang.NoClassDefFoundError: org/junit/rules/TestRule
 ```
 
-To apply the workaround, add the JUnit4 test runtime dependency to your Gradle build configuration:
+To apply the workaround, add the JUnit4 test runtime dependency to the Gradle build configuration:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -122,8 +129,7 @@ dependencies {
 
 {id="migrateToPluginId"}
 
-Using [](tools_gradle_intellij_plugin.md), specifying the _directory name_ of the plugin was possible when adding a dependency on a bundled plugin
-for compatibility reasons.
+Using [](tools_gradle_intellij_plugin.md), specifying the _directory name_ of the plugin was possible when adding a dependency on a bundled plugin for compatibility reasons.
 Now, using the actual plugin ID is required.
 For example, provide plugin ID `com.intellij.java` instead of its directory name `java`.
 A migration hint is provided for this and some other commonly used cases.
@@ -188,7 +194,7 @@ tasks {
 
 ### How to disable building the searchable options?
 
-Building the searchable options can be disabled using [`intellijPlatform.buildSearchableOptions`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-instrumentCode):
+Building the searchable options can be disabled using [`intellijPlatform.buildSearchableOptions`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-buildSearchableOptions):
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -212,7 +218,7 @@ intellijPlatform {
 </tabs>
 
 
-As a result of disabling building searchable options, the [Settings](settings.md) that your plugin provides won't be searchable in the <ui-path>Settings</ui-path> dialog.
+As a result of disabling building searchable options, the [Settings](settings.md) that the plugin provides won't be searchable in the <ui-path>Settings</ui-path> dialog.
 Disabling of the task is suggested for plugins that are not intended to provide custom settings.
 
 ### Gradle fails with `The request for this plugin could not be satisfied`
@@ -284,7 +290,7 @@ intellijPlatform {
 
 The Gradle IntelliJ Plugin, when targeting the IntelliJ SDK `2022.1+`, uses the `PathClassLoader` class loader by the following system property:
 
-```
+```text
 -Djava.system.class.loader=com.intellij.util.lang.PathClassLoader
 ```
 
@@ -292,7 +298,7 @@ Because of that, JaCoCo – and other external tools that rely on classes availa
 
 In addition, if the code instrumentation is enabled (see [`intellij.instrumentCode`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-instrumentCode)), it's required to switch to the compiled and instrumented output instead of default compiled classes.
 
-The following changes to your Gradle configuration file:
+The following changes to the Gradle configuration file:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -341,11 +347,12 @@ jacocoTestCoverageVerification {
 
 ### Kotlin compiler throws `Out of memory. Java heap space` error
 
-Please upgrade to Kotlin 1.9.0. See the [](using_kotlin.md#incremental-compilation) section if using Kotlin 1.8.20.
+Please upgrade to Kotlin 1.9.0.
+See the [](using_kotlin.md#incremental-compilation) section if using Kotlin 1.8.20.
 
 ### How to check the latest available EAP release?
 
-To list the IntelliJ Platform releases matching your criteria (IntelliJ Platform type, release channels, or build range),
+To list the IntelliJ Platform releases matching specific criteria (IntelliJ Platform type, release channels, or build range),
 use the [](tools_intellij_platform_gradle_plugin_tasks.md#printProductsReleases) task as follows:
 
 <tabs group="languages">
@@ -358,7 +365,7 @@ import org.jetbrains.intellij.platform.gradle.models.ProductRelease
 tasks {
   printProductsReleases {
     channels = listOf(ProductRelease.Channel.EAP)
-    types = listOf(IntelliJPlatformType.IntellijIdeaCommunity)
+    types = listOf(IntelliJPlatformType.IntellijIdea)
     untilBuild = provider { null }
 
     doLast {
@@ -378,7 +385,7 @@ import org.jetbrains.intellij.platform.gradle.models.ProductRelease
 tasks {
   printProductsReleases {
     channels = [ProductRelease.Channel.EAP]
-    types = [IntelliJPlatformType.IntellijIdeaCommunity]
+    types = [IntelliJPlatformType.IntellijIdea]
     untilBuild = null
 
     doLast {
@@ -391,20 +398,46 @@ tasks {
 </tab>
 </tabs>
 
+To make the build always target the latest available release instead of only listing it, set the version of an installer-based IntelliJ Platform dependency to [`"latest"`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-versions-latest).
+This resolves the newest release across all channels (including EAP) for the requested platform type using an installer distribution (the default `useInstaller = true`):
+
+```kotlin
+dependencies {
+  intellijPlatform {
+    intellijIdea("latest")
+  }
+}
+```
+
+When targeting Multi-OS ZIP archives instead (`useInstaller = false`), the 1.x `LATEST-EAP-SNAPSHOT` version keyword (and similar `*-EAP-SNAPSHOT` snapshot coordinates) is still supported, resolved from the [](tools_intellij_platform_gradle_plugin_repositories_extension.md#intellij-maven-repositories) added with the [`snapshots()`](tools_intellij_platform_gradle_plugin_repositories_extension.md#intellij-maven-repositories) helper.
+
+
+### How does the plugin behave in Gradle offline mode?
+{#offline-mode}
+
+Gradle's [`--offline`](https://docs.gradle.org/current/userguide/command_line_interface.html#sec:command_line_execution_options) mode lets Gradle resolve only artifacts already in its cache; an uncached Gradle-managed dependency fails to resolve.
+It is not a blanket guarantee that every custom network path in the plugin avoids the network or fails on a cache miss.
+
+For example, `compatiblePlugin()` and `compatiblePlugins()` query the JetBrains Marketplace API without checking Gradle's offline flag.
+An uncached `intellijPlatformDiscover --kind=releases` can also produce a partial report rather than fail the build.
+
+For offline CI, pin the IntelliJ Platform Gradle Plugin version and populate the required Gradle and dependency caches before running offline.
+Verify that any custom network-backed operation has the data it needs; do not assume every plugin cache miss fails fast or avoids network access.
+
 
 ### The currently selected Java Runtime is not JetBrains Runtime (JBR)
 
-When running tests or IDE with your plugin loaded, it is necessary to use JetBrains Runtime (JBR).
+When running tests or IDE with the plugin loaded, it is necessary to use JetBrains Runtime (JBR).
 In the case, no JBR is found in the plugin configuration, there's the following warning logged by the [`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration) task:
 
-```
+```text
 The currently selected Java Runtime is not JetBrains Runtime (JBR).
 This may lead to unexpected IDE behaviors.
 Please use IntelliJ Platform binary release with bundled JBR
 or define it explicitly with project dependencies or JVM Toolchain.
 ```
 
-To correctly run your tests or a specific IDE:
+To correctly run the tests or a specific IDE:
 
 - use a binary IDE distribution with bundled JetBrains Runtime, i.e., by referring to a local IDE [`local(localPath)`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#custom-target-platforms)
   <tabs group="languages">
@@ -464,7 +497,7 @@ To correctly run your tests or a specific IDE:
 
   dependencies {
     intellijPlatform {
-      intellijIdeaCommunity("%ijPlatform%")
+      intellijIdea("%ijPlatform%")
       jetbrainsRuntime("...")
     }
   }
@@ -485,8 +518,8 @@ To correctly run your tests or a specific IDE:
 
     dependencies {
       intellijPlatform {
-        intellijIdeaCommunity '%ijPlatform%'
-        jetbrainsRuntime '...'
+        intellijIdea '%ijPlatform%'
+        jetbrainsRuntime('...', null, null)
       }
     }
     ```
@@ -494,14 +527,14 @@ To correctly run your tests or a specific IDE:
   </tab>
   </tabs>
 
-- specify the vendor when configuring the JVM Toolchain along with [Foojay Toolchains Plugin](https://github.com/gradle/foojay-toolchains):
+- specify the vendor when configuring the JVM Toolchain along with [Foojay Toolchains Plugin](https://github.com/gradle/foojay-toolchains).
+  Keep the automatic target-based language version; see [](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md#foojay-toolchains-plugin).
   <tabs group="languages">
   <tab title="Kotlin" group-key="kotlin">
 
   ```kotlin
   kotlin {
     jvmToolchain {
-      languageVersion = JavaLanguageVersion.of(17)
       vendor = JvmVendorSpec.JETBRAINS
     }
   }
@@ -513,7 +546,6 @@ To correctly run your tests or a specific IDE:
   ```groovy
     java {
       toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
         vendor = JvmVendorSpec.JETBRAINS
       }
     }
@@ -522,16 +554,62 @@ To correctly run your tests or a specific IDE:
   </tab>
   </tabs>
 
-### plugin.xml: `Cannot resolve plugin com.intellij.modules.vcs`
+### Starting an external process `/usr/sbin/sysctl -n hw.cachelinesize` during configuration time is unsupported (macOS)
+{id="external-process-unsupported-macos"}
 
-Add an explicit [dependency](tools_intellij_platform_gradle_plugin_dependencies_extension.md) on the bundled module:
+When using a custom plugin repository on macOS, Gradle may fail with the following exception if the [Configuration Cache](https://docs.gradle.org/current/userguide/configuration_cache.html) is enabled:
 
-```kotlin
-dependencies {
-  intellijPlatform {
-    bundledModule("intellij.platform.vcs.impl")
-  }
-}
+```text
+org.gradle.api.InvalidUserCodeException: Starting an external process '/usr/sbin/sysctl -n hw.cachelinesize' during configuration time is unsupported.
+	at org.gradle.internal.classpath.Instrumented.start(Instrumented.java:314)
+	at io.smallrye.common.cpu.CacheInfo.parseProcessOutput(CacheInfo.java:213)
 ```
 
-<include from="snippets.md" element-id="missingContent"/>
+This is caused by the `undertow` library used for custom repository creation, which tries to determine the CPU cache level on macOS by executing an external process.
+
+Upgrade the IntelliJ Platform Gradle Plugin before overriding its transitive dependencies.
+For an older plugin version that still resolves an affected `smallrye-common-cpu` release, use the following workaround.
+Do not force version `2.10.0` if a newer version is already resolved.
+
+1. Set the `smallrye.cpu.determine-cache-level` system property to `false` in the <path>gradle.properties</path> file:
+
+   ```properties
+   systemProp.smallrye.cpu.determine-cache-level=false
+   ```
+
+2. Force the `io.smallrye.common:smallrye-common-cpu` dependency version to `2.10.0` in the `buildscript` block of the <path>build.gradle.kts</path> (or <path>build.gradle</path>) file:
+
+   <tabs group="languages">
+   <tab title="Kotlin" group-key="kotlin">
+
+   ```kotlin
+   buildscript {
+     configurations.classpath {
+       resolutionStrategy {
+         force("io.smallrye.common:smallrye-common-cpu:2.10.0")
+       }
+     }
+   }
+   ```
+
+   </tab>
+   <tab title="Groovy" group-key="groovy">
+
+   ```groovy
+   buildscript {
+     configurations.classpath {
+       resolutionStrategy {
+         force 'io.smallrye.common:smallrye-common-cpu:2.10.0'
+       }
+     }
+   }
+   ```
+
+   </tab>
+   </tabs>
+
+### plugin.xml: `Cannot resolve plugin com.intellij.modules.vcs`
+
+Upgrade to the latest version of the IntelliJ Platform Gradle Plugin.
+
+<include from="snippets.topic" element-id="missingContent"/>

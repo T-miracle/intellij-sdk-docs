@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
 # 实用的链接
 
@@ -8,7 +8,7 @@ The following links represent useful resources for working with the IntelliJ Pla
 
 ### Tooling
 
-> Use [Writerside](https://www.jetbrains.com/writerside/) to create and publish documentation for your plugin.
+> Use [Writerside](https://plugins.jetbrains.com/plugin/20158-writerside) to create and publish documentation for a plugin.
 >
 {style="note"}
 
@@ -30,7 +30,6 @@ The following links represent useful resources for working with the IntelliJ Pla
 ### Repositories
 
 * [IntelliJ Platform SDK Documentation](https://github.com/JetBrains/intellij-sdk-docs) & [IntelliJ Platform SDK Code Samples](https://github.com/JetBrains/intellij-sdk-code-samples)
-* [IntelliJ Platform Plugin Template](https://github.com/JetBrains/intellij-platform-plugin-template)
-* [IntelliJ Community Edition](https://github.com/JetBrains/intellij-community)
+* [IntelliJ Platform](%gh-ic%/README.md)
 * [IntelliJ Plugins](https://github.com/JetBrains/intellij-plugins)
 * [Open Source Plugins on JetBrains Marketplace](https://plugins.jetbrains.com/search?orderBy=name&shouldHaveSource=true)

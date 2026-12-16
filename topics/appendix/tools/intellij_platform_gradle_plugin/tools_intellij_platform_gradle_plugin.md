@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # IntelliJ Platform Gradle Plugin (2.x)
 
@@ -8,14 +8,13 @@
 
 **Current Release**: %intellij-platform-gradle-plugin-version%
 
-**GitHub**: [Releases & Changelog](https://github.com/JetBrains/gradle-intellij-plugin/releases), [Issue Tracker](https://github.com/JetBrains/gradle-intellij-plugin/issues)
+**GitHub**: [Releases & Changelog](https://github.com/JetBrains/intellij-platform-gradle-plugin/releases), [Issue Tracker](https://github.com/JetBrains/intellij-platform-gradle-plugin/issues)
 
-**Slack**: [#intellij-platform-gradle-plugin](https://jetbrains-platform.slack.com/archives/C05C80200LS) on the [JetBrains Platform Slack](https://plugins.jetbrains.com/slack/)
+**JetBrains Platform Forum**: [Gradle Build Scripts](https://platform.jetbrains.com/c/intellij-platform/gradle-build-scripts/6) category
 
 </tldr>
 
-The _IntelliJ Platform Gradle Plugin 2.x_ is a [Gradle](https://docs.gradle.org/current/userguide/userguide.html)
-plugin for building, testing, verifying, configuring environments, and publishing plugins for IntelliJ-based IDEs.
+The _IntelliJ Platform Gradle Plugin 2.x_ is a [Gradle](https://docs.gradle.org/current/userguide/userguide.html) plugin for building, testing, verifying, configuring environments, and publishing plugins for IntelliJ-based IDEs.
 It is the successor of _[](tools_gradle_intellij_plugin.md)_ which is no longer under active development.
 
 Learn more about it in the [Release Announcement](https://blog.jetbrains.com/platform/2024/07/intellij-platform-gradle-plugin-2-0/).
@@ -30,24 +29,29 @@ Learn more about it in the [Release Announcement](https://blog.jetbrains.com/pla
 
 ## Requirements
 
-IntelliJ Platform Gradle Plugin 2.x requires the following *minimal* versions:
+The current IntelliJ Platform Gradle Plugin 2.x release requires the following *minimal* versions:
 
-- IntelliJ Platform: **2022.3**
-- Gradle: **8.2**
+- IntelliJ Platform: **2023.3**
+- Gradle: **9.0.0**
 
   See [the Gradle Installation guide](https://gradle.org/install/) on how to upgrade.
 - Java Runtime: **17**
 
   See <control>Gradle JVM</control> in <ui-path>Settings | Build, Execution, Deployment | Build Tools | Gradle</ui-path>.
 
-## Usage
+These are the requirements for running the Gradle plugin.
+The target IDE can require a newer Java runtime; the plugin configures the Java toolchain language version from the target IntelliJ Platform by default.
+See [](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md) and [Platform Versions](build_number_ranges.md#platformVersions).
+
+When upgrading an older 2.x build, see [](tools_intellij_platform_gradle_plugin_migration.md#upgrading-2-x).
+
+## Setup
 
 > Note that the plugin has a new ID `org.jetbrains.intellij.platform`.
 >
 {style="note"}
 
-To apply the IntelliJ Platform Gradle Plugin to a project, add the following entry to the `plugins`
-block in the Gradle build file:
+To apply the IntelliJ Platform Gradle Plugin to a project, add the following entry to the `plugins` block in the Gradle build file:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -70,9 +74,8 @@ plugins {
 </tab>
 </tabs>
 
-If migrating from the [](tools_gradle_intellij_plugin.md), replace the old `org.jetbrains.intellij` identifier to `org.jetbrains.intellij.platform` and apply its latest `%intellij-platform-gradle-plugin-version%` version.
-
-### Snapshot Release
+### Using Snapshot Release
+{collapsible="true" default-state="collapsed"}
 
 To use the latest snapshot version of this plugin, add the following to the Gradle Settings file:
 
@@ -83,7 +86,7 @@ To use the latest snapshot version of this plugin, add the following to the Grad
 ```kotlin
 pluginManagement {
   repositories {
-    maven("https://oss.sonatype.org/content/repositories/snapshots/")
+    maven("https://central.sonatype.com/repository/maven-snapshots/")
     gradlePluginPortal()
   }
 }
@@ -97,7 +100,7 @@ pluginManagement {
 pluginManagement {
   repositories {
     maven {
-      url 'https://oss.sonatype.org/content/repositories/snapshots/'
+      url 'https://central.sonatype.com/repository/maven-snapshots/'
     }
     gradlePluginPortal()
   }
@@ -108,7 +111,7 @@ pluginManagement {
 </tabs>
 
 
-> The current IntelliJ Platform Gradle Plugin Snapshot version is ![GitHub Snapshot Release](https://img.shields.io/nexus/s/org.jetbrains.intellij.platform/intellij-platform-gradle-plugin?server=https://oss.sonatype.org&label=)
+> The current IntelliJ Platform Gradle Plugin Snapshot version is ![Maven Snapshots](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fcentral.sonatype.com%2Frepository%2Fmaven-snapshots%2Forg%2Fjetbrains%2Fintellij%2Fplatform%2Fintellij-platform-gradle-plugin%2Fmaven-metadata.xml&label=)
 >
 > The snapshot release is published with a fixed version, so Gradle can resort to the cached version of the plugin.
 >
@@ -119,11 +122,11 @@ pluginManagement {
 The IntelliJ Platform Gradle Plugin consists of [plugins](tools_intellij_platform_gradle_plugin_plugins.md) which can be applied depending on the purpose.
 By default, the [](tools_intellij_platform_gradle_plugin_plugins.md#platform) plugin (`org.jetbrains.intellij.platform`) should be applied to the main plugin project module.
 
-When working in a [](#multi-module-project-structure) it is required to use [](tools_intellij_platform_gradle_plugin_plugins.md#module) plugin (`org.jetbrains.intellij.platform.module`) instead of creating tasks and configurations specific to the main module only.
+When working in a [multi-module project](#multi-module-project-structure), it is required to use the [Module plugin](tools_intellij_platform_gradle_plugin_plugins.md#module) (`org.jetbrains.intellij.platform.module`) instead of creating tasks and configurations specific to the main module only.
 
 The [](tools_intellij_platform_gradle_plugin_plugins.md#settings) plugin (`org.jetbrains.intellij.platform.settings`) allows for adding plugin development related repositories right in the <path>settings.gradle.kts</path> file if project configuration involves [](#configuration.dependencyResolutionManagement).
 
-### Attaching Sources
+### Attaching Sources in the IDE
 
 To attach IntelliJ Platform sources in the IDE, the <control>Download sources</control> setting has to be enabled in IDE versions 2023.2 and later.
 This option respects the plugin's [](tools_intellij_platform_gradle_plugin_gradle_properties.md#downloadSources) property, which is enabled by default.
@@ -166,7 +169,9 @@ If the opened compiled class has no sources available locally, the _Plugin DevKi
 
 {#configuration.repositories}
 
-All IntelliJ Platform SDK artifacts are available via IntelliJ Maven repositories (see [](intellij_artifacts.md)), which exist in three variants:
+IntelliJ Maven repositories (see [](intellij_artifacts.md)) provide Maven distributions for products that publish them.
+Available distributions vary by product and format; see the [`IntelliJPlatformType` product table](tools_intellij_platform_gradle_plugin_types.md#IntelliJPlatformType) for Maven and installer coordinates.
+IntelliJ Maven repositories are available in three variants:
 
 - releases
 - snapshots
@@ -186,8 +191,12 @@ repositories {
   mavenCentral()
 
   intellijPlatform {
+    localPlatformArtifacts()
+    jetbrainsIdeInstallers()
+    jetbrainsRuntime()
     releases()
     marketplace()
+    intellijDependencies()
   }
 }
 ```
@@ -200,8 +209,12 @@ repositories {
   mavenCentral()
 
   intellijPlatform {
+    localPlatformArtifacts()
+    jetbrainsIdeInstallers()
+    jetbrainsRuntime()
     releases()
     marketplace()
+    intellijDependencies()
   }
 }
 ```
@@ -250,8 +263,6 @@ dependencyResolutionManagement {
 <path>settings.gradle</path>
 
 ```groovy
-import org.jetbrains.intellij.platform.gradle.extensions.intellijPlatform
-
 plugins {
   id 'org.jetbrains.intellij.platform.settings' version '%intellij-platform-gradle-plugin-version%'
 }
@@ -284,7 +295,7 @@ To switch off the default usage of JetBrains Cache Redirector, see the [](tools_
 
 Dependencies and [repositories](#configuration.repositories) are handled using explicit entries within `dependencies {}` and `repositories {}` blocks in the Gradle build file.
 
-A minimum configuration for targeting IntelliJ IDEA Community 2023.3:
+A minimum configuration for targeting IntelliJ IDEA %ijPlatform%:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -300,7 +311,7 @@ repositories {
 
 dependencies {
   intellijPlatform {
-    intellijIdeaCommunity("2023.3")
+    intellijIdea("%ijPlatform%")
   }
 }
 ```
@@ -319,7 +330,7 @@ repositories {
 
 dependencies {
   intellijPlatform {
-    intellijIdeaCommunity('2023.3')
+    intellijIdea('%ijPlatform%')
   }
 }
 ```
@@ -327,16 +338,16 @@ dependencies {
 </tab>
 </tabs>
 
-
-The `intellijIdeaCommunity` in the previous sample is one of the extension functions available for adding IntelliJ Platform dependencies to the project.
+The `intellijIdea` in the previous sample is one of the extension functions available for adding IntelliJ Platform dependencies to the project.
 See [](tools_intellij_platform_gradle_plugin_dependencies_extension.md) on how to target other IDEs.
 
 > When declaring a dependency on IntelliJ Platform, the IDE installer is resolved by default.
-> IDE installers are OS-specific and contain [](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md) bundled, but have no EAP releases available.
+> IDE installers are OS-specific and contain [](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md) bundled.
+> Available release channels depend on the product's published distributions.
 >
-> To resolve EAP releases instead, opt-out from installer releases with `useInstaller = false` passed to the dependency helper.
+> For Maven-only snapshots or multi-OS archives, opt out from installer releases in the dependency helper configuration with `useInstaller = false`.
 >
-> **Important:** non-installer archives have no JetBrains Runtime (JBR) provided.
+> **Important:** non-installer archives have no JetBrains Runtime (JBR) bundled; the plugin attempts to resolve a separate runtime from the IDE's metadata.
 >
 > Read more about [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-versions).
 >
@@ -346,11 +357,11 @@ See [](tools_intellij_platform_gradle_plugin_dependencies_extension.md) on how t
 
 {#dependenciesParametrizePlatform}
 
-As a fallback, `intellijPlatform` extension can be used to allow dynamic configuration of the target platform, for example, via <path>gradle.properties</path>:
+The dependency helpers accept Gradle providers, allowing the target platform to be configured through <path>gradle.properties</path>:
 
-```
-platformType = IC
-platformVersion = 2023.3
+```properties
+platformType = IU
+platformVersion = %ijPlatform%
 ```
 
 The above Gradle properties can be referenced in the Gradle build file with:
@@ -387,7 +398,7 @@ dependencies {
 </tabs>
 
 
-The `intellijPlatform` helper accepts also the [`IntelliJPlatformType`](tools_intellij_platform_gradle_plugin_types.md#IntelliJPlatformType) type:
+The `create()` helper also accepts the [`IntelliJPlatformType`](tools_intellij_platform_gradle_plugin_types.md#IntelliJPlatformType) type:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -399,7 +410,7 @@ dependencies {
   intellijPlatform {
     val version = providers.gradleProperty("platformVersion")
 
-    create(IntelliJPlatformType.IntellijIdeaUltimate, version)
+    create(IntelliJPlatformType.IntellijIdea, version)
   }
 }
 ```
@@ -414,7 +425,7 @@ dependencies {
   intellijPlatform {
     def version = providers.gradleProperty('platformVersion')
 
-    create(IntelliJPlatformType.IntellijIdeaUltimate, version)
+    create(IntelliJPlatformType.IntellijIdea, version)
   }
 }
 ```
@@ -486,10 +497,10 @@ repositories {
 
 dependencies {
   intellijPlatform {
-    intellijIdeaCommunity("%ijPlatform%")
+    intellijIdea("%ijPlatform%")
 
     bundledPlugin("com.intellij.java")
-    plugin("org.intellij.scala", "2024.1.4")
+    compatiblePlugin("org.intellij.scala")
   }
 }
 ```
@@ -506,10 +517,10 @@ repositories {
 
 dependencies {
   intellijPlatform {
-    intellijIdeaCommunity '%ijPlatform%'
+    intellijIdea '%ijPlatform%'
 
     bundledPlugin 'com.intellij.java'
-    plugin 'org.intellij.scala', '2024.1.4'
+    compatiblePlugin 'org.intellij.scala'
   }
 }
 ```
@@ -550,7 +561,7 @@ plugins {
 </tabs>
 
 
-Any other included submodule must use the [](tools_intellij_platform_gradle_plugin_plugins.md#module) plugin instead:
+Submodules containing IntelliJ Platform-dependent plugin code should use the [](tools_intellij_platform_gradle_plugin_plugins.md#module) plugin instead:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -573,5 +584,9 @@ plugins {
 </tab>
 </tabs>
 
+Module projects inherit the root project's target IntelliJ Platform when they do not declare their own `intellijPlatform {}` dependency target.
+Project dependencies on module projects added to the root project's `api`, `implementation`, or `runtimeOnly` configurations are automatically packaged as plugin modules under <path>lib/modules/</path>.
+Use `pluginComposedModule(dependency)` only when a module's classes must be merged into the main plugin JAR instead.
 
-<include from="snippets.md" element-id="missingContent"/>
+
+<include from="snippets.topic" element-id="missingContent"/>

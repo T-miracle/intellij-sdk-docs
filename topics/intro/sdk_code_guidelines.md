@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # SDK 代码示例指南
 
@@ -11,7 +11,7 @@
 
 > 也请参阅 [](code_samples.md) 进行概览。
 
-## 目标
+## 目标 {id="objectives"}
 
 在编写 SDK 代码示例时，请牢记以下考虑因素：
 * SDK 示例的目的是演示 IntelliJ 平台的实现模式。
@@ -35,12 +35,12 @@
 * 指向相关的 _基本_ SDK 示例插件的指针。
 * 指向相关的 _高级_ SDK 示例插件的指针。
 
-## 插件版权声明
+## 插件版权声明 {id="plugin-copyright-statements"}
 
 在由 JetBrains 编写的所有示例插件中使用标准的 intellij-community 版权声明：
 
 ```text
-Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
+Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 ```
 
 > 版权声明必须出现在每个源文件的顶部。
@@ -48,7 +48,7 @@ Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code i
 >
 {style="note"}
 
-## SDK 插件的目录命名约定 {id="sdk插件的目录命名约定"}
+## SDK 插件的目录命名约定 {id="directory-naming-conventions-for-sdk-plugins"}
 
 对于 _基本_ 示例，插件目录名称是根据演示的 IntelliJ 平台扩展点派生的。
 例如，<path>foo_basics</path>，其中 _foo_ 对应于 IntelliJ 平台框架、扩展点或组件。
@@ -62,7 +62,7 @@ Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code i
 然而，下划线不应出现在任何其他符号名称中，如 `Artifact ID`、插件 ID、包名称等。
 相反，应将长名称连接为驼峰式，如 <path>maxOpenedProjects</path>。
 
-## 组和工件的 ID
+## 组和工件的 ID {id="group-and-artifact-id"}
 
 在创建基于Gradle的IntelliJ平台插件时，定义了插件的Maven坐标（`Group ID`，`Artifact ID`，`Version`）。
 
@@ -77,7 +77,7 @@ SDK插件的`Group ID`始终为`org.intellij.sdk`。
 具有较长目录名称的插件，如<path>conditional_operator_intention</path>，可以具有更简洁的`Artifact ID`，如`conditionalOperatorIntention`。
 （由于遗留原因，<path>conditional_operator_intention</path>插件使用更简洁的`Artifact ID`。）
 
-## 插件 ID 约定 {id="插件ID约定"}
+## 插件 ID 约定 {id="plugin-id-conventions"}
 
 插件ID出现在<path>[plugin.xml](plugin_configuration_file.md)</path>文件中的[`<id>`](plugin_configuration_file.md#idea-plugin__id)元素之间。
 
@@ -86,14 +86,14 @@ SDK插件的`Group ID`始终为`org.intellij.sdk`。
 
 插件ID不包含下划线。
 
-## 插件包名称
+## 插件包名称 {id="plugin-package-names"}
 
 插件中的包应以插件ID开头。
 如果插件中只有一个包，那么包名称与插件ID相同。
 可以添加附加后缀单词，用"."字符分隔，以形成更具体的包名称。
 包名称不包含下划线。
 
-## 插件目录结构
+## 插件目录结构 {id="plugin-directory-structure"}
 
 SDK示例代码应具有标准的目录结构。
 标准化的结构不仅使示例更容易浏览和理解，还基于默认的Gradle插件项目结构。
@@ -128,36 +128,27 @@ code_samples/
     README.md
 ```
 
-## Gradle 构建脚本约定
+## Gradle 构建脚本约定 {id="gradle-build-script-conventions"}
 
 SDK 代码示例必须[使用 Gradle](creating_plugin_project.md) 开发。
-截至目前，SDK 代码示例中的 Gradle 使用仍然严重依赖于<path>plugin.xml</path>来指定插件配置。
-在后续的第二阶段，SDK 代码示例将更多地依赖于 Gradle 配置。
 
 Gradle 构建脚本文件的默认内容是由[New Project Wizard](creating_plugin_project.md#create-ide-plugin)生成的。
 对于 SDK 代码示例的 Gradle 构建脚本文件，一致的结构对于清晰性至关重要，它是基于项目向导生成的默认结构的。
 SDK 代码示例的 Gradle 构建脚本中的注释应仅引起对插件特有的 Gradle 配置部分的注意。
 
-对于SDK代码示例，需要对插件向导生成的默认<path>build.gradle.kts</path>文件进行一些修改：
-* 保留Gradle属性`version`（`project.version`）和`group`（`project.group`）。
-  请参阅[插件Gradle属性](creating_plugin_project.md#plugin-gradle-properties-and-plugin-configuration-file-elements)部分，了解这些Gradle属性与<path>plugin.xml</path>中的元素之间的关系。
-* 在[Patching DSL](tools_gradle_intellij_plugin.md#tasks-patchpluginxml)（`patchPluginXml {...}`）部分添加以下语句：
+对于 SDK 示例，请调整插件向导生成的以下默认配置：
+* `rootProject.name` in <path>settings.gradle.kts</path>
+* `version` and `group` in <path>gradle.properties</path>
+* [`<id>`](plugin_configuration_file.md#idea-plugin__id) and [`<name>`](plugin_configuration_file.md#idea-plugin__name) elements in <path>plugin.xml</path>
 
-  ```kotlin
-  // Patches <version> value in plugin.xml
-  version.set(project.version)
-  sinceBuild.set("221")
-  untilBuild.set("223.*")
-  ```
-
-## plugin.xml 约定
+## plugin.xml 约定 {id="pluginxml-conventions"}
 
 对于 SDK 代码示例的<path>plugin.xml</path> [配置文件](plugin_configuration_file.md)，一致的结构非常重要，因为我们希望引起对插件的文件中唯一部分的注意。
 对于唯一的元素和配置进行详细的注释，对于其他部分进行适度的注释。
 
 SDK代码示例的插件配置文件（plugin.xml）文件中元素的顺序如下：
-* [`<id>`](plugin_configuration_file.md#idea-plugin__id) 使用完全合格的[插件ID](#插件ID约定)。
-* [`<name>`](plugin_configuration_file.md#idea-plugin__name) 名称值不必与[插件目录名称](#sdk插件的目录命名约定)相匹配。
+* [`<id>`](plugin_configuration_file.md#idea-plugin__id) 使用完全合格的[插件ID](#plugin-id-conventions)。
+* [`<name>`](plugin_configuration_file.md#idea-plugin__name) 名称值不必与[插件目录名称](#directory-naming-conventions-for-sdk-plugins)相匹配。
   名称用于显示目的，应反映插件的功能。
   名称必须以"SDK: "开头。
 * [`<version>`](plugin_configuration_file.md#idea-plugin__version) SDK示例的版本，格式为 MAJOR.MINOR.FIX。
@@ -175,7 +166,7 @@ SDK代码示例的插件配置文件（plugin.xml）文件中元素的顺序如�
   * `url` 设置为JetBrains Marketplace的URL `"https://plugins.jetbrains.com"`。
 * [插件配置元素](plugin_configuration_file.md)的其余部分只有在特定插件需要时才应出现。
 
-## README 文件
+## README 文件 {id="readme-file"}
 
 每个 IntelliJ 平台 SDK 中提供的代码示例都应包含一个 README 文件，描述示例的目的和内容。
 [`SAMPLE_README.md`](%gh-sdk-samples-master%/SAMPLE_README.md) 文件包含一个模板，应作为进一步撰写的初始草稿使用。
@@ -188,7 +179,7 @@ SDK代码示例的插件配置文件（plugin.xml）文件中元素的顺序如�
 - _监听器_ 部分（如果实现）列出了实现的应用程序或项目级监听器、指向实现类的链接以及基本监听器类的名称。
 - 文档中出现的每个链接都必须在文件的底部清晰列出，带有明确的链接ID和根据链接上下文的适当前缀（`docs:`、`file:`等）。
 
-## 测试
+## 测试 {id="testing"}
 
 IntelliJ Platform SDK代码示例应该根据`since-build`版本进行构建和测试。
 

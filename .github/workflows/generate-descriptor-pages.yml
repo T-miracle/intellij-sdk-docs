@@ -7,10 +7,11 @@ name: Generate Descriptor Pages Content
 
 jobs:
   generate-pages:
+    if: github.ref == 'refs/heads/main' && github.repository == 'JetBrains/intellij-sdk-docs'
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Generate descriptor pages content
         run: "${GITHUB_WORKSPACE}/.github/scripts/generate_descriptor_pages.main.kts"
       - name: Check for changes

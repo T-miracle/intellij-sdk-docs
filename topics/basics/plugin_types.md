@@ -17,7 +17,7 @@
 
 <include from="intellij_platform.md" element-id="pluginAlternatives"/>
 
-## 自定义语言支持
+## 自定义语言支持 {id="custom-language-support"}
 
 自定义语言支持提供了使用特定编程语言的基本功能，其中包括：
 
@@ -33,7 +33,7 @@
 
 请参阅[自定义语言支持教程](custom_language_support_tutorial.md) 以了解有关该主题的更多信息。
 
-## 框架集成
+## 框架集成 {id="framework-integration"}
 
 框架集成包括改进的代码洞察功能（这是给定框架的典型功能），以及直接从 IDE 使用特定于框架的功能的选项。
 有时它还包括自定义语法或 DSL 的语言支持元素。
@@ -44,7 +44,7 @@
 框架集成示例请参考[IntelliJ-HCL](%gh-ij-plugins%/terraform)。
 更多参考插件可以在 [JetBrains Marketplace](https://plugins.jetbrains.com/search?orderBy=update%20date&shouldHaveSource=true&tags=Framework) 上找到。
 
-## 工具集成
+## 工具集成 {id="tool-integration"}
 
 工具集成使得可以直接从 IDE 操作第三方工具和组件，而无需切换上下文，这意味着：
 
@@ -54,7 +54,7 @@
 
 请参考 [Gerrit 集成](https://plugins.jetbrains.com/plugin/7272) 插件作为示例。
 
-## 用户界面附加组件
+## 用户界面附加组件 {id="user-interface-add-ons"}
 
 此类别中的插件对 IDE 的标准用户界面进行了各种更改。
 一些新添加的组件是交互式的，并提供了新功能，而有些组件则仅限于视觉修改。

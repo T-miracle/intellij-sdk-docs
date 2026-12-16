@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 创建主题项目
 
@@ -7,7 +7,7 @@
 
 本文档页面描述了使用[新建项目向导](https://www.jetbrains.com/help/idea/new-project-wizard.html)生成的基于 DevKit 的主题项目。
 
-## 使用新建项目向导创建主题
+## 使用新建项目向导创建主题 {id="creating-a-theme-with-new-project-wizard"}
 
 > 在创建主题项目之前，请确保[已设置好开发环境](setting_up_theme_environment.md)。
 
@@ -17,12 +17,12 @@
 1. 从左侧列表中选择 <control>IDE 插件</control> 生成器类型。
 2. 指定项目 <control>名称</control> 和 <control>位置</control> 。
 3. 在项目 <control>类型</control> 中选择 <control>主题</control> 选项。
-4. 作为 <control>JDK</control>，选择[配置的SDK](setting_up_theme_environment.md#intellij-sdk)。
+4. 作为 <control>JDK</control>，选择[配置的SDK](setting_up_theme_environment.md#configuring-intellij-platform-plugin-sdk)。
 5. 点击 <control>创建</control> 按钮来生成项目。
 
 </procedure>
 
-### 根据向导生成的 Gradle IntelliJ 平台主题的组件
+### 根据向导生成的 Gradle IntelliJ 平台主题的组件 {id="components-of-a-wizard-generated-gradle-intellij-platform-theme"}
 
 使用上述步骤创建的示例 “my_theme”，_IDE 插件_ 将生成以下目录内容：
 
@@ -53,12 +53,12 @@ end title
   - <path>pluginIcon.svg</path> file that is a [plugin logo](plugin_icon_file.md)
 
     Replace it with a custom logo representing the Theme.
-- <path>my_theme.theme.json</path> - a minimal [theme description file](themes_customize.md#introduction-to-theme-description-file-syntax)
+- <path>my_theme.theme.json</path> - a minimal [theme description file](themes_customize.md#theme-description-file-syntax)
 - <path>my_theme.iml</path> - [IntelliJ IDEA Module](https://www.jetbrains.com/help/idea/creating-and-managing-modules.html) configuration file
 
 See [](theme_structure.md) for more details.
 
-## 额外的插件主题
+## 额外的插件主题 {id="additional-plugin-themes"}
 
 主题插件项目[使用新建项目向导创建](#create-theme)默认包含一个主题描述文件。
 如果插件需要提供多个主题（例如，深色和浅色变体），可以使用专用操作添加它们。
@@ -74,11 +74,12 @@ See [](theme_structure.md) for more details.
    It is a good practice to include the name of the plugin in the created theme name.
 3. Check the <control>Dark theme</control> checkbox if the created theme should be based on IntelliJ IDEA _Darcula_ theme.
    Otherwise, the _Light_ theme will be used as the base.
-4. Click <control>OK</control> button to generate the [theme description file](themes_customize.md#introduction-to-theme-description-file-syntax) with <path>\$THEME_NAME\$.theme.json</path> name. The generated theme will be automatically configured in the <path>plugin.xml</path> file.
+4. Click <control>OK</control> button to generate the [theme description file](themes_customize.md#theme-description-file-syntax) with <path>\$THEME_NAME\$.theme.json</path> name.
+   The generated theme will be automatically configured in the <path>plugin.xml</path> file.
 
 </procedure>
 
 ## Bundling Color Schemes
 
-Use `com.intellij.bundledColorScheme` extension point specifying the `path` to the color scheme XML file (without `.xml` suffix).
+Use <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.bundledColorScheme"/></include> specifying the `path` to the color scheme XML file (without `.xml` suffix).
 Specify attribute `id` for this extension in <path>plugin.xml</path> matching its `name` attribute value from the color scheme XML.

@@ -1,11 +1,11 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
 # Incompatible Changes in IntelliJ Platform and Plugins API 2022.*
 
 <!--
 Before documenting a breaking API change, please make sure that the change cannot be avoided in an alternative way.
 
-APIs marked with @Deprecated(forRemoval=true), @ApiStatus.Experimental, @ApiStatus.Internal/IntellijInternalApi, or @ApiStatus.ScheduledForRemoval don't need to be documented.
+APIs marked with @Deprecated(forRemoval=true), @ApiStatus.Experimental, @ApiStatus.Internal, or @ApiStatus.ScheduledForRemoval don't need to be documented.
 
 To document a new incompatible change, add a new line with the problem pattern followed by a 2nd line with ": "-prefixed human-readable description
 and recommended fix/action (REQUIRED, please write full sentence ending with '.', see existing entries as reference).
@@ -63,11 +63,11 @@ NOTE: Entries not starting with code quotes (`name`) can be added to document no
 
 <link-summary>List of known Breaking API Changes in 2022.*</link-summary>
 
-<include from="snippets.md" element-id="apiChangesHeader"/>
+<include from="snippets.topic" element-id="apiChangesHeader"/>
 
-<include from="snippets.md" element-id="apiChangesJavaVersion"/>
+<include from="snippets.topic" element-id="apiChangesJavaVersion"/>
 
-<include from="snippets.md" element-id="gradlePluginVersion"/>
+<include from="snippets.topic" element-id="gradlePluginVersion"/>
 
 ## 2022.3
 
@@ -77,7 +77,7 @@ NOTE: Entries not starting with code quotes (`name`) can be added to document no
 : Must be implemented.
 
 `com.intellij.openapi.externalSystem.dependency.analyzer.DependencyAnalyzerExtension.createContributor(Project, Disposable)` method parameter `ProjectSystemId` removed
-: Adjust your code.
+: Adjust the code.
 
 `com.intellij.openapi.externalSystem.dependency.analyzer.DependencyAnalyzerExtension.createContributor(Project, Disposable)` method return type changed from `DependencyAnalyzerContributor?` to `DependencyAnalyzerContributor`
 : Implement `isApplicable()` instead.
@@ -109,10 +109,12 @@ NOTE: Entries not starting with code quotes (`name`) can be added to document no
 : That method was an internal method.
 
 `com.intellij.database.util.TreePatternNode.Group(ObjectKind, TreePatternNode[], TreePatternNode)` constructor removed
-: Do not manipulate TreePatternNodes. Use `TreePatternUtils` to manipulate `TreePatterns`.
+: Do not manipulate TreePatternNodes.
+  Use `TreePatternUtils` to manipulate `TreePatterns`.
 
 `com.intellij.database.util.TreePatternNode.NegativeNaming(ObjectName[])` constructor removed
-: Do not manipulate TreePatternNodes. Use `TreePatternUtils` to manipulate `TreePatterns`.
+: Do not manipulate TreePatternNodes.
+  Use `TreePatternUtils` to manipulate `TreePatterns`.
 
 `com.intellij.database.dataSource.DataSourceConfigurable.getDataSource()` method return type changed from `DasDataSource` to `RawDataSource`
 : Stricter generic bound.
@@ -309,10 +311,10 @@ Method `com.intellij.grazie.GrazieBundle.message(key, parameters)` marked static
 : `JavaFullClassNameIndex` now takes `CharSequence` instead of its `hashCode` to allow specific optimizations.
 
 `com.jcraft.jsch` package removed
-: [JSch library](https://mvnrepository.com/artifact/com.jcraft/jsch) was removed, bundle it with your plugin instead.
+: [JSch library](https://mvnrepository.com/artifact/com.jcraft/jsch) was removed, bundle it with the plugin instead.
 
 `com.intellij.diagnostic.DialogAppender.addFilter(Filter)` method removed
-: `DialogAppender` now implements `java.util.logging.Handler`, use `setFilter` method if you need to apply a filter.
+: `DialogAppender` now implements `java.util.logging.Handler`, use `setFilter` method to apply a filter.
 
 `com.intellij.psi.impl.cache.impl.BaseFilterLexerUtil.ScanContent` class removed
 : Todo index is removed from the indexing procedure, use specific `calcIdEntries` or `calcTodoEntries` method instead.
@@ -351,22 +353,31 @@ Method `com.intellij.grazie.GrazieBundle.message(key, parameters)` marked static
 ### Database Tools and SQL Plugin 2022.1
 
 `com.intellij.database.datagrid.DataProducer.processRequest(DataRequest)` method parameter type changed from `DataRequest` to `GridDataRequest`
-: `GridDataRequest` is a part of new API for async loading of table data. It's not possible to keep old method with default implementation because `DataProducer` will no longer have dependency on `DataRequest`. Plugins need to be recompiled to maintain bytecode compatibility.
+: `GridDataRequest` is a part of new API for async loading of table data.
+  It's not possible to keep old method with default implementation because `DataProducer` will no longer have dependency on `DataRequest`.
+  Plugins need to be recompiled to maintain bytecode compatibility.
 
 `com.intellij.database.datagrid.DataRequest.RawQueryRequest.afterLastRowAdded(DataRequest.Context, int)` method parameter type changed from `DataRequest.Context` to `GridDataRequest.Context`
-: The signature of the method was changed in the interface `com.intellij.database.datagrid.DataConsumer` that is now a part of new API for async loading of table data. Change the parameter type of the overridden method and recompile plugin to maintain bytecode compatibility.
+: The signature of the method was changed in the interface `com.intellij.database.datagrid.DataConsumer` that is now a part of new API for async loading of table data.
+  Change the parameter type of the overridden method and recompile plugin to maintain bytecode compatibility.
 
 `com.intellij.database.datagrid.DataConsumer.addRows(DataRequest.Context, List<DataConsumer.Row>)` method parameter type changed from `DataRequest.Context` to `GridDataRequest.Context`
-: The signature of the method was changed in the interface `com.intellij.database.datagrid.DataConsumer` that is now a part of new API for async loading of table data. Change the parameter type of the overridden method and recompile plugin to maintain bytecode compatibility.
+: The signature of the method was changed in the interface `com.intellij.database.datagrid.DataConsumer` that is now a part of new API for async loading of table data.
+  Change the parameter type of the overridden method and recompile plugin to maintain bytecode compatibility.
 
 `com.intellij.database.datagrid.DataConsumer.addRows(DataRequest.Context, List<DataConsumer.Row>)` method parameter type changed from `List<DataConsumer.Row>` to `List<? extends GridRow>`
-: The signature of the method was changed in the interface `com.intellij.database.datagrid.DataConsumer` that is now a part of new API for async loading of table data. Change the parameter type of the overridden method and recompile plugin to maintain bytecode compatibility.
+: The signature of the method was changed in the interface `com.intellij.database.datagrid.DataConsumer` that is now a part of new API for async loading of table data.
+  Change the parameter type of the overridden method and recompile plugin to maintain bytecode compatibility.
 
 `com.intellij.database.extractors.ObjectFormatter.getPlainValue(Object, DataConsumer.Column, Dbms)` method removed
-: Method was removed because we refactor table editor API. It will not depend on Dbms anymore. Please use `ObjectFormatter.objectToString` instead.
+: Method was removed because the table editor API was refactored.
+  It will not depend on Dbms anymore.
+  Please use `ObjectFormatter.objectToString` instead.
 
 `com.intellij.database.DatabaseDataKeys.DATA_SOURCE_KEY` field removed
-: `DatabaseDataKeys` no longer extends `DatabaseDataKeysCore` because `DatabaseDataKeys` was moved to a separate module for table editor. `DATA_SOURCE_KEY` now has to be accessed directly via `DatabaseDataKeysCore`.
+: `DatabaseDataKeys` no longer extends `DatabaseDataKeysCore` because `DatabaseDataKeys` was moved to a separate module for table editor.
+  `DATA_SOURCE_KEY` now has to be accessed directly via `DatabaseDataKeysCore`.
 
 `com.intellij.database.extractors.ObjectFormatter` class now interface
-: Method was removed because we refactor table editor API. New API will allow to use table editor in other products and fully customize it.
+: Method was removed because the table editor API was refactored.
+  New API will allow to use table editor in other products and fully customize it.

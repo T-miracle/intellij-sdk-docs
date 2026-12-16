@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Entity Properties
 
@@ -153,13 +153,12 @@ To specify a `SymbolicEntityId` for an entity, the entity interface must extend
 [`WorkspaceEntityWithSymbolicId`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/SymbolicEntityId.kt)
 and provide an implementation of its `symbolicId` property which returns an instance of the corresponding class.
 Type parameter `<E>` of the returned instance must be equal to the entity interface.
-A specific implementation of `SymbolicEntityId` may be used in properties of an entity
-to create a symbolic link to an entity of the corresponding type.
+A specific implementation of `SymbolicEntityId` may be used in properties of an entity to create a symbolic link to an entity of the corresponding type.
 
 Note that unlike [parent-child](#parent-child-relationship) "hard" links, symbolic links aren't guaranteed to be resolvable.
 When a linked entity is removed, the entity referring to it doesn't change, and the ID will resolve to `null`.
-However, if after modification of an entity, its `symbolicId` changes, properties of all other entities containing a value equal to the previous ID
-are automatically replaced with the new ID.
+However, if after modification of an entity, its `symbolicId` changes,
+properties of all other entities containing a value equal to the previous ID are automatically replaced with the new ID.
 
 The storage maintains an index, which can be used to quickly find all entities referring to a given entity via symbolic links, see
 [`EntityStorage.referrers()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntityStorage.kt)
@@ -180,32 +179,31 @@ There are two ways to refer from one entity to another: using parent-child relat
 ### Parent-Child Relationship
 
 Some types of entities may be connected by "parent-child" relationship.
-It is introduced by a property in the parent entity interface which refers to the child entity (entities) with
-[`@Child`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/annotations/Child.kt)
-annotation, and a property in the child entity interface which refers to the parent entity.
-For example, content roots are defined inside a module in the project model, so
+It is introduced by a property in the child entity interface, which refers to the parent entity with the [`Parent`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/annotations/Parent.kt) annotation,
+and a property in the parent entity interface which refers to the nullable child entity.
+
+For example, source roots are defined inside a content root in the project model, so
 [`ContentRootEntity`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/roots.kt)
-is defined as a child of
-[`ModuleEntity`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/module.kt).
+is defined as a parent of `SourceRootEntity`.
 
 The storage automatically maintains the consistency of this relationship during modifications:
 
 * if a parent entity is removed, all its child entities are also removed
 * if a child entity is removed, the corresponding property in its parent entity is updated so it no longer refers to the removed entity
 
-The property referring to child entity may have a type
+The property referring to the parent entity may have a type:
 
-* `@Child ChildEntity?` indicating that there are zero or one child entities of the given type
-* `List<@Child ChildEntity>` indicating that there are zero, one, or more child entities of the given type
+* `@Parent ParentEntity` indicating that the parent is mandatory
+* `@Parent ParentEntity?` indicating that the parent is optional
 
-The property referring to the parent entity may have a type
+The property referring to child entity may have a type:
 
-* `ParentEntity` indicating that the parent is mandatory
-* `ParentEntity?` indicating that the parent is optional
+* `ChildEntity?` indicating that there are zero or one child entities of the given type
+* `List<ChildEntity>` indicating that there are zero, one, or more child entities of the given type
 
 If the parent is optional, it is possible to create a child entity without the parent entity and set the reference to the parent entity to `null` for an existing child entity.
-Also, if the reference to a child entity is removed from the corresponding property in the parent entity, it causes automatic removal of the child entity
-if it specifies that the parent is mandatory and sets the parent reference to `null` if the parent is optional.
+Also, if the reference to a child entity is removed from the corresponding property in the parent entity,
+it causes automatic removal of the child entity if it specifies that the parent is mandatory and sets the parent reference to `null` if the parent is optional.
 
 See the "Parent-child relationship between entities" section in
 [`WorkspaceEntity`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/WorkspaceEntity.kt)
@@ -232,5 +230,4 @@ which is stored inside
 [`ModuleEntity.dependencies`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/module.kt)
 property.
 
-The value of a property containing an implementation of `SymbolicEntityId` is automatically updated if the `symbolicId` property
-of the referenced entity changes after modification.
+The value of a property containing an implementation of `SymbolicEntityId` is automatically updated if the `symbolicId` property of the referenced entity changes after modification.

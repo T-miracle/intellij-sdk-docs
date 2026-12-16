@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Settings Tutorial
 
@@ -22,20 +22,20 @@ The structure of the implementation is the same for Project Settings, but there 
 > [`MarkdownSettings`](%gh-ic%/plugins/markdown/core/src/org/intellij/plugins/markdown/settings/MarkdownSettings.kt)
 > and
 > [`MarkdownSettingsConfigurable`](%gh-ic%/plugins/markdown/core/src/org/intellij/plugins/markdown/settings/MarkdownSettingsConfigurable.kt)
-> classes for the settings example implemented in Kotlin with usage of [Kotlin UI DSL](kotlin_ui_dsl_version_2.md).
+> classes for the settings example implemented in Kotlin with usage of [Kotlin UI DSL](kotlin_ui_dsl.md).
 >
 {style="note"}
 
 ## The `AppSettings` Class
 
-The `AppSettings` class persistently stores the custom Settings.
+`AppSettings` persistently stores the custom Settings.
 It is based on the [IntelliJ Platform Persistence Model](persisting_state_of_components.md#using-persistentstatecomponent).
 
 ### Declaring `AppSettings`
 
 Given a [Light Service](plugin_services.md#light-services) is not used, the persistent data class must be declared as a [Service](plugin_services.md#declaring-a-service) EP in the <path>[plugin.xml](plugin_configuration_file.md)</path> file.
-If these were Project Settings, the `com.intellij.projectService` EP would be used.
-However, because these are Application Settings, the `com.intellij.applicationService` EP is used with the fully qualified name (FQN) of the implementation class:
+If these were Project Settings, the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectService"/></include> would be used.
+However, because these are Application Settings, the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationService"/></include> is used with the fully qualified name (FQN) of the implementation class:
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -115,7 +115,7 @@ An explanation of this declaration can be found in [Declaring Application Settin
 
 ### Creating the `AppSettingsConfigurable` Implementation
 
-The `AppSettingsConfigurable` class implements [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java).
+`AppSettingsConfigurable` implements [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java).
 The class has one field to hold a reference to the `AppSettingsComponent`.
 
 ```java
@@ -124,7 +124,7 @@ The class has one field to hold a reference to the `AppSettingsComponent`.
 
 #### `AppSettingsConfigurable` Methods
 
-All the methods in this class are overrides of the methods in the `Configurable` interface.
+All the methods in this class are overrides of the methods in `Configurable`.
 Readers are encouraged to review the Javadoc comments for the `Configurable` methods.
 Also, review notes about [IntelliJ Platform Interactions](settings_guide.md#intellij-platform-interactions-with-configurable) with `Configurable` methods.
 

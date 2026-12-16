@@ -6,29 +6,17 @@ name: Code Samples
 #  pull_request:
 #    paths: [ 'code_samples/**','.github/workflows/code-samples.yml' ]
 
-env:
-  PLUGIN_VERIFIER_IDE_VERSIONS: '2024.1.7 2024.2.4 2024.3'
-
 jobs:
-
-  gradleValidation:
-    name: Gradle Wrappers
-    runs-on: ubuntu-latest
-    steps:
-      - name: Fetch Sources
-        uses: actions/checkout@v4
-      - name: Gradle Wrapper Validation
-        uses: gradle/actions/wrapper-validation@v4
 
   samples:
     name: Code Samples / ${{ matrix.plugin }}
-    needs: gradleValidation
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         plugin:
           - action_basics
+          - code_inspection_qodana/code_inspection
           - comparing_string_references_inspection
           - conditional_operator_intention
           - editor_basics
@@ -37,53 +25,66 @@ jobs:
           - live_templates
           - max_opened_projects
           - module
+          - oauth2
           - project_model
           - project_view_pane
           - project_wizard
           - psi_demo
           - run_configuration
+          - settings
           - simple_language_plugin
           - tool_window
           - tree_structure_provider
     steps:
+      - name: Maximize Build Space
+        uses: jlumbroso/free-disk-space@v2.0.0
+        with:
+          preinstalled-runtimes: false
+          large-packages: false
       - name: Fetch Sources
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: zulu
           java-version: 17
 
-      - name: Verify Plugin
-        run: (cd code_samples/${{ matrix.plugin }}; ./gradlew verifyPlugin)
+      - name: Build Plugin
+        run: (cd code_samples/${{ matrix.plugin }}; ./gradlew buildPlugin)
+
+      # comparing_string_references_inspection fails due to NoClassDefFoundError from Vue plugin, so run without Vue
+      # delete this workaround when the Vue issue is fixed
       - name: Test Plugin
+        if: matrix.plugin != 'comparing_string_references_inspection'
         run: (cd code_samples/${{ matrix.plugin }}; ./gradlew test)
+      - name: Test Plugin
+        if: matrix.plugin == 'comparing_string_references_inspection'
+        run: (cd code_samples/${{ matrix.plugin }}; ./gradlew testWithoutVue)
 
       - name: Export Properties
         id: properties
         shell: bash
         run: |
-          echo "ideVersions=${PLUGIN_VERIFIER_IDE_VERSIONS// /-}" >> $GITHUB_OUTPUT
           echo "pluginVerifierHomeDir=~/.pluginVerifier" >> $GITHUB_OUTPUT
+          echo "sanitizedPluginName=$(echo '${{ matrix.plugin }}' | tr '/' '-')" >> $GITHUB_OUTPUT
 
       - name: Run Plugin Verifier
         run: |
           echo "
           tasks {
-            runPluginVerifier {
-              ideVersions.set("\"$PLUGIN_VERIFIER_IDE_VERSIONS\"".split(' ').toList())
+            verifyPlugin {
               freeArgs.set(listOf(\"-mute\", \"TemplateWordInPluginId\"))
             }
           }
           " >> code_samples/${{ matrix.plugin }}/build.gradle.kts
           cd code_samples/${{ matrix.plugin }}
-          ./gradlew runPluginVerifier -Pplugin.verifier.home.dir=${{ steps.properties.outputs.pluginVerifierHomeDir }}
+          ./gradlew verifyPlugin -Pplugin.verifier.home.dir=${{ steps.properties.outputs.pluginVerifierHomeDir }}
 
       - name: Collect Plugin Verifier Result
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.plugin }}-pluginVerifier-result
+          name: ${{ steps.properties.outputs.sanitizedPluginName }}-pluginVerifier-result
           path: ${{ github.workspace }}/code_samples/${{ matrix.plugin }}/build/reports/pluginVerifier
 
   mirror:

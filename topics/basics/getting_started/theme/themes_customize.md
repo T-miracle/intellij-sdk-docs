@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 自定义主题 - 图标和 UI 控件
 
@@ -19,7 +19,7 @@
 
 <include from="developing_themes.md" element-id="themeSamplePlugin"/>
 
-## 主题描述文件语法简介 {id=introduction-to-theme-description-file-syntax}
+## Theme Description File Syntax
 
 主题描述文件的语法遵循 JSON 开放标准的键值对文件格式。
 最小有效的默认文件是 [DevKit 主题向导](creating_theme_project.md) 的输出。
@@ -101,7 +101,7 @@ IntelliJ Platform 为 `Actions` 和 `Objects` 上下文定义了默认的图标�
 通过在主题描述文件中的 `"ColorPalette": {}` 部分添加 `Actions` 或 `Objects` 的 `key` 和自定义颜色的 `value` 来定制图标调色板颜色。
 可用的图标 `Actions` 和 `Objects` 键的列表由编辑器的自动补全弹出窗口提供：
 
-![Color Palette Popup](theme_colorpalette_popup.png){width="600"}
+![Color Palette Popup](theme_colorpalette_popup.png){width="365"}
 
 例如，以下键值对将工具栏上所有蓝色图标的颜色更改为颜色 `#5BC0DE`：
 
@@ -271,7 +271,9 @@ UI 控件中使用的边框的颜色和几何形状可以通过主题描述文�
 
 识别 UI 控件键的方法见 [查找 UI 控件属性键](#finding-attribute-keys-for-ui-controls) 部分。
 
-#### 定制特定 UI 控件的边框外观 {id=customizing-the-border-appearance-of-specific-ui-controls}
+#### Customizing the Border Appearance of Specific UI Controls
+
+Adding a key-value pair to the `ui` section of a theme description file customizes the appearance of borders for specific UI control types.
 
 通过向主题描述文件的 `"ui": {}` 部分添加键值对，可以定制特定 UI 控件类型的边框外观。
 
@@ -299,14 +301,41 @@ IntelliJ 平台 UI 中定义了数百个 UI 控件 `element.property` 键。
 请注意，代码补全功能提供的一些键可能已被弃用。
 在 `"ui": {}` 部分中添加新条目时，会触发代码补全弹出窗口，如下所示：
 
-![UI 控件键代码补全](uit_control_complete.png)
+![UI 控件键代码补全](ui_control_key_completion.png){width="600"}
 
-从 IntelliJ 平台 2019.2 版本开始，编辑器新增了代码补全和 [快速文档](https://www.jetbrains.com/help/idea/viewing-reference-information.html#inline-quick-documentation) 功能，以显示 UI 控件键开始支持的版本。
-它显示为编辑器弹出窗口中的 `<control>Since</control>` 属性。
-在快速文档弹出窗口中，格式为例如 `<control>Since: 2019.2</control>`。
-代码补全弹出窗口类似，但格式为例如 `<control>[Since 2019.2]</control>`。
+Code completion and [quick documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html#inline-quick-documentation) popup items include information about the versions in which specific UI control keys started being supported.
+For example, in the above screenshot, <control>ToolWindow.background</control> property is supported since 2021.3.
 
 ### 使用 Laf Defaults UI 查找 UI 控件键 {id=finding-a-ui-control-key-using-laf-defaults-ui}
 
 使用 [Laf Defaults](internal_ui_laf_defaults.md) 检查器，输入键的 `element` 部分。
 Laf Defaults 检查器将显示 UI 控件键及其默认颜色的列表。
+
+### Using the UI Inspector
+
+[Use the UI Inspector](internal_ui_inspector.md#using-the-ui-inspector) and check the <control>foreground</control> and <control>background</control> property values.
+If an inspected component can be styled with the UI control key, it will include its name, for example:
+
+![UI Inspector Key Names](ui_inspector_key_names.png){width="710"}
+
+## Extending Themes
+
+A new theme can be based on an existing theme and inherit its customizations.
+To define a parent there, in the root of a theme description file, add:
+
+```json
+{
+  ...
+  "parentTheme": "ParentThemeId",
+  ...
+}
+```
+
+The parent theme's ID is the `id` attribute of the `themeProvider` element registered in the <path>plugin.xml</path> file, for example:
+
+```xml
+<themeProvider id="ParentThemeId" path="/themes/mytheme.theme.json"/>
+```
+
+> See `themeProvider` elements in [`intellij.platform.ide.impl.xml`](%gh-ic%/platform/platform-impl/resources/intellij.platform.ide.impl.xml)
+> for the IDs of built-in themes.

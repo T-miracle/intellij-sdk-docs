@@ -1,15 +1,16 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # PHP Type Providers
 
 <link-summary>Providing element type information for PHP type inference mechanism.</link-summary>
 
-Type inference in PhpStorm is built on top of type providers, each of which is responsible for inferring the types of
-specific PSI elements.
+Type inference in PhpStorm is built on top of type providers,
+each of which is responsible for inferring the types of specific PSI elements.
 For example, `com.jetbrains.php.lang.psi.resolve.types.PhpArrayAccessTP` is responsible for inferring the types of expressions like `$arr[10]`.
 There are dozens of such providers, and they all work one after another to provide type information when needed.
 
-All providers inherit from `com.jetbrains.php.lang.psi.resolve.types.PhpTypeProvider4`, which is registered in the `com.jetbrains.php.typeProvider4` extension point.
+All providers inherit from `com.jetbrains.php.lang.psi.resolve.types.PhpTypeProvider4`,
+which is registered in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.jetbrains.php.typeProvider4"/></include>.
 
 ## Types in PhpStorm
 
@@ -49,7 +50,7 @@ Here, since the `$a` parameter has a `string` type hint, PhpStorm can infer the 
 
 Incomplete types are types that need additional information from other project files besides the containing file.
 
-Suppose we have two files:
+Consider two files:
 
 <path>foo.php</path>:
 
@@ -70,7 +71,7 @@ $a = foo();
 echo $a;
 ```
 
-In the <path>main.php</path> file, we call the `foo()`, which is defined in another <path>foo.php</path> file.
+In the <path>main.php</path> file, `foo()` is called, which is defined in another <path>foo.php</path> file.
 Because of this, PhpStorm won't be able to infer the type of the `$a` variable during the indexing stage, since it depends on the definition of the `foo()` from another file.
 
 For such cases, PhpStorm will create an Incomplete type in which writes all the necessary information to resolve the type when it finishes indexing.
@@ -119,7 +120,7 @@ $a; // (1)
 
 In (1), the variable `$a` will be of type `int|string` because PhpStorm can't deduce exactly which branch the execution will take.
 
-PhpStorm stores this types as separate strings inside the [`PhpType`](#phptype) class.
+PhpStorm stores this types as separate strings inside [`PhpType`](#phptype).
 Each of the types can be either Complete or Incomplete.
 In the Incomplete type resolving process, PhpStorm will resolve each union type individually.
 
@@ -127,7 +128,7 @@ Since some providers may return types for the same PSI element, union types may 
 
 ## `PhpType`
 
-PhpStorm uses the `com.jetbrains.php.lang.psi.resolve.types.PhpType` class to work with types.
+PhpStorm uses `com.jetbrains.php.lang.psi.resolve.types.PhpType` to work with types.
 
 To add types to it, use `add()`, which can take either another `PhpType` or a `string`.
 
@@ -138,12 +139,12 @@ This method shouldn't be used during indexing, namely inside `PhpTypeProvider4.g
 
 ### How to get `PhpType` from PSI?
 
-In PhpStorm, PSI elements with types implement the `com.jetbrains.php.lang.psi.elements.PhpTypedElement` interface.
+In PhpStorm, PSI elements with types implement `com.jetbrains.php.lang.psi.elements.PhpTypedElement`.
 To get the type of element, use the `getType()`.
 
 ## `PhpTypeProvider4` Implementation
 
-`PhpTypeProvider4` interface:
+Definition of `PhpTypeProvider4`:
 
 ```java
 /**
@@ -194,7 +195,7 @@ public interface PhpTypeProvider4 {
 }
 ```
 
-To implement `PhpTypeProvider4`, you need to override 4 methods:
+To implement `PhpTypeProvider4`, override 4 methods:
 
 1. `getKey()` returns a character that will be unique for this type provider.
    This can be any character, as long as it's unique, for example, PhpStorm uses hieroglyphs.
@@ -207,14 +208,14 @@ To implement `PhpTypeProvider4`, you need to override 4 methods:
 
 2. `getType()` returns the type of the expression for the given element.
    It's called at the indexing stage, and therefore its implementation **can't access** any information from the index and **must** rely only on local information.
-   If you need some information, then pack the required data into a string and return an Incomplete type based on this string.
+   If some information is needed, then pack the required data into a string and return an Incomplete type based on this string.
 
 3. `complete()` resolves an Incomplete type into a Complete type.
    All strings of Incomplete types are sequentially passed to this method, it should return a Complete type for them.
 
 4. `getBySignature()` provides additional elements or references.
 
-You can also override the `emptyResultIsComplete()`, which indicates whether the `null` returned from the `complete()` is a valid result, which means that PhpStorm won't add the `mixed` to the resulting type.
+Optionally, override the `emptyResultIsComplete()`, which indicates whether the `null` returned from the `complete()` is a valid result, which means that PhpStorm won't add the `mixed` to the resulting type.
 
 ## Example Implementation
 
@@ -296,8 +297,7 @@ public class PhpUnitFiledInitializedInSetUpMethodsTP implements PhpTypeProvider4
 
 ### Register the `PhpUnitFiledInitializedInSetUpMethodsTP`
 
-The `PhpUnitFiledInitializedInSetUpMethodsTP` implementation is registered with the IntelliJ Platform in the
-plugin configuration file using the `com.jetbrains.php.typeProvider4` extension point.
+The `PhpUnitFiledInitializedInSetUpMethodsTP` implementation is registered with the IntelliJ Platform in the plugin configuration file using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.jetbrains.php.typeProvider4"/></include>.
 
 ```xml
 <extensions defaultExtensionNs="com.jetbrains">

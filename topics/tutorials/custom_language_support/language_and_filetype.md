@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 2. Language and File Type
 
@@ -16,8 +16,8 @@
 
 <snippet id="custom_language_tutorial_header">
 
-> This page is part of multi step [](custom_language_support_tutorial.md).
->
+> This page is part of multi-step [](custom_language_support_tutorial.md).
+> All previous steps must be executed in sequence for the code to work.
 
 </snippet>
 
@@ -28,7 +28,7 @@ Register the `LanguageFileType` with the IntelliJ Platform in the plugin configu
 ## Define the Language
 
 The language implemented in this tutorial is named "Simple" - note the case of the name.
-The [`SimpleLanguage`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleLanguage.java) class is defined in the `org.intellij.sdk.language` package of the `simple_language_plugin` code sample:
+[`SimpleLanguage`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleLanguage.java) is defined in the `org.intellij.sdk.language` package of the `simple_language_plugin` code sample:
 
 ```java
 ```
@@ -36,8 +36,8 @@ The [`SimpleLanguage`](%gh-sdk-samples-master%/simple_language_plugin/src/main/j
 
 ## Define an Icon
 
-The [icon](%gh-sdk-samples-master%/simple_language_plugin/src/main/resources/icons/jar-gray.png) for the Simple Language is defined by the
-[`SimpleIcons`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleIcons.java) class.
+The [icon](%gh-sdk-samples-master%/simple_language_plugin/src/main/resources/icons/jar-gray.png) for the Simple Language is defined by
+[`SimpleIcons`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleIcons.java).
 Please see [](icons.md) for details on how to define and use icons.
 
 ```java
@@ -54,7 +54,7 @@ The [`SimpleFileType`](%gh-sdk-samples-master%/simple_language_plugin/src/main/j
 
 ## Register the File Type
 
-The Simple Language file type is registered via the `com.intellij.fileType` extension point in <path>[plugin.xml](plugin_configuration_file.md)</path> and registered with <path>*.simple</path> extension:
+The Simple Language file type is registered via the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileType"/></include> in <path>[plugin.xml](plugin_configuration_file.md)</path> and registered with <path>*.simple</path> extension:
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -69,9 +69,9 @@ The Simple Language file type is registered via the `com.intellij.fileType` exte
 
 ## Run the Project
 
-Run the plugin by using the Gradle [`runIde`](creating_plugin_project.md#running-a-plugin-with-the-runide-gradle-task) task.
+[Run](creating_plugin_project.md#running-the-plugin) the plugin.
 
-Create an empty file with the extension <path>.simple</path>, and IntelliJ IDEA automatically associates it with our language.
+Create an empty file with the extension <path>.simple</path>, and IntelliJ IDEA automatically associates it with the Simple language.
 Note the appearance of the Simple Language file icon next to the <path>test.simple</path> file in the <control>Project</control> Tool Window, and the editor tab for the file.
 
 ![File Type Factory](file_type_factory.png){width="800"}

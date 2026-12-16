@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 动态插件
 <primary-label ref="2020.1"/>
@@ -72,7 +72,7 @@
 
 替换为 `Language.getID()`/`FileType.getName()` 返回的 `String`（使用检查 <control>插件开发工具包 | 代码 | Map 键可能泄漏</control>）。
 
-### 插件加载/卸载事件 {id=pluginloadunloadevents}
+### 插件加载/卸载事件 {id="pluginLoadUnloadEvents"}
 
 注册 [`DynamicPluginListener`](%gh-ic%/platform/core-api/src/com/intellij/ide/plugins/DynamicPluginListener.kt) [应用监听器](plugin_listeners.md) 以接收插件加载/卸载事件的更新。
 
@@ -118,7 +118,7 @@
 完成步骤 1 和 2 后，日志中将包含有关内存泄漏的更多信息。
 例如，以下内容显示了将类加载器保留在内存中的字段引用链：
 
-```
+```text
 2020-12-26 14:43:24,563 [ 251086]   INFO - lij.ide.plugins.DynamicPlugins - Snapshot analysis result: Root 1:
   ROOT: Global JNI
   sun.awt.X11.XInputMethod.clientComponentWindow

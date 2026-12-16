@@ -1,10 +1,9 @@
 #!/usr/bin/env kotlin
 
-// Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
+// Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 
 /**
- * Generates the elements content for the plugin_configuration_file.md page.
- * It fetches the elements data from <TODO>.
+ * Generates the elements content for pages defined in [descriptors].
  */
 
 @file:DependsOn("org.yaml:snakeyaml:2.3")
@@ -44,7 +43,8 @@ val renderedPageNameToTopicNames = mutableMapOf<String, String>().apply {
 val renderedElementPaths = mutableListOf<String>()
 
 val descriptors = listOf(
-  DescriptorInfo("https://jb.gg/sdk-docs/plugin-descriptor.yaml", "topics/basics/plugin_structure/plugin_configuration_file.md")
+  DescriptorInfo("https://jb.gg/sdk-docs/plugin-descriptor.yaml", "topics/basics/plugin_structure/plugin_configuration_file.md"),
+  DescriptorInfo("https://jb.gg/sdk-docs/templates-descriptor.yaml", "topics/tutorials/live_templates/live_templates_configuration_file.md")
 )
 
 descriptors.forEach { descriptor ->
@@ -106,7 +106,9 @@ fun StringBuilder.appendContentHierarchy(content: DocumentationContent) {
 }
 
 fun StringBuilder.appendElementsHierarchy(elements: List<Element>, level: Int, parentPath: String) {
-  for (element in elements) {
+  val includedElements = elements
+    .filter { it.isIncluded() }
+  for (element in includedElements) {
     if (element.deprecatedSince != null) continue
     val elementSectionLink = element.getPath(parentPath)
     appendHierarchyLink(element, level, elementSectionLink)
@@ -115,8 +117,12 @@ fun StringBuilder.appendElementsHierarchy(elements: List<Element>, level: Int, p
 }
 
 fun StringBuilder.appendHierarchyLink(element: Element, level: Int, elementSectionLink: String) {
+  val elementName = if (element.isWildcard()) (element.descriptiveName ?: "*") else "`<${element.name}>`"
+  val internalLabelOrEmpty = if (element.getOwnOrParentInternalNote() != null) "  ![Internal][internal]" else ""
+  val experimentalLabelOrEmpty = if (element.getOwnOrParentExperimentalNote() != null) "  ![Experimental][experimental]" else ""
+  val deprecationLabelOrEmpty = if (element.deprecatedSince != null) "  ![Deprecated][deprecated]" else ""
   appendLine(
-    """${"  ".repeat(level)}- [`<${element.name}>`](#$elementSectionLink)${if (element.deprecatedSince != null) "  ![Deprecated][deprecated]" else ""}"""
+    """${"  ".repeat(level)}- [$elementName](#$elementSectionLink)$internalLabelOrEmpty$experimentalLabelOrEmpty$deprecationLabelOrEmpty"""
   )
 }
 
@@ -131,8 +137,9 @@ fun StringBuilder.appendElements(
   isUnderDeprecatedParent: Boolean
 ) {
   // nested deprecated elements are "regular" to not render deprecation label multiple times
-  val regularElements = elements.filter { it.deprecatedSince == null }
-  val deprecatedElements = elements.filter { it.deprecatedSince != null }
+  val includedElements = elements.filter { it.isIncluded() }
+  val regularElements = includedElements.filter { it.deprecatedSince == null }
+  val deprecatedElements = includedElements.filter { it.deprecatedSince != null }
   for (element in regularElements) {
     appendElement(element, level, parentPath, false, false)
   }
@@ -154,10 +161,13 @@ fun StringBuilder.appendElement(
   if (renderedElementPaths.contains(elementSectionLink)) return
 
   appendSectionHeader(element, level, elementSectionLink, addDeprecationLabel)
+  appendInternalNote(element)
+  appendExperimentalNote(element)
   appendDeprecationNote(element)
   appendReferences(element.references)
   element.description?.trim()?.let { appendLine("$it\n") }
   appendDeprecationVersion(element.deprecatedSince)
+  appendNamespace(element.namespace)
   appendSupportDetails(element.sdkDocsSupportDetails)
   appendRequirement(element.requirement)
   appendDefaultValue(element.defaultValue)
@@ -176,7 +186,8 @@ fun StringBuilder.appendSectionHeader(
   elementSectionLink: String,
   addDeprecationLabel: Boolean
 ) {
-  appendLine("\n#${"#".repeat(level)} `${element.name}`")
+  val title = if (element.isWildcard()) (element.descriptiveName ?: "*") else "`${element.name}`"
+  appendLine("\n#${"#".repeat(level)} $title")
   val attributes = StringBuilder()
   attributes.append("{")
   attributes.append("#$elementSectionLink")
@@ -192,32 +203,60 @@ fun StringBuilder.appendSectionHeader(
   }
 }
 
+fun StringBuilder.appendInternalNote(item: DocumentationItem) {
+  val internalNote = item.getOwnOrParentInternalNote() ?: return
+  appendWarningNote(internalNote)
+}
+
+fun StringBuilder.appendExperimentalNote(item: DocumentationItem) {
+  val experimentalNote = item.getOwnOrParentExperimentalNote() ?: return
+  appendCallout(experimentalNote, style = "note", title = "Experimental")
+}
+
 fun StringBuilder.appendDeprecationNote(element: Element) {
-  val note = element.deprecationNote ?: return
-  val warning = note.lines().filter { it.isNotEmpty() }.joinToString(separator = "\n") { "> $it" }
-  appendLine(warning)
+  val deprecationNote = element.deprecationNote ?: return
+  appendWarningNote(deprecationNote)
+}
+
+fun StringBuilder.appendWarningNote(text: String) {
+  appendCallout(text, style = "warning")
+}
+
+fun StringBuilder.appendCallout(text: String, style: String, title: String? = null) {
+  val content = text.lines().filter { it.isNotEmpty() }.joinToString(separator = "\n") { "> $it" }
+  appendLine(content)
   appendLine(">")
-  appendLine("{style=\"warning\"}\n")
+  val titleOrEmpty = if (title != null) " title=\"$title\"" else ""
+  appendLine("{style=\"$style\"$titleOrEmpty}\n")
 }
 
 fun StringBuilder.appendReferences(references: List<String>) {
   if (references.isEmpty()) return
   appendLine("<tldr>\n")
-  append("**Reference:** ${references.joinToString()}")
+  append("**Reference**: ${references.joinToString()}")
   appendLine("\n</tldr>\n")
 }
 
 fun StringBuilder.appendDeprecationVersion(deprecatedSince: String?) {
   deprecatedSince ?: return
-  appendLine("{style=\"narrow\"}")
+  appendLine("{type=\"narrow\"}")
   appendLine("Deprecated")
   appendLine(":")
   appendLine("since $deprecatedSince\n")
 }
 
+fun StringBuilder.appendNamespace(namespace: String?) {
+  namespace ?: return
+  appendLine("{type=\"narrow\"}")
+  appendLine("Namespace")
+  appendLine(":")
+  appendLine("`$namespace`")
+  appendLine()
+}
+
 fun StringBuilder.appendSupportDetails(supportDetails: String?) {
   supportDetails ?: return
-  appendLine("{style=\"narrow\"}")
+  appendLine("{type=\"narrow\"}")
   appendLine("Supported")
   appendLine(":")
   appendLine(supportDetails)
@@ -225,7 +264,7 @@ fun StringBuilder.appendSupportDetails(supportDetails: String?) {
 
 fun StringBuilder.appendRequirement(requirement: Requirement?) {
   if (requirement == null) return
-  appendLine("{style=\"narrow\"}")
+  appendLine("{type=\"narrow\"}")
   appendLine("Required")
   append(": ")
   val requiredText = when (requirement.required) {
@@ -253,12 +292,15 @@ fun StringBuilder.appendDefaultValue(defaultValue: String?) {
 }
 
 fun StringBuilder.appendAttributes(attributeWrappers: List<AttributeWrapper>) {
-  val attributes = attributeWrappers.mapNotNull { it.attribute }
-  if (attributes.isNotEmpty()) {
-    appendLine("\n\nAttributes")
+  val includedAttributes = attributeWrappers
+    .mapNotNull { it.attribute }
+    .filter { it.isIncluded() }
+  if (includedAttributes.isNotEmpty()) {
+    appendLine("\n\n{type=\"narrow\"}")
+    appendLine("Attributes")
     appendLine(":")
-    for ((index, attribute) in attributes.withIndex()) {
-      appendAttribute(attribute, index == attributes.lastIndex)
+    for ((index, attribute) in includedAttributes.withIndex()) {
+      appendAttribute(attribute, index == includedAttributes.lastIndex)
     }
   }
 }
@@ -269,6 +311,8 @@ fun StringBuilder.appendAttribute(
 ) {
   append("- `${attribute.name}`")
   appendAttributeRequirementAndAvailability(attribute)
+  appendAttributeInternalNote(attribute)
+  appendAttributeExperimentalNote(attribute)
   appendAttributeDeprecationInfo(attribute)
   if (isLast) {
     append("\n")
@@ -310,6 +354,22 @@ fun StringBuilder.appendAttributeRequirementAndAvailability(attribute: Attribute
   }
 }
 
+fun StringBuilder.appendAttributeInternalNote(attribute: Attribute) {
+  val internalNote = attribute.getOwnOrParentInternalNote() ?: return
+  append("**Internal Use Only:** ".indentLines(2))
+  val noteWithoutLineBreaks = internalNote.replace('\n', ' ').trimEnd()
+  append(noteWithoutLineBreaks)
+  appendLine()
+}
+
+fun StringBuilder.appendAttributeExperimentalNote(attribute: Attribute) {
+  val experimentalNote = attribute.getOwnOrParentExperimentalNote() ?: return
+  append("**Experimental:** ".indentLines(2))
+  val noteWithoutLineBreaks = experimentalNote.replace('\n', ' ').trimEnd()
+  append(noteWithoutLineBreaks)
+  appendLine()
+}
+
 fun StringBuilder.appendAttributeDeprecationInfo(attribute: Attribute) {
   val deprecatedSince = attribute.deprecatedSince
   val deprecationNote = attribute.deprecationNote
@@ -318,7 +378,7 @@ fun StringBuilder.appendAttributeDeprecationInfo(attribute: Attribute) {
       (if (deprecatedSince != null) "**_Deprecated since ${deprecatedSince}_**" else "**_Deprecated_**").indentLines(2)
     )
     if (deprecationNote != null) {
-      val noteWithoutLineBreaks = deprecationNote.replace('\n', ' ')
+      val noteWithoutLineBreaks = deprecationNote.replace('\n', ' ').trimEnd()
       append(": $noteWithoutLineBreaks")
     }
     appendLine()
@@ -334,7 +394,9 @@ fun StringBuilder.appendChildren(parent: Element, parentPath: String) {
   } else {
     val elements = if (parent.containsItself) (parent.children.unwrap() + parent) else parent.children.unwrap()
     if (elements.isEmpty()) return
-    val children = elements.filter { it.deprecatedSince == null }
+    val children = elements
+      .filter { it.deprecatedSince == null }
+      .filter { it.isIncluded() }
     val deprecatedChildren = elements.filter { it.deprecatedSince != null }
     appendLine("\nChildren")
     appendLine(":")
@@ -388,6 +450,8 @@ fun file(path: String): File {
 fun String.cleanup(): String {
   return this
     .cleanupElementLinks()
+    .fixWildcardLinks()
+    .removeInternalLinks()
     .removeAttributeLinks()
     .removeDocProviderSpecificAttributes()
     .internalizeLinks()
@@ -398,8 +462,22 @@ fun String.cleanupElementLinks(): String {
   return replace("](#element:", "](#")
 }
 
+fun String.fixWildcardLinks(): String {
+  // reason: Writerside can't handle links with * and the error page is displayed
+  // [wildcard](path__to__*) -> [wildcard](#path__to__-)
+  return replace("__*", "__-")
+}
+
+fun String.removeInternalLinks(): String {
+  val internalLinkRegex = Regex("\\[([^]]*)]\\(([^ )]*)\\)\\{internal}")
+  return internalLinkRegex.replace(this) { matchResult ->
+    val text = matchResult.groupValues[1]
+    text
+  }
+}
+
 fun String.removeAttributeLinks(): String {
-  val attributeLinkRegex = Regex("\\[(.*?)]\\(#attribute:.*?\\)")
+  val attributeLinkRegex = Regex("\\[([^\\[\\]]*?)]\\(#attribute:.*?\\)")
   return attributeLinkRegex.replace(this) { matchResult ->
     matchResult.groupValues[1]
   }
@@ -435,6 +513,10 @@ fun getInternalLink(url: String): String? {
   return null
 }
 
+fun DocumentationItem.isIncluded(): Boolean {
+  return this.shouldBeRenderedIn(RenderContext.SDK_DOCS)
+}
+
 class DescriptorInfo(val dataUrl: String, val filePath: String)
 
 // ============
@@ -444,19 +526,48 @@ data class DocumentationContent(
   var elements: List<ElementWrapper> = emptyList()
 )
 
-// allows for referencing attributes by anchors in YAML
+
+// allows for referencing elements by anchors in YAML
 data class ElementWrapper(
   var element: Element? = null
 )
 
+interface DocumentationItem {
+  val parent: DocumentationItem?
+  val renderContexts: List<RenderContext>
+  val internalNote: String?
+  val experimentalNote: String?
+
+  fun shouldBeRenderedIn(context: RenderContext): Boolean {
+    generateSequence(this) { it.parent }.toList().reversed().forEach {
+      if (!it.renderContexts.contains(context)) {
+        return false
+      }
+    }
+    return true
+  }
+
+  fun getOwnOrParentInternalNote(): String? {
+    return internalNote ?: parent?.getOwnOrParentInternalNote()
+  }
+
+  fun getOwnOrParentExperimentalNote(): String? {
+    return experimentalNote ?: parent?.getOwnOrParentExperimentalNote()
+  }
+}
+
 data class Element(
   var name: String? = null,
+  var descriptiveName: String? = null,
   var sdkDocsFixedPath: List<String> = emptyList(),
+  var namespace: String? = null,
   var since: String? = null,
   var until: String? = null,
   var deprecatedSince: String? = null,
   var deprecationNote: String? = null,
   var description: String? = null,
+  override var internalNote: String? = null,
+  override var experimentalNote: String? = null,
   var sdkDocsSupportDetails: String? = null,
   var attributes: List<AttributeWrapper> = emptyList(),
   var containsItself: Boolean = false,
@@ -466,12 +577,32 @@ data class Element(
   var requirement: Requirement? = null,
   var defaultValue: String? = null,
   var examples: List<String> = emptyList(),
-)
+  var path: List<String> = emptyList(),
+  override var parent: DocumentationItem? = null,
+  override var renderContexts: List<RenderContext> = RenderContext.values().toList(), // included in all by default
+) : DocumentationItem {
+
+  fun isWildcard(): Boolean {
+    return name == "*"
+  }
+
+  fun copy(): Element {
+    return this.copy(attributes = this.attributes.map { it.copy() })
+  }
+
+  override fun toString(): String {
+    return "Element(name=$name, path=$path)"
+  }
+}
 
 // allows for referencing attributes by anchors in YAML
 data class AttributeWrapper(
   var attribute: Attribute? = null,
-)
+) {
+  fun copy(): AttributeWrapper {
+    return this.copy(attribute = this.attribute?.copy())
+  }
+}
 
 data class Attribute(
   var name: String? = null,
@@ -481,8 +612,13 @@ data class Attribute(
   var deprecationNote: String? = null,
   var requirement: Requirement? = null,
   var description: String? = null,
+  override var internalNote: String? = null,
+  override var experimentalNote: String? = null,
   var defaultValue: String? = null,
-)
+  var path: List<String> = emptyList(),
+  override var parent: DocumentationItem? = null,
+  override var renderContexts: List<RenderContext> = RenderContext.values().toList(), // included in all by default
+) : DocumentationItem
 
 data class Requirement(
   var required: Required = Required.UNKNOWN,
@@ -494,4 +630,9 @@ enum class Required {
   NO,
   YES_FOR_PAID,
   UNKNOWN
+}
+
+enum class RenderContext {
+  SDK_DOCS,
+  DOC_PROVIDER
 }

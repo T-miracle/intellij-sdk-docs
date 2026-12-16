@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Gradle Grammar-Kit Plugin
 
@@ -14,7 +14,8 @@
 
 The [Gradle Grammar-Kit Plugin](https://github.com/JetBrains/gradle-grammar-kit-plugin) automates generating lexers and parsers to support building [custom language](custom_language_support.md) plugins for IntelliJ-based IDEs when using [Grammar-Kit](https://github.com/JetBrains/Grammar-Kit).
 
-> The plugin does not support two-pass generation. Therefore, it does not support method mixins.
+> The plugin does not support two-pass generation.
+> Therefore, it does not support method mixins.
 >
 {style="note" title="Known Limitations"}
 
@@ -23,7 +24,7 @@ The [Gradle Grammar-Kit Plugin](https://github.com/JetBrains/gradle-grammar-kit-
 > Before visiting the [Issue Tracker](https://github.com/JetBrains/gradle-grammar-kit-plugin/issues), update both plugin and Gradle to the latest versions.
 
 ## Usage
-To enable this plugin in your Gradle-based project, register the plugin in the Gradle build script's `plugins` section:
+To enable this plugin in a Gradle-based project, register the plugin in the Gradle build script's `plugins` section:
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -46,7 +47,8 @@ plugins {
 </tab>
 </tabs>
 
-> This project requires Gradle 7.4 or newer, however, it is recommended to use the latest Gradle available.
+> This project requires Gradle 7.4 or newer.
+> However, it is recommended to use the latest Gradle available.
 > See [Gradle Installation](https://gradle.org/install/) guide.
 >
 {title="Minimum Gradle Version"}
@@ -93,7 +95,7 @@ grammarKit {
 
 The release version of the [Grammar-Kit](https://github.com/JetBrains/Grammar-Kit) to use.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -106,7 +108,7 @@ Default value
 
 The version of the IntelliJ-patched JFlex, a [fork of JFlex](https://github.com/JetBrains/intellij-deps-jflex) lexer generator for IntelliJ Platform API.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -121,7 +123,7 @@ An optional IntelliJ IDEA version to build the classpath for [`GenerateParser`](
 
 If provided, [`grammarKitRelease`](#grammar-kit-extension-grammarkitrelease) and [`jflexRelease`](#grammar-kit-extension-jflexrelease) properties are ignored as both dependencies will be provided from the given IntelliJ IDEA release.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -144,7 +146,7 @@ See also [](#grammar-kit-extension) for common configuration.
 
 The source <path>.*flex</path> file to generate the lexer from.
 
-{style="narrow"}
+{type="narrow"}
 Required
 : yes
 
@@ -157,7 +159,7 @@ Type
 
 The path to the target directory for the generated lexer.
 
-{style="narrow"}
+{type="narrow"}
 Required
 : yes
 
@@ -170,10 +172,10 @@ Type
 {#tasks-generatelexer-skeleton}
 
 An optional path to the skeleton file to use for the generated lexer.
-The path will be provided as `--skel` option.
+The path will be provided as the `--skel` option.
 By default, it uses the <path>[idea-flex.skeleton](https://raw.github.com/JetBrains/intellij-community/master/tools/lexer/idea-flex.skeleton)</path> skeleton file.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -186,7 +188,7 @@ Default
 
 Purge old files from the target directory before generating the lexer.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -207,7 +209,7 @@ See also [](#grammar-kit-extension) for common configuration.
 
 The source <path>.bnf</path> file to generate the parser from.
 
-{style="narrow"}
+{type="narrow"}
 Required
 : yes
 
@@ -220,7 +222,7 @@ Type
 
 The path to the target directory for the generated parser.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `String`
 
@@ -233,7 +235,7 @@ Default
 
 The location of the generated parser class, relative to the [`targetRootOutputDir`](#tasks-generateparser-targetrootOutputDir).
 
-{style="narrow"}
+{type="narrow"}
 Required
 : yes
 
@@ -246,7 +248,7 @@ Type
 
 The location of the generated PSI files, relative to the [`targetRootOutputDir`](#tasks-generateparser-targetrootOutputDir).
 
-{style="narrow"}
+{type="narrow"}
 Required
 : yes
 
@@ -259,7 +261,7 @@ Type
 
 Purge old files from the target directory before generating the parser.
 
-{style="narrow"}
+{type="narrow"}
 Type
 : `Boolean`
 
@@ -271,7 +273,7 @@ Default
 
 * [CSV Editor](https://github.com/SeeSharpSoft/intellij-csv-validator/blob/main/build.gradle.kts)
 * [Perl5 plugin](https://github.com/Camelcade/Perl5-IDEA/blob/master/plugin/core/build.gradle.kts)
-* [Bamboo Soy plugin](https://github.com/google/bamboo-soy/blob/master/build.gradle)
+* [OSS Plugins on GitHub](https://github.com/search?q=+org.jetbrains.grammarkit+language%3AGradle++NOT+is%3Aarchived+&type=code)
 
 ## Links
 

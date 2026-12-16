@@ -1,16 +1,16 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 服务
 
 <link-summary>注册和使用按需服务，以封装插件功能。</link-summary>
 
-一个 **service** 是插件的一个组件，在你的插件调用相应 [`ComponentManager`](%gh-ic%/platform/extensions/src/com/intellij/openapi/components/ComponentManager.java) 实例的 `getService()` 方法时按需加载（参见 [Types](#types)）。
+**服务**是插件的一种组件，当插件调用相应 [`ComponentManager`](%gh-ic%/platform/extensions/src/com/intellij/openapi/components/ComponentManager.java) 实例的 `getService()` 方法时按需加载（参见 [Types](#types)）。
 IntelliJ 平台确保即使多次调用，也只加载一个服务实例。
-Services 用于封装操作一组相关类或提供可在插件项目中重复使用的功能逻辑。
+服务用于封装操作一组相关类或提供可在插件项目中重复使用的功能逻辑。
 从概念上讲，它们与其他语言或框架中的服务类别无异。
 
-一个 service 必须有一个用于实例化服务的实现类。
-一个 service 还可以有一个接口类，用于获取服务实例并提供服务的 API。
+服务必须有一个用于实例化服务的实现类。
+服务还可以有一个接口类，用于获取服务实例并提供服务的 API。
 
 如果一个 service 需要关机钩子或清理例程，可以实现 [`Disposable`](%gh-ic%/platform/util/src/com/intellij/openapi/Disposable.java)，并在 `dispose()` 方法中执行必要的工作（参见 [](disposers.md#automatically-disposed-objects)）。
 
@@ -53,16 +53,17 @@ IntelliJ 平台提供三种类型的服务：_应用级_ 服务（全局单例�
 ## 轻量级服务 {id=light-services}
 
 一个不打算被覆盖或暴露为其他插件 API 的服务，不需要在 <path>[plugin.xml](plugin_configuration_file.md)</path> 中注册（参见 [](#declaring-a-service)）。  
-相反，使用 [`@Service`](%gh-ic%/platform/core-api/src/com/intellij/openapi/components/Service.java) 注解服务类（参见 [](#examples)）。  
+相反，使用 [`@Service`](%gh-ic%/platform/core-api/src/com/intellij/openapi/components/Service.java) 注解服务类（参见 [](#lightServiceExamples)）。  
 该服务实例将在调用者的作用域内创建（参见 [](#retrieving-a-service)）。
 
-### 轻量级服务限制
+### 轻量级服务限制 {id="light-service-restrictions"}
 
 * 以下属性/限制（适用于 [非轻量级服务的注册](#declaring-a-service)）不允许使用：`id`、`os`、`client`、`overrides`、`configurationSchemaKey`/`preload`（内部 API）。
 * 不需要单独的无头/测试实现。
 * 服务类必须是 `final`。
 * 不支持 [构造函数注入](#ctor) 依赖服务。
-* 如果一个应用级服务是 [PersistentStateComponent](persisting_state_of_components.md)，则必须禁用漫游（`roamingType = RoamingType.DISABLED`）。
+* [Roaming](roaming_settings.md#requirements-for-roamable-components) is not supported for application-level light services that implement [`PersistentStateComponent`](persisting_state_of_components.md).
+  Setting `roamingType = RoamingType.DISABLED` is recommended to make it explicit that the service’s state should not roam.
 
 使用以下检查来验证上述限制，并突出显示可以转换为轻量级服务的非轻量级服务（2023.3）：
 
@@ -70,9 +71,7 @@ IntelliJ 平台提供三种类型的服务：_应用级_ 服务（全局单例�
 - <control>Plugin DevKit | Code | 轻量服务级别与其构造函数不匹配</control>
 - <control>Plugin DevKit | Code | 服务可以转换为轻量服务</control> 和相应的 <control>Plugin DevKit | Plugin descriptor | 服务可以转换为轻量服务</control> 用于 <path>plugin.xml</path>
 
-### Examples {id=examples}
-
-{id="lightServiceExamples"}
+### 轻量级服务示例 {id="lightServiceExamples"}
 
 <tabs group="languages">
 
@@ -167,7 +166,7 @@ class MyProjectService(private val project: Project) {
 
 为了在测试或无头环境中提供自定义实现，分别指定 `testServiceImplementation` 或 `headlessImplementation`。
 
-### 示例
+### 示例 {id="examples"}
 
 <tabs group="languages">
 
@@ -293,6 +292,7 @@ class MyProjectService(private val project: Project) {
 > **永远不要** 提前获取服务实例或将它们存储在字段中以供以后使用。
 > 相反，**始终** 在需要的地方直接获取服务实例。
 > 否则，会导致意外异常和插件功能的严重后果。
+> See [](component_model.md#getting-objects-on-demand) for the reasons.
 >
 > 此类问题通过检查（2023.3）突出显示：
 > - <control>Plugin DevKit | Code | Application service assigned to a static final field or immutable property</control>
@@ -419,7 +419,7 @@ endif
 
 </chapter>
 
-## 示例插件
+## 示例插件 {id="sample-plugin"}
 
 为了说明如何使用服务，请参考 [代码示例](%gh-sdk-samples-master%/max_opened_projects) 中提供的 **maxOpenProjects** 示例插件。
 

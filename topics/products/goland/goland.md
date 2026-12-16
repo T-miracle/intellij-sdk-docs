@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # GoLand Plugin Development
 
@@ -6,7 +6,7 @@
 
 <var name="productID" value="go"/>
 <var name="marketplaceProductID" value="go"/>
-<include from="snippets.md" element-id="jetbrainsIDE_TLDR"/>
+<include from="snippets.topic" element-id="jetbrainsIDE_TLDR"/>
 
 [GoLand](https://www.jetbrains.com/go/) is an IntelliJ Platform-based product.
 Plugin projects for GoLand can be developed using [IntelliJ IDEA](idea.md).
@@ -55,7 +55,7 @@ dependencies {
 The configuration of targeting GoLand IDE follows the methods described in [Configuring Plugin Projects Using a Product-Specific Attribute](dev_alternate_products.md#using-a-product-specific-attribute).
 
 Starting with 2020.2, it's possible to configure `GO` for `intellij.type` in the Gradle build script.
-If you need to use Go language APIs, specifying the `GO` platform type is not enough - it is required to add a dependency to the `org.jetbrains.plugins.go` plugin.
+To use Go language APIs, specifying the `GO` platform type is not enough - it is required to add a dependency to the `org.jetbrains.plugins.go` plugin.
 
 <tabs>
 <tab title="Kotlin">
@@ -99,11 +99,11 @@ To see how these attributes appear in a similar Gradle build script for PhpStorm
 The Go plugin version is explicitly declared because it isn't bundled with IntelliJ IDEA Ultimate Edition.
 Select a [version](https://plugins.jetbrains.com/plugin/9568-go/versions) of the Go plugin compatible with the IntelliJ Idea Ultimate version.
 
-| Gradle IntelliJ Plugin Attribute                                                 | Attribute Value                                                                                                                                                                                                           |
-|----------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type)       | `IU` for IntelliJ IDEA Ultimate. The Go plugin isn't compatible with IntelliJ IDEA Community Edition.                                                                                                                     |
-| [`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version) | Set to the same `IU` BRANCH.BUILD as the GoLand target version, e.g. `193.5233.102`.                                                                                                                                      |
-| [`intellij.plugins`](tools_gradle_intellij_plugin.md#intellij-extension-plugins) | <p>`org.jetbrains.plugins.go:193.5233.102.83` for the Go plugin.</p><p>See below for Go plugin version information.</p>                                                                                                   |
+| Gradle IntelliJ Plugin Attribute                                                 | Attribute Value                                                                                                                                                                                                          |
+|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type)       | `IU` for IntelliJ IDEA Ultimate.                                                                                                                     |
+| [`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version) | Set to the same `IU` BRANCH.BUILD as the GoLand target version, e.g. `193.5233.102`.                                                                                                                                     |
+| [`intellij.plugins`](tools_gradle_intellij_plugin.md#intellij-extension-plugins) | <p>`org.jetbrains.plugins.go:193.5233.102.83` for the Go plugin.</p><p>See below for Go plugin version information.</p>                                                                                                  |
 | [`runIde.ideDir`](tools_gradle_intellij_plugin.md#tasks-runide-idedir)           | <p>Path to locally installed target version of GoLand. For example, on macOS:</p><p><path>/Users/\$USERNAME\$/Library/Application Support/JetBrains/Toolbox/apps/Goland/ch-0/193.5233.112/GoLand.app/Contents</path>.</p> |
 
 </tab>
@@ -114,9 +114,11 @@ Select a [version](https://plugins.jetbrains.com/plugin/9568-go/versions) of the
 
 Depending on plugin's requirements, the following [`<depends>`](plugin_configuration_file.md#idea-plugin__depends) entries are needed in the <path>plugin.xml</path> file:
 
-* `com.intellij.modules.platform` - Always required. See [Configuring the plugin.xml File](dev_alternate_products.md#configuring-pluginxml) for details.
+* `com.intellij.modules.platform` - Always required.
+  See [Configuring the plugin.xml File](dev_alternate_products.md#configuring-pluginxml) for details.
 * `org.jetbrains.plugins.go` - Required if the Go plugin APIs are used in the plugin.
-* `com.intellij.modules.goland` (2020.2+) or `com.intellij.modules.go` (pre-2020.2) - Required if the plugin targets GoLand IDE only. The plugin will not be loaded in other IDEs, even if the Go plugin is present.
+* `com.intellij.modules.goland` (2020.2+) or `com.intellij.modules.go` (pre-2020.2) - Required if the plugin targets GoLand IDE only.
+  The plugin will not be loaded in other IDEs, even if the Go plugin is present.
 
 ### Targeting IDEs Other Than GoLand
 
@@ -135,11 +137,11 @@ To make the plugin compatible with GoLand and other IDEs supporting the Go langu
 {style="note"}
 
 Use the [Exploring APIs as a Consumer](plugin_compatibility.md#exploring-apis-as-a-consumer) process to identify the library <path>intellij-go-\$version\$.jar</path>, where `$version$` corresponds to the version of the Go plugin.
-Test your plugin with any version of GoLand you intend to support.
+Test the plugin with every supported version of GoLand.
 
 ## GoLand Test Framework
 
-Please see [this issue](https://github.com/JetBrains/gradle-intellij-plugin/issues/477#issuecomment-845022914) for required additional dependency setup.
+Please see [this issue](https://github.com/JetBrains/intellij-platform-gradle-plugin/issues/477#issuecomment-845022914) for required additional dependency setup.
 
 ## Open Source Plugins for GoLand
 
@@ -147,3 +149,7 @@ When learning new APIs, it is helpful to have some representative projects for r
 
 * [Go Method Generator](https://github.com/pkondratev/Intellij-go-method-generator)
 * [Go Builder Generator](https://github.com/OddCN/go-builder-generator-idea-plugin)
+
+## Getting Help
+
+<include from="snippets.topic" element-id="implementationSupport"></include>

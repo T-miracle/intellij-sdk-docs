@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 组件（已弃用）
 <primary-label ref="Deprecated"/>
@@ -29,7 +29,7 @@
 
 ### 订阅事件 {id=subscribing-to-events}
 
-要订阅事件，请使用 [监听器](plugin_listeners.md)，或者如果该事件有对应的扩展点，创建一个 [扩展](plugin_extensions.md) 来进行订阅（例如，`com.intellij.editorFactoryListener`）。
+要订阅事件，请使用[监听器](plugin_listeners.md)。如果事件有专门的扩展点，例如 <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.editorFactoryListener"/></include>，也可以创建[扩展](plugin_extensions.md)来订阅。
 
 ### 应用启动 {id=application-startup}
 
@@ -47,10 +47,10 @@
 
 <tab title="2023.1 及之后版本">
 
-使用 [Kotlin 协程](kotlin_coroutines.md)，实现 [`ProjectActivity`](%gh-ic%/platform/core-api/src/com/intellij/openapi/startup/StartupActivity.kt) 并注册到 `com.intellij.postStartupActivity` 扩展点。  
+使用 [Kotlin 协程](kotlin_coroutines.md)，实现 [`ProjectActivity`](%gh-ic%/platform/core-api/src/com/intellij/openapi/startup/StartupActivity.kt) 并注册到 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.postStartupActivity"/></include> 扩展点。  
 示例：
 - [`PowerSaveModeNotifier`](%gh-ic%/platform/lang-impl/src/com/intellij/ide/actions/PowerSaveModeNotifier.kt)
-- [`TipOfTheDayStartupActivity`](%gh-ic%/platform/tips-of-the-day/src/com/intellij/ide/TipOfTheDayStartupActivity.kt)
+- [`TipOfTheDayStartupActivity`](%gh-ic%/plugins/tips-of-the-day/src/com/intellij/ide/TipOfTheDayStartupActivity.kt)
 
 要求使用 [Kotlin](using_kotlin.md) 实现，因为 Java 不支持挂起函数。
 

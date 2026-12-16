@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Indexing and PSI Stubs
 
@@ -18,8 +18,8 @@ File-based indexes are built directly over the content of files.
 Stub indexes are built over serialized *stub trees*.
 A stub tree for a source file is a subset of its [PSI](psi.md) tree, which contains only externally visible declarations and is serialized in a compact binary format.
 
-Querying a file-based index gets you the set of files matching a specific condition.
-Querying a stub index gets you the set of matching PSI elements.
+Querying a file-based index returns the set of files matching a specific condition.
+Querying a stub index returns the set of matching PSI elements.
 Therefore, custom language plugin developers typically use [stub indexes](stub_indexes.md) in their plugin implementations.
 
 > [Index Viewer](https://plugins.jetbrains.com/plugin/13029-index-viewer/) plugin can be used to inspect indexes' contents and properties.
@@ -43,6 +43,11 @@ all while maintaining robust coding assistance._
 
 {id="DumbAwareAPI"}
 
+> Use inspection <control>Plugin DevKit | Code | Can be DumbAware</control> (2025.1+) to find implementations
+> that can potentially be marked as `DumbAware`.
+>
+{style="tip" title="Finding Candidates"}
+
 #### Extension Points
 
 Implementations of certain [extension points](plugin_extension_points.md) can be marked as available during Dumb Mode by implementing
@@ -57,7 +62,7 @@ Since 2024.2, this includes also [intentions](code_intentions.md) and [quick-fix
 
 #### Actions
 
-For [](basic_action_system.md) available during Dumb Mode, extend [`DumbAwareAction`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/project/DumbAwareAction.java) (do not override `AnAction.isDumbAware()` instead).
+For [actions](action_system.md) available during Dumb Mode, extend [`DumbAwareAction`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/project/DumbAwareAction.java) (do not override `AnAction.isDumbAware()` instead).
 
 #### Other API
 
@@ -102,8 +107,8 @@ Use [lexer](implementing_lexer.md) information instead of parsed trees if possib
 
 If impossible, use light AST which doesn't create memory-hungry AST nodes inside, so traversing it might be faster.
 Obtain [`LighterAST`](%gh-ic%/platform/core-api/src/com/intellij/lang/LighterAST.java) by casting `FileContent` input parameter to [`PsiDependentFileContent`](%gh-ic%/platform/core-api/src/com/intellij/util/indexing/PsiDependentFileContent.java) and calling `getLighterAST()`.
-Make sure to traverse only the nodes you need to.
-See also [`LighterASTNodeVisitor`](%gh-ic%/platform/core-impl/src/com/intellij/psi/impl/source/tree/LighterASTNodeVisitor.java) and [`LightTreeUtil`](%gh-ic%/platform/core-impl/src/com/intellij/psi/impl/source/tree/LightTreeUtil.java) for useful utility methods.
+Make sure to traverse only the required nodes.
+See also [`RecursiveLighterASTNodeWalkingVisitor`](%gh-ic%/platform/core-impl/src/com/intellij/psi/impl/source/tree/RecursiveLighterASTNodeWalkingVisitor.java) and [`LightTreeUtil`](%gh-ic%/platform/core-impl/src/com/intellij/psi/impl/source/tree/LightTreeUtil.java) for useful utility methods.
 
 For [stub index](stub_indexes.md), implement [`LightStubBuilder`](%gh-ic%/platform/core-impl/src/com/intellij/psi/stubs/LightStubBuilder.java).
 

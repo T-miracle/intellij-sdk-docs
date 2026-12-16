@@ -1,11 +1,11 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
 # Incompatible Changes in IntelliJ Platform and Plugins API 2023.*
 
 <!--
 Before documenting a breaking API change, please make sure that the change cannot be avoided in an alternative way.
 
-APIs marked with @Deprecated(forRemoval=true), @ApiStatus.Experimental, @ApiStatus.Internal/IntellijInternalApi, or @ApiStatus.ScheduledForRemoval don't need to be documented.
+APIs marked with @Deprecated(forRemoval=true), @ApiStatus.Experimental, @ApiStatus.Internal, or @ApiStatus.ScheduledForRemoval don't need to be documented.
 
 To document a new incompatible change, add a new line with the problem pattern followed by a 2nd line with ": "-prefixed human-readable description
 and recommended fix/action (REQUIRED, please write full sentence ending with '.', see existing entries as reference).
@@ -63,11 +63,11 @@ NOTE: Entries not starting with code quotes (`name`) can be added to document no
 
 <link-summary>List of known Breaking API Changes in 2023.*</link-summary>
 
-<include from="snippets.md" element-id="apiChangesHeader"/>
+<include from="snippets.topic" element-id="apiChangesHeader"/>
 
-<include from="snippets.md" element-id="apiChangesJavaVersion"/>
+<include from="snippets.topic" element-id="apiChangesJavaVersion"/>
 
-<include from="snippets.md" element-id="gradlePluginVersion"/>
+<include from="snippets.topic" element-id="gradlePluginVersion"/>
 
 ## 2023.3
 
@@ -78,11 +78,11 @@ Threading Model changes
 
 Removal of commons-lang2 and commons-collections libraries
 : _commons-lang2_ library is going to be removed, a temporary compatibility layer (marked with `@Deprecated(forRemoval = true)` to highlight usages) is bundled.
-Please consider migrating to either _commons-lang3_ or _commons-text_ libraries and bundle them with your plugin.
+Please consider migrating to either _commons-lang3_ or _commons-text_ libraries and bundle them with the plugin.
 Library _commons-collections_ is going to be removed.
 
 JsonPath library unbundled
-: Bundle it [explicitly](https://youtrack.jetbrains.com/issue/IDEA-328219) with your plugin.
+: Bundle it [explicitly](https://youtrack.jetbrains.com/issue/IDEA-328219) with the plugin.
 
 `com.intellij.codeInsight.intention.BaseElementAtCaretIntentionAction.isAvailable` method `Editor` parameter marked `@NotNull`
 : This may break source-compatibility with inheritors written in Kotlin if they declare it as nullable.
@@ -97,10 +97,13 @@ JsonPath library unbundled
 : Update code usages.
 
 `org.jetbrains.plugins.gradle.service.project.GradleProjectResolverUtil.buildDependencies(ProjectResolverContext, Map, Map, DataNode, Collection, DataNode)` method parameter type changed from `Map<String, String>` to `ArtifactMappingService`
-: Update usages of this method. Change parameter `artifactsMap` value to an `ArtifactMappingService` instance. It can be obtained from `ProjectResolverContext`, or created in-place using the `MapBasedArtifactMappingService`.
+: Update usages of this method.
+  Change parameter `artifactsMap` value to an `ArtifactMappingService` instance.
+  It can be obtained from `ProjectResolverContext`, or created in-place using the `MapBasedArtifactMappingService`.
 
 `org.jetbrains.plugins.gradle.service.project.GradleProjectResolver.CONFIGURATION_ARTIFACTS` field removed
-: Related mapping information is no longer accessible using this key. Artifacts mapping data is now stored in the instance of the `ArtifactMappingService` and can be obtained via `org.jetbrains.plugins.gradle.service.project.ProjectResolverContext#getArtifactsMap()`.
+: Related mapping information is no longer accessible using this key.
+  Artifacts mapping data is now stored in the instance of the `ArtifactMappingService` and can be obtained via `org.jetbrains.plugins.gradle.service.project.ProjectResolverContext#getArtifactsMap()`.
 
 `com.intellij.ide.plugins.enums.PluginsGroupType.FEATURED` enum renamed to `com.intellij.ide.plugins.enums.PluginsGroupType.STAFF_PICKS`
 : Use `com.intellij.ide.plugins.enums.PluginsGroupType.STAFF_PICKS` instead.
@@ -179,7 +182,10 @@ JsonPath library unbundled
 ### Java Plugin 2023.3
 
 `com.siyeh.ipp.base.Intention` class removed
-: As a part of migration to new experimental [`ModCommand`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommand.java) API, the class was removed completely. It's a part of implementation module and was never intended to be inherited by external plugins. Consider implementing [`LocalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalInspectionTool.java) directly.
+:
+As a part of migration to the [](mod_command.md) API, the class was removed completely.
+It's a part of the implementation module and was never intended to be inherited by external plugins.
+Consider implementing [`LocalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalInspectionTool.java) directly.
 
 `com.intellij.codeInsight.TailTypes` class renamed to `com.intellij.codeInsight.JavaTailTypes`
 : Update code usages.
@@ -221,10 +227,12 @@ Fragment builder functions from `ExternalSystemRunConfigurationUtil` file moved 
 : In order to not load additional code eagerly on action instantiation.
 
 `org.jetbrains.kotlin.idea.compiler.configuration.KotlinIdePluginVersion.Companion` class removed
-: Now, the Kotlin plugin version does not include a compiler version, so the class is unnecessary. Use `com.intellij.openapi.application.ApplicationInfo` to get the IntelliJ version.
+: Now, the Kotlin plugin version does not include a compiler version, so the class is unnecessary.
+  Use `com.intellij.openapi.application.ApplicationInfo` to get the IntelliJ version.
 
 `org.jetbrains.kotlin.idea.compiler.configuration.KotlinIdePluginVersion` class removed
-: Now, the Kotlin plugin version does not include a compiler version, so the class is unnecessary. Use `com.intellij.openapi.application.ApplicationInfo` to get the IntelliJ version.
+: Now, the Kotlin plugin version does not include a compiler version, so the class is unnecessary.
+  Use `com.intellij.openapi.application.ApplicationInfo` to get the IntelliJ version.
 
 
 ### Markdown Plugin 2023.3
@@ -315,7 +323,7 @@ Fragment builder functions from `ExternalSystemRunConfigurationUtil` file moved 
 : This may break source-compatibility with inheritors written in Kotlin.
 
 Specify `displayName`/`key` for `Configurable`
-: To improve performance, provide either attribute for `com.intellij.applicationConfigurable` or `com.intellij.projectConfigurable` extension point (see [](settings_guide.md)).
+: To improve performance, provide either attribute for <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationConfigurable"/></include> or <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectConfigurable"/></include> (see [](settings_guide.md)).
 
 `com.intellij.remote.RemoteProcess.setWindowSize(int, int)` abstract method added
 : Should implement this method.
@@ -332,7 +340,9 @@ Specify `displayName`/`key` for `Configurable`
 : `Core` class removed from hierarchy.
 
 `com.intellij.database.datagrid.CoreGrid.showCell(ModelIndex<Row>, ModelIndex<Column>)` method parameter type changed from `ModelIndex<Row>` to `int`
-: `ModelIndex` class is used to reference data in the table model. Row indexes in the table model start with 0, even when the table is scrolled to page _N>1_. Parameter type was changed to `int` to indicate that it is an absolute index in the DB table.
+: `ModelIndex` class is used to reference data in the table model.
+  Row indexes in the table model start with 0, even when the table is scrolled to page _N>1_.
+  Parameter type was changed to `int` to indicate that it is an absolute index in the DB table.
 
 `com.intellij.database.datagrid.DataGrid.getName(ModelIndex<GridColumn>)` abstract method added
 : Only recompilation is needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
@@ -353,7 +363,8 @@ Specify `displayName`/`key` for `Configurable`
 ### JSON Path Plugin 2023.2
 
 Moved package `com.intellij.jsonpath`
-: It is now part of separate _JSONPath_ plugin. [Add dependency](plugin_dependencies.md) on `com.intellij.jsonpath` to use its API.
+: It is now part of separate _JSONPath_ plugin.
+  [Add dependency](plugin_dependencies.md) on `com.intellij.jsonpath` to use its API.
 
 ## 2023.1
 
@@ -384,7 +395,8 @@ Apache Batik library unbundled
 : Local port is the part of the tunnel configuration, not SSH settings.
 
 `com.intellij.openapi.fileEditor.impl.HTMLEditorProvider.Companion.getAFFINITY_KEY()` method removed
-: It was an accidentally exposed internal API. Please use `HTMLEditorProvider.openEditor()` methods, or implement your own file editor provider.
+: It was an accidentally exposed internal API.
+  Please use `HTMLEditorProvider.openEditor()` methods, or implement a custom file editor provider.
 
 `com.intellij.execution.RunnerAndConfigurationSettings.setFocusToolWindowBeforeRun(boolean)` abstract method added
 : The interface is not intended to be implemented in external plugins.
@@ -398,7 +410,8 @@ Apache Batik library unbundled
 : The inner interface was moved to upper level.
 
 `com.intellij.database.dataSource.url.TypesRegistry.BaseTypeDescriptor` class moved to package `com.intellij.database.dataSource.url.ui`
-: UI extracted from `TypesRegistry` to `TypesRegistryUi`. Use `com.intellij.database.urlParamEditorProvider` extension point to register parameter descriptor, use `com.intellij.database.urlParamEditorUiProvider` extension point to register parameter editor descriptor.
+: UI extracted from `TypesRegistry` to `TypesRegistryUi`.
+  Use <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.database.urlParamEditorProvider"/></include> to register parameter descriptor, use <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.database.urlParamEditorUiProvider"/></include> to register parameter editor descriptor.
 
 `com.intellij.database.datagrid.DataGrid.setAnonymousColumnName(String)` method removed
 : Only recompilation needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
@@ -452,9 +465,12 @@ Apache Batik library unbundled
 ### JetBrains Gateway Plugin 2023.1
 
 `com.jetbrains.gateway.ssh.HighLevelHostAccessor.isPathPresentOnRemote(String, FileSystemItem)` method parameter type changed from `String` to `com.jetbrains.gateway.ssh.deploy.RemotePath`
-: Using strings instead of paths breaks a lot of things when doing cross-platform development, and is generally not a good idea. Use `com.jetbrains.gateway.ssh.HighLevelHostAccessor.makeRemotePath` to prepare a path to pass into any of the methods requiring it.
+: Using strings instead of paths breaks a lot of things when doing cross-platform development, and is generally not a good idea.
+  Use `com.jetbrains.gateway.ssh.HighLevelHostAccessor.makeRemotePath` to prepare a path to pass into any of the methods requiring it.
 
 ### PHP Plugin 2023.1
 
 `com.jetbrains.php.config.library.PhpIncludePathManager.getRoots()` method removed
-: This class no longer handles all paths configured in non-runtime `com.jetbrains.php.config.library.PhpLibraryRootProvider`. Paths configured in <control>Include Path Settings</control> are available with `PhpIncludePathManager.getIncludePaths()`. All additional paths to use as roots for resolving via `PhpIncludePathManager.getAllIncludedRoots()`.
+: This class no longer handles all paths configured in non-runtime `com.jetbrains.php.config.library.PhpLibraryRootProvider`.
+  Paths configured in <control>Include Path Settings</control> are available with `PhpIncludePathManager.getIncludePaths()`.
+  All additional paths to use as roots for resolving via `PhpIncludePathManager.getAllIncludedRoots()`.

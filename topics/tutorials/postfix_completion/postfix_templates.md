@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Postfix Templates
 
@@ -8,7 +8,7 @@ The IntelliJ Platform allows plugins to provide custom postfix templates specifi
 
 To provide custom postfix templates for an existing or custom language, register an implementation of
 [`PostfixTemplateProvider`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/template/postfix/templates/PostfixTemplateProvider.java)
-in the `com.intellij.codeInsight.template.postfixTemplateProvider` extension point (EP).
+in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.codeInsight.template.postfixTemplateProvider"/></include>.
 
 The `PostfixTemplateProvider` extension contains the list of templates that extend the
 [`PostfixTemplate`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/template/postfix/templates/PostfixTemplate.java)
@@ -40,7 +40,7 @@ class and implementing the key methods:
 
 All postfix templates must provide descriptions and examples showing the code before and after a template is expanded.
 The files describing the template must be placed in the plugin's <path>resources</path> in the <path>postfixTemplates/\$TEMPLATE_NAME\$</path> where the _\$TEMPLATE_NAME\$_ directory must match the simple name of the template class,
-e.g., for a template implemented in `com.example.IntroduceVariablePostfixTemplate` class, the directory name should be named as <path>IntroduceVariablePostfixTemplate</path>.
+e.g., for a template implemented in `com.example.IntroduceVariablePostfixTemplate`, the directory name should be named as <path>IntroduceVariablePostfixTemplate</path>.
 
 Providing the description explaining the template purpose and context details is achieved by creating the <path>description.html</path> file.
 
@@ -83,7 +83,7 @@ cart.getProducts().var
 The gutter icons for a postfix template class allow navigating to the corresponding description and before/after files in plugin resources.
 
 **Example:**
-[`TryWithResourcesPostfixTemplate`](%gh-ic%/java/java-impl/src/postfixTemplates/TryWithResourcesPostfixTemplate)
+[`TryWithResourcesPostfixTemplate`](%gh-ic%/java/java-impl/resources/postfixTemplates/TryWithResourcesPostfixTemplate)
 directory containing description files for
 [`TryWithResourcesPostfixTemplate`](%gh-ic%/java/java-impl/src/com/intellij/codeInsight/template/postfix/templates/TryWithResourcesPostfixTemplate.java)
 template.

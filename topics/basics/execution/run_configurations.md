@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Run Configurations
 
@@ -6,7 +6,7 @@
 
 <tldr>
 
-**Product Help:** [Run/Debug Configuration](https://www.jetbrains.com/idea/help/run-debug-configuration.html)
+**Product Help**: [Run/Debug Configuration](https://www.jetbrains.com/idea/help/run-debug-configuration.html)
 
 </tldr>
 
@@ -18,8 +18,6 @@ Run configurations can be started from the <control>Run</control> toolbar, the e
 ## Architecture Overview
 
 The following diagram shows the key run configurations classes:
-
-Original:
 
 ```plantuml
 @startuml
@@ -44,7 +42,7 @@ RunConfiguration -l|> RunProfile
 @enduml
 ```
 
-Run Configuration API (except `SettingsEditor` class, which is a class shared by many IntelliJ Platform APIs) is a part of the [Execution API](execution.md).
+Run Configuration API (except `SettingsEditor`, which is shared by many IntelliJ Platform APIs) is a part of the [Execution API](execution.md).
 
 ### `ConfigurationType`
 
@@ -57,7 +55,7 @@ A single configuration type can have multiple configuration factories, e.g., the
 
 To see the list of configuration types available in the IDE, go to <ui-path>Run \| Edit Configurations</ui-path> and click the <control>Add</control> button (<control>+</control> icon).
 
-`ConfigurationType` implementations are registered in the `com.intellij.configurationType` extension point (EP).
+`ConfigurationType` implementations are registered in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.configurationType"/></include>.
 
 Standard base classes for configuration type implementations are:
 * [`SimpleConfigurationType`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/runConfigurationType.kt) - used for configuration types that have a single configuration factory.
@@ -73,7 +71,7 @@ Editing its template is also not available.
 
 ### `ConfigurationFactory`
 
-[`ConfigurationFactory`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/ConfigurationFactory.java) classes are responsible for creating [run configuration](#runconfiguration) instances.
+[`ConfigurationFactory`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/ConfigurationFactory.java) implementations are responsible for creating [run configuration](#runconfiguration) instances.
 The only method required to be implemented is `createTemplateConfiguration()`, which is called once for each project to create the run configuration template.
 The actual run configurations are created in the `createConfiguration()` method by cloning the template.
 
@@ -90,7 +88,7 @@ To enable editing them in Dumb Mode, return `true` from `isEditableInDumbMode()`
 When implementing a run configuration class, consider using one of the standard base classes:
 * [`RunConfigurationBase`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RunConfigurationBase.java) - a general-purpose base class that contains the most basic implementation of a run configuration.
 * [`LocatableConfigurationBase`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/LocatableConfigurationBase.java) - a base class for [configurations that can be created from context](#creating-a-run-configuration-from-context).
-* [`ModuleBasedConfiguration`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/ModuleBasedConfiguration.java) - a base class for a configuration that is associated with a specific [](module.md) (e.g., Java run configurations use the selected module to determine the run classpath).
+* [`ModuleBasedConfiguration`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/ModuleBasedConfiguration.java) - a base class for a configuration that is associated with a specific [module](module.md) (e.g., Java run configurations use the selected module to determine the run classpath).
 
 ### `SettingsEditor`
 
@@ -107,7 +105,7 @@ A `SettingsEditor` implementation must provide the following methods:
 In the case of run configuration settings, the settings object is `RunConfiguration` itself.
 Settings specific to a program runner must implement [`ConfigurationPerRunnerSettings`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/ConfigurationPerRunnerSettings.java).
 
-If the settings editor requires validation, implement [`CheckableRunConfigurationEditor`](%gh-ic%/platform/lang-api/src/com/intellij/execution/impl/CheckableRunConfigurationEditor.java).
+If the settings editor requires validation, implement [`CheckableRunConfigurationEditor`](%gh-ic%/platform/execution/src/com/intellij/execution/impl/CheckableRunConfigurationEditor.java).
 
 If the settings editor is complex, see [](#simplifying-settings-editors) for solutions.
 
@@ -117,9 +115,9 @@ If the settings editor is complex, see [](#simplifying-settings-editors) for sol
 
 Run configuration settings are persistent.
 They are stored in the file system and loaded back after the IDE restart.
-Persisting and loading settings are performed by `writeExternal()` and `readExternal()` methods of `RunConfiguration` class correspondingly.
+Persisting and loading settings are performed by `writeExternal()` and `readExternal()` methods of `RunConfiguration` correspondingly.
 
-The actually stored configurations are represented by instances of the [`RunnerAndConfigurationSettings`](%gh-ic%/platform/execution/src/com/intellij/execution/RunnerAndConfigurationSettings.java) class, which combines a run configuration with runner-specific settings and stores general run configuration flags and properties.
+The actually stored configurations are represented by instances of [`RunnerAndConfigurationSettings`](%gh-ic%/platform/execution/src/com/intellij/execution/RunnerAndConfigurationSettings.java), which combines a run configuration with runner-specific settings and stores general run configuration flags and properties.
 
 ## Creating a Run Configuration Programmatically
 
@@ -130,11 +128,12 @@ If a plugin requires creating run configurations programmatically, .e.g, from a 
 ## Creating a Run Configuration from Context
 
 Run configurations can be created and run from context, e.g., by right-clicking an application main method, a test class/method, etc., directly in the editor or the project view.
-This is achieved by implementing [`LazyRunConfigurationProducer`](%gh-ic%/platform/lang-api/src/com/intellij/execution/actions/LazyRunConfigurationProducer.kt) and registering it in `com.intellij.runConfigurationProducer` EP.
+This is achieved by implementing [`LazyRunConfigurationProducer`](%gh-ic%/platform/execution/src/com/intellij/execution/actions/LazyRunConfigurationProducer.kt)
+and registering it in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.runConfigurationProducer"/></include>.
 
 The extension requires implementing the following methods:
 * `getConfigurationFactory()` - returns the factory creating run configurations of the type specified in the extension class implementation.
-* `setupConfigurationFromContext()` - receives a blank configuration of the specified type and a [`ConfigurationContext`](%gh-ic%/platform/lang-api/src/com/intellij/execution/actions/ConfigurationContext.java) containing information about a source code location (accessible by calling `getLocation()` or `getPsiLocation()`).
+* `setupConfigurationFromContext()` - receives a blank configuration of the specified type and a [`ConfigurationContext`](%gh-ic%/platform/execution/src/com/intellij/execution/actions/ConfigurationContext.java) containing information about a source code location (accessible by calling `getLocation()` or `getPsiLocation()`).
   The implementation needs to check whether the location is applicable to the configuration type (e.g., if it is in a file of the supported language).
   If it is, put the correct context-specific settings into the run configuration and return `true`.
   Return `false` otherwise.
@@ -142,7 +141,7 @@ The extension requires implementing the following methods:
   This method allows reusing an existing run configuration, which applies to the current context, instead of creating a new one and possibly ignoring the user's customizations in the existing one.
 
 If access to indexes is not required, it can be marked [dumb aware](indexing_and_psi_stubs.md#DumbAwareAPI).
-If the run configuration requires additional data before it is executed for the first time, override [`RunConfigurationProducer.onFirstRun()`](%gh-ic%/platform/lang-api/src/com/intellij/execution/actions/RunConfigurationProducer.java) to provide it or display UI to get the data from the user.
+If the run configuration requires additional data before it is executed for the first time, override [`RunConfigurationProducer.onFirstRun()`](%gh-ic%/platform/execution/src/com/intellij/execution/actions/RunConfigurationProducer.java) to provide it or display UI to get the data from the user.
 
 To support the automatic naming of configurations created from context, the configuration should extend [`LocatableConfigurationBase`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/LocatableConfigurationBase.java).
 It supports generating a name for a configuration from its settings and tracking whether the user changed the name.
@@ -153,10 +152,10 @@ If a run configuration is closely related to a PSI element (e.g., runnable metho
 It is achieved by implementing [`RunLineMarkerContributor`](%gh-ic%/platform/execution-impl/src/com/intellij/execution/lineMarker/RunLineMarkerContributor.java), which provides information like the icon, tooltip content, and available actions for a given PSI element.
 
 The standard method for providing the information is `getInfo()`.
-If computing the information is slow, implement `getSlowInfo()`, which is used by the editor highlighting mechanism to gather information in batch, and apply all the information at once to avoid icons blinking.
+If computing the information is slow, implement `getSlowInfo()`, which is used by the editor highlighting mechanism to gather information in batch and apply all the information at once to avoid icons blinking.
 If access to indexes is not required, it can be marked [dumb aware](indexing_and_psi_stubs.md#DumbAwareAPI).
 
-To provide the standard executor actions like _Run_, _Debug_, etc., use [`ExecutorAction.getActions()`](%gh-ic%/platform/execution-impl/src/com/intellij/execution/ExecutorRegistryImpl.java).
+To provide the standard executor actions like _Run_, _Debug_, etc., use [`ExecutorAction.getActions()`](%gh-ic%/platform/execution-impl/src/com/intellij/execution/lineMarker/ExecutorAction.kt).
 
 ## Starting a Run Configuration Programmatically
 
@@ -166,13 +165,14 @@ The executor can be retrieved with a static method if a required executor expose
 
 ## Validating a Run Configuration
 
-To check, whether a run configuration is configured correctly and can be executed, implement the `RunConfiguration.checkConfiguration()`.
+To check whether a run configuration is configured correctly and can be executed, implement the `RunConfiguration.checkConfiguration()`.
 In case the run configuration settings are incomplete, the method should throw one of the following exceptions:
-- [`RuntimeConfigurationWarning`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RuntimeConfigurationWarning.java) - in case of a problem, which doesn't affect execution
+- [`RuntimeConfigurationWarning`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RuntimeConfigurationWarning.java) - in case of a problem which doesn't affect execution
 - [`RuntimeConfigurationException`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RuntimeConfigurationException.java) - in case of non-fatal error, which allows executing the configuration
-- [`RuntimeConfigurationError`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RuntimeConfigurationError.java) - in case of fatal error that makes it impossible to execute the run configuration
+- [`RuntimeConfigurationError`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RuntimeConfigurationError.java) - in case of a fatal error that makes it impossible to execute the run configuration
 
-If the configuration contains any warnings or errors, its icon will be patched with the error indicator and the message will be displayed in the configuration settings page. In case of `RuntimeConfigurationError`, if a user tries to execute the configuration, the run configuration settings dialog will be presented, so that the user can fix the issues before the execution.
+If the configuration contains any warnings or errors, its icon will be patched with the error indicator and the message will be displayed on the configuration settings page.
+In case of `RuntimeConfigurationError`, if a user tries to execute the configuration, the run configuration settings dialog will be presented so that the user can fix the issues before the execution.
 
 All the mentioned exceptions allow providing a quick fix for the reported issue.
 If the quick fix implementation is provided, the quick fix button will be displayed next to the error message.
@@ -216,7 +216,7 @@ Each editor added to the group is displayed in a separate tab.
 ## Refactoring Support
 
 Some run configurations contain references to classes, files, or directories in their settings, and these settings usually need to be updated when the corresponding element is renamed or moved.
-To support that, a run configuration needs to implement the [`RefactoringListenerProvider`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RefactoringListenerProvider.java) interface.
+To support that, a run configuration needs to implement [`RefactoringListenerProvider`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RefactoringListenerProvider.java).
 
 The `RefactoringListenerProvider.getRefactoringElementListener()`'s implementation should check whether the refactored element is referred from the run configuration.
 If it is, return a [`RefactoringElementListener`](%gh-ic%/platform/analysis-api/src/com/intellij/refactoring/listeners/RefactoringElementListener.java) that updates the run configuration according to the new name and location of the element.
@@ -225,10 +225,10 @@ If it is, return a [`RefactoringElementListener`](%gh-ic%/platform/analysis-api/
 
 Plugins can modify existing run configurations before they are run, e.g., by adding additional process parameters.
 However, there is no single platform-wide extension point, and different IDEs provide different configuration base classes and extension points, allowing for their modifications.
-To see what is possible in your case, check the [`RunConfigurationExtensionBase`](%gh-ic%/platform/execution/src/com/intellij/execution/configuration/RunConfigurationExtensionBase.java) inheritors.
+To see what is possible in a specific case, check the [`RunConfigurationExtensionBase`](%gh-ic%/platform/execution/src/com/intellij/execution/configuration/RunConfigurationExtensionBase.java) inheritors.
 Examples:
-* [`RunConfigurationExtension`](%gh-ic%/java/execution/impl/src/com/intellij/execution/RunConfigurationExtension.java) implementations registered in `com.intellij.runConfigurationExtension` EP allow for modifying Java run configurations extending [`RunConfigurationBase`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RunConfigurationBase.java).
-* [`PythonRunConfigurationExtension`](%gh-ic%/python/src/com/jetbrains/python/run/PythonRunConfigurationExtension.java) implementations registered in `Pythonid.runConfigurationExtension` EP allow for modifying configuration extending [`AbstractPythonRunConfiguration`](%gh-ic%/python/src/com/jetbrains/python/run/AbstractPythonRunConfiguration.java)
+* [`RunConfigurationExtension`](%gh-ic%/java/execution/impl/src/com/intellij/execution/RunConfigurationExtension.java) implementations registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.runConfigurationExtension"/></include> allow for modifying Java run configurations extending [`RunConfigurationBase`](%gh-ic%/platform/execution/src/com/intellij/execution/configurations/RunConfigurationBase.java).
+* [`PythonRunConfigurationExtension`](%gh-ic%/python/src/com/jetbrains/python/run/PythonRunConfigurationExtension.java) implementations registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="Pythonid.runConfigurationExtension"/></include> allow for modifying configuration extending [`AbstractPythonRunConfiguration`](%gh-ic%/python/src/com/jetbrains/python/run/AbstractPythonRunConfiguration.java)
 etc.
 
 ## Referencing Environment Variables in Run Configurations
@@ -243,14 +243,15 @@ To substitute variable references with the actual references, it is required to 
 Sometimes, it is necessary to perform specific tasks before a configuration is actually run, e.g., build the project, run a build tool preparation task, launch a web browser, etc.
 Plugins can provide custom tasks that can be added by users to a created run configuration.
 
-To provide a custom task, implement [`BeforeRunTaskProvider`](%gh-ic%/platform/execution/src/com/intellij/execution/BeforeRunTaskProvider.java) and register it in `com.intellij.stepsBeforeRunProvider` EP.
+To provide a custom task, implement [`BeforeRunTaskProvider`](%gh-ic%/platform/execution/src/com/intellij/execution/BeforeRunTaskProvider.java)
+and register it in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.stepsBeforeRunProvider"/></include>.
 The provider implementation is responsible for creating a task instance for a given run configuration and executing the task.
 
 If access to indexes is not required, it can be marked [dumb aware](indexing_and_psi_stubs.md#DumbAwareAPI).
 
 ## Macros
 
-Macros are dynamic variables, which can be referenced in run configurations, and expanded to actual values when a run configuration is executed.
+Macros are dynamic variables, which can be referenced in run configurations and expanded to actual values when a run configuration is executed.
 
 For example, a macro with a name `ProjectFileDir` can be referenced as `$ProjectFileDir$` in a run configuration command line argument.
 It is expanded to the absolute path of the current project directory when the run configuration is executed by a user.
@@ -269,9 +270,10 @@ After selecting and accepting a macro from the list, the macro placeholder is in
 
 Macros used in run configuration must be expanded to actual values before the process execution.
 It is usually done in the `RunProfile.getState()` method called during the [execution workflow](execution.md#execution-workflow).
-To expand configured values, use one of [`ProgramParametersConfigurator`](%gh-ic%/platform/execution-impl/src/com/intellij/execution/util/ProgramParametersConfigurator.java)'s method: `expandMacros()`, `expandPathAndMacros()`, or `expandMacrosAndParseParameters()`.
+To expand configured values, use one of [`ProgramParametersConfigurator`](%gh-ic%/platform/execution-impl/src/com/intellij/execution/util/ProgramParametersConfigurator.java)'s methods: `expandMacros()`, `expandPathAndMacros()`, or `expandMacrosAndParseParameters()`.
 See their Javadocs for the details.
 
 ### Providing Custom Macros
 
-If the predefined list of macros is insufficient, a plugin can provide custom macros by extending [`Macro`](%gh-ic%/platform/macro/src/com/intellij/ide/macro/Macro.java) and registering it in the `com.intellij.macro` EP.
+If the predefined list of macros is not enough, a plugin can provide custom macros by extending [`Macro`](%gh-ic%/platform/macro/src/com/intellij/ide/macro/Macro.java)
+and registering it in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.macro"/></include>.

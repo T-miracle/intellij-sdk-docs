@@ -1,22 +1,12 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 配置 Kotlin 支持
 
 <link-summary>开发 Kotlin 插件的优势和所需配置。</link-summary>
 
-<tldr>
-
-**主页**: [Kotlin](https://kotlinlang.org)
-
-**项目模板**: [](plugin_github_template.md)
-
-</tldr>
-
-<link-summary>使用或针对 Kotlin 编程语言开发插件。</link-summary>
-
 这个页面描述了如何使用 [Kotlin](https://kotlinlang.org) 编程语言开发插件。
 
-> To implement a plugin _operating_ on Kotlin code ([PSI](psi.md)) in the IDE, see [](idea.md#kotlin).
+> To implement a plugin _operating_ on Kotlin code ([PSI](psi.md)) in the IDE, see [](idea.md#kotlin-plugin).
 >
 {title="操作 Kotlin 代码"}
 
@@ -64,7 +54,7 @@ logger.debug { "..." + expensiveComputation() }
 
 ### Kotlin 中的 UI 表单 {id=ui-forms-in-kotlin}
 
-IntelliJ 平台提供了一个 [类型安全的 DSL](kotlin_ui_dsl_version_2.md)，用于声明性地构建 UI 表单。
+IntelliJ 平台提供了一个 [类型安全的 DSL](kotlin_ui_dsl.md)，用于声明性地构建 UI 表单。
 
 > 使用 Kotlin 的 _UI Designer_ 插件 [不受支持](https://youtrack.jetbrains.com/issue/KTIJ-791)。
 
@@ -74,27 +64,29 @@ IntelliJ 平台提供了一个 [类型安全的 DSL](kotlin_ui_dsl_version_2.md)
 
 ## 添加 Kotlin 支持 {id=adding-kotlin-support}
 
-> 该插件提供了一个预配置的使用 Kotlin 的项目。
+> [IDE 插件生成器](creating_plugin_project.md#create-ide-plugin) 默认添加 Kotlin 支持，大多数情况下无须额外配置。
 
 IntelliJ IDEA 已捆绑必要的 Kotlin IDE 插件，无需进一步配置。  
 有关详细说明，请参阅 [Kotlin 文档](https://kotlinlang.org/docs/getting-started.html)。
 
-建议使用 Kotlin 2.x 版本来开发面向 2024.3 或更高版本的插件。
+面向 2024.3 及以上版本的插件建议使用 Kotlin 2.x，面向 2025.1 及以上版本时必须使用 Kotlin 2.x。
 
 ### Kotlin Gradle 插件 {id=kotlin-gradle-plugin}
 
-向基于 Gradle 的项目添加 Kotlin 源文件编译支持，需要添加并配置 [Kotlin JVM Gradle 插件](https://kotlinlang.org/docs/gradle.html#targeting-the-jvm)。
+要在 Gradle 项目中编译 Kotlin 源文件，请添加并配置 [Kotlin JVM Gradle 插件](https://kotlinlang.org/docs/gradle.html#targeting-the-jvm)。
 
-### Kotlin标准库（stdlib） {id=kotlin-standard-library}
+### Kotlin 标准库（stdlib） {id=kotlin-standard-library}
 
-从 Kotlin 1.4 开始，标准库 _stdlib_ 的依赖会自动添加（[API 文档](https://kotlinlang.org/api/latest/jvm/stdlib/)）。  
+A dependency on the standard library `stdlib` is added automatically ([API Docs](https://kotlinlang.org/api/latest/jvm/stdlib/)).
 在几乎所有情况下，**不需要**将其包含在插件分发包中，因为平台已经捆绑了该库。
 
 要选择退出，请在 <path>gradle.properties</path> 中添加以下行：
 
-```
+```properties
 kotlin.stdlib.default.dependency = false
 ```
+
+To bundle `stdlib` in the plugin distribution, set the property to `true` explicitly.
 
 #### Gradle 检查 {id=gradle-check}
 
@@ -114,11 +106,10 @@ kotlin.stdlib.default.dependency = false
 </tabs>
 
 如果该属性不存在，将在插件配置验证期间报告警告。  
-若要将 _stdlib_ 打包到插件分发包中，请显式指定 `kotlin.stdlib.default.dependency = true`。
 
-#### stdlib – 其他事项 {id=stdlib-miscellaneous}
+#### `stdlib` – Miscellaneous
 
-如果一个插件支持 [多个平台版本](build_number_ranges.md)，它必须要么以最低捆绑的 _stdlib_ 版本为目标（见下表），  
+If a plugin supports [multiple platform versions](build_number_ranges.md), it must either target the lowest bundled `stdlib` version (see [table below](#bundled-stdlib-versions))
 要么必须在 [插件分发包中提供特定版本](plugin_content.md#plugin-with-dependencies)。
 
 有关更多详细信息，请参阅 [依赖于标准库](https://kotlinlang.org/docs/gradle.html#dependency-on-the-standard-library)。
@@ -127,42 +118,61 @@ kotlin.stdlib.default.dependency = false
 >
 {title="在测试中添加stdlib"}
 
-| IntelliJ 平台版本（最新更新） | 捆绑的 **stdlib** 版本 |
-|---------------------|-------------------|
-| 2024.3                                    | 2.0.21                   |
-| 2024.2              | 1.9.24            |
-| 2024.1              | 1.9.22            |
-| 2023.3              | 1.9.21            |
-| 2023.2              | 1.8.20            |
-| 2023.1              | 1.8.0             |
+#### Bundled `stdlib` Versions
 
-#### 更早版本
+| IntelliJ Platform version (latest update) | Bundled `stdlib` version |
+|-------------------------------------------|--------------------------|
+| 2026.3                                    | 2.4.21-RC                    |
+| 2026.2                                    | 2.4.0                    |
+| 2026.1                                    | 2.3.20                   |
+| 2025.3                                    | 2.2.20                   |
+| 2025.2                                    | 2.1.20                   |
+| 2025.1                                    | 2.1.10                   |
+
+#### 更早版本 {id=earlier-versions}
 {collapsible="true"}
 
-| IntelliJ 平台版本（最新更新） | 捆绑的 **stdlib** 版本 |
-|------------------------------|-------------------------|
-| 2022.3                       | 1.7.22                  |
-| 2022.2                       | 1.6.21                  |
-| 2022.1                       | 1.6.10                  |
+| IntelliJ Platform version (latest update) | Bundled _stdlib_ version |
+|-------------------------------------------|--------------------------|
+| 2024.3                                    | 2.0.21                   |
+| 2024.2                                    | 1.9.24                   |
+| 2024.1                                    | 1.9.22                   |
+| 2023.3                                    | 1.9.21                   |
+| 2023.2                                    | 1.8.20                   |
+| 2023.1                                    | 1.8.0                    |
+| 2022.3                                    | 1.7.22                   |
+| 2022.2                                    | 1.6.21                   |
+| 2022.1                                    | 1.6.10                   |
 
-有关更早版本，请参见 [这里](https://www.jetbrains.com/legal/third-party-software/)。
+See [here](https://www.jetbrains.com/legal/third-party-software/) for earlier versions.
 
-### Kotlin协程库（kotlinx.coroutines）
+### Kotlin 协程库（kotlinx.coroutines）
 {id="coroutinesLibraries"}
 
 插件 **必须** 始终使用目标 IDE 中捆绑的库，而不是捆绑它们自己的版本。  
-确保该库也没有通过传递性依赖添加
-（参见 Gradle 用户指南中的 [查看和调试依赖](https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html)）。
+>
+{style="warning" title="Use Bundled Library"}
 
-自2024.2起，捆绑了一个带有额外补丁的自定义 [分支](https://github.com/JetBrains/intellij-deps-kotlinx.coroutines)。
+Make sure it is not added via transitive dependencies,
+see [View and Debug Dependencies](https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html) in the Gradle user guide.
 
 查看 [](kotlin_coroutines.md) 关于如何在插件中使用它们。
 
-| IntelliJ平台版本 | 捆绑的 _kotlinx-coroutines_ 版本 |
-|--------------|-----------------------------|
-| 2024.3                    | 1.8.0-intellij-11                    |
-|2024.2       | 1.8.0  -intellij-9                     |
-| 2024.1       | 1.7.3                       |
+#### Bundled `kotlinx-coroutines` Versions
+
+| IntelliJ Platform version (latest update) | Bundled `kotlinx-coroutines` version |
+|-------------------------------------------|--------------------------------------|
+| 2026.3                                    | 1.11.0-intellij-1                    |
+| 2026.2                                    | 1.10.2-intellij-1                    |
+| 2026.1                                    | 1.10.2-intellij-1                    |
+| 2025.3                                    | 1.10.1-intellij-5                    |
+| 2025.2                                    | 1.10.1-intellij-4                    |
+| 2025.1                                    | 1.8.0-intellij-13                    |
+| 2024.3                                    | 1.8.0-intellij-11                    |
+| 2024.2                                    | 1.8.0-intellij-9 (*)                 |
+| 2024.1                                    | 1.7.3                                |
+
+(*) Since 2024.2, a custom [fork](https://github.com/JetBrains/intellij-deps-kotlinx.coroutines) with additional patches is bundled.
 
 ### 其他捆绑的Kotlin库 {id=other-bundled-kotlin-libraries}
 
@@ -191,7 +201,7 @@ Kotlin Gradle 插件支持 [增量编译](https://kotlinlang.org/docs/gradle-com
 Kotlin `1.8.20` 引入了一个 [新的增量编译方法](https://kotlinlang.org/docs/gradle-compilation-and-caches.html#a-new-approach-to-incremental-compilation)，并默认启用。  
 不幸的是，在读取大型 JAR 文件（如 <path>app.jar</path> 或 <path>3rd-party-rt.jar</path>）时，它与 IntelliJ 平台不兼容，导致出现 `Out of Memory` 异常：
 
-```
+```text
 任务 ':compileKotlin' 执行失败。
 > 无法转换 app.jar 以匹配属性 {artifactType=classpath-entry-snapshot, org.gradle.libraryelements=jar, org.gradle.usage=java-runtime}。
    > ClasspathEntrySnapshotTransform 执行失败: .../lib/app.jar。
@@ -200,7 +210,7 @@ Kotlin `1.8.20` 引入了一个 [新的增量编译方法](https://kotlinlang.or
 
 为避免此异常，请在 <path>gradle.properties</path> 中添加以下行：
 
-```
+```properties
 kotlin.incremental.useClasspathSnapshot=false
 ```
 
@@ -213,14 +223,15 @@ kotlin.incremental.useClasspathSnapshot=false
 
 {id="object-vs-class"}
 
-插件 *可以* 使用 [Kotlin 类](https://kotlinlang.org/docs/classes.html)（`class` 关键字）在 [插件配置文件](plugin_configuration_file.md) 中实现声明。  
-当注册 [扩展](plugin_extensions.md) 时，平台使用依赖注入框架在运行时实例化这些类。  
-因此，插件 *不得* 使用 [Kotlin 对象](https://kotlinlang.org/docs/object-declarations.html#object-declarations-overview)（`object` 关键字）  
-来实现任何 <path>[plugin.xml](plugin_configuration_file.md)</path> 声明。  
-扩展的生命周期管理由平台负责，实例化这些类作为 Kotlin 单例可能会引发问题。
+插件可以使用 [Kotlin 类](https://kotlinlang.org/docs/classes.html)（`class` 关键字）实现[插件配置文件](plugin_configuration_file.md)中的声明。
+注册[扩展](plugin_extensions.md)时，平台使用依赖注入框架在运行时实例化这些类。
+因此，插件不得使用 [Kotlin 对象](https://kotlinlang.org/docs/object-declarations.html#object-declarations-overview)（`object` 关键字）实现 <path>[plugin.xml](plugin_configuration_file.md)</path> 中的声明。
+平台负责管理扩展的生命周期，将这些类实例化为 Kotlin 单例可能会引发问题。
 
-一个显著的例外是 [`FileType`](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileTypes/FileType.java)  
-（`com.intellij.fileType` 扩展点），详情请参见下方的检查描述。
+一个显著的例外是 [`FileType`](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileTypes/FileType.java)
+（<include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileType"/></include>），详情请参见下方的检查描述。
+
+以下检查会标出相关问题（2023.2）：
 
 - <control>Plugin DevKit | Code | Kotlin object registered as extension</control> 适用于 Kotlin 代码
 - <control>Plugin DevKit | Plugin descriptor | Extension class is a Kotlin object</control> 适用于 <path>plugin.xml</path>
@@ -228,29 +239,11 @@ kotlin.incremental.useClasspathSnapshot=false
 ### 在扩展中不要使用 `companion object`
 {id="companion-object-extensions"}
 
-A Kotlin 中的 `companion object` 会在加载其包含的类时创建，而 [扩展点的实现](plugin_extensions.md) 应该是廉价的创建。
+Kotlin 中的 `companion object` 会在加载其包含的类时创建，而 [扩展点的实现](plugin_extensions.md) 应该是廉价的创建。
 为了避免不必要的类加载（从而减慢 IDE 的启动速度），在扩展中的 `companion object` 只应包含简单的常量或者 [logger](ide_infrastructure.md#logging)。
 其他任何内容应该是顶级声明或存储在一个 `object` 中。
 
 使用检查 <control>Plugin DevKit | Code | Companion object in extensions</control> 可以突出显示此类问题（2023.3 版本）。
-
-## Kotlin 代码常见问题解答 {id=kotlin-code-faq}
-
-### 测试 K2 模式 {id=testing-k2-mode}
-
-参见 [在 K2 中进行本地测试](https://kotlin.github.io/analysis-api/testing-in-k2-locally.html)。
-
-### 分析 API {id=analysis-api}
-<primary-label ref="2024.2"/>
-
-分析 API 是一个强大的库，用于分析 Kotlin 代码。  
-它建立在 Kotlin PSI 语法树之上，提供对各种语义信息的访问，包括引用目标、表达式类型、声明范围、诊断信息等。
-
-详情请参见 [Kotlin 分析 API 文档](https://kotlin.github.io/analysis-api/index_md.html)。
-
-### 杂项 {id=miscellaneous}
-
-[如何缩短引用](https://intellij-support.jetbrains.com/hc/en-us/community/posts/360010025120-Add-new-parameter-into-kotlin-data-class-from-IDEA-plugin?page=1#community_comment_360002950760)
 
 ## Kotlin 实现的示例插件 {id=example-plugins-implemented-in-kotlin}
 

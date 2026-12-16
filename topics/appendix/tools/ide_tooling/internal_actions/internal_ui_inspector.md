@@ -1,19 +1,17 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Internal Actions – UI Inspector
 
-<link-summary>UI Inspector allows checking properties of a component selected in the frame of running IDE instance.</link-summary>
+<web-summary>
+Explore the UI Inspector tool to check properties of any IDE UI component.
+Learn how to use it to inspect, find code locations, and get details on specific component properties.
+</web-summary>
+
+<link-summary>UI Inspector allows checking properties of any UI component in the running IDE instance.</link-summary>
 
 The _UI Inspector_ is a tool to interrogate elements of the IDE's UI to get an internal description of each element.
 
 <include from="internal_actions_intro.md" element-id="enable_internal_mode_tip"></include>
-
-## Enabling the UI Inspector
-
-> This step isn't required when using 2021.1 release or later.
-
-Before using the _UI Inspector_, it must be enabled by selecting the menu item <ui-path>Tools | Internal Actions | UI | UI Inspector</ui-path>.
-The enabled state of the _UI Inspector_ is modal; it remains enabled until it is disabled by selecting the menu item again.
 
 ## Using the UI Inspector
 
@@ -27,19 +25,19 @@ The _UI Inspector_ displays the icon details:
 
 ## `added-at` Property
 
-Sometimes, inspecting complex component's properties is not enough to understand how the component was created and configured.
+Sometimes, inspecting a complex component's properties is not enough to understand how the component was created and configured.
 _UI Inspector_ gives the possibility of finding the code where the selected component was added, which makes it much easier to understand which APIs can be used to build custom components with similar complexity.
 
-To find the place were component was added, select the <control>added-at</control> property to show the stacktrace:
+To find the place where the component was added, select the <control>added-at</control> property to show the stack trace:
 
 ![added-at stack trace](internal_ui_inspector_added_at.png)
 
 ## Specific Component Properties
 
 Various components used in the IntelliJ Platform expose additional properties.
-These can be useful to locate the underlying implementation, related Action, etc.
+These can be useful to locate the underlying implementation, related Action, and so on.
 
-Custom Swing components can also provide additional properties via [`UiInspectorContextProvider`](%gh-ic%/platform/platform-api/src/com/intellij/internal/inspector/UiInspectorContextProvider.java) or its dedicated subclasses (2020.1 and later).
+Custom Swing components can also provide additional properties via [`UiInspectorContextProvider`](%gh-ic%/platform/platform-api/src/com/intellij/internal/inspector/UiInspectorContextProvider.java) or its dedicated subclasses.
 
 ### Editor
 
@@ -53,10 +51,10 @@ Custom Swing components can also provide additional properties via [`UiInspector
 
 ### Action
 
-| Type                                      | Properties                                                                                                                                                                                                                                                          |
-|-------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`AnAction`](basic_action_system.md)      | <p><control>Action</control> - [`AnAction`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnAction.java) implementation</p><p><control>Action ID</control> - Action `id`</p><p><control>Action Plugin ID</control> - contributing plugin</p> |
-| [`ActionToolbar`](basic_action_system.md) | <p><control>Toolbar Group</control> - Action Group ID</p><p><control>All Toolbar Groups</control> - contained Action Group IDs</p><p><control>Target component</control> - `ActionToolbar.setTargetComponent()`</p>                                                 |
+| Type                                | Properties                                                                                                                                                                                                                                                          |
+|-------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`AnAction`](action_system.md)      | <p><control>Action</control> - [`AnAction`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnAction.java) implementation</p><p><control>Action ID</control> - Action `id`</p><p><control>Action Plugin ID</control> - contributing plugin</p> |
+| [`ActionToolbar`](action_system.md) | <p><control>Toolbar Group</control> - Action Group ID</p><p><control>All Toolbar Groups</control> - contained Action Group IDs</p><p><control>Target component</control> - `ActionToolbar.setTargetComponent()`</p>                                                 |
 
 ### IDE and UI Components
 
@@ -68,18 +66,29 @@ Custom Swing components can also provide additional properties via [`UiInspector
 
 ## Inspecting Settings
 
-Enable <ui-path>View | Appearance | Details in Tree View</ui-path> in [Internal Mode](enabling_internal.md) to show Settings page `id` in the tree.
+Enable <ui-path>Internal Actions | UI | Debugging Info in UI</ui-path> (2024.2+) (<ui-path>View | Appearance | Details in Tree View</ui-path> in earlier versions) in [Internal Mode](enabling_internal.md) to show Settings page `id` in the tree.
 
-Some additional properties are available when inspecting <control>Settings</control> dialog (2023.1+).
+Some additional properties are available when inspecting the <control>Settings</control> dialog (2023.1+).
 
 > _UI Inspector_ must be invoked only after opening the <control>Settings</control> dialog.
 
 | <p>Settings page</p><p>Reference</p>                                                                                             | Properties                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 |----------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| <p>_All settings_</p><p>[](settings_guide.md)</p>                                                                                | <p><control>Configurable class</control> - [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java) class</p><p><control>Configurable ID</control> - `id` attribute</p><p><control>Configurable weight</control> - `groupWeight` attribute</p>                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| <p>_All settings_</p><p>[](settings_guide.md)</p>                                                                                | <p><control>Configurable class</control> - [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java) implementation</p><p><control>Configurable ID</control> - `id` attribute</p><p><control>Configurable weight</control> - `groupWeight` attribute</p>                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | <p><ui-path>Editor &#124; Color Scheme</ui-path></p><p>[](syntax_highlighting_and_error_highlighting.md#text-attributes-key)</p> | <p><control>Text Attributes Key</control> - [`TextAttributesKey`](%gh-ic%/platform/core-api/src/com/intellij/openapi/editor/colors/TextAttributesKey.java) external name</p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | <p><ui-path>Editor &#124; File Types</ui-path></p><p>[](registering_file_type.md)</p>                                            | <p><control>FileTypeID</control> - `FileType.getName()`</p><p><control>FileType Class</control> - [`FileType`](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileTypes/FileType.java) implementation</p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | <p><ui-path>Editor &#124; Inspections</ui-path></p><p>[](code_inspections.md)</p>                                                | <p><control>Inspection key</control> - Inspection `id`</p><p><control>Inspection tool class</control> - Inspection implementation</p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | <p><ui-path>Editor &#124; Inlays</ui-path></p><p>[](inlay_hints.md)</p>                                                          | <p><control>Inlay Group Key</control> - [`InlayGroupSettingProvider.getGroup().key`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/settings/InlayGroupSettingProvider.kt)</p><p><control>Inlay Group Key</control> - [`InlayGroup.key`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/InlayHintsProvider.kt)</p><p><control>Inlay Provider Model ID</control> - [`InlayProviderSettingsModel.id`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/settings/InlayProviderSettingsModel.kt)</p><p><control>Inlay ImmediateConfigurable ID</control> - [`ImmediateConfigurable.Case.id`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/InlayHintsProvider.kt)</p> |
-| <p><ui-path>Editor &#124; Intentions</ui-path></p><p>[](code_intentions.md)</p>                                                  | <p><control>Intention Class</control> - [`IntentionAction`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java) class</p><p><control>Intention description directory</control> - `<descriptionDirectoryName>`</p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| <p><ui-path>Editor &#124; Intentions</ui-path></p><p>[](code_intentions.md)</p>                                                  | <p><control>Intention Class</control> - [`IntentionAction`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java) implementation</p><p><control>Intention description directory</control> - `<descriptionDirectoryName>`</p>                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | <p><ui-path>Plugins</ui-path></p><p>[](plugin_configuration_file.md)</p>                                                         | <p><control>Plugin ID</control> - Plugin `<id>`</p><p><control>Plugin Dependencies</control> - IDs of dependent plugins</p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+
+## Accessibility Checks
+
+Since 2025.2, the _UI Inspector_ includes the <control>Show Accessibility Issues</control> button that enables inspections for common accessibility problems, similar to browser tools like Google Chrome Lighthouse or apps like Accessibility Insights for Windows.
+These issues are usually invisible in the UI, but they can still prevent users who rely on assistive technologies like screen readers or voice control from interacting with the UI.
+
+For each problem, the affected value in the Properties table contains a description that explains what it affects and how to fix it.
+
+![Accessibility Checks](internal_ui_inspector_accessibility_checks.png)
+
+> Refer to the [accessibility guidelines](accessibility.md) to learn more about accessibility best practices.

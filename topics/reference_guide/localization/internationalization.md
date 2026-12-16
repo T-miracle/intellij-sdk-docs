@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Internationalization
 
@@ -28,7 +28,7 @@ Consider using the following annotations:
 - [`@Nls`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/Nls.java) - for NLS strings.
   The `capitalization` attribute allows to specify required capitalization.
 - [`@NonNls`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/NonNls.java) - for non-NLS strings
-- [`@NlsSafe`](%gh-ic%/platform/util/base/src/com/intellij/openapi/util/NlsSafe.java) - for NLS-safe strings
+- [`NlsSafe`](%gh-ic%/platform/util/base/multiplatform/src/com/intellij/openapi/util/NlsSafe.kt) - for NLS-safe strings
 
 ### NLS Context Annotations
 
@@ -37,10 +37,10 @@ For example, [`@InspectionMessage`](%gh-ic%/platform/analysis-api/src/com/intell
 
 NLS context annotations must be annotated with `@Nls` and they can define:
 - capitalization requirement - via `@Nls.capitalization` attribute
-- [`@NlsContext`](%gh-ic%/platform/util/src/com/intellij/openapi/util/NlsContext.java) - specifies default prefix and suffix for property keys, which will be suggested by the <control>I18nize hardcoded string literal</control> quick fix provided by <ui-path>Java | Internationalization | Hardcoded strings</ui-path> inspection
+- [`NlsContext`](%gh-ic%/platform/util/multiplatform/src/com/intellij/openapi/util/NlsContext.kt) - specifies default prefix and suffix for property keys, which will be suggested by the <control>I18nize hardcoded string literal</control> quick fix provided by <ui-path>Java | Internationalization | Hardcoded strings</ui-path> inspection
 
 The IntelliJ Platform provides NLS context annotations, including:
-- general contexts: [`NlsContexts`](%gh-ic%/platform/util/src/com/intellij/openapi/util/NlsContexts.java) nested annotations
+- general contexts: [`NlsContexts`](%gh-ic%/platform/util/multiplatform/src/com/intellij/openapi/util/NlsContexts.kt) nested annotations
 - action contexts: [`NlsActions`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/util/NlsActions.java) nested annotations
 - miscellaneous contexts:
   [`@InspectionMessage`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/util/InspectionMessage.java),
@@ -49,7 +49,7 @@ The IntelliJ Platform provides NLS context annotations, including:
   [`@GutterName`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/daemon/GutterName.java),
   [`@TooltipTitle`](%gh-ic%/platform/platform-api/src/com/intellij/ide/TooltipTitle.java)
 
-To find all available annotations, search for `@NlsContext` usages in the [intellij-community](https://github.com/JetBrains/intellij-community) source code.
+To find all available annotations, search for `@NlsContext` usages in the [intellij-community](%gh-ic%/README.md) source code.
 
 If the provided set of NLS context annotations are not sufficient, create custom annotations.
 
@@ -68,7 +68,7 @@ At best, this will add unnecessary work for translators, but it is also quite po
 
 All NLS strings from a module should be added to a <path>*.properties</path> file.
 A standard location of message files in JAR is <path>/messages/\*.properties</path>.
-In [Gradle-based plugin](developing_plugins.md#gradle-plugin) project sources, message files are located in <path>\$MODULE_ROOT\$/src/main/resources/messages/\*.properties</path>.
+In [Gradle-based plugin](creating_plugin_project.md) project sources, message files are located in <path>\$MODULE_ROOT\$/src/main/resources/messages/\*.properties</path>.
 
 > A standard convention for naming a message bundle properties file is <path>*Bundle.properties</path>.
 >
@@ -162,7 +162,8 @@ It is possible to move multiple hardcoded strings to a message bundle in batch m
 4. In the <control>Problems</control> tool window, select the items to internationalize.
 5. Invoke the <control>I18nize hardcoded string literal</control> quick fix.
 6. Provide the message bundle file and resource bundle expression.
-7. Review the internationalized messages. It is possible to delete items and adjust their keys.
+7. Review the internationalized messages.
+   It is possible to delete items and adjust their keys.
 8. Click the <control>OK</control> button.
 
 </procedure>
@@ -183,8 +184,9 @@ It will cause the IDE to generate prefix and suffix automatically when the strin
 ### Using `&` in Messages
 
 The `&` symbol in message bundles is used to specify [mnemonic](mnemonics.md) characters for buttons and labels.
-To use `&` in a value, escape it by a backslash (note that you also need to escape the backslash symbol):
-```
+To use `&` in a value, escape it by a backslash (note that the backslash symbol also needs to be escaped):
+
+```properties
 section.title=Drag \\\& Drop
 ```
 
@@ -192,7 +194,8 @@ section.title=Drag \\\& Drop
 
 To wrap a long value in a message bundle, put a backslash at the end of the line, and continue the value on the next line with an indent.
 Starting spaces on the next line are ignored, so if a space character is required before the word in the next line, add a space before the backslash:
-```
+
+```properties
 key=very, very long \
   description
 ```
@@ -259,12 +262,14 @@ Example:
 
 #### Concatenation of Localized Strings and User Input
 
-If an NLS string is not a simple literal but obtained as a concatenation of several values, always use [MessageFormat](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/text/MessageFormat.html) pattern to extract it to a message bundle.
+If an NLS string is not a simple literal but obtained as a concatenation of several values, always use [MessageFormat](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/text/MessageFormat.html) pattern to extract it to a message bundle.
 
 For example, to internationalize `"Delete Class " + className` add the following property:
-```
+
+```properties
 title.delete.class=Delete Class {0}
 ```
+
 and access it with `message("title.delete.class", className)` in the client code.
 
 Patterns should be used even if the changing part of the string is the last or the first element in the concatenation, because this may change when the message is translated to a language with a different grammar.
@@ -294,7 +299,8 @@ However, in other cases, it is better to avoid composing NLS strings from smalle
 The following example won't be translated correctly into the languages which use word cases:
 
 English messages:
-```
+
+```properties
 dialog.title.add.0=Add {0}
 dialog.title.edit.0=Edit {0}
 dialog.title.name.0.1={0} ''{1}''
@@ -303,7 +309,8 @@ concept.dependency=Dependency
 ```
 
 Polish translations:
-```
+
+```properties
 dialog.title.add.0=Dodaj {0}
 dialog.title.add.0=Edytuj {0}
 concept.library=Bibilioteka
@@ -311,12 +318,14 @@ concept.dependency=Zależność
 ```
 
 Correct result:
+
 ```kotlin
 message("dialog.title.name.0.1", message("concept.library"), "foo")
 // Biblioteka 'foo'
 ```
 
 Wrong result:
+
 ```kotlin
 message("dialog.title.add.0", message("concept.library"))
 // Dodaj Biblioteka
@@ -324,7 +333,7 @@ message("dialog.title.add.0", message("concept.library"))
 ```
 
 If several localized strings (non-user input) are used to concatenate the string, then the following techniques can be used (in order of preference):
-1. Consider reworking the UI to avoid the string concatenation (consult the UX expert if your organization has any, or check [IntelliJ Platform UI Guidelines](ui_guidelines_welcome.topic)).
+1. Consider reworking the UI to avoid the string concatenation (consult the UX expert if the organization has any, or check [IntelliJ Platform UI Guidelines](ui_guidelines_welcome.topic)).
    - Put string parts into different UI elements.
    - Remove a UI element which shows the concatenated string.
 2. Rephrase the string.
@@ -335,12 +344,15 @@ If several localized strings (non-user input) are used to concatenate the string
 
      The UI might still need a slight rework to be clear what will be previewed (consult the UX expert if possible).
    - In some cases, it might be correct to use the sentence concatenation:
-     ```
+
+     ```properties
      guidelines.browser.tab.name={0} | IntelliJ Platform UI Guidelines
      google.docs.browser.tab.name={0} - Google Docs
      ```
+
 3. Provide the whole string for each context and term pair:
-   ```
+
+   ```properties
    dialog.title.add.library=Add Library
    dialog.title.edit.library=Edit Library
    dialog.title.name.library.0=Library ''{0}''
@@ -348,6 +360,7 @@ If several localized strings (non-user input) are used to concatenate the string
    dialog.title.edit.dependency=Edit Dependency
    dialog.title.name.dependency.0=Dependency ''{0}''
    ```
+
    This approach is the least preferred:
    - Given X terms and Y contexts, it will result in X*Y strings.
      It is acceptable to have several strings for small X and Y.
@@ -363,9 +376,11 @@ It starts with an index of the argument which will be used for choosing a varian
 and the rest specifies pairs of numbers and corresponding values separated by `|`.
 
 For example, for pattern:
-```
+
+```properties
 title.selected.files=Selected {0,choice,1#File|2#Files}
 ```
+
 the expression `message("title.selected.files", count)` will evaluate to:
 - `"Selected File"` if `count` is `1` or less
 - `"Selected Files"` if `count` is `2` or greater
@@ -373,20 +388,24 @@ the expression `message("title.selected.files", count)` will evaluate to:
 The number before `#` characters does not specify the exact value but start of the range.
 The corresponding variant will be used if the argument is greater or equal to the number in this clause and less than the number in the next clause.
 For example, for pattern:
-```
+
+```properties
 label.selected.files={0,choice,0#No files are|1#One file is|2#A few files are|10#Many files are} selected
 ```
+
 the expression `message("label.selected.files", 6)` will evaluate to `"A few files are selected"`.
 
 If an argument is referred in one of the choice's variants, it becomes a message pattern itself, and this **adds additional layer of escaping of single quotes**, so to add `'` character in such a variant, add: `''''`.
 For example, below is the correct sentence:
-```
+
+```properties
 warning.message={0,choice,1#One person doesn''t|2#{0} people don''''t} like MessageFormat
 ```
 
 In some cases, the ordinal format can be useful.
 It adds an appropriate ending to numbers, so it turns into `1st`, `2nd`, `3rd`, `10th`, and so on:
-```
+
+```properties
 parameter.cast.fix=Cast {0,number,ordinal} parameter to {1}
 ```
 
@@ -408,4 +427,4 @@ The IntelliJ Platform provides some utils to display them properly.
 
 - [`Formats.formatFileSize()`](%gh-ic%/platform/util/base/src/com/intellij/openapi/util/text/Formats.java) (the units are not localized and the default JVM locale is used instead of the [IDE's locale](providing_translations.md#getting-the-current-locale-programmatically))
 
-<include from="snippets.md" element-id="missingContent"/>
+<include from="snippets.topic" element-id="missingContent"/>

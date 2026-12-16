@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Custom Language Support
 
@@ -11,12 +11,12 @@ a plugin must implement only the language-specific part.
 
 ## Reference
 
-This part of the documentation explains the main concepts of the *Language API* and guides you through the sequence of steps that are usually required to develop a custom language plugin.
-You can obtain additional information about the *Language API* from the Javadoc comments for the *Language API* classes and from the Properties language support source code, which is part of the [IntelliJ IDEA Community Edition](https://github.com/JetBrains/intellij-community) source code.
+This part of the documentation explains the main concepts of the *Language API* and walks through the sequence of steps that are usually required to develop a custom language plugin.
+Additional information about the *Language API* is available in the Javadoc comments for the *Language API* classes and from the Properties language support source code, which is part of the [IntelliJ Platform](%gh-ic%/README.md) source code.
 
 ## Tutorial
 
-If you prefer a full example to the detailed descriptions offered in this section, please check out a step-by-step tutorial on how to create custom language support for _Simple Language_:
+For a full example instead of the detailed descriptions offered in this section, please check out a step-by-step tutorial on how to create custom language support for _Simple Language_:
 [](custom_language_support_tutorial.md).
 Corresponding steps from the tutorial are linked under the "**Example**" section on each page of this reference.
 
@@ -39,7 +39,7 @@ The webinar [How We Built Comma, the Raku IDE, on the IntelliJ Platform](https:/
 * [](references_and_resolve.md)
     * [](symbols.md)
     * [](declarations_and_references.md)
-    * [](websymbols.md)
+    * [](polysymbols.md)
 * [](navigation.md)
 * [](code_completion.md)
 * {columns="2"}
@@ -69,4 +69,4 @@ The webinar [How We Built Comma, the Raku IDE, on the IntelliJ Platform](https:/
 
 See [](language_server_protocol.md) for supporting language servers.
 
-<include from="snippets.md" element-id="missingContent"/>
+<include from="snippets.topic" element-id="missingContent"/>

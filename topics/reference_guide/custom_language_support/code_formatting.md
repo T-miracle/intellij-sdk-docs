@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Code Formatter
 
@@ -6,19 +6,23 @@
 
 <tldr>
 
-**Product Help:** [Code style and formatting](https://www.jetbrains.com/help/idea/code-style.html)
+**Product Help**: [Code style and formatting](https://www.jetbrains.com/help/idea/code-style.html)
 
 </tldr>
 
-The IntelliJ Platform includes a powerful framework for implementing custom language formatters.
+The IntelliJ Platform includes a framework for implementing custom language formatters.
 At its core, the framework represents formatting rules by nested _blocks_ ([`Block`](%gh-ic%/platform/code-style-api/src/com/intellij/formatting/Block.java)) that cover the whole file.
 Each block specifies *constraints* on whitespaces, like indents, wraps, spacing, or alignments.
 This allows the formatting engine to calculate the smallest number of whitespace modifications necessary to properly format a file.
 
-## Introduction
+The formatter modifies only characters between blocks.
+Therefore, the bottom-level blocks must cover all non-whitespace characters, otherwise the formatter may delete the characters between blocks.
+Whitespace should not be covered by blocks unless it is intended to be left as it is.
 
-The easiest way to understand how formatting works in practice is to use a small code example in an existing language and
-use the [built-in PSI viewer](explore_api.md#internalMode) to inspect how formatting blocks are built.
+## Inspecting Formatting Blocks
+
+To understand how formatting works in practice, open a small code sample in an existing language
+and use the [built-in PSI viewer](explore_api.md#internalMode) to inspect how formatting blocks are built.
 To invoke the builtin PSI viewer with the possibility of inspecting <control>Block Structure</control>,
 use <ui-path>Tools | View PSI Structure...</ui-path> or <ui-path>Tools | View PSI Structure of Current File...</ui-path>.
 
@@ -26,34 +30,31 @@ use <ui-path>Tools | View PSI Structure...</ui-path> or <ui-path>Tools | View PS
 
 The image above shows a snippet of code at the top, the PSI structure at the bottom left and the block structure at the bottom right.
 Like in this example, the structure of blocks is usually built to reflect the PSI structure of the file.
-In other words, there is a root block that covers the entire file and its nested children cover smaller portions like classes, functions, etc. down to
-statements, identifiers, or braces.
+In other words, there is a root block that covers the entire file
+and its nested children cover smaller portions like classes, functions, etc. down to statements, identifiers, or braces.
 Comparing the PSI and block structure above reveals obvious similarities in the nesting.
 
-In general, however, PSI structure and formatting model are two different things serving different purposes.
-While the structure of formatting blocks and PSI are usually similar, they do not have to match one-to-one.
-Additionally, it is vital to understand that the formatter modifies only characters between blocks.
-Therefore, the tree of blocks must cover all non-whitespace characters the bottom-level, or otherwise, the formatter may delete the characters between blocks.
-On the other hand, spacing elements should never be covered by blocks unless the space is intended to be left as it is.
+While the structure of formatting blocks and PSI are usually similar, they do not have to match one-to-one:
+PSI and the formatting model serve different purposes.
 
 ## Implementation
 
 To format a file or a file fragment, the following steps are required:
 
 * Implement [`FormattingModelBuilder`](%gh-ic%/platform/code-style-api/src/com/intellij/formatting/FormattingModelBuilder.java)
-  and register it as `com.intellij.lang.formatter` extension point in the <path>plugin.xml</path>.
+  and register it as <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.formatter"/></include> in the <path>plugin.xml</path>.
 * The main purpose of the formatting model builder is its `createModel()` method that must provide a
   [`FormattingModel`](%gh-ic%/platform/code-style-api/src/com/intellij/formatting/FormattingModel.java) necessary for the framework to format the document.
-  As an argument, it receives a [`FormattingContext`](%gh-ic%/platform/code-style-api/src/com/intellij/formatting/FormattingContext.java) which
-  provides text range, PSI element, and other information required for formatting.
+  As an argument, it receives a [`FormattingContext`](%gh-ic%/platform/code-style-api/src/com/intellij/formatting/FormattingContext.java)
+  which provides text range, PSI element, and other information required for formatting.
 * The formatting model builds the tree of _blocks_ ([`Block`](%gh-ic%/platform/code-style-api/src/com/intellij/formatting/Block.java)) for the file where each block has associated indent, wrap, alignment, and spacing settings.
-  Based on the provided tree of blocks, the formatting engine calculates the sequence of whitespace characters (spaces, tabs, and/or line breaks)
-  that needs to be adjusted at necessary positions in the file.
+  Based on the provided tree of blocks,
+  the formatting engine calculates the sequence of whitespace characters (spaces, tabs, and/or line breaks) that needs to be adjusted at necessary positions in the file.
 
 ### `FormattingModelBuilder` and `FormattingModel`
 
-When implementing a `FormattingModelBuilder`, it is common to use the `createModel()` method and its `FormattingContext` argument to set the stage
-for building the formatting blocks with the `FormattingModel`.
+When implementing a `FormattingModelBuilder`,
+it is common to use the `createModel()` method and its `FormattingContext` argument to set the stage for building the formatting blocks with the `FormattingModel`.
 Typically, the following steps are part of this preparation:
 
 * Retrieve both global and custom code style settings.
@@ -75,15 +76,16 @@ However, in most cases, the `PsiBasedFormattingModel` should meet the requiremen
 
 ### Building the `Block` Tree
 
-Instead of implementing the `Block` interface, [`AbstractBlock`](%gh-ic%/platform/code-style-impl/src/com/intellij/psi/formatter/common/AbstractBlock.java)
-should be used as a base class which provides useful default implementations.
+Instead of implementing `Block`,
+[`AbstractBlock`](%gh-ic%/platform/code-style-impl/src/com/intellij/psi/formatter/common/AbstractBlock.java) should be used as a base class
+which provides useful default implementations.
 Although the block implementation of a plugin is specific to the custom language, for the implementation of `AbstractBlock` some general remarks can be given.
-It is common to store an instance of the `SpacingBuilder` which can directly be used when implementing the `getSpacing()` method
-by calling the `getSpacing()` method of the `SpacingBuilder`.
+It is common to store an instance of the `SpacingBuilder`
+which can directly be used when implementing the `getSpacing()` method by calling the `getSpacing()` method of the `SpacingBuilder`.
 
 Much of the work when implementing `AbstractBlock` goes into implementing `buildChildren()` that calculates blocks for the children of the current block's AST node.
 Use `getNode().getChildren()` to retrieve the AST node's children of the current block,
-and or each child that is not whitespace, build a subblock which is then added to the list of subblocks.
+and for each child that is not whitespace, build a subblock which is then added to the list of subblocks.
 While the exact method of building a subblock highly depends on the specific language,
 in general, the code for determining the correct `Alignment`, `Indent` and `Wrap` of a block inspects `IElementType`,
 checks if the node is in a specific `TokenSet` or asserts other properties.
@@ -97,10 +99,10 @@ like a closing parenthesis of the parameter list or the trailing semicolon of a 
 otherwise, it's called on the parent block.
 
 As an example, think of _contexts_ (also called _blocks_) in languages like Java or C that are wrapped in curly braces.
-If the `ASTNode` of the current block is such a context or container element, the `getChildAttributes()` method could return
-`Indent.getNormalIndent()` to indent block elements in such a context.
-Similarly, the `isComplete()` method could check if for such context elements the first and last child are indeed the open and close
-curly braces and return `false` if not.
+If the `ASTNode` of the current block is such a context or container element,
+the `getChildAttributes()` method could return `Indent.getNormalIndent()` to indent block elements in such a context.
+Similarly, the `isComplete()` method could check if for such context elements the first and last child are indeed the open and close curly braces
+and return `false` if not.
 
 If the formatting operation doesn't affect the entire file (for example, if the formatter is called to format the pasted block of text), a complete tree of blocks is not built.
 Rather, only blocks for the text range covered by the formatting operation and their parents are built.
@@ -133,8 +135,7 @@ The formatting model can also specify that the formatter may not modify the spac
 
 [`SpacingBuilder`](%gh-ic%/platform/code-style-api/src/com/intellij/formatting/SpacingBuilder.java) helps to build a rule-based configuration for spacing and is an easy way to specify when to put spaces before, after, between, or inside certain elements.
 The rules typically reflect all possible spacing settings for a language.
-An example on how to implement such a spacing builder can be found in the
-[Custom Language Support Tutorial: Formatter](formatter.md#define-a-formatting-model-builder).
+An example on how to implement such a spacing builder can be found in the [Custom Language Support Tutorial: Formatter](formatter.md#define-a-formatting-model-builder).
 
 
 #### Wrap
@@ -151,7 +152,7 @@ Blocks that return the same `Alignment` object instance from the `getAlignment()
 If two blocks with the same alignment are on different lines and the second block is the first non-whitespace block on its line,
 the formatter inserts whitespaces before the second block to align it with the first block.
 
-The `Alignment` includes the `Anchor` enum with two values, `LEFT` and `RIGHT`, determining how the code blocks are aligned.
+`Alignment` includes `Anchor` with two values, `LEFT` and `RIGHT`, determining how the code blocks are aligned.
 The default alignment is created with the left anchor.
 To create an alignment instance, the class provides several static methods:
 
@@ -162,7 +163,7 @@ To create an alignment instance, the class provides several static methods:
 Backward shift allows a former-aligned element to be shifted right to align with a later element.
 For example, in the code:
 
-```
+```java
 int start  = 1;
 int finish = 2;
 ```
@@ -175,7 +176,7 @@ This is useful for cases where nested alignments are needed, such as aligning a 
 ### Examples
 
 - [Custom Language Support Tutorial: Formatter](formatter.md)
-- [`JsonFormattingBuilderModel`](%gh-ic%/json/split/src/com/intellij/json/formatter/JsonFormattingBuilderModel.java) as an example that uses a `PsiBasedFormattingModel`.
+- [`JsonFormattingBuilderModel`](%gh-ic%/json/src/com/intellij/json/formatter/JsonFormattingBuilderModel.java) as an example that uses a `PsiBasedFormattingModel`.
 - [`MarkdownFormattingModelBuilder`](%gh-ic%/plugins/markdown/core/src/org/intellij/plugins/markdown/lang/formatter/MarkdownFormattingModelBuilder.kt) as an example that uses a `DocumentBasedFormattingModel`.
 
 ### Further Tips
@@ -202,17 +203,19 @@ Allows executing additional processing before the actual formatting is performed
 For example, it can be used to adjust the formatting range or modify the code by adding, removing, or converting elements like braces, semicolons, quotes, etc.
 All the introduced changes will be handled by the main formatting step.
 
-To register a formatting pre-processor, a plugin has to provide an implementation of [`PreFormatProcessor`](%gh-ic%/platform/code-style-api/src/com/intellij/psi/impl/source/codeStyle/PreFormatProcessor.java) and register it in the `com.intellij.preFormatProcessor` extension point.
+To register a formatting pre-processor, a plugin has to provide an implementation of [`PreFormatProcessor`](%gh-ic%/platform/code-style-api/src/com/intellij/psi/impl/source/codeStyle/PreFormatProcessor.java)
+and register it in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.preFormatProcessor"/></include>.
 
 **Example:**
-[`JsonTrailingCommaRemover`](%gh-ic%/json/split/src/com/intellij/json/formatter/JsonTrailingCommaRemover.java) removing trailing commas in JSON files
+[`JsonTrailingCommaRemover`](%gh-ic%/json/src/com/intellij/json/formatter/JsonTrailingCommaRemover.java) removing trailing commas in JSON files
 
 ### Post-Processor
 
 It is similar to the pre-processor but is run after the actual formatting is performed.
 It can be used for adding, removing, or converting elements like braces, semicolons, quotes, changing letter-cases, etc.
 
-To register a formatting post-processor, a plugin has to provide an implementation of [`PostFormatProcessor`](%gh-ic%/platform/code-style-api/src/com/intellij/psi/impl/source/codeStyle/PostFormatProcessor.java) and register it in the `com.intellij.postFormatProcessor` extension point.
+To register a formatting post-processor, a plugin has to provide an implementation of [`PostFormatProcessor`](%gh-ic%/platform/code-style-api/src/com/intellij/psi/impl/source/codeStyle/PostFormatProcessor.java)
+and register it in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.postFormatProcessor"/></include>.
 
 **Example:**
 [`TrailingCommaPostFormatProcessor`](%gh-ic%/plugins/kotlin/code-insight/impl-base/src/org/jetbrains/kotlin/idea/formatter/TrailingCommaPostFormatProcessor.kt) inserting trailing commas in Kotlin files
@@ -226,8 +229,8 @@ See [`Rearranger`](%gh-ic%/platform/code-style-api/src/com/intellij/psi/codeStyl
 ## Code Style Settings
 
 To set the default indent size for a plugin's language and allow user configuration of tab and indent sizes,
-implement the [`FileTypeIndentOptionsProvider`](%gh-ic%/platform/lang-api/src/com/intellij/psi/codeStyle/FileTypeIndentOptionsProvider.java)
-interface and register it at the `com.intellij.fileTypeIndentOptionsProvider` extension point.
+implement the [`FileTypeIndentOptionsProvider`](%gh-ic%/platform/lang-api/src/com/intellij/psi/codeStyle/FileTypeIndentOptionsProvider.java) interface
+and register it at the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileTypeIndentOptionsProvider"/></include>.
 The return value of `createIndentOptions()` sets the default indent size.
 
 
@@ -239,10 +242,9 @@ The return value of `createIndentOptions()` sets the default indent size.
 Use [`LanguageFormattingRestriction`](%gh-ic%/platform/code-style-api/src/com/intellij/lang/LanguageFormattingRestriction.java) to restrict (automatic) code formatting for given contexts.
 
 ## External Code Formatter
+<primary-label ref="2021.3"/>
 
-_2021.3_
-
-Register [`AsyncDocumentFormattingService`](%gh-ic%/platform/code-style-api/src/com/intellij/formatting/service/AsyncDocumentFormattingService.java) implementation in the [`com.intellij.formattingService`](https://jb.gg/ipe?extensions=com.intellij.formattingService) extension point to invoke external formatter instead of IDE's builtin formatter.
+Register [`AsyncDocumentFormattingService`](%gh-ic%/platform/code-style-api/src/com/intellij/formatting/service/AsyncDocumentFormattingService.java) implementation in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.formattingService"/></include> to invoke external formatter instead of IDE's builtin formatter.
 
 **Example:**
-[`ShExternalFormatter`](%gh-ic%/plugins/sh/core/src/com/intellij/sh/formatter/ShExternalFormatter.java) from _Shell Script_ plugin
+[`ShExternalFormatter`](%gh-ic%/plugins/sh/backend/src/com/intellij/sh/backend/formatter/ShExternalFormatter.java) from _Shell Script_ plugin

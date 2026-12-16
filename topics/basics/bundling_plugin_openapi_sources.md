@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 捆绑插件 API 源
 
@@ -10,7 +10,7 @@
 如果第三方插件使用了 [](tools_intellij_platform_gradle_plugin.md) 或 [](tools_gradle_intellij_plugin.md)（1.7.0+），
 并且添加了一个依赖关系到将源代码打包在 ZIP 分发包中的插件，那么这些源代码会自动附加到插件库中，并在开发者浏览 API 类时在 IDE 中可见。
 
-## API 源码位置
+## API 源码位置 {id="api-sources-location"}
 
 API 源码 JAR 文件必须位于插件 ZIP 发布中的 <path>example-plugin.zip!/plugin/lib/src</path> 目录，例如：
 
@@ -35,7 +35,7 @@ end title
 
 插件分发的 ZIP 文件可以包含多个源码 JAR 文件，对于这些源码 JAR 的命名没有严格的规定。
 
-## 定义插件 API {id=定义插件API}
+## 定义插件 API {id="defining-plugin-api"}
 
 通常，以下类被视为插件 API：
 
@@ -54,7 +54,7 @@ end title
 当然，更复杂的插件可能需要更细粒度的结构。
 请参见 [Gradle IntelliJ Plugin - 使用示例](tools_gradle_intellij_plugin_examples.md)。
 
-## 在 Gradle 构建脚本中捆绑 API 源码
+## 在 Gradle 构建脚本中捆绑 API 源码 {id="bundling-api-sources-in-gradle-build-script"}
 
 在最简单的情况下，如果项目只包含一个模块且插件 API 明确定义在一个包中，例如 `com.example.plugin.openapi`，则可以通过在 Gradle 构建脚本的 `tasks` 部分添加以下代码片段来包含源码 JAR 文件：
 

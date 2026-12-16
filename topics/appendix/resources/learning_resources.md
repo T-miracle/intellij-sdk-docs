@@ -1,10 +1,10 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 学习资源
 
 <link-summary>Links to articles and webinars about plugin development.</link-summary>
 
-<include from="snippets.md" element-id="subscribeNews"/>
+<include from="snippets.topic" element-id="subscribeNews"/>
 
 ## Articles
 
@@ -32,6 +32,8 @@ A tutorial blog post series for JavaScript developers.
 
 | Webinar                                                                                                                                                                                  | Info                                                                                                                                                                                                                                                                                                                                      |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Plugin Verifier and API Compatibility Maintenance** <p>Róbert Novotný, 05/2025</p> <video src="https://www.youtube.com/watch?v=cpGvA_Wf5Zo" width="300"/>                              | <p>Using [Plugin Verifier](verifying_plugin_compatibility.md) during development and on JetBrains Marketplace</p>                                                                                                                                                                                                                         |
+| **Essential Tools for JetBrains IDE Plugin Development** <p>Yann Cebron/Jakub Chrzanowski, 03/2025</p> <video src="https://www.youtube.com/watch?v=blXmgF5gbWg" width="300"/>            | <p>Essential utilities that streamline plugin development for JetBrains IDEs</p>                                                                                                                                                                                                                                                          |
 | **JetBrains Plugin Developer Conf 2024** <p>Various speakers, 11/2024</p> <video src="https://www.youtube.com/watch?v=nsEGDXvnsa4;list=PLQ176FUIyIUajtzSBY4OzKECmU1R47_XG" width="300"/> | Playlist with various talks about plugin development                                                                                                                                                                                                                                                                                      |
 | **Migrating Kotlin Plugins to K2 Mode** <p>Anna Kozlova/Anton Arhipov/Dmitrii Gridin, 10/2024</p> <video src="https://www.youtube.com/watch?v=HDyWQLNMJQ8" width="300"/>                 | <p>&nbsp;</p><p>Using Analysis API with the new default K2 mode</p>                                                                                                                                                                                                                                                                       |
 | **How To Build a Plugin for JetBrains IDEs (Analog.js Example)** <p>Piotr Tomiak & guests, 02/2024</p> <video src="https://www.youtube.com/watch?v=UHWhLxBYfKs" width="300"/>            | <p>&nbsp;</p><p>Walking you through the first steps of building a community plugin for Analog.js</p>                                                                                                                                                                                                                                      |

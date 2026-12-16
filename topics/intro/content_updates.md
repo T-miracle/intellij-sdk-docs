@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 内容更新
 
@@ -8,9 +8,207 @@ This page lists notable additions and updates to the SDK documentation and [](co
 
 See [GitHub Changelog](https://github.com/JetBrains/intellij-sdk-docs/commits/main) ([RSS](https://github.com/JetBrains/intellij-sdk-docs/commits/main.atom)) for a detailed changelog.
 
-<include from="snippets.md" element-id="subscribeNews"/>
+<include from="snippets.topic" element-id="subscribeNews"/>
+
+## 2026
+
+### December
+{#december-26}
+
+ModCommand
+: Add a new page about the [](mod_command.md) API describing how to implement intentions and quick fixes with `ModCommandAction`, build commands with `psiUpdate()`, support batch mode, and migrate existing intentions and quick fixes.
+
+Component Model
+: Add a new page about the [](component_model.md) describing the application, project, and module containers, how they create and provide services, extensions, and listeners, and when they dispose them.
+
+Queries and Query Executors
+: Add a new page about [](queries_and_query_executors.md) describing how to run searches like `ReferencesSearch` and contribute search results with query executors.
+
+Diff
+: Add a new page about the [](diff.md) API describing how to show diffs and merges, compare text, and extend the diff viewer.
+
+Local History
+: Add a new page about the [](local_history.md) API describing how to group changes, put labels, revert to a label, and read earlier file content.
+
+Minor Changes and Additions
+:
+- Update the [](vcs_integration_for_plugins.md) page: add diagrams of the key classes and the local changes refresh, list the providers returned by `AbstractVcs`, describe the `com.intellij.vcs` extension point attributes and the extension points for unversioned and ignored files, and fix outdated API references.
+
+### November
+{#november-26}
+
+Contributing to the SDK
+: Describe the authoring workflow in [](intellij-sdk-docs-original_CONTRIBUTING.md), and extend the [](sdk_style.md) with rules for headings, version labels, and voice.
+
+Minor Changes and Additions
+:
+- Document registering [color settings pages](syntax_highlighting_and_error_highlighting.md#registering-a-color-settings-page) with the declarative `com.intellij.colorSettings` extension point available since 2026.3.
+- Document the [`beta`](settings_guide.md#table-of-attributes) attribute of settings declarations, which replaces the deprecated `Configurable.Beta`.
+- Rewrite the [](xml_models_dom.md) page and split it into [](defining_dom_model.md), [](working_with_dom_elements.md), [](dom_highlighting_and_resolving.md), and the deprecated [](dom_based_gui.md) pages.
+
+### October
+{#october-26}
+
+Roaming Settings
+: Add a new page about [](roaming_settings.md) describing how to share the state of application-level components via _Export Settings_ and the _Backup and Sync_ plugin.
+
+### July
+{#july-26}
+
+Creating a Plugin Project
+: [](creating_plugin_project.md) section has been revamped to describe the newest plugin creation workflow using the IDE Plugin generator.
+
+Error Reporting
+: Add a new page with details about [](error_reporting.md).
+
+Debouncing and Batching Updates
+: Add a new page describing [how to debounce and batch events](debounced_updates.md) with [`DebouncedUpdates`](%gh-ic%/platform/ide-core/src/com/intellij/util/ui/update/DebouncedUpdates.kt) - a builder API for debounced/throttled update queues.
+
+Persisting Sensitive Data
+: Add more information about [persisting sensitive data](persisting_sensitive_data.md).
+
+Integration Tests
+: Update [](integration_tests.md) guide with information about new APIs, debugging, and more.
+
+Minor Changes and Additions
+:
+- Document [CLion Classic engine deprecation and migration hints](clion.md#language-engine).
+- Add a notice about sunsetting [Kotlin Notebooks](tools_kotlin_notebook.md) from IntelliJ IDEA 2026.2.
+
+### March
+{#march-26}
+
+Split Mode (Remote Development)
+: Add a new section about [Split Mode and Remote Development](split_mode_and_remote_development.md).
+
+Top-Level Notifications
+: Describe [notification balloons](notification_balloons.md) showing relevant information without interrupting the developer's flow.
+
+### January
+{#january-26}
+
+Coroutines on EDT and Locks
+:
+Removed most of the content from the [](coroutine_edt_and_locks.md) page.
+The approach described there is obsolete as it was solved internally in the IntelliJ Platform.
+The page and the error pattern are preserved to confirm that no fixes are needed in plugins.
+
+## 2025
+
+### November
+{#november-25}
+
+Islands Theme Support
+: Add a new section about [supporting the Islands Theme](supporting_islands_theme.md).
+
+Terminal API
+: Add a new section about [extending the Terminal](embedded_terminal.md).
+
+Modular Plugins
+: Add a new section about [](modular_plugins.md) describing how to develop plugins ready for remote development contexts.
+
+Threading Kotlin Notebooks
+: Link [Kotlin Notebooks](threading_model.md#kotlin-notebooks) explaining core threading model concepts.
+
+Minor Changes and Additions
+:
+- Add [](rider.md#using-custom-icons-from-the-dotnet-rider-plugin-part) section.
+- Update [LSP supported features](language_server_protocol.md#supported-features).
+
+### October
+{#october-25}
+
+PSI Performance Introduction
+: Describe why [caching get method results](psi_performance.md#avoid-repeated-calls-of-psi-getters) is important when working with PSI.
+
+Avoiding `idea-version@until-build`
+: Add information about recommendation to [avoid using `idea-version@until-build`](plugin_configuration_file.md#idea-plugin__idea-version) for plugins.
+
+Minor Changes and Additions
+:
+- [Extending existing themes](themes_customize.md#extending-themes).
+- Clarify [reacting to closing non-modal dialogs](dialog_wrapper.md#displaying-the-dialog).
+- Add an [inspection code sample for Qodana](https://github.com/JetBrains/intellij-sdk-docs/tree/main/code_samples/code_inspection_qodana).
+- Hide the [Kotlin UI DSL Version 1 section](kotlin_ui_dsl_old_version.md) and make [Version 2](kotlin_ui_dsl.md) the default version in content.
+- Add a link to the [](threading_model.md#investigating-ui-freezes) blog post.
+
+### September
+{#september-25}
+
+LSP Module Introduction
+: Add information about specifying a required [dependency on the LSP module](language_server_protocol.md#pluginxml) since 2025.2.1.
+
+### August
+{#august-25}
+
+Minor Changes and Additions
+:
+- Add information about launching coroutines from actions with [`currentThreadCoroutineScope`](launching_coroutines.md).
+
+### July
+{#july-25}
+
+Kotlin Notebook integration
+: Add a new section about [](tools_kotlin_notebook.md).
+
+Accessibility Guidelines
+: Add information about making UI more [accessible](accessibility.md).
+
+### June
+{#june-25}
+
+Replacement of the Web Symbol API with Poly Symbol API
+: Replace the Web Symbol API documentation with [](polysymbols.md).
+
+### May
+{#may-25}
+
+New Project Wizard
+: Add a new section about implementing project wizards: [](new_project_wizard.md).
+
+Minor Changes and Additions
+:
+- Add [](editors.md#editors-faq) section.
+- Extension Points and Listeners are now grouped per plugin, for example, [](intellij_community_plugins_extension_point_list.md#java-plugin).
+- Revise and expand [](code_completion.md), [](icons.md), [UI FAQ: Icons](ui_faq.md#icons) sections.
+- Add [](explore_api.md#debugger-entry-points) allowing identifying code responsible for invoked actions.
+
+### March
+{march-25}
+
+Integration Testing
+: Add new section [](integration_tests.md).
+
+Minor Changes and Additions
+:
+- Document [](action_system.md#action-id-code-insight) added in 2025.1.
+
+### February
+{february-25}
+
+Support Channel Update
+:
+Updated support channels to the new [JetBrains Platform](https://platform.jetbrains.com) community forum.
+See the [The JetBrains Platform Gets a New Community Space](https://blog.jetbrains.com/platform/2025/02/the-jetbrains-platform-gets-a-new-community-space/) blog post for more context.
+
+Revamped Threading and Execution Context topics
+:
+Reorganized [threading](threading_model.md) and [coroutines](kotlin_coroutines.md) topics structure.
+Updated [](execution_contexts.topic) with the information about contexts available since 2024.2.
+
+### January
+{january-25}
+
+Coroutines on EDT and Locks
+: Added a [page](coroutine_edt_and_locks.md) describing the current implicit locking behavior on EDT launched from coroutines and planned changes with migration hints.
 
 ## 2024
+
+### December
+{december-24}
+
+Live Templates Configuration File
+: Added a page describing the structure and elements of [live templates configuration files](live_templates_configuration_file.md).
 
 ### August
 {august-24}
@@ -47,7 +245,7 @@ Minor Changes and Additions
 :
 - How to support [grammar checks](spell_checking.md#grammar-checks) provided by Grazie plugin in custom languages.
 - How to provide [code vision provider](inlay_hints.md#code-vision-provider) name and description in the settings.
-- How to manage [Web Symbols context](websymbols_context.md) detection.
+- How to manage [Poly Symbols context](polysymbols_context.md) detection.
 
 ### April
 {april-24}
@@ -58,7 +256,7 @@ Plugin Internationalization
 Minor Changes and Additions
 :
 - How to mark functionality available during indexing via [](indexing_and_psi_stubs.md#DumbAwareAPI).
-- Move Extension Point and Listener Lists to the _Resources_ section and split the main _Extension Point and Listener List_ into: _IntelliJ Platform_, _IntelliJ Community Plugins_, and _Android Plugin_.
+- Move Extension Point and Listener Lists to the _Resources_ section and split the main _Extension Point and Listener List_ into: _IntelliJ Platform_, _IntelliJ Platfom Plugins_, and _Android Plugin_.
 
 ### March
 {#march-24}
@@ -83,7 +281,7 @@ IntelliJ Platform Gradle Plugin 2.x (Early Access Preview)
 {#december-23}
 
 JCEF
-: Revamp [JCEF (Java Chromium Embedded Framework)](jcef.md) page.
+: Revamp [JCEF (Java Chromium Embedded Framework)](embedded_browser_jcef.md) page.
 
 User Interface FAQ
 : Added [](ui_faq.md).
@@ -96,7 +294,7 @@ Language Server Protocol (LSP)
 
 Minor Changes and Additions
 :
-- Add information about [executing actions programmatically](basic_action_system.md#executing-actions-programmatically).
+- Add information about [executing actions programmatically](action_system.md#executing-actions-programmatically).
 - Please see [](tools_gradle_intellij_plugin.md#attaching-sources) on how to set up 2023.2/3 IDEs for Gradle plugin projects.
 
 ### October
@@ -142,7 +340,7 @@ Minor Changes and Additions
 :
 - Clarify [the syntax highlighting](testing_highlighting.md#syntax-highlighting) test file format and test implementation initial approach.
 - Clarify referencing icons by paths and icon holder class constants in [](icons.md).
-- Add information about requirements for persistent state components to be included in [the _Settings Sync_ plugin synchronization mechanism](persisting_state_of_components.md#settings-sync-plugin).
+- Add information about requirements for persistent state components to be included in [the _Settings Sync_ plugin synchronization mechanism](roaming_settings.md#backup-and-sync-plugin).
 
 ### April
 {#april-23}
@@ -153,12 +351,12 @@ Documentation
 ### March
 {#march-23}
 
-Web Symbols
-: Add [](websymbols.md) documentation, which is a framework that simplifies web technology development
-by utilizing the [](symbols.md) API and supporting custom syntaxes.
+Poly Symbols
+: Add [](polysymbols.md) documentation,
+  which is a framework that simplifies web technology development by utilizing the [](symbols.md) API and supporting custom syntaxes.
 
 Open Source Plugins Extension Points
-: Added [](oss_plugins_extension_point_list.md) for plugins bundled with [](idea_ultimate.md) and other IDEs.
+: Added [](oss_plugins_extension_point_list.md) for plugins bundled with [IntelliJ IDEA](idea.md) and other IDEs.
 
 
 
@@ -191,7 +389,7 @@ Intention Preview
 
 Minor Changes and Additions
 :
-- Add information for new [](kotlin_ui_dsl_version_2.md#cell-align) methods in Kotlin UI DSL Version 2.
+- Add information for new [](kotlin_ui_dsl.md#cell-align) methods in Kotlin UI DSL Version 2.
 
 ### November
 {#november-22}
@@ -201,14 +399,14 @@ Plugin User Experience
 
 Minor Changes and Additions
 :
-- Add information about threading in Actions in [](basic_action_system.md#principal-implementation-overrides).
+- Add information about threading in Actions in [](action_system.md#principal-implementation-overrides).
 
 ### October
 {#october-22}
 
 Minor Changes and Additions
 :
-- Add information about [sharing settings](persisting_state_of_components.md#sharing-settings-between-ide-installations) between different IDEs installations.
+- Add information about [sharing settings](roaming_settings.md) between different IDEs installations.
 
 ### September
 {#september-22}
@@ -245,7 +443,7 @@ Status Bar Widgets
 
 Minor Changes and Additions
 :
-- Add overview of [](basic_action_system.md#useful-action-base-classes).
+- Add overview of [](action_system.md#useful-action-base-classes).
 
 ### June
 {#june-22}
@@ -287,9 +485,7 @@ Minor Changes and Additions
   [](additional_minor_features.md#plain-text-completion),
   [](additional_minor_features.md#splitting-and-joining-list-constructs),
   [](additional_minor_features.md#suggesting-rename-and-change-signature-refactorings),
-  [](additional_minor_features.md#reader-mode),
-  [](additional_minor_features.md#background-colors-for-editors-and-project-view),
-  [](additional_minor_features.md#custom-names-and-tooltips-for-editor-tabs).
+  [](additional_minor_features.md#reader-mode).
 - Add small section to [](project_view.md#decorating-project-view-nodes) describing how to modify the representation of nodes in the project view.
 - Add [](rename_refactoring.md) paragraphs mentioning `RenameInputValidator(Ex)`.
 
@@ -351,7 +547,9 @@ IDE Infrastructure
 : [](ide_infrastructure.md) handles Logging, Error Reporting, Runtime Information, and how to provide Context Help.
 
 Extension Point Lists: Listeners, Deprecation status
-: [](intellij_platform_extension_point_list.md) now contains sections listing all provided [Listener](plugin_listeners.md) Topics. See also corresponding Extension Point Lists under _Product Specific_. Also, all deprecated API now has a dedicated tag.
+: [](intellij_platform_extension_point_list.md) now contains sections listing all provided [Listener](plugin_listeners.md) Topics.
+  See also corresponding Extension Point Lists under _Product Specific_.
+  Also, all deprecated API now has a dedicated tag.
 
 ### July
 {#july-21}
@@ -410,7 +608,8 @@ Extension Point List
 {#august-20}
 
 README added to Code Samples
-: All code samples used in this guide now come with <path>README</path>, making it easier to browse them. They can be conveniently accessed via a [separate GitHub repository](https://github.com/JetBrains/intellij-sdk-code-samples).
+: All code samples used in this guide now come with <path>README</path>, making it easier to browse them.
+  They can be conveniently accessed via a [separate GitHub repository](%gh-sdk-samples-master%/).
 
 ### June
 {#june-20}
@@ -419,7 +618,7 @@ Dynamic Plugins update
 : Added new sections _Code_ and _Troubleshooting_ to [Dynamic Plugins](dynamic_plugins.md).
 
 GitHub IntelliJ Platform Plugin Template
-: Create new plugins with a preconfigured project scaffold and CI in [one click](plugin_github_template.md).
+: Create new plugins with a preconfigured project scaffold and CI in [one click](https://github.com/JetBrains/intellij-platform-plugin-template).
 
 Disposer & Disposable
 : Added [reference](disposers.md) discussing resource cleanup/management.
@@ -437,7 +636,7 @@ UI Inspector
 {#march-20}
 
 JCEF Support
-: Allows [embedding](jcef.md) Chromium-based browser in the IDE.
+: Allows [embedding](embedded_browser_jcef.md) Chromium-based browser in the IDE.
 
 ### February
 {#february-20}
@@ -481,4 +680,4 @@ New page: Optimizing Performance
 {#may-19}
 
 New Page: Kotlin UI DSL
-: [Describes preferred way](kotlin_ui_dsl.md) of building UI/dialogs for IntelliJ Platform 2019.2 and later.
+: [Describes preferred way](kotlin_ui_dsl_old_version.md) of building UI/dialogs for IntelliJ Platform 2019.2 and later.

@@ -1,331 +1,472 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Kotlin UI DSL Version 1
-<primary-label ref="Deprecated"/>
+# Kotlin UI DSL
+<primary-label ref="2021.3"/>
 
-<link-summary>Kotlin DSL for creating UI forms with input components bound to state object.</link-summary>
+<link-summary>Kotlin DSL for creating UI forms with input components bound to a state object.</link-summary>
 
 <tldr>
 
-**UI Guidelines:** [](layout.md)
+**UI Guidelines**: [](layout.md)
 
 </tldr>
 
-> When targeting IntelliJ Platform 2021.3 and later only use [](kotlin_ui_dsl_version_2.md).
->
-> **The version documented on this page is deprecated and will be removed in future platform releases.**
->
-> Please note [breaking changes](api_changes_list.md) can occur for this API between major releases.
->
-{style="warning" title="Kotlin UI SDL Version 1 vs 2"}
-
 Kotlin UI DSL allows creating UI forms with input components bound to state objects.
-The forms are built by using a declarative Kotlin syntax.
-It shares similarities with [Jetpack Compose](https://developer.android.com/jetpack/compose) for Android and is intended to build UI forms or part of forms for, e.g. dialogs and settings pages.
+The forms are built by using a declarative Kotlin syntax and follow the official IntelliJ Platform UI conventions described in the [](ui_guidelines_welcome.topic).
+The library is written in [Kotlin](using_kotlin.md) and makes it easy to develop user interfaces like [dialogs](dialog_wrapper.md) and [settings pages](settings.md).
 
-The Kotlin UI DSL is not intended to build general UIs, like tool windows controls that trigger some actions and do not contain any input components bound to state objects.
+The Kotlin UI DSL is not intended to build general UIs, like [tool windows](tool_window.md) controls that trigger some actions and do not contain any input components bound to state objects.
 For this purpose, use [custom Swing components](user_interface_components.md) from the IntelliJ Platform or the standard ones.
 
-This document covers the Kotlin UI DSL in IntelliJ Platform 2019.2.
- A lot of the features described in this document are not available for plugins targeting earlier versions.
+The _Kotlin UI DSL_ functions are located in the [`com.intellij.ui.dsl.builder`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder) package.
 
-The _Kotlin UI DSL Version 1_ functions are located in the [`com.intellij.ui.layout`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/layout) package.
-
-## Layout Structure
-
-> See [](layout.md) topic in UI Guidelines for recommendations on arranging UI controls in dialogs.
+> To migrate code from the old version located in the `com.intellij.ui.layout` package, see the [migration guide](kotlin_ui_dsl_old_version.md#migration).
 >
 
-Use [`panel`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/layout/layout.kt) to create UI:
+## UI DSL Examples
+
+It is highly recommended to take a look at the UI DSL demo available via <ui-path>Tools | Internal Actions | UI | Kotlin UI DSL | UI DSL Showcase</ui-path>.
+
+> Since 2026.2, this action requires the Plugin DevKit plugin to be installed.
+> In earlier versions, [enabling the internal mode](enabling_internal.md) is required.
+>
+{style="note"}
+
+It describes some UI DSL basics and contains explanations, tips, a list of all available components, and many examples with links to the source code.
+
+> All sections below refer to the relevant tab available in this demo:
+>
+> **UI DSL Showcase Tab**: _Tab Name_ (Link to sources of demonstration tab)
+>
+
+<snippet id="ui_inspector_added_at">
+
+> To understand how a component visible in the IDE is created in code, see the component's [`added-at` property in the UI Inspector](internal_ui_inspector.md#added-at-property).
+> Note that it is not limited only to components created with Kotlin UI DSL, but helps to understand the creation of any visible Swing component.
+>
+
+</snippet>
+
+## UI DSL Basics
+
+**UI DSL Showcase Tab**: Basics (Sources: [`DemoBasics`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoBasics.kt))
+
+See the following simple example of UI DSL:
 
 ```kotlin
 panel {
+  row("Enter value:") {
+    textField()
+  }
+}
+```
+
+Building content of any form starts from `panel {` which returns [`DialogPanel`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/DialogPanel.kt) filled with components described inside the panel block.
+A panel consists of any number of rows marked with `row` tag created vertically from top to bottom.
+
+Every row consists of cells where the last cell in a row occupies the remaining width.
+Inside one row, cells are added from left to right in the same order calls to factory methods or `cell()` appear in each row.
+Cells can contain one component or a sub-panel.
+
+If there are unoccupied cells at the end of a row, they are merged into one cell with the last non-empty cell.
+
+## `Panel`
+
+[`Panel`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Panel.kt) is the start interface for building content.
+It can consist of several rows and different UI groups.
+
+### `Panel.row`
+
+Adds row with the label if present.
+
+### `Panel.indent`
+
+**UI DSL Showcase Tab**: Gaps (Sources: [`DemoGaps`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGaps.kt))
+
+Adds standard left indent:
+
+```kotlin
+row {
+  label("Not indented row")
+}
+indent {
   row {
-    // child components
+    label("Indented row")
   }
 }
 ```
 
-Rows are created vertically from top to bottom, in the same order as lines of code that call `row`.
-Inside one row, you add components from left to right in the same order calls to factory method or `()` appear in each row.
-Every component is effectively placed in its own grid cell.
+### `Panel.separator`
 
-The label for the row can be specified as a parameter for the `row` method:
+**UI DSL Showcase Tab**: Groups (Sources: [`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt))
+
+Adds horizontal line separator with an optional title.
+
+### `Panel.panel`
+
+Creates a sub-panel that occupies the whole width and uses its own grid inside.
+
+### `Panel.rowsRange`
+
+Creates a grouped rows range to perform operations on them like `enabled`, `enabledIf` etc.
+All rows use the parent grid.
+
+### `Panel.group`
+
+**UI DSL Showcase Tab**: Groups (Sources: [`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt))
+
+Adds a panel with an independent grid, optional title, and some vertical space above and below the group.
 
 ```kotlin
-row("Parameters") { ... }
-```
-
-Rows can be nested.
-Components in a nested row block are considered to be subordinate to the containing row and are indented accordingly.
-
-```kotlin
-row {
-  checkBox(...)
-  row {
-    textField(...) // indented relatively to the checkbox above
+group("Title") {
+  row("Row:") {
+    textField()
   }
 }
 ```
 
-To put multiple components in the same grid cell, wrap them in a `cell` method:
+### `Panel.groupRowsRange`
+
+Similar to `Panel.group()` method but uses the same grid as the parent.
+
+### `Panel.collapsibleGroup`
+
+**UI DSL Showcase Tab**: Groups (Sources: [`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt))
+
+Adds a collapsible panel with independent grid, title, and some vertical space above and below the group.
 
 ```kotlin
-row {
-  // These two components will occupy two columns in the grid
-  label(...)
-  textField(...)
-
-  // These two components will be placed in the same grid cell
-  cell {
-    label(...)
-    textField(...)
+collapsibleGroup("Title") {
+  row("Row:") {
+    textField()
   }
 }
 ```
 
-To put a component on the right side of a grid row, use the `right` method:
+### `Panel.buttonsGroup`
+
+**UI DSL Showcase Tab**: Groups (Sources: [`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt))
+
+Unions `Row.radioButton` in one group.
+Must also be used for `Row.checkBox` if these are grouped with a title.
 
 ```kotlin
-row {
-  rememberCheckBox()
-  right {
-    link("Forgot password")
-  }
+var value = true
+buttonsGroup("Panel.buttonsGroup:") {
+ row {
+  radioButton("true", true)
+ }
+ row {
+  radioButton("false", false)
+ }
+}.bind({ value }, { value = it })
+```
+
+### `Panel.onApply`/`onReset`/`onIsModified`
+
+Registers callbacks that will be called from `DialogPanel.apply()`/`reset()`/`isModified()` methods.
+
+## `Row`
+
+Every row is represented by [`Row`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Row.kt).
+It contains all available factory methods for creating components (like `button()`, `label()`, `textField()`, etc.) and methods for row configuration.
+
+### `Row.layout`
+
+**UI DSL Showcase Tab**: Row Layout (Sources: [`DemoRowLayout`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoRowLayout.kt))
+
+There are three possible layouts:
+- `INDEPENDENT`: all cells of the row (including label if present) independent of the parent grid.
+  That means this row has its own grid.
+- `LABEL_ALIGNED`: label is aligned with the parent grid, other components independent of the parent grid.
+- `PARENT_GRID`: all components, including label (if present), are in the parent grid.
+
+The default value is `LABEL_ALIGNED` when a label is provided for the row, `INDEPENDENT` otherwise.
+
+```kotlin
+row("Label:") {
+  textField()
+}
+row("Long label:") {
+  textField()
 }
 ```
 
-> To visually debug layout, enable <control>UI DSL Debug Mode</control> from [Internal Actions - UI Submenu](internal_ui_sub.md).
->
-
-## Adding Components
-
-There are two ways to add child components.
-The recommended way is to use factory methods `label`, `button`, `radioButton`, `link`, etc.
-It allows you to create consistent UI and reuse common patterns.
-
-These methods also support **property bindings**, allowing you to automatically load the value displayed in the component from a property and to store it back.
-The easiest way to do that is to pass a reference to a Kotlin bound property:
+Here both labels are aligned together because rows have `LABEL_ALIGNED` by default.
+If an independent layout is needed, then `INDEPENDENT` layout should be used:
 
 ```kotlin
-checkBox("Show tabs in single row", uiSettings::scrollTabLayoutInEditor)
+row("Long label:") {
+  textField()
+}.layout(RowLayout.INDEPENDENT)
 ```
 
-Note that the bound property reference syntax also can be used to reference Java fields, but not getter/setter pairs.
+### `Row.resizableRow`
 
-Alternatively, many factory methods support specifying a getter/setter pair for cases when a property mapping is more complicated:
+The row becomes resizable and occupies all vertical free space.
+For several resizable rows, extra free space is divided between rows equally.
 
-```kotlin
-checkBox(
-  "Show file extensions in editor tabs",
-  { !uiSettings.hideKnownExtensionInTabs },
-  { uiSettings.hideKnownExtensionInTabs = !it })
-```
+### `Row.rowComment`
 
-If you want to add a component for which there are no factory methods, you can simply invoke an instance of your component, using the `()` overloaded operator:
+**UI DSL Showcase Tab**: Comments (Sources: [`DemoComments`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoComments.kt))
 
-```kotlin
-val customComponent = MyCustomComponent()
-panel {
-  row { customComponent() }
-}
-```
+Adds comment after the row with an appropriate color and font.
+Visibility and enabled state of the row affects row comment as well.
 
-## Supported Components
+### `Row.cell`
 
-### Labels
+Adds `component`.
+Use it only for custom specific components, all standard components like `label()`, `button()`, `checkbox()` etc. are covered by dedicated [`Row`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Row.kt) factory methods.
 
-Use the `label` method:
-
-```kotlin
-label("Sample text")
-```
-
-### Checkboxes
-
-See examples above.
-
-### Radio Buttons
-
-Radio button groups are created using the `buttonGroup` block.
-There are two ways to use it.
-If the selected radio button corresponds to a specific value of a single property, pass the property binding to the `buttonGroup` method and the specific values to `radioButton` functions:
-
-```kotlin
-buttonGroup(mySettings::providerType) {
-  row { radioButton("In native Keychain", ProviderType.KEYCHAIN) }
-  row { radioButton("In KeePass", ProviderType.KEEPASS) }
-}
-```
-
-If the selected radio button is controlled by multiple boolean properties, use `buttonGroup` with no binding and specify property bindings for all but one of the radio buttons:
-
-```kotlin
-buttonGroup {
-  row { radioButton("The tab on the left") }
-  row { radioButton("The tab on the right", uiSettings::activeRightEditorOnClose) }
-  row { radioButton("Most recently opened tab", uiSettings::activeMruEditorOnClose) }
-}
-```
-
-### Text Fields
-
-Use the `textField` method for a simple text field:
-
-```kotlin
-row("Username:") {
-    textField(settings::userName)
-}
-```
-
-For entering numbers, use `intTextField`:
-
-```kotlin
-intTextField(uiSettings::editorTabLimit, columns = 4, range = EDITOR_TABS_RANGE)
-```
-
-For password text fields, there is no factory function available, so you need to use `()`:
+For example, there is no method for password field so that the following code can be used:
 
 ```kotlin
 val passwordField = JPasswordField()
-val panel = panel {
-  // ...
-  row { passwordField() }
+row {
+  cell(passwordField)
 }
 ```
 
-To specify the size of a text field, either pass the `columns` parameter as shown in the `intTextField` example above, or use `growPolicy()`:
+### `Row.scrollCell(component)`
+
+Adds `component` wrapped with [`JBScrollPane`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBScrollPane.java).
+
+### `Row.topGap`/`bottomGap`
+
+Adds a gap above/below the current row.
+It is visible together with the row.
+By default, `NONE` is used.
+Between unrelated settings, `SMALL` can be used.
+`MEDIUM` is used between groups and usually set automatically by `group()` method and similar ones.
+
+### `Row.visible`/`enabled`
+
+**UI DSL Showcase Tab**: Enabled/Visible (Sources: [`DemoAvailability`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoAvailability.kt))
+
+Sets visibility/enabled state of the row, including row comment (see `Row.rowComment`) and all children recursively.
+The row is invisible/disabled if there is an invisible/disabled parent.
+
+### `Row.visibleIf`/`enabledIf`
+
+**UI DSL Showcase Tab**: Enabled/Visible (Sources: [`DemoAvailability`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoAvailability.kt))
+
+Binds row visibility/enabled state to the provided predicate.
+Below is an example of a checkbox whose enabled state depends on another checkbox:
 
 ```kotlin
-val userField = JTextField(credentials?.userName)
-val panel = panel {
-  row("Username:") { userField().growPolicy(GrowPolicy.SHORT_TEXT) }
+lateinit var checkBox: Cell<JBCheckBox>
+row {
+  checkBox = checkBox("Check to enable option")
+}
+row {
+  checkBox("Option 1")
+}.enabledIf(checkBox.selected)
+```
+
+### `Row.panel`
+
+**UI DSL Showcase Tab**: Groups (Sources: [`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt))
+
+Creates a sub-panel inside the cell of the row.
+The panel contains its own set of rows and cells.
+For example, it is possible to create several columns by creating a row with several panels inside.
+
+## `Cell`
+
+Every component in the UI DSL builder is wrapped into [`Cell`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Cell.kt).
+Standard components should not be created directly but with factory methods from [`Row`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Row.kt) like `checkBox()`, `button()` and others because of additional functionality, e.g., `textField()` is configured with the column's width, radio buttons are placed into radio buttons groups.
+
+### `Cell.component`
+
+`JComponent` that occupies the cell.
+
+### `Cell.horizontalAlign`/`verticalAlign`
+{#cell-horizontalVerticalAlign}
+
+> Deprecated in 2022.3, use [](#cell-align) instead.
+
+Sets horizontal/vertical alignment of content inside the cell.
+
+```kotlin
+row("Row:") {
+  textField()
+    .horizontalAlign(HorizontalAlign.FILL)
 }
 ```
 
-### Combo Boxes
+### `Cell.align`
+{#cell-align}
 
-Use the `comboBox` method with either a bound property, or a getter/setter pair:
+<primary-label ref="2022.3"/>
 
-```kotlin
-comboBox(DefaultComboBoxModel<Int>(tabPlacements), uiSettings::editorTabPlacement)
+Updates horizontal and/or vertical alignment of the component inside the cell.
+Default alignment is `AlignX.LEFT` and `AlignY.CENTER`.
 
-comboBox<PgpKey>(
-  pgpListModel,
-  { getSelectedPgpKey() ?: pgpListModel.items.firstOrNull() },
-  { mySettings.state.pgpKeyId = if (usePgpKey.isSelected) it?.keyId else null })
-```
-
-### Spinners
-
-Use the `spinner` method:
+To stretch the content on whole cell, use `AlignX.FILL`/`AlignY.FILL`/`Align.FILL`.
+For setting both horizontal and vertical alignment, use `Align` constants or overloaded plug operator like `align(AlignX.LEFT + AlignY.TOP)`.
 
 ```kotlin
-spinner(retypeOptions::retypeDelay, minValue = 0, maxValue = 5000, step = 50)
-```
-
-### Link Label
-
-Use the `link` method:
-
-```kotlin
-link("Forgot password?") {
-  // handle click, e.g. showing dialog
+row("Row:") {
+  textField()
+    .align(AlignX.FILL)
 }
 ```
 
-To open URL in the browser, use `browserLink`:
+### `Cell.resizableColumn`
+
+**UI DSL Showcase Tab**: Tips (Sources: [`DemoExamples`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoExamples.kt))
+
+Marks a column of the cell as resizable: the column occupies all extra horizontal space in the panel and changes size together with the panel.
+It's possible to have several resizable columns, which means extra space is shared between them.
+There is no need to set resizable for cells in different rows, but in the same column: it has no additional effect.
+Note that the size and placement of components in columns are managed by [](#cell-align) ([](#cell-horizontalVerticalAlign) for pre-2022.3).
 
 ```kotlin
-browserLink("Open Homepage", "https://www.jetbrains.com")
-```
-
-### Separators
-
-Use the `titledRow` method and put the controls under the separator into the nested block:
-
-```kotlin
-titledRow("Appearance") {
-  row { checkBox(...) }
+row("Row") {
+  textField()
+    .resizableColumn()
+  link("Config...") {}
 }
 ```
 
-### Explanatory Text
+### `Cell.gap`
 
-Use the `comment` parameter:
+**UI DSL Showcase Tab**: Gaps (Sources: [`DemoGaps`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGaps.kt))
+
+Separates the next cell in the current row with `rightGap`.
+`RightGap.SMALL` gap is set after row label automatically by `Panel.row()` methods.
+
+Below are some cases where `RightGap.SMALL` should be used:
 
 ```kotlin
-checkBox(message("checkbox.smart.tab.reuse"),
-       uiSettings::reuseNotModifiedTabs,
-       comment = message("checkbox.smart.tab.reuse.inline.help"))
+row {
+  val checkBox = checkBox("Use mail:")
+                  .gap(RightGap.SMALL)
+  textField()
+}
+row("Width:") {
+  textField()
+    .gap(RightGap.SMALL)
+  label("pixels")
+}
 ```
 
-## Integrating Panels with Property Bindings
+### `Cell.visible`/`enabled`
 
-A panel returned by the `panel` method is an instance of [`DialogPanel`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/DialogPanel.kt).
-This base class supports the standard `apply()`, `reset()`, and `isModified()` methods.
+**UI DSL Showcase Tab**: Enabled/Visible (Sources: [`DemoAvailability`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoAvailability.kt))
 
-### Dialogs
+Sets visibility/enabled state of the cell and all children recursively.
+The cell is invisible/disabled if there is an invisible/disabled parent.
 
-**Reference**: [DialogWrapper](dialog_wrapper.md)
+### `Cell.visibleIf`/`enabledIf`
 
-If you're using a [`DialogPanel`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/DialogPanel.kt) as the main panel of a `DialogWrapper`, the `apply()` method will be automatically called when the dialog is closed using <control>OK</control> action.
-The other methods are unused in this case.
+**UI DSL Showcase Tab**: Enabled/Visible (Sources: [`DemoAvailability`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoAvailability.kt))
 
-Use the `focused()` method to specify which control should be focused when the dialog is initialized:
+Binds cell visibility/enabled state to the provided predicate.
 
 ```kotlin
-return panel {
-  row("Target class name:") {
-    textField(::className).focused()
+row {
+  val mailCheckBox = checkBox("Use mail:")
+                      .gap(RightGap.SMALL)
+  textField()
+    .enabledIf(mailCheckBox.selected)
+}
+```
+
+### `Cell.comment`
+
+**UI DSL Showcase Tab**: Comments (Sources: [`DemoComments`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoComments.kt))
+
+Adds comment under the cell aligned by left edge with an appropriate color and font size (macOS uses smaller font).
+Comment can contain HTML tags except `<html>`, which is added automatically.
+The comment occupies the available width before the following comment (if present) or the whole remaining width.
+Visibility and enabled state of the cell affect comment as well.
+
+```kotlin
+row("Label:") {
+  textField()
+    .comment("Comment for textField")
+}
+```
+
+### `Cell.label`
+
+**UI DSL Showcase Tab**: Components Labels (Sources: [`DemoComponentLabels`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoComponentLabels.kt))
+
+Adds label at the specified position.
+`LabelPosition.TOP` labels occupy available width before the next top label (if present) or the whole remaining width.
+Visibility and enabled state of the cell affect the label as well.
+
+```kotlin
+row {
+  textField()
+    .label("Cell label on top:", LabelPosition.TOP)
+}
+```
+
+### `Cell.onApply`/`onReset`/`onIsModified`
+
+Registers callbacks that will be called for the component from `DialogPanel.apply()`/`reset()`/`isModified()` methods.
+
+## Placeholder
+
+Used as a reserved cell in the layout.
+It can be created by `Row.placeholder()` method and populated by content later via component property or reset to `null`.
+
+## Bindings
+
+It is possible to bind component values to properties with the following methods.
+
+### `Cell.validationRequestor`
+
+Binds `component` value changing to property.
+The property is updated when the value is changed and is not related to `DialogPanel.apply()`.
+The method is rarely used directly.
+There are many extensions for specific components described in [](#cellbind).
+
+> In versions before 2023.3, use `Cell.graphProperty`.
+
+### `Cell.bind`
+
+**UI DSL Showcase Tab**: Binding (Sources: [`DemoBinding`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoBinding.kt))
+
+Binds `component` value provided by `componentGet` and `componentSet` methods to the specified binding property.
+The property is applied only when `DialogPanel.apply()` is invoked.
+Methods `DialogPanel.isModified()` and `DialogPanel.reset()` are also supported automatically for bound properties.
+
+The `bind()` method is rarely used directly.
+There are many extensions for specific components, see the following example:
+
+```kotlin
+row {
+  checkBox("Checkbox")
+    .bindSelected(model::checkbox)
+}
+row("textField:") {
+  textField()
+    .bindText(model::textField)
+}
+row("intTextField(0..100):") {
+  intTextField()
+    .bindIntText(model::intTextField)
+}
+row("comboBox:") {
+  comboBox(Color.values())
+    .bindItem(model::comboBoxColor)
+}
+row("slider:") {
+  slider(0, 100, 10, 50)
+    .bindValue(model::slider)
+}
+row("spinner:") {
+  spinner(0..100)
+    .bindIntValue(model::spinner)
+}
+buttonsGroup(title = "radioButton:") {
+ for (value in Color.values()) {
+  row {
+   radioButton(value.name, value)
   }
-}
+ }
+}.bind(model::radioButtonColor)
 ```
-
-### Configurables
-
-**Reference**: [Settings Guide](settings_guide.md)
-
-If you're using the UI DSL to implement a [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java), use [`BoundConfigurable`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/options/BoundConfigurable.kt) as the base class.
-In this case, the `Configurable` methods will be automatically delegated to the panel.
-
-## Enabling and Disabling Controls
-
-Use the `enableIf` method to bind the enabled state of a control to the values entered in other controls.
-The parameter of the method is a **predicate**.
-
-```kotlin
-checkBox("Show tabs in single row", uiSettings::scrollTabLayoutInEditor)
-  .enableIf(myEditorTabPlacement.selectedValueIs(SwingConstants.TOP))
-```
-
-The available predicates are:
-* `selected` to check the selected state of a checkbox or radio button
-* `selectedValueIs` and `selectedValueMatches` to check the selected item in a combo box.
-
-Predicates can be combined with `and` and `or` infix functions:
-
-```kotlin
-checkBox("Hide tabs if there is no space", uiSettings::hideTabsIfNeed)
-  .enableIf(myEditorTabPlacement.selectedValueMatches { it != UISettings.TABS_NONE } and
-              myScrollTabLayoutInEditorCheckBox.selected)
-```
-
-## Examples
-
-Sample usages in IntelliJ Platform IDEs:
-
-| User Interface                                                                                                                | Implementation                                                                                                                   |
-|-------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| <ui-path>Settings &#124; Editor &#124; Reader Mode</ui-path>                                                                  | [`ReaderModeConfigurable`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/actions/ReaderModeConfigurable.kt)            |
-| <control>New Branch</control> dialog in Git ([Manage Git branches](https://www.jetbrains.com/help/idea/manage-branches.html)) | [`GitNewBranchDialog`](%gh-ic%/plugins/git4idea/src/git4idea/branch/GitNewBranchDialog.kt)                                       |
-| <ui-path>Settings &#124; Tools &#124; Diff & Merge</ui-path>                                                                  | [`DiffSettingsConfigurable`](%gh-ic%/platform/diff-impl/src/com/intellij/diff/settings/DiffSettingsConfigurable.kt)              |
-| <ui-path>Settings &#124; Editor &#124; General &#124; Editor Tabs</ui-path>                                                   | [`EditorTabsConfigurable`](%gh-ic%/platform/platform-impl/src/com/intellij/application/options/editor/EditorTabsConfigurable.kt) |
-
-<include from="kotlin_ui_dsl_version_2.md" element-id="ui_inspector_added_at"></include>
-
-## FAQ
-
-### One Cell Is Minimum, Second One Is Maximum
-
-Set `CCFlags.growX` and `CCFlags.pushX` for some component in the second cell.

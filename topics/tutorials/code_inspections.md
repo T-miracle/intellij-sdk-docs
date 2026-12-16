@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 代码检查
 
@@ -6,9 +6,9 @@
 
 <tldr>
 
-**Product Help:** [Code Inspection](https://www.jetbrains.com/idea/webhelp/code-inspection.html), [Creating Custom Inspections](https://www.jetbrains.com/idea/help/creating-custom-inspections.html)
+**Product Help**: [Code Inspection](https://www.jetbrains.com/idea/webhelp/code-inspection.html), [Creating Custom Inspections](https://www.jetbrains.com/idea/help/creating-custom-inspections.html)
 
-**UI Guidelines:** [](inspections.md)
+**UI Guidelines**: [](inspections.md)
 
 </tldr>
 
@@ -33,8 +33,8 @@ It illustrates the components for a custom inspection plugin:
 * Writing an HTML [description](#inspection-description) of the inspection for display in the inspection preferences panel.
 * Creating a [test](#inspection-test) for the implemented inspection and quick fix.
 
-Although the code sample illustrates implementations of these components, it is often useful to see examples of inspections implemented in the [IntelliJ Community](https://github.com/JetBrains/intellij-community) code base.
-To identify a given inspection's implementation classes, try to find an inspection [by name](explore_api.md#24-search-for-symbol-names) or [by UI texts](explore_api.md#25-search-by-ui-text).
+Although the code sample illustrates implementations of these components, it is often useful to see examples of inspections implemented in the [IntelliJ Platform](%gh-ic%/README.md) code base.
+To identify a given inspection's implementation classes, try to find an inspection [by name](explore_api.md#search-for-symbol-names) or [by UI texts](explore_api.md#search-by-ui-text).
 Consider also searching for existing implementations in [IntelliJ Platform Explorer](https://jb.gg/ipe?extensions=com.intellij.localInspection).
 
 ## Creating an Inspection
@@ -46,12 +46,12 @@ The details of the `comparing_string_references_inspection` implementation illus
 
 ### Plugin Configuration File
 
-The `comparing_string_references_inspection` is described as a `com.intellij.localInspection` extension point in the `comparing_string_references_inspection` plugin configuration ([`plugin.xml`](%gh-sdk-samples-master%/comparing_string_references_inspection/src/main/resources/META-INF/plugin.xml)) file.
+The `comparing_string_references_inspection` is described as a <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.localInspection"/></include> in the `comparing_string_references_inspection` plugin configuration ([`plugin.xml`](%gh-sdk-samples-master%/comparing_string_references_inspection/src/main/resources/META-INF/plugin.xml)) file.
 
 There exist two types of inspection extensions:
 
-* The `com.intellij.localInspection` extension point is used for inspections that operate on one file at a time, and also operate "on-the-fly" as the user edits the file.
-* The `com.intellij.globalInspection` extension point is used for inspections that operate across multiple files, and the associated fix might, for example, refactor code between files.
+* The <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.localInspection"/></include> is used for inspections that operate on one file at a time, and also operate "on-the-fly" as the user edits the file.
+* The <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.globalInspection"/></include> is used for inspections that operate across multiple files, and the associated fix might, for example, refactor code between files.
 
 The minimum inspection setup must declare the `implementationClass` and `language` attribute (unless the inspection works on any supported language).
 As shown in the `comparing_string_references_inspection` plugin configuration file, other attributes can be defined in the `localInspection` element, either with or without localization.
@@ -61,18 +61,19 @@ If required, inspections can define all the attribute information (except `imple
 
 ### Inspection Implementation Java Class
 
-Inspection implementations for Java files, like [`ComparingStringReferencesInspection`](%gh-sdk-samples-master%/comparing_string_references_inspection/src/main/java/org/intellij/sdk/codeInspection/ComparingStringReferencesInspection.java), are often based on the Java class [`AbstractBaseJavaLocalInspectionTool`](%gh-ic%/java/java-analysis-api/src/com/intellij/codeInspection/AbstractBaseJavaLocalInspectionTool.java).
-The [`AbstractBaseJavaLocalInspectionTool`](%gh-ic%/java/java-analysis-api/src/com/intellij/codeInspection/AbstractBaseJavaLocalInspectionTool.java) base class offers methods to inspect Java classes, fields, and methods.
+Inspection implementations for Java files, like [`ComparingStringReferencesInspection`](%gh-sdk-samples-master%/comparing_string_references_inspection/src/main/java/org/intellij/sdk/codeInspection/ComparingStringReferencesInspection.java), are often based on [`AbstractBaseJavaLocalInspectionTool`](%gh-ic%/java/java-analysis-api/src/com/intellij/codeInspection/AbstractBaseJavaLocalInspectionTool.java).
+[`AbstractBaseJavaLocalInspectionTool`](%gh-ic%/java/java-analysis-api/src/com/intellij/codeInspection/AbstractBaseJavaLocalInspectionTool.java) offers methods to inspect Java classes, fields, and methods.
 
-More generally, `localInspection` types are based on the class [`LocalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalInspectionTool.java).
+More generally, `localInspection` types are based on [`LocalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalInspectionTool.java).
 Examining the class hierarchy for `LocalInspectionTool` shows that the IntelliJ Platform provides many child inspection classes for a variety of languages and frameworks.
 One of these classes is a good basis for a new inspection implementation, but a bespoke implementation can also be based directly on `LocalInspectionTool`.
 
 The primary responsibilities of the inspection implementation class are to provide:
 
 * A `PsiElementVisitor` object to traverse the PSI tree of the file being inspected.
-* A `LocalQuickFix` class to fix an identified problem (optional).
-* An options panel to be displayed in the <control>Inspections</control> settings dialog (optional). See [](inspection_options.md) for more details.
+* A `LocalQuickFix` implementation to fix an identified problem (optional).
+* An options panel to be displayed in the <control>Inspections</control> settings dialog (optional).
+  See [](inspection_options.md) for more details.
 
 The overridden `ComparingStringReferencesInspection` methods are discussed in the sections below.
 
@@ -87,8 +88,15 @@ The anonymous class overrides `visitBinaryExpression()`, which checks if a `PsiB
 
 The quick fix class acts much like an intention, allowing the user to invoke it on the `PsiElement` (or `TextRange`) highlighted by the inspection.
 
+> Implement new quick fixes with the [](mod_command.md) API instead of [`LocalQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java).
+> ModCommand-based quick fixes compute changes in the background and get the preview automatically, and a quick fix implemented as `ModCommandAction` can also be used as an intention.
+> Use `LocalQuickFix` only if the quick fix needs UI or modifications that the ModCommand API doesn't support, such as a custom dialog.
+> The sample plugin described below uses `LocalQuickFix`.
+>
+{style="tip"}
+
 The `ComparingStringReferencesInspection` implementation uses the nested class `ReplaceWithEqualsQuickFix` to implement a quick fix based on [`LocalQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java).
-The `ReplaceWithEqualsQuickFix` class allows the user to change the use of `a == b` and `a != b` expression to `a.equals(b)` and `!a.equals(b)` respectively.
+`ReplaceWithEqualsQuickFix` allows the user to change the use of `a == b` and `a != b` expression to `a.equals(b)` and `!a.equals(b)` respectively.
 
 The heavy lifting is done in `ReplaceWithEqualsQuickFix.applyFix()`, which manipulates the PSI tree to convert the expressions.
 The change to the PSI tree is accomplished by the usual approach to modification:
@@ -117,7 +125,6 @@ See the [Inspections](inspections.md) topic in UI Guidelines on important guidel
 Implicit in using [`LocalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalInspectionTool.java) in the class hierarchy of the inspection implementation means following some conventions.
 
 * The inspection description file is expected to be located under <path>\$RESOURCES_ROOT_DIRECTORY\$/inspectionDescriptions/</path>.
-  If the inspection description file is to be located elsewhere, override `getDescriptionUrl()` in the inspection implementation class.
 * The name of the description file is expected to be the inspection <path>\$SHORT_NAME\$.html</path> as provided by the inspection description, or the inspection implementation class.
   If a short name is not provided, the IntelliJ Platform computes one by removing `Inspection` suffix from the implementation class name.
 
@@ -164,7 +171,7 @@ See <em>Includes</em> tab in <a href="settings://fileTemplates">Settings | Edito
 The `comparing_string_references_inspection` code sample provides a test for the inspection.
 See the [](testing_plugins.md) section for general information about plugin testing.
 
-The `comparing_string_references_inspection` test is based on the [`UsefulTestCase`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/UsefulTestCase.java) class, part of the JUnit framework APIs.
+The `comparing_string_references_inspection` test is based on [`UsefulTestCase`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/UsefulTestCase.java), part of the JUnit framework APIs.
 This class handles much of the underlying boilerplate for tests.
 
 By convention, the folder <path>test/testData/</path> contains the test files.
@@ -180,7 +187,7 @@ See [](code_samples.md) on how to set up and run the plugin.
 
 ### How does it work?
 
-The plugin inspects your code opened in the IntelliJ IDEA editor.
+The plugin inspects the code opened in the IntelliJ IDEA editor.
 The plugin highlights the code fragments where two `String` expressions are compared by `==` or `!=` and proposes to replace this code fragment with `.equals()`:
 
 ![Comparing String References inspection highlighting and quick fix](comparing_references.png)

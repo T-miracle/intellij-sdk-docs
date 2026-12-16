@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
 # Notable Changes in IntelliJ Platform and Plugins API 2019.*
 
@@ -21,7 +21,7 @@ Run task once (per project)
 : Use `com.intellij.ide.util.RunOnceUtil` to run a task exactly once for application or per project.
 
 Symbol completion in plain text editor (VCS Commit Message)
-: Contribute symbol names (classes, methods, ..) via `com.intellij.completion.plainTextSymbol` extension point (`com.intellij.codeInsight.completion.PlainTextSymbolCompletionContributor`).
+: Contribute symbol names (classes, methods, ...) via <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.completion.plainTextSymbol"/></include> ([`PlainTextSymbolCompletionContributor`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/completion/PlainTextSymbolCompletionContributor.java)).
 
 User-customizable date/time formatting
 : Use `com.intellij.util.text.JBDateFormat#getFormatter()` to use configured format from <ui-path>Settings | Appearance & Behavior | System Settings | Date Formats</ui-path>.
@@ -30,7 +30,7 @@ User-customizable date/time formatting
 
 Unbundled plugins
 : Several plugins (Heroku integration, RubyMotion support, Java Applets Support) for no longer actively maintained technology have been moved to a [separate repository](https://github.com/JetBrains/intellij-obsolete-plugins/).
-If your plugin depends on them, users will need to install them from the [JetBrains Marketplace](https://plugins.jetbrains.com).
+If a plugin depends on them, users will need to install them from the [JetBrains Marketplace](https://plugins.jetbrains.com).
 
 ## 2019.2
 
@@ -46,7 +46,8 @@ Create HTML representation of code
 : Toggles showing additional details in UI (e.g. modification timestamp in Project View) see `UISettings.getShowInplaceComments()`.
 
 New API for Editor Inlay Hints
-: Allows a variety of presentations (incl. custom painting), mouse event handling, and exposing settings in <ui-path>Settings | Editor | Inlay Hints</ui-path>. See `com.intellij.codeInsight.hints.InlayHintsProvider`.
+: Allows a variety of presentations (incl. custom painting), mouse event handling, and exposing settings in <ui-path>Settings | Editor | Inlay Hints</ui-path>.
+  See `com.intellij.codeInsight.hints.InlayHintsProvider`.
 
 `com.intellij.openapi.vfs.AsyncFileListener`
 : A non-blocking variant for `com.intellij.openapi.vfs.newvfs.BulkFileListener`.
@@ -55,13 +56,13 @@ New API for Editor Inlay Hints
 : Provides background color in all Trees, Lists and ComboBoxes.
 
 `com.intellij.openapi.startup.StartupActivity` background variant
-: Use new dedicated `com.intellij.backgroundPostStartupActivity` extension point (see Javadoc for `StartupActivity#BACKGROUND_POST_STARTUP_ACTIVITY`).
+: Use new dedicated <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.backgroundPostStartupActivity"/></include> (see Javadoc for `StartupActivity#BACKGROUND_POST_STARTUP_ACTIVITY`).
 
 `com.intellij.codeHighlighting.TextEditorHighlightingPassFactory` registration
-: Use new dedicated `com.intellij.highlightingPassFactory` extension point.
+: Use new dedicated <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.highlightingPassFactory"/></include>.
 
 `com.intellij.openapi.fileTypes.FileTypeFactory` deprecated
-: When registering a file type via file extension, pattern or exact file name matching, use `com.intellij.fileType` extension point instead (see [Sample](language_and_filetype.md#register-the-file-type)).
+: When registering a file type via file extension, pattern, or exact filename matching, use <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileType"/></include> instead (see [Sample](language_and_filetype.md#register-the-file-type)).
 
 `@org.jetbrains.annotations.ApiStatus.NonExtendable`
 : Indicates that the annotated API class, interface, or method must not get extended, implemented, or overridden by external plugins but can only be obtained or instantiated for classes and interfaces, or called for methods.
@@ -78,10 +79,11 @@ New API for Editor Inlay Hints
 ### IntelliJ IDEA 2019.2
 
 Java functionality extracted as a plugin
-: If your plugin depends on Java, it must be specified now; see [](plugin_compatibility.md#java) for details.
+: If a plugin depends on Java, it must be specified now; see [](plugin_compatibility.md#java) for details.
 
 Unbundled plugins
-: Several plugins (J2ME, JsTestDriver, Struts 1.x) for no longer actively maintained technology have been moved to a [separate repository](https://github.com/JetBrains/intellij-obsolete-plugins/). If your plugin depends on them, users will need to install them from the [JetBrains Marketplace](https://plugins.jetbrains.com).
+: Several plugins (J2ME, JsTestDriver, Struts 1.x) for no longer actively maintained technology have been moved to a [separate repository](https://github.com/JetBrains/intellij-obsolete-plugins/).
+  If a plugin depends on them, users will need to install them from the [JetBrains Marketplace](https://plugins.jetbrains.com).
 
 ## 2019.1
 
@@ -94,10 +96,12 @@ Unbundled plugins
 : External annotations for the IntelliJ Platform are generated and attached to plugin projects automatically (replacing `@since` Javadoc).
 
 `@org.jetbrains.annotations.ApiStatus.ScheduledForRemoval`
-: External annotations for the IntelliJ Platform are generated and attached to plugin projects automatically. This allows highlighting of API, which has been removed in newer platform versions.
+: External annotations for the IntelliJ Platform are generated and attached to plugin projects automatically.
+  This allows highlighting of API, which has been removed in newer platform versions.
 
 `@org.jetbrains.annotations.ApiStatus.Internal`
-: Indicates that the annotated element must not be considered as a public API. Do not use outside of the IntelliJ Platform, see [](api_internal.md).
+: Indicates that the annotated element must not be considered as a public API.
+  Do not use outside of the IntelliJ Platform, see [](api_internal.md).
 
 `PsiReferenceProvider` assert underlying element
 : Assert references are created for the given underlying `PsiElement`. [Issue](https://youtrack.jetbrains.com/issue/IDEA-203954)

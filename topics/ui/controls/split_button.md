@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Split Button
 
@@ -6,7 +6,7 @@
 
 <tldr>
 
-**Implementation:** [`JBOptionButton`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBOptionButton.kt)
+**Implementation**: [`JBOptionButton`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBOptionButton.kt)
 
 </tldr>
 
@@ -15,27 +15,27 @@ A split button is a combination of a regular [button](button.topic) and a drop-d
 ![](split_button.png){width=706}
 
 ## Anatomy
-A split button consists of the main action on the left and a drop-down button that shows a dropdown
-with less common actions on the right:
+A split button consists of the main action on the left and a drop-down button that shows a dropdown with less common actions on the right:
 
 ![Split button action anatomy](split_button_anatomy.png){width=706}
 
 ## When to use
 
 ### More than two related actions
-When there are more than two actions related to the main action, and there is not enough space for separate buttons, put these actions into
-the dropdown menu:
+When there are more than two actions related to the main action, and there is not enough space for separate buttons, put these actions into the dropdown menu:
 
 ![Related actions in a split button](split_button_related_actions.png){width=706}
 ### The second action is dangerous and uncommon
 Dangerous actions can destroy users’ data and cannot be easily undone.
-To avoid accidental clicks on a dangerous action, you can hide it in the dropdown menu if this action is uncommon, for example <control>Force Push</control>:
+To avoid accidental clicks on a dangerous action, hide it in the dropdown menu if this action is uncommon, for example <control>Force Push</control>:
 
 ![Dangerous action in a split button](split_button_dangerous_action.png){width=706}
 
 An uncommon dangerous action can be the only action in the menu.
-<note>Uncommon actions are the actions called in rare cases for specific purposes. For example, the <control>Force Push</control> action, unlike the <control>Commit and Push...</control> action, is available under certain circumstances
-and covers rare user scenarios. Thus, it can be considered as uncommon and hidden in the dropdown menu.</note>
+<note>Uncommon actions are the actions called in rare cases for specific purposes.
+For example, the <control>Force Push</control> action, unlike the <control>Commit and Push...</control> action, is available under certain circumstances
+and covers rare user scenarios.
+Thus, it can be considered as uncommon and hidden in the dropdown menu.</note>
 
 ## When not to use
 
@@ -62,7 +62,7 @@ Putting the single action in the dropdown menu doesn't save a lot of space:
 
 <format color="369650" style="bold">Correct</format>
 
-<img src="split_button_unrelated_actions_correct.png" alt="Unrelated actions in separate buttons" width="706"/>
+<img src="split_button_one_two_buttons.png" alt="Unrelated actions in separate buttons" width="706"/>
 
 <note><control>Exception</control>: If the action is <a anchor="the-second-action-is-dangerous-and-uncommon">dangerous and uncommon</a>, you can put it in the menu.</note>
 
@@ -86,7 +86,8 @@ Show a tooltip:
 
 ### Dropdown menu
 
-Place related actions into the dropdown menu. Do not duplicate the main action in the dropdown menu, otherwise it is confusing how to trigger the main action — with the button or from the menu.
+Place related actions into the dropdown menu.
+Do not duplicate the main action in the dropdown menu, otherwise it is confusing how to trigger the main action — with the button or from the menu.
 
 <format color="E55765" style="bold">Incorrect</format>
 
@@ -96,6 +97,9 @@ Place related actions into the dropdown menu. Do not duplicate the main action i
 
 ![Unique actions in dropdown menu](split_button_related_actions.png){width=706}
 
+If there is a dangerous action among other actions in the dropdown, add the line separators above and below it to lessen the chance of calling this action by mistake:
+
+![Dangerous action in the dropdown menu](split_button_dangerous_action_separator.png){width=706}
 
 [//]: # (### Reduce split button to simple action buttons)
 
@@ -119,18 +123,25 @@ Place related actions into the dropdown menu. Do not duplicate the main action i
 
 * Open the dropdown menu with the first menu item selected on <shortcut>Alt+Shift+Enter</shortcut>.
 
-* Do **not** show the dropdown menuwhen the button gains focus.
+* Do not show the dropdown menu when the button gains focus.
 
 ### Focus on the button
 
 <table style="none">
-  <tr>
-    <td width="15%">
-        <p><shortcut>Enter</shortcut></p>
-        <p><shortcut>Ctrl+Enter</shortcut></p>
-    </td>
-    <td width="85%">Invoke the default button action.</td>
-  </tr>
+
+[//]: # (  <tr>)
+
+[//]: # (    <td width="15%">)
+
+[//]: # (        <p><shortcut>Enter</shortcut></p>)
+
+[//]: # (        <p><shortcut>Ctrl+Enter</shortcut></p>)
+
+[//]: # (    </td>)
+
+[//]: # (    <td width="85%">Invoke the default button action.</td>)
+
+[//]: # (  </tr>)
   <tr>
     <td><shortcut>Space</shortcut></td>
     <td>Invoke the main action.</td>

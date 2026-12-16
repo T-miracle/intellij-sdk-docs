@@ -1,12 +1,16 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # IDE Infrastructure
+
+<web-summary>
+How to log messages, report errors, access runtime info, help users report fatal errors, and manage plugins in the IDE.
+</web-summary>
 
 <link-summary>General IDE-level functionality (logging, error reporting, environment/installation info).</link-summary>
 
 ### Logging
 
-> If your plugin uses the **log4j** library directly: it is removed from IntelliJ Platform in 2022.1; please see this [blog post](https://blog.jetbrains.com/platform/2022/02/removing-log4j-from-the-intellij-platform/) for migration instructions.
+> If a plugin uses the **log4j** library directly: it is removed from IntelliJ Platform in 2022.1; please see this [blog post](https://blog.jetbrains.com/platform/2022/02/removing-log4j-from-the-intellij-platform/) for migration instructions.
 >
 {style="note"}
 
@@ -79,13 +83,20 @@ The IDE will show fatal errors caught by itself as well as logging messages with
 
 For the latter, reporting is disabled by default — instead, there's an option to disable the plugin causing the exception.
 
-To let users report such errors to the vendor, plugins can use one of the solutions:
-- Use [JetBrains Exception Analyzer (EA)](https://plugins.jetbrains.com/docs/marketplace/exception-analyzer.html) that sends errors to the backend provided by JetBrains (2023.3+).
-- Implement custom [`ErrorReportSubmitter`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/diagnostic/ErrorReportSubmitter.java) registered in `com.intellij.errorHandler` extension point.
-See [IntelliJ Platform Explorer](https://jb.gg/ipe?extensions=com.intellij.errorHandler) for existing implementations — ranging from pre-filling web-based issue tracker forms to fully automated submission to log monitoring systems.
-This [tutorial](https://www.plugin-dev.com/intellij/general/error-reporting/) also offers a working solution for using _Sentry_.
+To let plugins report errors, the following solutions are available:
 
-To disable the red exclamation notification icon in the status bar, invoke <ui-path>Help | Edit Custom Properties...</ui-path> and add `idea.fatal.error.notification=disabled` in opened <path>idea.properties</path>.
+- Use [JetBrains Exception Analyzer (EA)](https://plugins.jetbrains.com/docs/marketplace/exception-analyzer.html) that sends errors to the backend provided by JetBrains (2023.3+).
+- Implement custom [`ErrorReportSubmitter`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/diagnostic/ErrorReportSubmitter.java) registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.errorHandler"/></include>.
+- For automatic background observability, plugins can also implement experimental [`ErrorReportSink`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/diagnostic/ErrorReportSink.kt) registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.errorReportSink"/></include>.
+
+For the complete setup and API details, see [](error_reporting.md).
+That page explains when to use `ErrorReportSubmitter` or `ErrorReportSink`,
+how to submit reports without freezing the UI, and why freeze-specific attachments matter.
+
+The red exclamation notification icon in the status bar is controlled with the `idea.fatal.error.notification` system property.
+The property can be edited in <path>idea.properties</path> file opened with <ui-path>Help | Edit Custom Properties...</ui-path>:
+- `idea.fatal.error.notification=disabled` hides the component
+- any other value or the lack of the property enables the component
 
 ## Runtime Information
 
@@ -101,7 +112,7 @@ For paid plugins, see also [Marketplace docs](https://plugins.jetbrains.com/docs
 
 ## Context Help
 
-To show custom context web-based help for your plugin's functionality (e.g., for [dialogs](dialog_wrapper.md)), provide [`WebHelpProvider`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/help/WebHelpProvider.java) registered in `com.intellij.webHelpProvider` extension point.
+To show custom context web-based help for the plugin's functionality (e.g., for [dialogs](dialog_wrapper.md)), provide [`WebHelpProvider`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/help/WebHelpProvider.java) registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.webHelpProvider"/></include>.
 
 > To [localize](providing_translations.md) the help page URL, retrieve the current locale and language tag from the [dynamic bundle](providing_translations.md#getting-the-current-locale-programmatically).
 
@@ -133,7 +144,7 @@ Use the [`LafManagerListener`](%gh-ic%/platform/platform-api/src/com/intellij/id
 ## Power Save Mode
 
 <ui-path>File | Power Save Mode</ui-path> can be enabled to limit power-consuming features on laptops.
-Use [`PowerSaveMode`](%gh-ic%/platform/core-api/src/com/intellij/ide/PowerSaveMode.java) service and `PowerSaveMode.Listener` topic to disable such features in your plugin accordingly.
+Use [`PowerSaveMode`](%gh-ic%/platform/core-api/src/com/intellij/ide/PowerSaveMode.java) service and `PowerSaveMode.Listener` topic to disable such features in the plugin accordingly.
 
 ## Plugin Management
 
@@ -150,7 +161,7 @@ To suggest other relevant plugins, use [`PluginsAdvertiser.installAndEnable()`](
 
 ### Deprecating a Plugin
 
-To suggest replacing the currently installed deprecated plugin with the new one, implement [`PluginReplacement`](%gh-ic%/platform/platform-api/src/com/intellij/ide/plugins/PluginReplacement.java) registered in `com.intellij.pluginReplacement` extension point.
+To suggest replacing the currently installed deprecated plugin with the new one, implement [`PluginReplacement`](%gh-ic%/platform/platform-api/src/com/intellij/ide/plugins/PluginReplacement.java) registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.pluginReplacement"/></include>.
 
 ## Network
 

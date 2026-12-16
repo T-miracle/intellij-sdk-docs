@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # IntelliJ 平台
 
@@ -26,7 +26,7 @@ PSI 提供许多功能，从快速导航到[文件](psi_files.md)、类型和[�
 
 IntelliJ 平台包括许多语言的[解析器](implementing_parser_and_psi.md) 和 PSI 模型，其可扩展性意味着可以[添加对其他语言的支持](custom_language_support.md)。
 
-## 插件
+## 插件 {id="plugins"}
 
 在 IntelliJ 平台上构建的产品是可扩展的应用程序，该平台负责创建 [](plugin_extensions.md)。
 IntelliJ 平台完全支持 [plugins](developing_plugins.md)，JetBrains 托管 [JetBrains Marketplace](https://plugins.jetbrains.com)，可用于分发支持一种或多种产品的插件。
@@ -44,33 +44,29 @@ IntelliJ 平台完全支持 [plugins](developing_plugins.md)，JetBrains 托管 
 
 </snippet>
 
-## 开源 { id="开源" }
+## 开源 {id="open-source"}
 
 IntelliJ 平台是开源的，遵循 [Apache 许可证](%gh-ic%/LICENSE.txt)，并且[托管在 GitHub 上](https://github.com/JetBrains/intellij-community)。
 
-虽然本指南将 IntelliJ 平台称为单独的实体，但没有“IntelliJ 平台” 的 GitHub 存储库。
-相反，该平台被认为与[IntelliJ IDEA Community Edition](idea.md)几乎完全重叠，后者是IntelliJ IDEA Ultimate的免费开源版本(上面链接的GitHub存储库是[JetBrains/ IntelliJ - Community](https://github.com/JetBrains/intellij-community)存储库)。
-请注意：从 2021.1 版本开始，IntelliJ IDEA 社区版捆绑的一些插件不是开源的。
+本指南将 [IntelliJ 平台](idea.md)作为独立概念介绍。平台源码主要位于 [JetBrains/intellij-community](%gh-ic%/README.md) 仓库中。
 
-IntelliJ 平台的版本由对应的 IntelliJ IDEA Community Edition 发行版本的版本号确定。
+IntelliJ 平台的版本由对应的 IntelliJ IDEA 发行版本确定。
 例如，要针对 IntelliJ IDEA（2019.1.1），构建号为 #191.6707.61，需要在 `intellij-community` 仓库中指定相同的构建号标签，以获取正确的 IntelliJ 平台文件。
 有关构建号与版本编号对应关系的更多信息，请参阅[](build_number_ranges.md)页面。
 
 通常，基于 IntelliJ 平台的 IDE 将包含 “intellij-community” 存储库作为 Git 子模块，并提供配置来描述 “intellij-community” 中的哪些插件以及哪些自定义插件将构成产品。
 
-## 基于 IntelliJ 平台的 IDE { id="基于IntelliJ平台的IDE" }
+## 基于 IntelliJ 平台的 IDE {id="ides-based-on-the-intellij-platform"}
 
 IntelliJ 平台是许多 JetBrains IDE 的基础。
-[IntelliJ IDEA Ultimate](idea_ultimate.md) 是 IntelliJ IDEA Community Edition 的超集，
-但包含闭源插件（[请参阅此功能比较](https://www.jetbrains.com/idea/features/editions_comparison_matrix.html)）。
-同样，其他产品，例如 [WebStorm](webstorm.md) 和 [DataGrip](data_grip.md) 基于 IntelliJ IDEA 社区版，它包含一组不同的插件，但不包括其他默认插件。
-这允许插件针对多个产品，因为每个产品都将包含基本功能和来自 IntelliJ IDEA Community Edition 存储库的精选插件。
+[IntelliJ IDEA](idea.md) 在 IntelliJ 平台基础上还包含闭源插件（参阅[功能比较](https://www.jetbrains.com/idea/features/editions_comparison_matrix.html)）。
+[WebStorm](webstorm.md) 和 [DataGrip](data_grip.md) 等其他产品也基于同一平台，各自捆绑不同的插件。
+由于这些产品都包含平台基础功能和平台仓库中的部分插件，一个插件可以同时支持多种产品。
 
-The following IDEs are based on the IntelliJ Platform:
+以下 IDE 基于 IntelliJ 平台：
 
 * [JetBrains](https://www.jetbrains.com) IDEs:
     * [AppCode](app_code.md)
-    * [Aqua](https://www.jetbrains.com/aqua/)
     * [CLion](clion.md)
     * [DataGrip](data_grip.md)
     * [DataSpell](https://www.jetbrains.com/dataspell/)
@@ -83,9 +79,7 @@ The following IDEs are based on the IntelliJ Platform:
     * [RubyMine](rubymine.md)
     * [RustRover](https://www.jetbrains.com/rust/)
     * [WebStorm](webstorm.md)
-    * [Writerside](https://www.jetbrains.com/writerside/)
 * [Android Studio](android_studio.md) IDE from Google
-* [Comma](https://commaide.com/) IDE for Raku (formerly known as Perl 6)
 * [Jmix Studio](https://www.jmix.io/tools/)
 
 ### Rider

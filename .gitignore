@@ -21,6 +21,7 @@
 .idea/sqlDataSources.xml
 .idea/dynamic.xml
 .idea/uiDesigner.xml
+.idea/compiler.xml
 
 ## File-based project format:
 *.ipr
@@ -28,6 +29,7 @@
 
 ### Gradle template
 .gradle
+.intellijPlatform
 build/
 _idea-sandbox/
 
@@ -43,3 +45,8 @@ webHelpImages.zip
 .idea/kotlinScripting.xml
 .idea/UniappProjectData.xml
 scp.md
+### macOS
+.DS_Store
+
+### Local configuration for agents
+.sources.local

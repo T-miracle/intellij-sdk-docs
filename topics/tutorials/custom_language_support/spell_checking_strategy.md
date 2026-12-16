@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 21. Spell Checking
 
@@ -27,8 +27,7 @@ The [`SimpleSpellcheckingStrategy`](%gh-sdk-samples-master%/simple_language_plug
 
 ## Register the SimpleSpellcheckingStrategy
 
-The implementation is registered with the IntelliJ Platform in the plugin
-configuration file using the `com.intellij.spellchecker.support` extension point.
+The implementation is registered with the IntelliJ Platform in the plugin configuration file using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spellchecker.support"/></include>.
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -38,7 +37,7 @@ configuration file using the `com.intellij.spellchecker.support` extension point
 
 ## Run the Project
 
-Run the project by using the Gradle [`runIde`](creating_plugin_project.md#running-a-plugin-with-the-runide-gradle-task) task.
+[Run](creating_plugin_project.md#running-the-plugin) the plugin.
 
 Open the <path>test.simple</path> file and make an intentional spelling mistake.
 The IDE will highlight the error and suggest a quick fix.

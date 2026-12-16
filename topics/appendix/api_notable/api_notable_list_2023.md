@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # Notable Changes in IntelliJ Platform and Plugins API 2023.*
 
@@ -6,7 +6,7 @@
 
 _Early Access Program_ (EAP) releases of upcoming versions are available [here](https://eap.jetbrains.com).
 
-<include from="snippets.md" element-id="gradlePluginVersion"/>
+<include from="snippets.topic" element-id="gradlePluginVersion"/>
 
 ## 2023.3
 
@@ -24,7 +24,9 @@ Local inspections performance
 ### IntelliJ IDEA 2023.3
 
 Unbundled plugins
-: Several plugins (Android, Ant, GlassFish, Plugin DevKit) have been unbundled. The IDE will suggest installation if the project contains related framework dependency. If your plugin depends on them, users will need to install them from the [JetBrains Marketplace](https://plugins.jetbrains.com).
+: Several plugins (Android, Ant, GlassFish, Plugin DevKit) have been unbundled.
+  The IDE will suggest installation if the project contains related framework dependency.
+  If a plugin depends on them, users will need to install them from the [JetBrains Marketplace](https://plugins.jetbrains.com).
 
 ## 2023.2
 
@@ -43,12 +45,14 @@ Intentions that cannot show meaningful before/after preview
 : Intentions not modifying code can specify `<skipBeforeAfter>true</skipBeforeAfter>` in their registration.
 
 JCEF-based SVG viewer
-: SVG pictures are now shown using [JCEF](jcef.md) instead of rendering via the Apache Batik library ([Details](https://youtrack.jetbrains.com/issue/IDEA-230850)).
+: SVG pictures are now shown using [JCEF](embedded_browser_jcef.md) instead of rendering via the Apache Batik library ([Details](https://youtrack.jetbrains.com/issue/IDEA-230850)).
 
 ### IntelliJ IDEA 2023.2
 
 Unbundled plugins
-: Several plugins (Play 1, Resin, Struts 2, tcServer) have been unbundled. The IDE will suggest installation if the project contains related framework dependency. If your plugin depends on them, users will need to install them from the [JetBrains Marketplace](https://plugins.jetbrains.com).
+: Several plugins (Play 1, Resin, Struts 2, tcServer) have been unbundled.
+  The IDE will suggest installation if the project contains related framework dependency.
+  If a plugin depends on them, users will need to install them from the [JetBrains Marketplace](https://plugins.jetbrains.com).
 
 ## 2023.1
 

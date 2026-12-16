@@ -1,4 +1,4 @@
-<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
 # 8. Line Marker Provider
 
@@ -84,7 +84,7 @@ final class MyCorrectLineMarkerProvider implements LineMarkerProvider {
 
 ## Register the Line Marker Provider
 
-The `SimpleLineMarkerProvider` implementation is registered with the IntelliJ Platform in the plugin configuration file using the `com.intellij.codeInsight.lineMarkerProvider` extension point.
+The `SimpleLineMarkerProvider` implementation is registered with the IntelliJ Platform in the plugin configuration file using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.codeInsight.lineMarkerProvider"/></include>.
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -96,7 +96,7 @@ The `SimpleLineMarkerProvider` implementation is registered with the IntelliJ Pl
 
 ## Run the Project
 
-Run the plugin by using the Gradle [`runIde`](creating_plugin_project.md#running-a-plugin-with-the-runide-gradle-task) task.
+[Run](creating_plugin_project.md#running-the-plugin) the plugin.
 
 Open the Java [Test file](annotator.md#run-the-project).
 Now the icon appears next to line 3 on the gutter.
