@@ -58,13 +58,21 @@ jobs:
           git archive HEAD | tar -x -C "$RUNNER_TEMP/sdk-source"
           python3 translation/localize.py "$RUNNER_TEMP/sdk-source"
           # Writerside Builder 2026.11.0531
-          # The standalone JCEF server can crash in libdbus before rendering Mermaid diagrams.
-          docker run --rm --shm-size=1g \
-            -v "$RUNNER_TEMP/sdk-source:/project" -v "$RUNNER_TEMP/sdk-output:/out" \
-            -e SOURCE_DIR=/project -e MODULE_INSTANCE=intellij-sdk/ijs -e OUTPUT_DIR=/out/site \
-            -e JAVA_TOOL_OPTIONS="-Djcef.remote.enabled=false -XX:ActiveProcessorCount=3 -XX:-UseBASE64Intrinsics" \
-            registry.jetbrains.team/p/writerside/builder/writerside-builder@sha256:7b17639c5184d7881bc174587e28840e7311c22e7a1158335dd58fcd4e9fa3ab
-          python3 translation/manage.py check --strict --build "$RUNNER_TEMP/sdk-output/site"
+          # JCEF can time out intermittently on hosted runners. Retry only diagram failures.
+          for attempt in 1 2 3; do
+            export OUTPUT="$RUNNER_TEMP/sdk-output/run-$attempt"
+            if docker run --rm --shm-size=1g \
+              -v "$RUNNER_TEMP/sdk-source:/project" -v "$RUNNER_TEMP/sdk-output:/out" \
+              -e SOURCE_DIR=/project -e MODULE_INSTANCE=intellij-sdk/ijs -e OUTPUT_DIR=/out/run-$attempt \
+              -e JAVA_TOOL_OPTIONS="-XX:ActiveProcessorCount=3 -XX:-UseBASE64Intrinsics" \
+              registry.jetbrains.team/p/writerside/builder/writerside-builder@sha256:7b17639c5184d7881bc174587e28840e7311c22e7a1158335dd58fcd4e9fa3ab; then
+              break
+            fi
+            test "$attempt" -lt 3
+            python3 -c 'import json, sys; errors=json.load(open(sys.argv[1]))["testsErrors"]; sys.exit(set(errors) != {"INT009"} or not all("timed out" in e["description"] for e in errors["INT009"]))' "$OUTPUT/report.json"
+            echo "::warning::Retrying Writerside after a diagram rendering failure"
+          done
+          python3 translation/manage.py check --strict --build "$OUTPUT"
       - name: Keep inspection reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -72,6 +80,6 @@ jobs:
           name: translation-checks
           path: |
             translation/reports/progress.md
-            ${{ runner.temp }}/sdk-output/site/report.json
-            ${{ runner.temp }}/sdk-output/site/report.html
+            ${{ runner.temp }}/sdk-output/run-*/report.json
+            ${{ runner.temp }}/sdk-output/run-*/report.html
           if-no-files-found: ignore
