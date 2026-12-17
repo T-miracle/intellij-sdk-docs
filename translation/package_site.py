@@ -4,6 +4,22 @@ import sys
 from pathlib import Path, PurePosixPath
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+# Match the public IntelliJ SDK layout. Review both assets together on builder upgrades.
+ASSET_ROOT = b"https://resources.jetbrains.com/writerside/apidoc/"
+BUILDER_UI = ASSET_ROOT + b"6.32.0-b333/"
+SDK_UI = ASSET_ROOT + b"6.31.0-b259/"
+
+
+def align_frontend(name, data):
+    if not name.endswith(".html") or ASSET_ROOT not in data:
+        return data
+    for attr in (b'href="', b'src="'):
+        data = data.replace(attr + BUILDER_UI, attr + SDK_UI)
+    if (b'href="' + SDK_UI + b'app.css"' not in data
+            or b'src="' + SDK_UI + b'app.js"' not in data):
+        raise ValueError(f"Review Writerside frontend compatibility: {name}")
+    return data
+
 
 def validate(archive):
     with ZipFile(archive) as site:
@@ -15,6 +31,10 @@ def validate(archive):
                     or entry.external_attr >> 16 != stat.S_IFREG | 0o644):
                 raise ValueError(f"Invalid release entry: {entry.filename}")
             seen.add(entry.filename.casefold())
+            if entry.filename.endswith(".html"):
+                data = site.read(entry)
+                if align_frontend(entry.filename, data) != data:
+                    raise ValueError(f"Unexpected Writerside frontend: {entry.filename}")
         for page in ("index.html", "welcome.html", "HelpTOC.json", "plugin-services.html"):
             site.getinfo(page)
         if not any(name.startswith("images/") for name in seen) or site.testzip():
@@ -30,7 +50,8 @@ def pack(directory, archive):
                         info = ZipInfo(prefix + entry.filename, entry.date_time)
                         info.create_system = 3
                         info.external_attr = (stat.S_IFREG | 0o644) << 16
-                        site.writestr(info, source.read(entry), compress_type=ZIP_DEFLATED)
+                        data = align_frontend(info.filename, source.read(entry))
+                        site.writestr(info, data, compress_type=ZIP_DEFLATED)
     validate(archive)
 
 
