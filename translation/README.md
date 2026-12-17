@@ -1,6 +1,6 @@
 # 中文文档维护
 
-在仓库根目录执行命令。需要完整的 Git 历史、Git 和 Python 3.10 以上版本，工具只使用标准库。
+在仓库根目录执行命令。需要完整的 Git 历史、Git 和 Python 3.10 以上版本，翻译管理工具只使用标准库，发布流程另行安装 lxml。
 Windows 用户可将示例中的 `python translation/manage.py` 换成 `.\translation\manage.ps1`。
 脚本优先使用本机 Codex 自带的 Python，其他机器会尝试 `py -3` 或 `python`。
 
@@ -91,26 +91,17 @@ python translation/manage.py check --strict --build artifacts
 - [GitHub Actions](../.github/workflows/translation.yml) 在 PR、推送至 `cn` 或 `codex/**`、手动触发时运行测试、严格检查、官方页面脚本和 Writerside 构建。手动触发时额外核对远端 IntelliJ 源码链接。报告保存在 `translation-checks` 工件中。
 - 工作流进入默认分支并启用 Actions 后，每周一 02:23 UTC 自动查询上游变更。定时任务仅输出差异，不执行合并、提交、推送或部署。
 
-## 构建中文版
+## 构建与发布中文版
 
-中文构建在 Writerside 运行前处理导出的副本。官方自动生成文件、生成区域和 API 变更问题模式仍按上游格式保存，以便重新生成和运行 Plugin Verifier。使用 Python 3.10 或更高版本，在仓库根目录运行以下 Bash 命令。导出的是最近一次提交。
+推送源码到 `cn` 后，[GitHub Actions](../.github/workflows/translation.yml) 自动检查译文、构建 Writerside、打包并发布。也可在 Actions 中选择 Chinese SDK documentation，手动运行 `cn` 分支。手动运行也会更新生产站点。PR 和 `codex/**` 分支只做检查和构建。无需在本地打包或提交 ZIP。
 
-```bash
-dest=$(mktemp -d)
-git archive HEAD | tar -x -C "$dest"
-python3 translation/localize.py "$dest"
-```
+构建前，[localize.py](localize.py) 在源码副本中处理扩展点、监听器列表、Android Studio 发布表和描述文件。[generated.zh.json](generated.zh.json) 保存说明译文，上游变化时要同步更新原文键，保留代码、变量和链接目标。[api_changes.py](api_changes.py) 只转换构建副本中的 API 变更问题模式，便于继续使用 Plugin Verifier 校验原始文件。
 
-将 `$dest` 作为 Writerside 的源目录，构建 `intellij-sdk/ijs`。本地直接打开原始项目时，部分生成内容仍显示原文。CI 自动执行这一步。
+工作流校验 Writerside 输出，将页面和图片合并为权限为 0644 的 ZIP，保存为 `sdk-site` 工件 7 天。发布任务从该工件提取章节和正文，先验证 Algolia 临时索引，再通过 SSH 和 rsync 上传同一份 ZIP。服务器校验 SHA-256 后覆盖解压，保留包外文件。线上页面、配置、脚本和图片与工件一致后，工作流切换正式索引并复查记录数和中文查询。
 
-- 描述文件的英文原文与译文保存在 [generated.zh.json](generated.zh.json)。上游新增或修改说明时，按原文更新键，保留代码、变量和链接目标。
-- [localize.py](localize.py) 同时处理扩展点和监听器列表、Android Studio 发布表。发布代号、模块名和 API 名保留原文。
-- [api_changes.py](api_changes.py) 只在构建副本中转换 API 变更的问题模式。遇到新模式时，补充转换规则并检查构建结果。
+在仓库 Actions Secrets 中配置以下凭据。
 
-## 发布中文版
+- `HOST`、`PORT`、`USER`、`PRIVATE_KEY` 和 `TARGET` 用于部署。目标必须是以 `/intellij-platform-sdk` 结尾的独立站点绝对路径。
+- `ALGOLIA_WRITE_KEY` 用于应用 `WJPOYP06RI`，仅授权 `intellij_sdk_cn` 和 `intellij_sdk_cn_staging` 的查询、记录写入与清空、设置读写和索引移动。构建配置中只放公开查询密钥。
 
-在 `cn` 分支上，先对构建目录运行 `python translation/manage.py check --strict --build <目录>`，再运行 `python translation/package_site.py <目录>`。打包脚本将页面和图片合并到根目录的 `intellij-platform-sdk.zip`，并将文件权限设为 0644。
-
-提交并推送更新的 ZIP 会触发 [部署工作流](../.github/workflows/deploy-cn.yml)。也可在 Actions 中选择 Deploy Chinese IntelliJ SDK，手动运行 `cn` 分支上已提交的发布包。仅修改文档源文件不会触发发布。
-
-仓库 Actions Secrets 需要配置 `HOST`、`PORT`、`USER`、`PRIVATE_KEY` 和 `TARGET`。目标必须是以 `/intellij-platform-sdk` 结尾的独立站点绝对路径。工作流通过 SSH 和 rsync 上传，校验 SHA-256 后覆盖解压，保留服务器上未出现在新包中的文件。发布后会比对线上首页、服务文档、目录和一张图片。若缺少私钥，推送只校验发布包，补齐配置后请手动运行。
+发布失败时查看失败步骤。若页面已经上传但索引切换失败，修复后重新运行最新提交的发布任务。工件过期后重新运行完整工作流。

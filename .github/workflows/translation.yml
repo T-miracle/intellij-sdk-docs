@@ -38,6 +38,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install lxml==6.0.2
       - name: Test translation tools
         run: python3 -m unittest discover -s translation/tests
       - name: Check inventory, glossary and documentation
@@ -73,6 +77,18 @@ jobs:
             echo "::warning::Retrying Writerside after a diagram rendering failure"
           done
           python3 translation/manage.py check --strict --build "$OUTPUT"
+          python3 translation/package_site.py "$OUTPUT"
+          python3 translation/search_index.py
+      - name: Keep validated release for deployment
+        if: github.ref == 'refs/heads/cn' && github.event_name != 'pull_request' && github.repository == 'T-miracle/intellij-sdk-docs'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdk-site
+          path: intellij-platform-sdk.zip
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true
       - name: Keep inspection reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -83,3 +99,81 @@ jobs:
             ${{ runner.temp }}/sdk-output/run-*/report.json
             ${{ runner.temp }}/sdk-output/run-*/report.html
           if-no-files-found: ignore
+
+  publish:
+    needs: validate
+    if: github.ref == 'refs/heads/cn' && github.event_name != 'pull_request' && github.repository == 'T-miracle/intellij-sdk-docs'
+    concurrency: deploy-intellij-platform-sdk
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prevent publishing an outdated revision
+        run: |
+          test "$(git ls-remote origin refs/heads/cn | cut -f1)" = "$GITHUB_SHA"
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdk-site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install lxml==6.0.2
+      - name: Validate archive and file permissions
+        run: python3 translation/package_site.py --check
+      - name: Build and verify the staging index
+        env:
+          ALGOLIA_WRITE_KEY: ${{ secrets.ALGOLIA_WRITE_KEY }}
+        run: |
+          test -n "$ALGOLIA_WRITE_KEY" || { echo "::error::Missing ALGOLIA_WRITE_KEY"; exit 1; }
+          python3 translation/search_index.py --stage
+      - name: Publish pages and images over SSH
+        shell: bash
+        env:
+          HOST: ${{ secrets.HOST }}
+          PORT: ${{ secrets.PORT }}
+          USER: ${{ secrets.USER }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          TARGET: ${{ secrets.TARGET }}
+        run: |
+          set -euo pipefail
+          for name in HOST PORT USER PRIVATE_KEY TARGET; do
+            if [[ -z ${!name} ]]; then
+              echo "::error::Missing repository secret $name"
+              exit 1
+            fi
+          done
+          root=${TARGET%/}
+          if [[ ! $root =~ ^(/[a-zA-Z0-9_.-]+)*/intellij-platform-sdk$ || $root == */../* ]]; then
+            echo "::error::TARGET must be an absolute path ending in /intellij-platform-sdk"
+            exit 1
+          fi
+          [[ $PORT =~ ^[0-9]+$ && $USER =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$ && $HOST =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$PRIVATE_KEY" | tr -d '\r' > "$key"
+          unset PRIVATE_KEY
+          remote="$USER@$HOST"
+          opts=(-i "$key" -p "$PORT" -o BatchMode=yes -o StrictHostKeyChecking=accept-new)
+          ssh "${opts[@]}" "$remote" "set -eu; umask 022; test ! -L '$root'; mkdir -p '$root'; command -v unzip >/dev/null"
+          archive=intellij-platform-sdk.zip
+          dest="$root/.sdk-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.zip"
+          rsync -avz -e "ssh ${opts[*]}" "$archive" "$remote:$dest"
+          digest=$(sha256sum "$archive" | cut -d' ' -f1)
+          ssh "${opts[@]}" "$remote" "set -eu; umask 022; echo '$digest  $dest' | sha256sum -c -; unzip -oq '$dest' -d '$root'; rm -f '$dest'"
+      - name: Confirm public pages and an image match this archive
+        run: |
+          set -euo pipefail
+          archive=intellij-platform-sdk.zip
+          image=$(unzip -Z1 "$archive" | awk '/^images\/[a-zA-Z0-9_-]+\.png$/ && !found {print; found=1}')
+          test -n "$image"
+          for file in welcome.html plugin-services.html HelpTOC.json config.json sdk-tools.js "$image"; do
+            curl --fail --silent --show-error --retry 3 --compressed "https://docs.namichong.com/intellij-platform-sdk/$file?release=$GITHUB_SHA" -o "$RUNNER_TEMP/live"
+            unzip -p "$archive" "$file" | cmp - "$RUNNER_TEMP/live"
+          done
+      - name: Activate and verify the production index
+        env:
+          ALGOLIA_WRITE_KEY: ${{ secrets.ALGOLIA_WRITE_KEY }}
+        run: python3 translation/search_index.py --activate

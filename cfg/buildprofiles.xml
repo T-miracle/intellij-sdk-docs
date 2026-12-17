@@ -28,11 +28,12 @@
         <noindex-content status="eap">false</noindex-content>
         <noindex-content status="release">false</noindex-content>
 
-        <!--<algolia-id>JWPLKSKZVF</algolia-id>
-        <algolia-index>prod_INTELLIJ-SDK-DOCS_HELP</algolia-index>
-        <algolia-api-key>bce9ba6ce7419efe813d671244d3bf6a</algolia-api-key>
+        <algolia-id>WJPOYP06RI</algolia-id>
+        <algolia-api-key>9fbd84d881295b726ee0719a35bb8b8d</algolia-api-key>
+        <algolia-index>intellij_sdk_cn</algolia-index>
         <algolia-product-id>intellij</algolia-product-id>
-        <algolia-product-version></algolia-product-version>-->
+        <algolia-product-version>current</algolia-product-version>
+        <algolia-show-logo>true</algolia-show-logo>
 
         <analytics-head-script-file>google-analytics-code.html</analytics-head-script-file>
         <analytics-body-html-file>google-analytics-noscript.html</analytics-body-html-file>
