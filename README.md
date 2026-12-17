@@ -1,4 +1,4 @@
-# IntelliJ 平台 SDK 文档（中文版）翻译中...
+# IntelliJ 平台 SDK 文档（中文版）已翻译，维护中
 
 <b>本中文翻译文档会尽量及时同步官方文档，但是不保证每次都能及时更新，如果您介意这一点，请以 [官方文档](https://plugins.jetbrains.com/docs/intellij/) 为准！</b>
 
