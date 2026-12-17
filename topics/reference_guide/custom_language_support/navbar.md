@@ -1,54 +1,54 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Navigation Bar
+# 导航栏
 
-<link-summary>Implementing custom navigation bars.</link-summary>
+<link-summary>实现自定义导航栏。</link-summary>
 
 <tldr>
 
-**Product Help**: [Navigation bar](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html#navigation-bar)
+**产品帮助**：[导航栏](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html#navigation-bar)
 
 </tldr>
 
-The navigation bar implementation is used to customize and extend the
-[navigation bar](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html#navigation-bar)
-structure.
+导航栏实现用于自定义和扩展
+[导航栏](https://www.jetbrains.com/help/idea/guided-tour-around-the-user-interface.html#navigation-bar)
+结构。
 
-The starting point for the navigation bar extension is the
+导航栏扩展的起点是
 [`NavBarModelExtension`](%gh-ic%/platform/platform-impl/src/com/intellij/ide/navigationToolbar/NavBarModelExtension.java)
-interface, which is registered in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.navbar"/></include>.
+接口，该接口在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.navbar"/></include> 中注册。
 
-To reuse the IntelliJ Platform implementation, extend one of two classes:
+为了复用 IntelliJ 平台的实现，可扩展以下两个类之一：
 
 - [`DefaultNavBarExtension`](%gh-ic%/platform/platform-impl/src/com/intellij/ide/navigationToolbar/DefaultNavBarExtension.java)
 - [`StructureAwareNavBarModelExtension`](%gh-ic%/platform/structure-view-impl/src/com/intellij/ide/navigationToolbar/StructureAwareNavBarModelExtension.kt)
 
-## Default Navigation Bar
+## 默认导航栏 {id="default-navigation-bar"}
 
-`DefaultNavBarExtension` is the basic implementation of the navigation bar for any files.
-Inherit from this class to create a simple navigation bar that changes the display of folders or files for the language.
+`DefaultNavBarExtension` 是任何文件导航栏的基本实现。
+继承该类可创建一个简单的导航栏，用于针对语言改变文件夹或文件的显示方式。
 
-In this case, overriding the following two methods is usually enough:
+在这种情况下，通常重写以下两个方法就足够了：
 
-- `getPresentableText()` – returns a string representation of the navigation bar part element passed to it.
-- `getIcon()` – returns the icon for the navigation bar part passed to it.
+- `getPresentableText()`– 返回传递给它的导航栏部分元素的字符串表示。
+- `getIcon()`– 返回传递给它的导航栏部分的图标。
 
-## Structure Aware Navigation Bar
+## 基于结构的导航栏 {id="structure-aware-navigation-bar"}
 
-`StructureAwareNavBarModelExtension` is an advanced implementation that provides the ability to display specific file elements (e.g., the name of classes, functions, etc.) in a bar e.g.,
-the name of the class at the current caret position.
-Inherit from it to add navigation bar support to the language with support for specific file elements.
+`StructureAwareNavBarModelExtension` 是一种高级实现，它提供了在导航栏 例如 中显示特定文件元素（例如如类名、函数名等）的能力，
+当前光标位置处类的名称。
+继承它以在支持特定文件元素的语言中添加导航栏支持。
 
-> Don't forget to implement [](structure_view.md), this is necessary to build a file structure model based on which the navigation bar displays a specific element.
+> 别忘了实现 [](structure_view.md)，这是构建文件结构模型所必需的，该模型用于导航栏显示特定元素。
 {style="note"}
 
-In this case, also override `getLanguage()` in addition to the two methods described earlier, this method returns the language instance for which this extension will work.
+在这种情况下，除了前面描述的两个方法外，还需要重写 `getLanguage()`，该方法返回此扩展所支持的语言实例。
 
-The `adjustElement()` method modifies the navigation bar element.
-It can be used, for example, to show a class in the navigation bar when the caret is located in a comment that is attached to the class.
+`adjustElement()` 方法会修改导航栏元素。
+例如，可以用于当光标位于与类关联的注释中时，在导航栏中显示该类。
 
-Overriding other methods is usually not needed unless the plugin provides its own implementation of the entire `NavBarModelExtension`.
+通常不需要重写其他方法，除非插件提供了整个 `NavBarModelExtension` 的自定义实现。
 
-Note that the `getSuitableClasses()` method on the structure view model class that implements `com.intellij.ide.structureView.TextEditorBasedStructureViewModel` (see [](structure_view.md)) must return all the element types to display in the navigation bar.
+注意，实现 `com.intellij.ide.structureView.TextEditorBasedStructureViewModel` 的结构视图模型类上的 `getSuitableClasses()` 方法（参阅 [](structure_view.md)）必须返回所有需要在导航栏中显示的元素类型。
 
-**Example:** [Custom Language Support Tutorial: Structure Aware Navigation Bar](structure_aware_navbar.md)
+**示例：** [自定义语言支持教程：结构感知导航栏](structure_aware_navbar.md)

@@ -3,39 +3,39 @@
 <!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 <topic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
-       id="coroutine_read_actions" title="Coroutine Read Actions">
+       id="coroutine_read_actions" title="协程读操作">
 
   <primary-label ref="2024.1"/>
 
-  <link-summary id="link-summary">Executing read actions in coroutines.</link-summary>
+  <link-summary>在协程中执行读操作。</link-summary>
 
   <include from="coroutines_snippets.md" element-id="learnCoroutines"/>
 
   <p>
-    The concept of read/write locks and running blocking and non-blocking read actions is explained in
-    the Threading section:
+    以下章节介绍读写锁的工作原理，
+    以及阻塞式和非阻塞式读操作的执行方式。
   </p>
   <list>
     <li><a href="threading_model.md#read-write-lock"/></li>
     <li><a href="threading_model.md#non-blocking-read-actions"/></li>
   </list>
 
-  <p>This section explains running read actions (RA) in coroutines specifically.</p>
+  <p>本部分专门解释在协程中运行读操作（RA）的细节。</p>
 
-  <chapter title="Coroutine Read Actions API" id="coroutine-read-actions-api">
+  <chapter title="协程读操作 API" id="coroutine-read-actions-api">
     <p>
-      Running RA from coroutines is executed with <code>*ReadAction*</code> functions from
+      在协程中执行读操作（RA）时，请使用
       <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/application/coroutines.kt">
         <code>coroutines.kt</code>
-      </a>
-      (see their KDocs for the details).
-      Functions can be divided into two groups, which differ in reacting to an incoming write action (WA):
+      </a> 中的 <code>*ReadAction*</code> 函数
+      （详见相应的 KDoc）。
+      根据有写操作（WA）请求时的行为，可以将这些函数分为两类：
     </p>
 
     <table>
       <tr>
-        <td width="50%">Write Allowing Read Action (WARA)</td>
-        <td width="50%">Write Blocking Read Action (WBRA)</td>
+        <td width="50%">允许写操作的读操作（WARA）</td>
+        <td width="50%">阻塞写操作的读操作（WBRA）</td>
       </tr>
       <tr>
         <td><code>readAction</code></td>
@@ -51,61 +51,61 @@
       </tr>
     </table>
 
-    <p>WARA is canceled when a parent coroutine is canceled or a WA arrives.</p>
+    <p>当父协程被取消或接收到写操作（WA）时，WARA 会被取消。</p>
 
     <p>
-      WBRA is canceled only when a parent coroutine is canceled.
-      It blocks WA until finishing its lambda.
+      WBRA 仅在父协程被取消时才会被取消。
+      它会阻塞写操作（WA）直到其 lambda 执行完成。
     </p>
 
-    <warning title="Naming Convention">
+    <warning title="命名规范">
       <p>
-        It is important to note that in the coroutines context, default functions
-        (without the <code>Blocking</code> suffix) behavior prioritizes WA.
+        在协程上下文中，默认函数
+        （不带 <code>Blocking</code> 后缀）让写操作优先执行。
       </p>
       <p>
-        In contrast, in the non-coroutine context,
+        相反，在非协程上下文中，
         <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java">
           <code>Application.runReadAction</code>
         </a>
-        and similar methods (without any prefix/suffix) perform RA blocking WA, whereas RA allowing WA are invoked via
-        the <a href="threading_model.md#non-blocking-read-actions"><code>NonBlockingReadAction</code> API</a>.
+        等不带前缀或后缀的方法执行的读操作会阻塞写操作。要允许写操作优先执行，请使用
+        <a href="threading_model.md#non-blocking-read-actions"><code>NonBlockingReadAction</code> API</a>。
       </p>
-      <p>Be careful when migrating the code running read actions to coroutines.</p>
+      <p>在将运行读操作的代码迁移到协程时需谨慎。</p>
     </warning>
 
-    <chapter title="Write Allowing Read Action vs. NonBlockingReadAction"
+    <chapter title="允许写操作的读操作与非阻塞读操作"
              id="write-allowing-read-action-vs-nonblockingreadaction">
       <p>
-        WARA API is simpler than <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/application/NonBlockingReadAction.java"><code>NonBlockingReadAction</code></a> (NBRA).
-        WARA doesn't need the following API methods:
+        WARA API 比 <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/application/NonBlockingReadAction.java"><code>NonBlockingReadAction</code></a>（NBRA）更简单。
+        WARA 不需要以下 API 方法：
       </p>
 
       <list>
         <li>
-          <code>submit(Executor backgroundThreadExecutor)</code> because this is a responsibility of the coroutine
-          dispatcher
+          <code>submit(Executor backgroundThreadExecutor)</code>：调度工作由协程调度器负责。
+
         </li>
         <li>
-          <code>executeSynchronously()</code> because effectively they're executed in the current coroutine dispatcher
-          already
+          <code>executeSynchronously()</code>：读操作已经在当前协程调度器中执行。
+
         </li>
         <li>
           <code>expireWhen(BooleanSupplier expireCondition)</code>,
           <code>expireWith(Disposable parentDisposable)</code>,
-          and <code>wrapProgress(ProgressIndicator progressIndicator)</code> because they're canceled when the calling
-          coroutine is canceled
+          以及 <code>wrapProgress(ProgressIndicator progressIndicator)</code>：调用方协程取消时，读操作也会取消。
+
         </li>
         <li>
           <p>
-            <code>finishOnUiThread()</code> because this is handled by switching to the
-            <a href="coroutine_dispatchers.md#edt-dispatcher">EDT dispatcher</a>.
-            Note that the UI data must be pure (for example, strings/icons/element pointers), which inherently can't
-            be invalidated during the transfer from a background thread to EDT.
+            <code>finishOnUiThread()</code>：只需切换到
+            <a href="coroutine_dispatchers.md#edt-dispatcher">EDT 调度器</a>。
+            传给 UI 的必须是纯数据，例如字符串、图标或元素指针。
+            这些数据从后台线程传到 EDT 的过程中不会失效。
           </p>
           <p>
-            In the case of using NBRA's <code>finishOnUiThread</code> to start a write action, the coroutine equivalent
-            is <code>readAndWriteAction</code>:
+            在使用 NBRA 的 <code>finishOnUiThread</code> 启动写操作的情况下，协程等价物是
+            <code>readAndWriteAction</code>:
           </p>
           <code-block lang="kotlin">
             readAndWriteAction {
@@ -116,24 +116,24 @@
             }
           </code-block>
           <p>
-            It provides the same guarantees as <code>finishOnUIThread</code>
-            (no WA between <code>computeDataInReadAction</code> and <code>applyData</code>),
-            but it is not bound to EDT.
+            它提供了与 <code>finishOnUIThread</code> 相同的保证
+            （在 <code>computeDataInReadAction</code> 和 <code>applyData</code> 之间没有写操作），
+            但不受 EDT 限制。
           </p>
         </li>
         <li>
           <p>
-            <code>coalesceBy(Object ... equality)</code> because this should be handled by
+            <code>coalesceBy(Object ... equality)</code> 因为这应由
             <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/collect-latest.html">
               <code>Flow.collectLatest()</code>
             </a>
-            and/or
+            并且/或者
             <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/distinct-until-changed.html">
               <code>Flow.distinctUntilChanged()</code>
             </a>.
-            Usually, NBRAs are run as a reaction to user actions, and there might be multiple NBRAs running, even
-            if their results are unused.
-            Instead of cancelling the read action, in the coroutine world the coroutines are canceled:
+            NBRA 通常由用户操作触发。即使不再需要计算结果，也可能有多个 NBRA 同时运行。
+
+            使用协程时，可以直接取消协程，无须单独取消读操作：
           </p>
           <code-block lang="kotlin">
             eventFlow.collectLatest { event ->
@@ -152,26 +152,26 @@
         </li>
       </list>
 
-      <chapter title="Read Action Cancellability" id="read-action-cancellability">
-        <p>Suspending read actions use coroutines as the underlying framework.</p>
+      <chapter title="读操作的可取消性" id="read-action-cancellability">
+        <p>挂起式读操作基于协程实现。</p>
 
         <p>
-          WARA (invoked with <a href="#coroutine-read-actions-api">mentioned <code>*ReadAction</code> functions</a>)
-          may make several attempts to execute its lambda.
-          The block needs to know whether the current attempt was canceled.
-          <code>*ReadAction</code> functions create a child
+          WARA（通过 <a href="#coroutine-read-actions-api"> 提到的 <code>*ReadAction</code> 函数 </a> 调用）
+          可能会多次尝试执行其 lambda。
+          该块需要知道当前尝试是否被取消。
+          <code>*ReadAction</code> 函数为每次尝试创建一个子
           <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-job/">
             <code>Job</code>
           </a>
-          for each attempt, and this job becomes canceled when a write action arrives.
-          <code>*ReadAction</code> restarts the block if it was canceled by a write action, or throws
-          <code>CancellationException</code> if the calling coroutine was canceled, causing the cancellation
-          of the child <code>Job</code>.
+          ，当有写操作请求时，这个子任务就会取消。
+          如果写操作导致代码块取消，<code>*ReadAction</code> 会重新执行该代码块。如果调用方协程被取消，则会抛出
+          <code>CancellationException</code>，
+          相应的子 <code>Job</code> 也会取消。
         </p>
 
         <p>
-          To check whether the current action was canceled, clients must call <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressManager.java"><code>ProgressManager.checkCanceled()</code></a>, which was adjusted to work in coroutines.
-          Clients mustn't throw <a href="%gh-ic%/platform/util/base/multiplatform/src/com/intellij/openapi/progress/ProcessCanceledException.kt"><code>ProcessCanceledException</code></a> manually.
+          为了检查当前操作是否被取消，客户端必须调用 <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressManager.java"><code>ProgressManager.checkCanceled()</code></a>，该方法已调整以在协程中正常工作。
+          客户端不得手动抛出 <a href="%gh-ic%/platform/util/base/multiplatform/src/com/intellij/openapi/progress/ProcessCanceledException.kt"><code>ProcessCanceledException</code></a>。
         </p>
       </chapter>
 
@@ -181,11 +181,11 @@
 
   <chapter title="FAQ" id="faq" collapsible="true" default-state="collapsed">
 
-    <chapter title="Why can't I suspend inside the block?" id="why-can-t-i-suspend-inside-the-block">
+    <chapter title="为什么我不能在块内挂起？" id="why-can-t-i-suspend-inside-the-block">
       <p>
-        Read actions must be short.
-        Technically, it is possible to allow suspension during the read action, but it is complex to implement,
-        and it still might be surprising:
+        读操作必须尽快完成。
+        技术上可以允许在读操作中挂起，但实现起来很复杂，
+        且可能产生意外结果：
       </p>
 
       <code-block lang="kotlin">
@@ -197,7 +197,7 @@
         }
       </code-block>
 
-      <p>Also, it is impossible to solve this with a continuation interceptor like:</p>
+      <p>此外，无法通过一个延续拦截器来解决这个问题，例如：</p>
       <code-block lang="kotlin">
         object ReadAction : ContinuationInterceptor, CoroutineContext.Key&lt;RA> {
           override val key: CoroutineContext.Key&lt;*> get() = this
@@ -214,14 +214,14 @@
       </code-block>
 
       <p>
-        It is impossible to give it suspending semantics: the interceptor will block its thread waiting for
-        the read lock.
-        The interceptors shouldn't be used for that.
+        拦截器无法提供挂起语义，因为它会阻塞当前线程，
+        直到获取读锁。
+        不应将拦截器用于此目的。
       </p>
 
       <p>
-        As of Kotlin 1.8.x, it is not possible to combine interceptors and dispatchers.
-        Only one of them can exist in the context:
+        在 Kotlin 1.8.x 中，拦截器与调度器无法组合使用。
+        上下文中只能存在一个：
       </p>
 
       <code-block lang="kotlin">
@@ -234,7 +234,7 @@
       </code-block>
 
 
-      <p>Even if that wasn't the case, the following code will work unexpectedly:</p>
+      <p>即使这种情况不成立，以下代码也会产生意外行为：</p>
 
       <code-block lang="kotlin">
         withContext(ReadAction) {

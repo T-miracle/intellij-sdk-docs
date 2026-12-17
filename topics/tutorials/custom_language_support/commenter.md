@@ -1,35 +1,35 @@
 <!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 18. Commenter
+# 18. 注释器
 
-<link-summary>Sample implementation of Simple language code commenter.</link-summary>
+<link-summary>Simple 语言注释器的示例实现。</link-summary>
 
 <tldr>
 
-**Reference**: [](additional_minor_features.md#comment-code)
+**引用**: [](additional_minor_features.md#comment-code)
 
-**Code**: [`SimpleCommenter`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCommenter.java)
+**代码**：[`SimpleCommenter`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCommenter.java)
 
-**Testing**: [](commenter_test.md)
+**测试**：[](commenter_test.md)
 
 </tldr>
 
 <include from="language_and_filetype.md" element-id="custom_language_tutorial_header"></include>
 
-A commenter enables the user to comment-out a line of code at the cursor or selected code automatically.
-The [`Commenter`](%gh-ic%/platform/core-api/src/com/intellij/lang/Commenter.java) defines support for <ui-path>Code | Comment with Line Comment</ui-path> and <ui-path>Code | Comment with Block Comment</ui-path> actions.
+注释器用于注释光标所在行或选中的代码。
+[`Commenter`](%gh-ic%/platform/core-api/src/com/intellij/lang/Commenter.java) 定义了对 <ui-path>Code | Comment with Line Comment</ui-path> 和 <ui-path>Code | Comment with Block Comment</ui-path> 操作的支持。
 
-## Define a Commenter
+## 定义一个 Commenter {id="define-a-commenter"}
 
-The [`SimpleCommenter`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCommenter.java) for Simple Language defines the line comment prefix as `#`.
+Simple 语言的 [`SimpleCommenter`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCommenter.java) 定义了行注释前缀为 `#`。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCommenter.java" include-symbol="SimpleCommenter"}
 
-## Register the Commenter
+## 注册 Commenter {id="register-the-commenter"}
 
-The `SimpleCommenter` implementation is registered in the plugin configuration file using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.commenter"/></include>.
+`SimpleCommenter` 的实现通过插件配置文件中的 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.commenter"/></include> 进行注册。
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -39,14 +39,14 @@ The `SimpleCommenter` implementation is registered in the plugin configuration f
 </extensions>
 ```
 
-## Run the Project
+## 运行项目 {id="run-the-project"}
 
-[Run](creating_plugin_project.md#running-the-plugin) the plugin.
+安装插件 [运行](creating_plugin_project.md#running-the-plugin)。
 
-Open the example Simple Language [properties file ](lexer_and_parser_definition.md#run-the-project) in the IDE Development Instance.
-Place the cursor at the `website` line.
-Select <ui-path>Code | Comment with Line Comment</ui-path>.
-The line is converted to a comment.
-Select <ui-path>Code | Comment with Line Comment</ui-path> again, and the comment is converted back to active code.
+在 IDE 开发实例中打开示例 Simple 语言 [属性文件](lexer_and_parser_definition.md#run-the-project)。
+将光标置于 `website` 行。
+选择 <ui-path>Code | Comment with Line Comment</ui-path>。
+该行被转换为注释。
+再次选择 <ui-path>Code | Comment with Line Comment</ui-path>，注释被还原为有效代码。
 
-![Commenter](commenter.png)
+![评论者](commenter.png)

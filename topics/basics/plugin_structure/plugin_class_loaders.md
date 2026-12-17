@@ -10,7 +10,7 @@
 ## 覆盖 IDE 依赖项 {id="overriding-ide-dependencies"}
 
 Gradle 7 引入了 `implementation` 作用域，取代了 `compile` 作用域。
-对于这个设置，要使用项目定义的依赖项而不是捆绑的 IDE 版本，将以下代码片段添加到您的 Gradle 构建脚本中：
+为了使用插件声明的库依赖而不是 IDE 内置的版本，需在 Gradle 构建脚本中添加以下代码片段：
 
 ```kotlin
 configurations.all {
@@ -18,18 +18,18 @@ configurations.all {
 }
 ```
 
-> [Third-Party Software and Licenses](https://www.jetbrains.com/legal/third-party-software/) list all bundled libraries and their versions for each IDE.
+> [第三方软件与许可证](https://www.jetbrains.com/legal/third-party-software/) 列出每个 IDE 内置库及其版本。
 >
-{title="Bundled Libraries"}
+{title="内置库"}
 
 ## 插件依赖项中的类 {id="loading-classes-from-plugin-dependencies"}
 
 默认情况下，主 IDE 类加载器加载在插件类加载器中找不到的类。
-但是，在 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件中，您可以使用 [`<depends>`](plugin_configuration_file.md#idea-plugin__depends) 元素来指定一个 [插件依赖于](plugin_dependencies.md) 一个或多个其他插件。
+但是，在 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件中，你可以使用 [`<depends>`](plugin_configuration_file.md#idea-plugin__depends) 元素来指定一个 [插件依赖于](plugin_dependencies.md) 一个或多个其他插件。
 在这种情况下，那些插件的类加载器将用于在当前插件中找不到的类。
 这允许一个插件引用其他插件中的类。
 
-## Using `ServiceLoader`
+## 使用 `ServiceLoader` {id="using-serviceloader"}
 
 一些库使用 [`ServiceLoader`](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/util/ServiceLoader.html) 来检测和加载实现。
 为了使插件中正常工作，上下文类加载器必须设置为插件的类加载器，并在初始化代码周围使用原始类加载器进行恢复：

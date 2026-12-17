@@ -1,79 +1,79 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Event Listening
+# 事件监听
 
 <primary-label ref="2024.2"/>
 
-<link-summary>Listening to Workspace Model events</link-summary>
+<link-summary>监听工作区模型的变更事件。</link-summary>
 
-Plugins can subscribe to the [flow](#subscription-via-kotlin-flow) of events from the Workspace Model.
+插件可以订阅来自工作区模型的 [流](#subscription-via-kotlin-flow) 事件。
 
-### `EntityChange` Events
+### `EntityChange` 事件 {id="entitychange-events"}
 
-The order of
+顺序为
 [`EntityChange`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/MutableEntityStorage.kt)
-events is predefined:
+events 是预定义的：
 
 1. `EntityChange.Removed`
 2. `EntityChange.Replaced`
 3. `EntityChange.Added`
 
-The `Added` and `Removed` events are straightforward and generated in case of added or removed entities.
+`Added` 和 `Removed` 事件是直接的，并在实体添加或移除时生成。
 
-The `Replaced` event is generated in case if any of the fields of the entity changes the value in the newer version of storage.
-This event is generated in two cases:
+`Replaced` 事件在实体在存储新版本中任一字段值发生变化时生成。
+该事件在两种情况下生成：
 
-- "primitive" field change (`Int`, `String`, `data class`, etc.)
-- changes of references to other entities
+- "原始" 字段变更（`Int`，`String`，`data class` 等）
+- 对其他实体的引用变更
 
-The change of references may happen indirectly by modifying the referred entity.
-For example, when removing a child entity, two events are generated: `Removed` for a child and `Replaced` for a parent.
-When adding a new child entity, again two events will be generated: `Added` for a child and `Replaced` for a parent.
+引用的变更可能通过修改被引用的实体间接发生。
+例如，当移除一个子实体时，会生成两个事件：`Removed` 对应子实体，`Replaced` 对应父实体。
+当添加一个新的子实体时，将再次生成两个事件：`Added` 用于子实体，`Replaced` 用于父实体。
 
-#### Examples
+#### 示例 {id="examples"}
 
-##### Example 1
+##### 示例 1 {id="example-1"}
 
-Assuming the following structure of entities: `A` &rarr; `B` &rarr; `C`.
-Where `A` is the root entity and `B` is its child, and `C` is the child of `B`.
+假设实体的结构如下：`A` &rarr; `B` &rarr; `C`。
+其中 `A` 是根实体，`B` 是它的子实体，`C` 是 `B` 的子实体。
 
-- Modify a primitive field of `C`: [**Replaced(C)**]
-- Remove `C`: [**Replaced(B)**, **Removed(C)**]
-- Remove reference between `B` and `C`: [**Replaced(B)**, **Replaced(C)**]
-- Remove `B`: [**Replaced(A)**, **Removed(B)**, **Removed(C)**] – `C` is cascade removed
+- 修改 `C` 的原始字段：[**Replaced(C)**]
+- 移除 `C`：[**Replaced(B)**, **Removed(C)**]
+- 移除 `B` 与 `C` 之间的引用：[**Replaced(B)**, **Replaced(C)**]
+- 移除 `B`：[**Replaced(A)**, **Removed(B)**, **Removed(C)**] – `C` 将被级联移除
 
-##### Example 2
+##### 示例 2 {id="example-2"}
 
-Assuming the following structure of entities:
-Initial: `A` &rarr; `B`  `C`
-After: `A`  `C` &rarr; `B`
+假设实体的结构如下：
+初始状态：`A` &rarr; `B` `C`
+修改后状态：`A` `C` &rarr; `B`
 
-Move child `B` from `A` to `C`: [**Replaced(A)**, **Replaced(B)**, **Replaced(C)**]
+将子实体 `B` 从 `A` 移动到 `C`：[**Replaced(A)**, **Replaced(B)**, **Replaced(C)**]
 
-## Subscription via Kotlin Flow
+## 通过 Kotlin Flow 订阅 {id="subscription-via-kotlin-flow"}
 
-Using [](kotlin_coroutines.md),
-it is possible to subscribe to the events via [Kotlin Flows](https://kotlinlang.org/docs/flow.html) exposed via the
+使用 [](kotlin_coroutines.md)，
+可以通过 [Kotlin 流](https://kotlinlang.org/docs/flow.html) 暴露出的事件进行订阅
 [`WorkspaceModel.eventLog`](%gh-ic%/platform/backend/workspace/src/WorkspaceModel.kt)
-property.
+属性中。
 
-Flows allow performing incremental computation:
-calculate information based on the initial storage and modify it according to the updates.
-This can be useful for incremental updates of Workspace Model-related caches.
+流（Flows）允许执行增量计算：
+基于初始存储计算信息，并根据更新进行修改。
+这对于工作区模型相关缓存的增量更新非常有用。
 
-If the subscription should be set up after a project is opened,
-use [`ProjectActivity`](plugin_components.md#project-open).
-Keep in mind that it might miss the few first updates of the model, which is expected because the initial version of the storage will be provided.
+如果订阅应在项目打开后设置，
+使用 [`ProjectActivity`](plugin_components.md#project-open)。
+请注意，可能会错过模型的最初几次更新，这是预期行为，因为初始存储版本会提供。
 
-Since this listener is asynchronous, there is no guarantee that indexes built on top of
+由于该监听器是异步的，因此无法保证基于
 [`WorkspaceFileIndex`](%gh-ic%/platform/projectModel-impl/src/com/intellij/workspaceModel/core/fileIndex/WorkspaceFileIndex.kt)
-or the project model will be updated.
+或项目模型构建的索引会被更新。
 
-### Incremental Computation
+### 增量计算 {id="incremental-computation"}
 
-To perform incremental computations, the last known version of the storage and the event of updates is required.
-This can be obtained by collecting indexed events.
-Assume some index is built and kept updated:
+为了执行增量计算，需要最后已知的存储版本以及更新事件。
+可通过收集索引事件获得。
+假设某个索引已构建并持续更新：
 
 ```kotlin
 workspaceModel.eventLog.collectIndexed { index, event ->

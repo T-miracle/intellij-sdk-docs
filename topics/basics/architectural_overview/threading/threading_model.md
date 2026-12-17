@@ -4,7 +4,7 @@
 
 <!-- short link: https://jb.gg/ij-platform-threading -->
 
-<link-summary>用于读取和写入 IntelliJ Platform 数据模型、运行和取消后台进程以及避免 UI 冻结的线程规则。</link-summary>
+<link-summary>用于读取和写入 IntelliJ 平台数据模型、运行和取消后台进程以及避免 UI 冻结的线程规则。</link-summary>
 
 > 强烈建议不熟悉 Java 线程的读者在阅读本节之前先学习官方的 [Java 并发](https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html) 教程。
 
@@ -78,22 +78,22 @@ IntelliJ Platform 的数据结构（例如 [程序结构接口](psi.md)、[虚�
         <td width="33%">写锁</td>
     </tr>
     <tr>
-        <td>Allows for:</td>
-        <td>Reading data</td>
-        <td>Reading data and potentially upgrade to the write lock</td>
-        <td>Reading and writing data</td>
+        <td>允许：</td>
+        <td>读取数据</td>
+        <td>读取数据，并可能升级为写锁</td>
+        <td>读写数据</td>
     </tr>
     <tr>
-        <td>Can be acquired from:</td>
-        <td>Any thread concurrently with other read locks and write intent lock</td>
-        <td>Any thread concurrently with read locks</td>
+        <td>可从以下获取：</td>
+        <td>任何线程，与其他读锁和写意图锁并发获取</td>
+        <td>任何线程，与读锁并发获取</td>
         <td>只能从 EDT 获取，与在 EDT 上获取的写意向锁并发。</td>
     </tr>
     <tr>
-        <td>Can't be acquired if:</td>
-        <td>A write lock is held on another thread</td>
-        <td>Another write intent lock or write lock is held on another thread</td>
-        <td>Any other lock is held on another thread</td>
+        <td>如果存在以下情况则无法获取：</td>
+        <td>另一个线程持有写锁</td>
+        <td>另一个线程持有写意图锁或写锁</td>
+        <td>另一个线程持有其他任何锁</td>
     </tr>
 </table>
 
@@ -132,7 +132,7 @@ IntelliJ Platform 的数据结构（例如 [程序结构接口](psi.md)、[虚�
 - 多个线程可以同时读取数据
 - 一旦一个线程获取了写锁，其他线程将无法读取或写入数据
 
-Note that acquiring write locks is prioritized over read locks.
+注意：获取写锁的优先级高于读锁。
 
 在代码中显式获取和释放锁会显得冗长且容易出错，插件绝不应这样做。IntelliJ Platform 在 EDT 上隐式启用了写意向锁（详见 [](#locks-and-edt)），并提供了 [用于在读取或写入锁下访问数据的 API](#accessing-data)。
 
@@ -172,16 +172,16 @@ Note that acquiring write locks is prioritized over read locks.
 
 ## 访问数据 {id=accessing-data}
 
-IntelliJ Platform 提供了一个简单的 API，用于以读取和写入操作的形式在读取或写入锁下访问数据。
+IntelliJ Platform 提供了一个简单的 API，用于以读取和写操作的形式在读取或写入锁下访问数据。
 
-读取和写入操作允许在锁下执行一段代码，自动在操作开始前获取锁，并在操作完成后释放锁。
+读取和写操作允许在锁下执行一段代码，自动在操作开始前获取锁，并在操作完成后释放锁。
 
-> 始终尝试将仅需要的操作包装到读取/写入操作中，以最小化持有锁的时间。
-> 如果读取操作本身较长，请考虑使用 [读取操作可取消性技术](#non-blocking-read-actions) 之一，以避免阻塞写锁和 EDT。
+> 始终尝试将仅需要的操作包装到读取/写操作中，以最小化持有锁的时间。
+> 如果读操作本身较长，请考虑使用 [读操作可取消性技术](#non-blocking-read-actions) 之一，以避免阻塞写锁和 EDT。
 >
 {style="warning" title="最小化锁定范围"}
 
-### 读取操作 {id=read-actions}
+### 读操作 {id=read-actions}
 
 #### API
 {#read-actions-api}
@@ -196,8 +196,8 @@ IntelliJ Platform 提供了一个简单的 API，用于以读取和写入操作�
   }
   ```
 
-  > Plugins implemented in Kotlin and targeting versions 2024.1+ should use suspending [`readAction()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/coroutines.kt).
-  > See also [](coroutine_read_actions.topic).
+  > 以 Kotlin 编写的插件，且目标版本为 2024.1 及以上，应使用挂起 [`readAction()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/coroutines.kt)。
+  > 参阅 [](coroutine_read_actions.topic)。
   >
   {style="warning"}
 
@@ -253,7 +253,7 @@ IntelliJ Platform 提供了一个简单的 API，用于以读取和写入操作�
 
 从任何线程读取数据都是允许的。
 
-在通过 `Application.invokeLater()` 调用的 EDT 上读取数据不需要显式的读取操作，因为允许读取数据的写意向锁是 [隐式获取的](#locks-and-edt)。
+在通过 `Application.invokeLater()` 调用的 EDT 上读取数据不需要显式的读操作，因为允许读取数据的写意向锁是 [隐式获取的](#locks-and-edt)。
 
 </tab>
 
@@ -261,18 +261,18 @@ IntelliJ Platform 提供了一个简单的 API，用于以读取和写入操作�
 
 从任何线程读取数据都是允许的。
 
-在 EDT 上读取数据不需要显式的读取操作，因为允许读取数据的写意向锁是 [隐式获取的](#locks-and-edt)。
+在 EDT 上读取数据不需要显式的读操作，因为允许读取数据的写意向锁是 [隐式获取的](#locks-and-edt)。
 
 </tab>
 
 </tabs>
 
-在所有其他情况下，需要使用 [API](#read-actions-api) 方法之一将读取操作包装在读取操作中。
+在所有其他情况下，需要使用 [API](#read-actions-api) 方法之一将读操作包装在读操作中。
 
 ##### 对象有效性 {id=objects-validity}
 
-读取的对象不保证在多个连续的读取操作之间保持有效。
-每当启动一个读取操作时，请检查 PSI/VFS/项目/模块是否仍然有效。
+读取的对象不保证在多个连续的读操作之间保持有效。
+每当启动一个读操作时，请检查 PSI/VFS/项目/模块是否仍然有效。
 示例：
 
 <tabs group="languages">
@@ -309,7 +309,7 @@ PsiFile psiFile = ReadAction.compute(() -> { // read action 2
 </tab>
 </tabs>
 
-在执行第一个和第二个读取操作之间，另一个线程可能会使虚拟文件失效：
+在执行第一个和第二个读操作之间，另一个线程可能会使虚拟文件失效：
 
 ```mermaid
 ---
@@ -330,7 +330,7 @@ gantt
         delete virtual file : crit, 2, 3
 ```
 
-### 写入操作 {id=write-actions}
+### 写操作 {id=write-actions}
 
 #### API {id=write-actions-api}
 
@@ -344,7 +344,7 @@ gantt
   }
   ```
 
-  > Plugins implemented in Kotlin and targeting versions 2024.1+ should use suspending [`writeAction()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/coroutines.kt).
+  > 以 Kotlin 编写的插件，且目标版本为 2024.1 及以上，应使用挂起 [`writeAction()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/coroutines.kt)。
   >
   {style="warning"}
 
@@ -399,7 +399,7 @@ gantt
 
 写入数据仅允许在通过 `Application.invokeLater()` 调用的 EDT 上进行。
 
-写入操作必须始终使用 [API](#write-actions-api) 方法之一包装在写入操作中。
+写操作必须始终使用 [API](#write-actions-api) 方法之一包装在写操作中。
 
 修改模型仅允许在写入安全的上下文中进行（参见 [](#invoking-operations-on-edt-and-modality)）。
 
@@ -409,7 +409,7 @@ gantt
 
 写入数据仅允许在 EDT 上进行。
 
-写入操作必须始终使用 [API](#write-actions-api) 方法之一包装在写入操作中。
+写操作必须始终使用 [API](#write-actions-api) 方法之一包装在写操作中。
 
 修改模型仅允许在写入安全的上下文中进行，包括用户操作和从中调用的 `SwingUtilities.invokeLater()`（参见 [](#invoking-operations-on-edt-and-modality)）。
 
@@ -419,7 +419,7 @@ gantt
 
 </tabs>
 
-> [Thread Access Info](https://plugins.jetbrains.com/plugin/16815-thread-access-info) 插件在调试器中可视化读取/写入访问和线程信息。
+> [线程访问信息](https://plugins.jetbrains.com/plugin/16815-thread-access-info) 插件在调试器中可视化读取/写入访问和线程信息。
 
 ## 在 EDT 和模态状态下调用操作 {id=invoking-operations-on-edt-and-modality}
 
@@ -464,7 +464,7 @@ gantt
 传递模态状态可以解决这个问题：
 1. 启动了一个用户操作。
 2. 同时，另一个操作通过 `Application.invokeLater()`（支持模态状态）在 EDT 上调度。
-   该操作使用 `ModalityState.defaultModalityState()` 调度（其他辅助方法请参见下表）。
+   该操作使用 `ModalityState.defaultModalityState()` 调度（其他辅助方法请参阅下表）。
 3. 步骤 1 中的操作现在显示一个对话框，询问 <control>是</control>/<control>否</control> 问题。
    这会将一个模态对话框添加到模态状态堆栈中。
 4. 当对话框显示时，调度的操作会等待，因为它是以比当前状态（带有额外对话框）更低的模态状态调度的。
@@ -509,11 +509,11 @@ gantt
 >
 {style="note"}
 
-## Non-Blocking Read Actions
+## 非阻塞读操作 {id="non-blocking-read-actions"}
 
-BGT shouldn't hold [read locks](#read-actions) for a long time.
-原因是如果 EDT 需要写入操作（例如，用户在编辑器中输入内容），则必须尽快获取。
-否则，UI 将冻结，直到所有 BGT 释放其读取操作。
+BGT 不应长时间持有 [读锁](#read-actions)。
+原因是如果 EDT 需要写操作（例如，用户在编辑器中输入内容），则必须尽快获取。
+否则，UI 将冻结，直到所有 BGT 释放其读操作。
 下图展示了这个问题：
 
 ```mermaid
@@ -536,8 +536,8 @@ gantt
         UI update (delayed)                 : crit, 8, 10
 ```
 
-有时，需要运行一个长时间的读取操作，并且无法加快其速度。
-在这种情况下，推荐的方法是每当有写入操作即将发生时取消读取操作，并在稍后从头开始重新启动该读取操作：
+有时，需要运行一个长时间的读操作，并且无法加快其速度。
+在这种情况下，推荐的方法是每当有写操作即将发生时取消读操作，并在稍后从头开始重新启动该读操作：
 
 ```mermaid
 ---
@@ -561,31 +561,31 @@ gantt
 ```
 
 在这种情况下，EDT 不会被阻塞，UI 冻结得以避免。
-由于多次尝试，读取操作的总执行时间会更长，但不影响 UI 响应性更为重要。
+由于多次尝试，读操作的总执行时间会更长，但不影响 UI 响应性更为重要。
 
 这种取消方法在 IntelliJ Platform 的各个领域广泛使用：编辑器高亮、代码补全、“转到类/文件/…” 操作都以这种方式工作。
 有关更多详细信息，请阅读 [](background_processes.md) 部分。
 
-> Note that APIs mentioned in [Read Actions API](#read-actions-api) (except suspending `readAction()`) are blocking.
+> 请注意，[读操作 API](#read-actions-api) 中提到的 API（除挂起的 `readAction()` 外）均为阻塞式 API。
 >
 {style="warning"}
 
-### Non-Blocking Read Actions API
+### 非阻塞读操作 API {id="non-blocking-read-actions-api"}
 
-> 针对 2024.1+ 版本的插件应使用 [Kotlin 协程读取操作 API](coroutine_read_actions.topic#coroutine-read-actions-api) 中提供的允许写入的读取操作。
+> 针对 2024.1+ 版本的插件应使用 [Kotlin 协程读操作 API](coroutine_read_actions.topic#coroutine-read-actions-api) 中提供的允许写入的读操作。
 >
 {style="warning"}
 
-要运行可取消的读取操作，请使用以下可用 API 之一：
+要运行可取消的读操作，请使用以下可用 API 之一：
 
 - [`ReadAction.nonBlocking()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/ReadAction.java)，它返回 [`NonBlockingReadAction`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/NonBlockingReadAction.java) (NBRA)。NBRA 开箱即用地处理操作的重新启动。
-- [`ReadAction.computeCancellable()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/ReadAction.java)，它在当前线程中立即计算结果，或者如果有正在运行或请求的写入操作，则抛出异常。
+- [`ReadAction.computeCancellable()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/ReadAction.java)，它在当前线程中立即计算结果，或者如果有正在运行或请求的写操作，则抛出异常。
 
-在这两种情况下，当读取操作启动并且同时发生写入操作时，读取操作会被标记为已取消。
-读取操作必须 [经常检查取消](background_processes.md#handling-cancellation) 以触发实际取消。
-尽管底层的取消机制可能有所不同（[Progress API](background_processes.md#progress-api) 或 [Kotlin 协程](kotlin_coroutines.md)），但取消处理规则在两种情况下是相同的。
+在这两种情况下，当读操作启动并且同时发生写操作时，读操作会被标记为已取消。
+读操作必须 [经常检查取消](background_processes.md#handling-cancellation) 以触发实际取消。
+尽管底层的取消机制可能有所不同（[进度 API](background_processes.md#progress-api) 或 [Kotlin 协程](kotlin_coroutines.md)），但取消处理规则在两种情况下是相同的。
 
-始终在每次读取操作开始时检查 [对象是否仍然有效](#objects-validity)，以及整个操作是否仍然有意义。
+始终在每次读操作开始时检查 [对象是否仍然有效](#objects-validity)，以及整个操作是否仍然有意义。
 对于 `ReadAction.nonBlocking()`，请使用 `expireWith()` 或 `expireWhen()` 来实现这一点。
 
 > 如果 NBRA 需要访问 [基于文件的索引](indexing_and_psi_stubs.md)（例如，它正在进行任何项目范围的 PSI 分析、解析引用或执行其他依赖于索引的任务），请使用 `ReadAction.nonBlocking(…).inSmartMode()`。
@@ -606,10 +606,10 @@ gantt
 对于 [`AnAction`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnAction.java) 的实现，插件作者应特别查看
 [](action_system.md) 部分中 `AnAction.getActionUpdateThread()` 的文档，因为它描述了操作的线程工作原理。
 
-#### 最小化写入操作范围 {id=minimize-write-actions-scope}
+#### 最小化写操作范围 {id=minimize-write-actions-scope}
 
-写入操作目前 [必须在 EDT 上进行](#locks-and-edt)。
-为了加快速度，应尽可能将操作从写入操作中移出，放入可以在 [后台](background_processes.md) 或 [NBRA](#non-blocking-read-actions-api) 中调用的准备步骤中。
+写操作目前 [必须在 EDT 上进行](#locks-and-edt)。
+为了加快速度，应尽可能将操作从写操作中移出，放入可以在 [后台](background_processes.md) 或 [NBRA](#non-blocking-read-actions-api) 中调用的准备步骤中。
 
 #### EDT 上的慢操作断言 {id=slow-operations-on-edt-assertion}
 
@@ -632,21 +632,21 @@ gantt
 
 大量的 VFS 事件可以使用 [`AsyncFileListener`](%gh-ic%/platform/core-api/src/com/intellij/openapi/vfs/AsyncFileListener.java) 在后台进行预处理。
 
-### Investigating UI Freezes
+### 调查 UI 冻结问题 {id="investigating-ui-freezes"}
 
-See the [Investigating IntelliJ Platform UI Freezes](https://blog.jetbrains.com/platform/2025/09/investigating-intellij-platform-ui-freezes/) blog post for techniques to investigate UI freezes.
+请参阅 [调查 IntelliJ 平台 UI 冻结问题](https://blog.jetbrains.com/platform/2025/09/investigating-intellij-platform-ui-freezes/) 博客文章，了解调查 UI 冻结的技术。
 
-## Kotlin Notebooks
+## Kotlin 笔记本 {id="kotlin-notebooks"}
 
-IntelliJ Platform sources include Kotlin Notebooks helping to understand the core concepts of the threading model:
-1. [Context Propagation](%gh-ic%/docs/notebooks/1-ContextPropagation.ipynb)
-2. [Cancellation Model](%gh-ic%/docs/notebooks/2-CancellationModel.ipynb)
-3. [Read-Write Lock](%gh-ic%/docs/notebooks/3-ReadWriteLock.ipynb)
+IntelliJ 平台源码包含 Kotlin 笔记本，有助于理解线程模型的核心概念：
+1. [上下文传播](%gh-ic%/docs/notebooks/1-ContextPropagation.ipynb)
+2. [取消模型](%gh-ic%/docs/notebooks/2-CancellationModel.ipynb)
+3. [读写锁](%gh-ic%/docs/notebooks/3-ReadWriteLock.ipynb)
 
-The notebooks contain concept explanations accompanied by code that can be run interactively in the IDE.
-Code can be changed for experimentation.
+笔记本中包含概念解释，并配有可在 IDE 中交互运行的代码。
+代码可被修改以进行实验。
 
-See more information about the integration of [Kotlin Notebooks with the IntelliJ Platform](tools_kotlin_notebook.md).
+了解更多关于 [IntelliJ 平台上的 Kotlin 笔记本](tools_kotlin_notebook.md) 集成的信息。
 
 ## 常见问题 {id=faq}
 
@@ -657,16 +657,16 @@ See more information about the integration of [Kotlin Notebooks with the Intelli
 如果代码必须在 EDT 上调用，而当前线程可能是 EDT 或 BGT，请使用 [`UIUtil.invokeLaterIfNeeded()`](%gh-ic%/platform/util/ui/src/com/intellij/util/ui/UIUtil.java)。
 如果当前线程是 EDT，此方法将立即运行代码；如果当前线程是 BGT，则会调度稍后的调用。
 
-### 为什么目前只允许在 EDT 上进行写入操作？ {id=why-write-actions-are-currently-allowed-only-on-edt}
+### 为什么目前只允许在 EDT 上进行写操作？ {id=why-write-actions-are-currently-allowed-only-on-edt}
 
 读取数据模型通常是在 EDT 上执行的，以便在 UI 中显示结果。
 IntelliJ Platform 已有超过 20 年的历史，在其初期，Java 并未提供泛型和 lambda 等特性。
 获取读取锁的代码非常冗长。
 为了方便起见，决定在 EDT 上无需读取锁（即使是隐式获取的）即可读取数据。
 
-这样做的后果是，写入操作只能在 EDT 上进行，以避免读写冲突。
+这样做的后果是，写操作只能在 EDT 上进行，以避免读写冲突。
 由于 EDT 是单线程的，其性质本身就提供了这种可能性。
-事件队列保证了读取和写入操作是有序的，并且逐一执行，不会相互交织。
+事件队列保证了读取和写操作是有序的，并且逐一执行，不会相互交织。
 
 ### 为什么写意图锁可以从任何线程获取，但写锁只能从 EDT 获取？
 {id=why-can-write-intent-lock-be-acquired-from-any-thread-but-write-lock-only-from-edt}

@@ -8,12 +8,12 @@
 
 监听器可以在应用程序（全局）或 [项目](project.md) 级别定义。
 
-> All available listeners/topics are listed on [](intellij_platform_extension_point_list.md) and [](intellij_community_plugins_extension_point_list.md)
-> under _Listeners_ sections.
+> 所有可用的监听器/主题在 [](intellij_platform_extension_point_list.md) 和 [](intellij_community_plugins_extension_point_list.md) 的 _监听器_ 部分中列出。
+> 在 _Listeners_ 部分下。
 >
-> Browse usages inside existing implementations of open-source IntelliJ Platform plugins via [IntelliJ Platform Explorer](https://jb.gg/ipe).
+> 通过 [IntelliJ 平台资源管理器](https://jb.gg/ipe) 浏览开源 IntelliJ 平台插件现有实现中的使用情况。
 >
-{title="Locating Listeners/Topics"}
+{title="查找监听器和主题"}
 
 监听器实现必须是无状态的，并且不能实现生命周期（例如，`Disposable`）。
 使用检查 <control>Plugin DevKit | Code | Listener implementation implements 'Disposable'</control> 进行验证（2023.3）。
@@ -124,6 +124,6 @@ final class MyToolWindowListener implements ToolWindowManagerListener {
 : 如果 [`Application.isHeadlessEnvironment()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java) 返回 `true`，将其设置为 `false` 可禁用 listener。
   这也涵盖了 `activeInTestMode` 的情形，因为测试模式意味着无头模式。
 
-> 如果声明的 listener 话题意图被依赖于您的插件的其他插件使用，请考虑在插件分发中 [捆绑它们的源代码](bundling_plugin_openapi_sources.md)。
+> 如果声明的 listener 话题意图被依赖于插件的其他插件使用，请考虑在插件分发中 [分发服务的源代码](bundling_plugin_openapi_sources.md)。
 >
 {style="note"}

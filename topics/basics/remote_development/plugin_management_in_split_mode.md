@@ -1,43 +1,43 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Plugin Management in Split Mode
+# 分离模式下的插件管理
 
 <primary-label ref="2026.1"/>
 
-<link-summary>Understand compatibility checks, plugin synchronization, and installation paths for plugins in split mode.</link-summary>
+<link-summary>了解分离模式下的兼容性检查、插件同步以及插件安装路径。</link-summary>
 
-A plugin can be installed on the backend, on the frontend, or on both sides.
-This article explains how the platform determines that and how plugin synchronization works.
+一个插件可以安装在后端、前端，或同时安装在两侧。
+本文解释平台如何判断这一点，以及插件同步的工作原理。
 
-A separate question is which *modules* of an installed plugin are actually loaded in each process.
-For split plugins, module loadability is controlled by content-module dependencies such as `intellij.platform.backend` and `intellij.platform.frontend`.
-See [Modular Plugins](modular_plugins.md) and [Split Mode](split_mode_and_remote_development.md) for details.
+一个单独的问题是，已安装插件中的哪些 *模块* 实际上会在每个进程中被加载。
+对于拆分插件，模块的可加载性由内容模块依赖关系（如 `intellij.platform.backend` 和 `intellij.platform.frontend`）控制。
+详情请参阅 [模块化插件](modular_plugins.md) 和 [分离模式](split_mode_and_remote_development.md)。
 
-## Compatibility Check
+## 兼容性检查 {id="compatibility-check"}
 
-A plugin may be:
-- compatible only with the backend
-- compatible only with the frontend
-- compatible with both sides
+一个插件可能：
+- 仅与后端兼容
+- 仅与前端兼容
+- 与前后端均兼容
 
-Compatibility is determined by the dependencies declared by the plugin and its content modules.
-By default, content modules are optional, which means that if a particular module's dependencies are not satisfied, that module is not loaded, but this does not affect the loading of other plugin modules.
-As a result, if the plugin dependencies are satisfied, the plugin is loaded.
-If a plugin consists of multiple modules and the dependencies of at least one module are satisfied, the plugin is loaded.
-For more details about modules and dependencies, see [Modular Plugins](modular_plugins.md).
+兼容性由插件及其内容模块声明的依赖关系决定。
+默认情况下，内容模块是可选的，这意味着如果某个模块的依赖关系未满足，则该模块不会被加载，但这不会影响其他插件模块的加载。
+因此，如果插件依赖关系得到满足，插件将被加载。
+如果一个插件包含多个模块，且至少一个模块的依赖关系得到满足，则该插件会被加载。
+关于模块和依赖关系的更多详情，请参阅 [模块化插件](modular_plugins.md)。
 
-When a plugin is installed from JetBrains Marketplace, the plugin manager checks its compatibility with both the frontend and the backend and installs it wherever its dependencies are satisfied.
+当插件从 JetBrains Marketplace 安装时，插件管理器会检查其与前端和后端的兼容性，并在满足依赖关系的条件下将其安装到相应位置。
 
-## Plugin Sync Flow
+## 插件同步流程 {id="plugin-sync-flow"}
 
-When a project is opened, the frontend and backend plugin sets are compared.
-If a difference is detected, the IDE shows a plugin synchronization notification, allowing the user to choose which plugins to install on each side.
+当项目被打开时，前端和后端的插件集合会被进行比较。
+如果检测到差异，IDE 将显示插件同步通知，允许用户选择在每侧安装哪些插件。
 
-### Current Limitation
+### 当前限制 {id="current-limitation"}
 
-Plugin synchronization currently works only for plugins that are available on [JetBrains Marketplace](https://plugins.jetbrains.com).
+当前插件同步仅适用于在 [JetBrains Marketplace](https://plugins.jetbrains.com) 上可用的插件。
 
-If a plugin is installed only from a local ZIP or JAR file, the synchronization flow cannot resolve it for the other side through Marketplace metadata.
-For a more convenient installation method than ad hoc local archives, consider publishing the plugin to JetBrains Marketplace or using a [custom plugin repository](custom_plugin_repository.md).
+如果插件仅从本地 ZIP 或 JAR 文件安装，同步流程将无法通过 Marketplace 元数据在另一端解析该插件。
+与临时本地归档相比，更便捷的安装方式是将插件发布到 JetBrains Marketplace 或使用 [自定义插件仓库](custom_plugin_repository.md)。
 
 <include from="snippets.topic" element-id="missingContent"/>

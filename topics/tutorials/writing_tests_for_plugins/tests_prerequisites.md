@@ -1,21 +1,21 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 1. Tests Prerequisites
+# 1. 测试前提条件
 
-<link-summary>Setting up the test folders structure and mocking the project's SDK.</link-summary>
+<link-summary>设置测试文件夹结构并模拟项目的 SDK。</link-summary>
 
 <snippet id="custom_language_testing_tutorial_header">
 
-> This page is part of multistep [](writing_tests_for_plugins.md) tutorial.
+> 本页面是多步骤 [](writing_tests_for_plugins.md) 教程的一部分。
 
 </snippet>
 
-This page discusses the steps to configure a plugin project for creating tests.
+本页面讨论如何为创建测试配置插件项目。
 
-## Create a Folder for Tests
+## 创建测试文件夹 {id="create-a-folder-for-tests"}
 
-Open the plugin project and create a separate folder named <path>test</path> under the <path>src</path> directory.
-Under <path>test</path>, create the <path>java</path> folder for test source code, and the folder <path>testData</path> for [test data files](test_project_and_testdata_directories.md) and reimport the Gradle project.
+打开插件项目，在 <path>src</path> 目录下创建一个名为 <path>test</path> 的独立文件夹。
+在 <path>test</path> 下，为测试源代码创建 <path>java</path> 文件夹，为 [测试数据文件](test_project_and_testdata_directories.md) 创建 <path>testData</path> 文件夹，并重新导入 Gradle 项目。
 
 ```plantuml
 @startuml
@@ -37,7 +37,7 @@ end title
 @enduml
 ```
 
-## Set the Run Configuration Parameters
+## 设置运行配置参数 {id="set-the-run-configuration-parameters"}
 
-Because some tests use Java files as test data, the tests need to mock up the project's SDK.
-See the [](testing_faq.md#how-to-test-a-jvm-language) section for details.
+由于某些测试使用 Java 文件作为测试数据，测试需要模拟项目的 SDK。
+请参阅 [](testing_faq.md#how-to-test-a-jvm-language) 部分以获取详细信息。

@@ -1,53 +1,53 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Working with Icons
+# 图标使用
 
-<link-summary>Adding, organizing, and working with IntelliJ Platform and custom icons.</link-summary>
+<link-summary>添加、组织和使用 IntelliJ 平台及自定义图标。</link-summary>
 
 <tldr>
 
-**Code**: [`AllIcons`](%gh-ic%/platform/util/ui/src/com/intellij/icons/AllIcons.java)
+**代码**：[`AllIcons`](%gh-ic%/platform/util/ui/src/com/intellij/icons/AllIcons.java)
 
-**UI Guidelines**: [Icons list](https://intellij-icons.jetbrains.design), [](icons_style.md)
+**UI 规范**：[图标列表](https://intellij-icons.jetbrains.design)，[](icons_style.md)
 
-**See also**: [User Interface FAQ - Icons](ui_faq.md#icons)
+**另请参阅**：[用户界面常见问题 - 图标](ui_faq.md#icons)
 
 </tldr>
 
-Icons are used widely by IntelliJ Platform plugins.
-Plugins need icons mostly for [actions](action_system.md), custom component renderers, [tool windows](tool_windows.md), etc.
+图标被 IntelliJ 平台插件广泛使用。
+插件主要需要图标用于 [操作](action_system.md)，自定义组件渲染器，[工具窗口](tool_windows.md) 等。
 
-> A [plugin logo](plugin_icon_file.md), which represents the plugin itself, has different requirements than icons used within plugins.
+> 一个 [插件图标](plugin_icon_file.md)，代表插件本身，其要求与插件内部使用的图标不同。
 
-## Platform vs. Custom Icons
+## 平台图标与自定义图标 {id="platform-vs-custom-icons"}
 
-Plugins should reuse existing platform icons whenever possible.
+插件应尽可能复用平台图标。
 
-Use the [Icons list](https://intellij-icons.jetbrains.design) to browse existing icons.
-Platform icons are located in [`AllIcons`](%gh-ic%/platform/util/ui/src/com/intellij/icons/AllIcons.java).
-Icons from plugins are located in the corresponding `<PLUGIN_NAME>Icons` class (e.g., [`GithubIcons`](%gh-ic%/plugins/github/github-core/gen/org/jetbrains/plugins/github/GithubIcons.java)).
+使用 [图标列表](https://intellij-icons.jetbrains.design) 浏览现有图标。
+平台图标位于 [`AllIcons`](%gh-ic%/platform/util/ui/src/com/intellij/icons/AllIcons.java)。
+插件中的图标位于相应的 `<PLUGIN_NAME>Icons` 类（例如[`GithubIcons`](%gh-ic%/plugins/github/github-core/gen/org/jetbrains/plugins/github/GithubIcons.java)）。
 
-If custom icons are required, refer to detailed [design guide](icons_style.md).
+若需要自定义图标，请参阅详细 [设计指南](icons_style.md)。
 
-## Organizing Icons
+## 图标组织 {id="organizing-icons"}
 
-> See [Action Basics](%gh-sdk-samples-master%/action_basics) sample plugin as a reference.
+> 参阅 [操作基础](%gh-sdk-samples-master%/action_basics) 示例插件作为参考。
 
-In the case of a Gradle-based project, icons should be placed in the <path>resources</path> directory.
-If the project is DevKit-based, the recommended approach is to put icons to a dedicated [source root](https://www.jetbrains.com/help/idea/content-roots.html) marked as <control>Resources Root</control>, e.g., <path>icons</path> or <path>resources</path>.
+在基于 Gradle 的项目中，图标应放置在 <path>resources</path> 目录中。
+如果项目是 DevKit-基于的，推荐将图标放入一个专用的 [源码根目录](https://www.jetbrains.com/help/idea/content-roots.html)，并标记为 <control>Resources Root</control>，e.g.，<path>icons</path> 或 <path>resources</path>。
 
-If the icons are referenced only in <path>[plugin.xml](plugin_configuration_file.md)</path> or via [`@Presentation`](%gh-ic%/platform/analysis-api/src/com/intellij/ide/presentation/Presentation.java) `icon` attribute, then they can be [referenced by paths](#by-path).
-In case the icons are referenced from the code and/or XML many times, it's convenient to organize them in an [icon holder class](#icons-class).
+如果图标仅在 <path>[plugin.xml](plugin_configuration_file.md)</path> 或通过 [`@Presentation`](%gh-ic%/platform/analysis-api/src/com/intellij/ide/presentation/Presentation.java) `icon` 属性中被引用，则可以 [通过路径引用](#by-path)。
+如果图标在代码和/或 XML 中被多次引用，将其组织在 [图标持有类](#icons-class) 中会更方便。
 
-### Icons Class
+### 图标类 {id="icons-class"}
 
-> Starting with 2021.2, the `*Icons` class is not required to be located in the `icons` package but can use the plugin's package:
+> 从 2021.2 版本开始，`*Icons` 类不再需要位于 `icons` 包中，可以使用插件的包路径：
 >
 > `icons.MyIcons` &rarr; `com.example.plugin.MyIcons`.
 >
 {style="note"}
 
-Define a class/interface in a top-level package called `icons` holding icon constants as static fields:
+在顶层包中定义一个名为 `icons` 的类/接口，包含图标常量作为静态字段：
 
 <tabs>
 <tab title="Java">
@@ -65,7 +65,7 @@ public interface MyIcons {
 
 <tab title="Kotlin">
 
-When using Kotlin, fields must be annotated with `@JvmField`:
+使用 Kotlin 时，字段必须使用 `@JvmField` 注解：
 
 ```kotlin
 package icons
@@ -81,17 +81,17 @@ object MyIcons {
 </tab>
 </tabs>
 
-The `getIcon()` method of [`IconLoader`](%gh-ic%/platform/util/ui/src/com/intellij/openapi/util/IconLoader.kt) can be used to access the icons.
-The path to the icon passed in as argument to `IconLoader.getIcon()` **must** start with leading `/`.
+可以通过 [`IconLoader`](%gh-ic%/platform/util/ui/src/com/intellij/openapi/util/IconLoader.kt) 类的 `getIcon()` 方法访问图标：
+传给 `IconLoader.getIcon()` 的图标路径 **必须** 以 `/` 开头。
 
-## Using Icons
+## 使用图标 {id="using-icons"}
 
-Icons defined inside <path>plugin.xml</path> with `icon` attribute for [`<action>`](plugin_configuration_file.md#idea-plugin__actions__action) or [extension point](plugin_extension_points.md),
-as well as in [`@Presentation`](%gh-ic%/platform/analysis-api/src/com/intellij/ide/presentation/Presentation.java) `icon` attribute, can be referenced in two ways.
+在 <path>plugin.xml</path> 内部定义的图标，带有 `icon` 属性用于 [`<action>`](plugin_configuration_file.md#idea-plugin__actions__action) 或 [扩展点](plugin_extension_points.md)，
+以及在 [`@Presentation`](%gh-ic%/platform/analysis-api/src/com/intellij/ide/presentation/Presentation.java) 中带有 `icon` 属性的图标，可以通过两种方式引用：
 
-### By Path
+### 通过路径 {id="by-path"}
 
-To reference an icon by path, provide the path relative to the resources directory, e.g., for icons located in <path>my-plugin/src/main/resources/icons</path> directory:
+要通过路径引用图标，请提供相对于资源目录的路径，例如用于位于 <path>my-plugin/src/main/resources/icons</path> 目录中的图标：
 
 ```xml
 <actions>
@@ -103,11 +103,11 @@ To reference an icon by path, provide the path relative to the resources directo
 </extensions>
 ```
 
-### By Icons Class
+### 通过图标类 {id="by-icons-class"}
 
-In the case of [icon holder class](#icons-class), reference the icon constants.
-Note that if the class is located in the top-level `icons` package, the `icons` package name will be automatically prefixed and must not be specified.
-In case of placing the class in a custom package, the full package name must be provided, e.g.:
+在 [图标持有类](#icons-class) 情况下，引用图标常量。
+注意，如果类位于顶层 `icons` 包中，`icons` 包名将自动前缀，无需手动指定。
+如果将类放置在自定义包中，必须提供完整包名，例如：
 
 ```xml
 <actions>
@@ -122,34 +122,34 @@ In case of placing the class in a custom package, the full package name must be 
 </extensions>
 ```
 
-## Icon Files
+## 图标文件 {id="icon-files"}
 
-The IntelliJ Platform supports HiDPI displays and comes with a bundled [dark theme](https://www.jetbrains.com/help/idea/user-interface-themes.html).
-Thus, every icon should have a dedicated variant for dark theme and optionally for [HiDPI](#hidpi-version).
-If the original icon works well enough in dark theme, a dark variant is not required.
+IntelliJ 平台支持 HiDPI 显示，并内置了 [深色主题](https://www.jetbrains.com/help/idea/user-interface-themes.html)。
+因此，每个图标都应有专用于深色主题的变体，可选地还应有 [HiDPI](#hidpi-version) 变体。
+如果原始图标在深色主题中表现良好，则无需提供深色变体。
 
-The platform will load the best matching icon variant (if available) depending on the current environment.
+平台将根据当前环境加载最匹配的图标变体（如果可用）。
 
-### Icon Sizes
+### 图标尺寸 {id="icon-sizes"}
 
-Required icon sizes depend on the usage as listed in the following table:
+所需图标尺寸取决于使用场景，具体如下表所示：
 
-| Usage                                                                       | Icon Size                                                       |
+| 用法                                                                       | 图标尺寸                                                       |
 |-----------------------------------------------------------------------------|-----------------------------------------------------------------|
-| Node, Action, Filetype                                                      | 16&times;16                                                     |
-| Tool window                                                                 | 13&times;13                                                     |
-| Tool window for [New UI](https://www.jetbrains.com/help/idea/new-ui.html)   | 20&times;20 and 16&times;16 (see [](#new-ui-tool-window-icons)) |
-| Editor gutter                                                               | 12&times;12                                                     |
-| Editor gutter for [New UI](https://www.jetbrains.com/help/idea/new-ui.html) | 14&times;14                                                     |
+| 节点、操作、文件类型                                                      | 16&times;16                                                     |
+| 工具窗口                                                                 | 13&times;13                                                     |
+| 用于 [新 UI](https://www.jetbrains.com/help/idea/new-ui.html) 的工具窗口   | 20&times;20 和 16&times;16（参阅 [](#new-ui-tool-window-icons)） |
+| 编辑器边距                                                               | 12&times;12                                                     |
+| 编辑器边距用于 [新 UI](https://www.jetbrains.com/help/idea/new-ui.html) | 14&times;14                                                     |
 
-As SVG icons can be scaled arbitrarily,
-they provide good results in HiDPI environments or when used in combination with bigger screen fonts (e.g., in [Presentation Mode](https://www.jetbrains.com/help/idea/ide-viewing-modes.html)).
+由于 SVG 图标可以任意缩放，
+因此在 HiDPI 环境或与较大屏幕字体结合使用时（例如在 [展示模式](https://www.jetbrains.com/help/idea/ide-viewing-modes.html) 中）效果良好。
 
-A base size denoting the size (in the user space) of the rendered image in 1x scale should be provided.
-The size is set via the `width` and `height` attributes omitting the size units.
-If unspecified, it defaults to 16&times;16 pixels.
+应提供一个基础尺寸，表示在用户空间中 1x 缩放下渲染图像的大小。
+尺寸通过 `width` 和 `height` 属性设置，不包含尺寸单位。
+若未指定，则默认为 16&times;16 像素。
 
-A minimal SVG icon file:
+一个最小的 SVG 图标文件：
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">
@@ -157,54 +157,54 @@ A minimal SVG icon file:
 </svg>
 ```
 
-#### HiDPI Version
+#### HiDPI 版本 {id="hidpi-version"}
 
-The icon graphics of such an icon can be expressed in more details via double precision.
-If the icon graphics are simple enough so that it renders perfectly in every scale, then the HiDPI version can be omitted.
-The HiDPI version should still provide the same base size.
+该图标图形可通过双精度表达得更详细。
+如果图标图形足够简单，能够在所有缩放级别下完美渲染，则可以省略 HiDPI 版本。
+HiDPI 版本仍应提供相同的基尺寸。
 
-### Filenames
+### 文件名 {id="filenames"}
 
-All icon files must be placed in the same directory following this naming pattern:
+所有图标文件必须放置在同一个目录中，遵循以下命名模式：
 
-| Theme/Resolution                | Filename                          | Icon Size                   |
+| 主题/分辨率                | 文件名                          | 图标尺寸                   |
 |---------------------------------|-----------------------------------|-----------------------------|
 | Light                           | <path>iconName.svg</path>         | W&times;H                   |
 | Dark                            | <path>iconName_dark.svg</path>    | W&times;H                   |
 | Light + [HiDPI](#hidpi-version) | <path>iconName@2x.svg</path>      | 2&times;W &times; 2&times;H |
 | Dark + [HiDPI](#hidpi-version)  | <path>iconName@2x_dark.svg</path> | 2&times;W &times; 2&times;H |
 
-## New UI Icons
+## 新 UI 图标 {id="new-ui-icons"}
 <primary-label ref="2022.3"/>
 
-> See [](UI_kit.md) for guidelines and overview.
+> 请参阅 [](UI_kit.md) 获取指南和概览。
 
-To fully support the [New UI](https://www.jetbrains.com/help/idea/new-ui.html), the plugin must provide additional dedicated icons and mapping information.
-This allows supporting both UI variants at the same time, depending on what the user has selected.
+为了完全支持 [新 UI](https://www.jetbrains.com/help/idea/new-ui.html)，插件必须提供额外的专用图标和映射信息。
+这使得能够同时支持两种 UI 变体，具体取决于用户的选择。
 
-<procedure title="Setup">
+<procedure title="配置">
 
-1. Create a new <path>expui</path> directory in the icon root directory ([Reference](#organizing-icons)).
-2. Copy all icons for the New UI into this directory.
-3. Create an empty <path>\$PluginName\$IconMappings.json</path> mapping file in the resources directory.
-4. Register <path>\$PluginName\$IconMappings.json</path> in <path>plugin.xml</path> via the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.iconMapper"/></include>.
+1. 在图标根目录（[参阅](#organizing-icons)）中创建一个新的 <path>expui</path> 目录。
+2. 将所有新 UI 的图标复制到该目录中。
+3. 在 resources 目录中创建一个空的 <path>\$PluginName\$IconMappings.json</path> 映射文件。
+4. 在 <path>plugin.xml</path> 中通过 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.iconMapper"/></include> 注册 <path>\$PluginName\$IconMappings.json</path>。
 
 </procedure>
 
-> Sample setup from the Python plugin:
+> Python 插件的示例设置：
 >
-> - Icon resources root directory: [`icons`](%gh-ic%/python/pluginResources/icons)
-> - Mapping file: [`PythonIconMappings.json`](%gh-ic%/python/pluginResources/PythonIconMappings.json)
-> - Extension point registration (`<iconMapper mappingFile="MavenIconMappings.json"/>`): [`intellij.python.community.impl.xml`](%gh-ic%/python/pluginResources/intellij.python.community.impl.xml)
+> - 图标资源根目录：[`icons`](%gh-ic%/python/pluginResources/icons)
+> - 映射文件：[`PythonIconMappings.json`](%gh-ic%/python/pluginResources/PythonIconMappings.json)
+> - 扩展点注册（`<iconMapper mappingFile="MavenIconMappings.json"/>`）：[`intellij.python.community.impl.xml`](%gh-ic%/python/pluginResources/intellij.python.community.impl.xml)
 
-### Mapping Entries
+### 映射条目 {id="mapping-entries"}
 
-All New UI icons must be mapped in the <path>\$PluginName\$IconMappings.json</path> mapping file.
+所有新 UI 图标必须在 <path>\$PluginName\$IconMappings.json</path> 映射文件中进行映射。
 
-For each New UI icon, add a mapping entry inside `expui` block.
-Each directory starts a new block containing all its entries (see linked `MavenIconMappings.json` sample from above).
+对于每个新 UI 图标，需在 `expui` 块内添加一条映射条目。
+每个目录启动一个新块，包含其所有条目（参阅上方链接的 `MavenIconMappings.json` 示例）。
 
-In this example, the icon root directory is named <path>icons</path>:
+在此示例中，图标根目录名为 <path>icons</path>：
 
 ```json
 {
@@ -222,8 +222,8 @@ In this example, the icon root directory is named <path>icons</path>:
 }
 ```
 
-If one new icon replaces several old icons, use a JSON list.
-Example from [`PlatformIconMappings.json`](%gh-ic%/platform/icons/src/PlatformIconMappings.json):
+如果一个新图标替代了多个旧图标，应使用 JSON 列表。
+来自 [`PlatformIconMappings.json`](%gh-ic%/platform/icons/src/PlatformIconMappings.json) 的示例：
 
 ```json
 "vcs.svg": [
@@ -232,54 +232,54 @@ Example from [`PlatformIconMappings.json`](%gh-ic%/platform/icons/src/PlatformIc
 ]
 ```
 
-### New UI Tool Window Icons
+### 新 UI 工具窗口图标 {id="new-ui-tool-window-icons"}
 
-The New UI uses _outlined_ icons for tool windows that have a size of 20&times;20 pixels and 16&times;16 pixels in
-[Compact Mode](https://www.jetbrains.com/help/idea/new-ui.html#compact-mode).
-To provide all necessary variants of a tool window icon use the following filename scheme:
+新 UI 为尺寸为 20&times;20 像素和 16&times;16 像素的工具窗口使用_轮廓_图标
+[紧凑模式](https://www.jetbrains.com/help/idea/new-ui.html#compact-mode).
+为提供工具窗口图标的全部必要变体，使用以下文件名方案：
 
-| Theme/Mode           | Filename                                   | Icon Size   |
+| 主题/模式           | 文件名                                   | 图标尺寸   |
 |----------------------|--------------------------------------------|-------------|
 | Light                | <path>toolWindowIcon@20x20.svg</path>      | 20&times;20 |
 | Dark                 | <path>toolWindowIcon@20x20_dark.svg</path> | 20&times;20 |
-| Light + Compact Mode | <path>toolWindowIcon.svg</path>            | 16&times;16 |
-| Dark + Compact Mode  | <path>toolWindowIcon_dark.svg</path>       | 16&times;16 |
+| 浅色 + 紧凑模式 | <path>toolWindowIcon.svg</path>            | 16&times;16 |
+| 深色 + 紧凑模式  | <path>toolWindowIcon_dark.svg</path>       | 16&times;16 |
 
-### New UI Icon Colors
+### 新 UI 图标颜色 {id="new-ui-icon-colors"}
 
-To work as expected, the New UI requires specific colors for icon content.
-This is necessary for situations where tool window buttons are active, during which the background is highlighted.
-To enhance contrast, the IntelliJ Platform dynamically alters the icon's content color to white.
+为了正常工作，新 UI 需要特定的图标内容颜色。
+这在工具窗口按钮处于激活状态时是必要的，此时背景会被高亮显示。
+为了增强对比度，IntelliJ 平台会动态地将图标内容颜色更改为白色。
 
-Hence, for the creation of light and dark mode variants, plugin authors must use the following prescribed colors within their icons:
+因此，为了创建亮色和暗色模式变体，插件作者必须在其图标中使用以下规定的颜色：
 
-| Theme | Color Code                                  |
+| 主题 | 颜色代码                                  |
 |-------|---------------------------------------------|
 | Light | `#6C707E` <format color="6C707E">▆</format> |
 | Dark  | `#CED0D6` <format color="CED0D6">▆</format> |
 
-> Various online resources, like the UI Guidelines
-> [here](tool_window.md) and
-> [here](icons_style.md#grid-and-size),
-> will be updated soon and currently don't include information about the New UI.
+> 各种在线资源，如 UI 设计指南
+> [此处](tool_window.md) 和
+> [此处](icons_style.md#grid-and-size),
+> 将很快更新，目前尚未包含关于新 UI 的信息。
 >
 {style="note"}
 
-## Animated Icons
+## 动画图标 {id="animated-icons"}
 
 <tldr>
 
-**UI Guidelines**: [](loader.md)
+**UI 规范**：[](loader.md)
 
 </tldr>
 
-Animated icons are a way to show that a plugin is now performing some long-time action, e.g., when the plugin is loading some data.
+动画图标是一种方式，用于表示插件正在执行长时间操作，例如当插件加载数据时。
 
-Any animated icon is a set of frames that loop with a delay.
+任何动画图标都是一组循环播放并带有延迟的帧。
 
-To create a new animated icon, use the
+要创建一个新的动画图标，请使用
 [`AnimatedIcon`](%gh-ic%/platform/ide-core/src/com/intellij/ui/AnimatedIcon.java).
-To create an icon where frames follow each other with the same delay, use a constructor that accepts a delay and icons:
+要创建一个帧之间具有相同延迟的图标，请使用接受延迟和图标参数的构造函数：
 
 ```java
 AnimatedIcon icon = new AnimatedIcon(
@@ -288,24 +288,24 @@ AnimatedIcon icon = new AnimatedIcon(
     AllIcons.Ide.Macro.Recording_2);
 ```
 
-To create an icon from frames with different delays, use `AnimatedIcon.Frame`.
-Each frame represents an icon, and a delay until the next frame.
+要创建具有不同延迟帧的图标，请使用 `AnimatedIcon.Frame`。
+每个帧代表一个图标，以及到下一个帧的延迟。
 
-> Set [`AnimatedIcon.ANIMATION_IN_RENDERER_ALLOWED`](%gh-ic%/platform/ide-core/src/com/intellij/ui/AnimatedIcon.java) client property to `true` for list, table,
-> and tree components to repaint animated icons automatically.
-> See its Javadoc for details.
+> 将 [`AnimatedIcon.ANIMATION_IN_RENDERER_ALLOWED`](%gh-ic%/platform/ide-core/src/com/intellij/ui/AnimatedIcon.java) 客户端属性设置为 `true`，以便在列表、表格 和 树组件中自动重新绘制动画图标。
+> 并使树组件自动重新绘制动画图标。
+> 请参阅其 Javadoc 以获取详细信息。
 
-#### Progress Icon
+#### 进度图标 {id="progress-icon"}
 
-Use the predefined `AnimatedIcon.Default` loader icon to indicate a long process.
-This icon has a larger `AnimatedIcon.Big` version.
+使用预定义的 `AnimatedIcon.Default` 加载图标来表示一个长时间的处理过程。
+这个图标有一个更大的 `AnimatedIcon.Big` 版本。
 
-Alternatively, use [`AsyncProcessIcon`](%gh-ic%/platform/platform-api/src/com/intellij/util/ui/AsyncProcessIcon.java).
+或者，使用 [`AsyncProcessIcon`](%gh-ic%/platform/platform-api/src/com/intellij/util/ui/AsyncProcessIcon.java)。
 
-## Icon Tooltips
+## 图标提示 {id="icon-tooltips"}
 
-Register a resource bundle via <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.iconDescriptionBundle"/></include> to provide tooltips automatically for all [`SimpleColoredComponent`](%gh-ic%/platform/platform-api/src/com/intellij/ui/SimpleColoredComponent.java) renderers.
+通过 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.iconDescriptionBundle"/></include> 注册资源包，以自动为所有 [`SimpleColoredComponent`](%gh-ic%/platform/platform-api/src/com/intellij/ui/SimpleColoredComponent.java) 渲染器提供提示信息。
 
-Create `icon.<icon-path>.tooltip` key in the resource bundle, where `<icon-path>` is the icon path with leading slash and `.svg` removed and slashes replaced with dots:
+在资源包中创建 `icon.<icon-path>.tooltip` 键，其中 `<icon-path>` 是带有前导斜杠的图标路径，且 `.svg` 被移除，斜杠被替换为点：
 
 <path>/nodes/class.svg</path> &rarr; `icon.nodes.class.tooltip`

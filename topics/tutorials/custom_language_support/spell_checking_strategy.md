@@ -1,33 +1,33 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 21. Spell Checking
+# 21. 拼写检查
 
-<link-summary>Sample implementation of spellchecking strategy allowing to analyze spell correctness in Simple language elements.</link-summary>
+<link-summary>提供拼写检查策略的示例，可用于分析 Simple 语言元素的拼写正确性。</link-summary>
 
 <include from="language_and_filetype.md" element-id="custom_language_tutorial_header"></include>
 
 <tldr>
 
-**Reference**: [](spell_checking.md)
+**引用**: [](spell_checking.md)
 
-**Code**: [`SimpleSpellcheckingStrategy`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSpellcheckingStrategy.java)
+**代码**：[`SimpleSpellcheckingStrategy`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSpellcheckingStrategy.java)
 
 </tldr>
 
-Spell checking allows users to see spelling errors while editing code.
+拼写检查允许用户在编辑代码时查看拼写错误。
 
-## Define a SimpleSpellcheckingStrategy
+## 定义一个 SimpleSpellcheckingStrategy {id="define-a-simplespellcheckingstrategy"}
 
-The [`SimpleSpellcheckingStrategy`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSpellcheckingStrategy.java) extends
+[`SimpleSpellcheckingStrategy`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSpellcheckingStrategy.java) 扩展了
 [`SpellcheckingStrategy`](%gh-ic%/spellchecker/src/com/intellij/spellchecker/tokenizer/SpellcheckingStrategy.java)
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSpellcheckingStrategy.java" include-symbol="SimpleSpellcheckingStrategy"}
 
-## Register the SimpleSpellcheckingStrategy
+## 注册 SimpleSpellcheckingStrategy {id="register-the-simplespellcheckingstrategy"}
 
-The implementation is registered with the IntelliJ Platform in the plugin configuration file using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spellchecker.support"/></include>.
+实现通过插件配置文件中的 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spellchecker.support"/></include> 注册到 IntelliJ 平台。
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -35,11 +35,11 @@ The implementation is registered with the IntelliJ Platform in the plugin config
 </extensions>
 ```
 
-## Run the Project
+## 运行项目 {id="run-the-project"}
 
-[Run](creating_plugin_project.md#running-the-plugin) the plugin.
+安装插件 [运行](creating_plugin_project.md#running-the-plugin)。
 
-Open the <path>test.simple</path> file and make an intentional spelling mistake.
-The IDE will highlight the error and suggest a quick fix.
+打开 <path>test.simple</path> 文件并故意拼写错误。
+IDE 将高亮错误并提供快速修复建议。
 
-![Spellchecking](spell_checking.png)
+![拼写检查](spell_checking.png)

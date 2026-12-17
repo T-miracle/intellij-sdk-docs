@@ -1,38 +1,38 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# File View Providers
+# 文件视图提供者
 
-<link-summary>Handling multiple languages PSI trees in a single file.</link-summary>
+<link-summary>在单个文件中处理多种语言的 PSI 树。</link-summary>
 
-A file view provider ([`FileViewProvider`](%gh-ic%/platform/core-api/src/com/intellij/psi/FileViewProvider.java)) manages access to multiple PSI trees within a single file.
+文件视图提供者（[`FileViewProvider`](%gh-ic%/platform/core-api/src/com/intellij/psi/FileViewProvider.java)）管理对单个文件中多个 PSI 树的访问。
 
-For example, a JSPX page has a separate PSI tree for the Java code in it (`PsiJavaFile`), a separate tree for the XML code (`XmlFile`), and a separate tree for JSP as a whole ([`JspFile`](%gh-ic%/java/jsp-openapi/src/com/intellij/psi/jsp/JspFile.java)).
+例如，JSPX 页面包含其 Java 代码的独立 PSI 树（`PsiJavaFile`），XML 代码的独立树（`XmlFile`），以及整个 JSP 的独立树（[`JspFile`](%gh-ic%/java/jsp-openapi/src/com/intellij/psi/jsp/JspFile.java)）。
 
-Each of the PSI trees covers the entire contents of the file and contains special "outer language elements" in the places where contents in a different language can be found.
+每个 PSI 树覆盖文件的全部内容，并在不同语言内容所在位置包含特殊的“外层语言元素”。
 
-A `FileViewProvider` instance corresponds to a single `VirtualFile`, a single `Document`, and can retrieve multiple `PsiFile` instances.
+一个 `FileViewProvider` 实例对应一个 `VirtualFile`，一个 `Document`，并且可以检索多个 `PsiFile` 实例。
 
-## How do I get a `FileViewProvider`?
+## 如何获取一个 `FileViewProvider`？ {id="how-do-i-get-a-fileviewprovider"}
 
-| Context                         | API                                                                                                                    |
+| 上下文                         | API                                                                                                                    |
 |---------------------------------|------------------------------------------------------------------------------------------------------------------------|
-| [PSI File](psi_files.md)        | [`PsiFile.getViewProvider()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiFile.java)                             |
-| [Virtual File](virtual_file.md) | [`PsiManager.getInstance(project).findViewProvider()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiManager.java) |
+| [PSI 文件](psi_files.md)        | [`PsiFile.getViewProvider()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiFile.java)                             |
+| [虚拟文件](virtual_file.md) | [`PsiManager.getInstance(project).findViewProvider()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiManager.java) |
 
-## What can I do with a `FileViewProvider`?
+## 我可以对一个 `FileViewProvider` 做什么？ {id="what-can-i-do-with-a-fileviewprovider"}
 
-* To get the set of all languages for which PSI trees exist in a file: `fileViewProvider.getLanguages()`
-* To get the PSI tree for a particular language: `fileViewProvider.getPsi(language)`.
-  For example, to get the PSI tree for XML, use `fileViewProvider.getPsi(XMLLanguage.INSTANCE)`.
-* To find an element of a particular language at the specified offset in the file: `fileViewProvider.findElementAt(offset, language)`
+* 要获取文件中存在 PSI 树的所有语言集合：`fileViewProvider.getLanguages()`
+* 要获取特定语言的 PSI 树：`fileViewProvider.getPsi(language)`。
+  例如，要获取 XML 的 PSI 树，使用 `fileViewProvider.getPsi(XMLLanguage.INSTANCE)`。
+* 要在文件指定偏移位置找到特定语言的元素：`fileViewProvider.findElementAt(offset, language)`
 
-## How do I extend the `FileViewProvider`?
+## 我该如何扩展 `FileViewProvider`？ {id="how-do-i-extend-the-fileviewprovider"}
 
-To create a file type that has multiple interspersing trees for different languages, a plugin must contain an extension to the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileType.fileViewProviderFactory"/></include>.
+要创建一个具有多种嵌入式树（不同语言）的文件类型，插件必须包含对 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileType.fileViewProviderFactory"/></include> 的扩展。
 
-Implement [`FileViewProviderFactory`](%gh-ic%/platform/core-api/src/com/intellij/psi/FileViewProviderFactory.java) and return the custom `FileViewProvider` implementation from `createFileViewProvider()` method.
+实现 [`FileViewProviderFactory`](%gh-ic%/platform/core-api/src/com/intellij/psi/FileViewProviderFactory.java) 并从 `createFileViewProvider()` 方法返回自定义 `FileViewProvider` 实现。
 
-Register as follows in <path>[plugin.xml](plugin_configuration_file.md)</path>:
+在 <path>[plugin.xml](plugin_configuration_file.md)</path> 中注册如下：
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -42,4 +42,4 @@ Register as follows in <path>[plugin.xml](plugin_configuration_file.md)</path>:
 </extensions>
 ```
 
-Where `$FILE_TYPE$` refers to the type of the file being created (for example, "JSF").
+其中 `$FILE_TYPE$` 指向正在创建的文件类型（例如，“JSF”）。

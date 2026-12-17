@@ -1,92 +1,92 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Notable Changes in IntelliJ Platform and Plugins API 2024.*
+# IntelliJ 平台和插件 API 2024.* 中的重要变更
 
-<link-summary>List of known Notable API Changes in 2024.*</link-summary>
+<link-summary>2024.* 版本中已知的重要 API 变更列表</link-summary>
 
-_Early Access Program_ (EAP) releases of upcoming versions are available [here](https://eap.jetbrains.com).
+_早期访问计划_（EAP）的即将发布版本已可在 [此处](https://eap.jetbrains.com) 获取。
 
 <include from="snippets.topic" element-id="gradlePluginVersion"/>
 
 ## 2024.3
 
-### IntelliJ Platform 2024.3
+### IntelliJ 平台 2024.3 {id="intellij-platform-20243"}
 
-Dumb-aware "Highlight Usages"
-: [](additional_minor_features.md#semantic-highlight-usages) can be marked as [](indexing_and_psi_stubs.md#DumbAwareAPI).
+带索引感知的“高亮使用”
+: [](additional_minor_features.md#semantic-highlight-usages) 可标记为 [](indexing_and_psi_stubs.md#DumbAwareAPI)。
 
-`ParsingTestCase`: stable PSI check
-: [`ParsingTestCase`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/ParsingTestCase.java) verifies that reparsing causes no changes (Parser bug).
+`ParsingTestCase`：稳定的 PSI 检查
+: [`ParsingTestCase`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/ParsingTestCase.java) 验证重解析不会导致变更（解析器 Bug）。
 
-Performance test classes and methods renamed to _Benchmark_
+性能测试类和方法已重命名为 _Benchmark_
 :
-- [`PerformanceTestInfo`](%gh-ic-242-master%/platform/testFramework/src/com/intellij/testFramework/PerformanceTestInfo.java) has been renamed to [`BenchmarkTestInfo`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/BenchmarkTestInfo.java)
-- [`PlatformTestUtil.newPerformanceTest*()`](%gh-ic-242-master%/platform/testFramework/src/com/intellij/testFramework/PlatformTestUtil.java) methods have been renamed to [`PlatformTestUtil.newBenchmark*()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/PlatformTestUtil.java)
+- [`PerformanceTestInfo`](%gh-ic-242-master%/platform/testFramework/src/com/intellij/testFramework/PerformanceTestInfo.java) 已重命名为 [`BenchmarkTestInfo`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/BenchmarkTestInfo.java)
+- [`PlatformTestUtil.newPerformanceTest*()`](%gh-ic-242-master%/platform/testFramework/src/com/intellij/testFramework/PlatformTestUtil.java) 方法已重命名为 [`PlatformTestUtil.newBenchmark*()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/PlatformTestUtil.java)
 
-Testing: `Logger.error()` behaviour
-: Does not throw during tests anymore, see [issue](https://youtrack.jetbrains.com/issue/IJPL-453) for details.
+测试：`Logger.error()` 行为
+: 测试中不再抛出异常，详情请参阅 [问题](https://youtrack.jetbrains.com/issue/IJPL-453)。
 
 ### IntelliJ IDEA 2024.3
 
-Unbundled _Swing UI Designer_ Plugin
-: [Install](https://plugins.jetbrains.com/plugin/25304-swing-ui-designer) from JetBrains Marketplace.
-Consider using [](kotlin_ui_dsl.md) for forms instead.
+内置的 _Swing UI Designer_ 插件已移除
+: [安装](https://plugins.jetbrains.com/plugin/25304-swing-ui-designer) 来自 JetBrains Marketplace。
+建议使用 [](kotlin_ui_dsl.md) 来创建表单。
 
 ## 2024.2
 
-### IntelliJ Platform 2024.2
+### IntelliJ 平台 2024.2 {id="intellij-platform-20242"}
 
-Dumb-aware intentions and quick-fixes
-: Mark implementations as enabled during indexing, see [](indexing_and_psi_stubs.md#DumbAwareAPI).
+带索引感知的意图操作和快速修复
+: 在索引过程中标记实现为启用，详情请参阅 [](indexing_and_psi_stubs.md#DumbAwareAPI)。
 
-Workspace Model API
-: [](workspace_model.md) represents the project's structure and all its elements and replaces the existing [](project_model.md).
+工作区模型 API
+: [](workspace_model.md) 代表项目的结构及其所有元素，并取代现有的 [](project_model.md)。
 
-Testing: `ProjectActivity`
-: Executed asynchronously now during tests, see [](testing_faq.md#how-to-handle-projectactivity).
+测试：`ProjectActivity`
+: 测试中现在异步执行，参阅 [](testing_faq.md#how-to-handle-projectactivity)。
 
-Testing: indexes
-: Indexes are now built asynchronously during tests, see [](testing_faq.md#how-to-handle-indexing).
+测试：索引
+: 索引现在在测试中异步构建，参阅 [](testing_faq.md#how-to-handle-indexing)。
 
-`ToggleAction` in popups
-: No longer closes popups, see [](action_system.md#toggleActionPopupMenus)
+`ToggleAction` 在弹出窗口中
+: 不再关闭弹出窗口，参阅 [](action_system.md#toggleActionPopupMenus)
 
-### Kotlin Plugin
+### Kotlin 插件 {id="kotlin-plugin"}
 
-Depending on K1 API
-: Plugins using K1 API classes must adjust their usages, see [Migrating Your IntelliJ IDEA Kotlin Plugin to K2 Mode](https://blog.jetbrains.com/platform/2024/09/migrating-your-kotlin-plugin-to-k2-mode/).
+依赖 K1 API
+: 使用 K1 API 类的插件必须调整其使用方式，参阅 [将你的 IntelliJ IDEA Kotlin 插件迁移到 K2 模式](https://blog.jetbrains.com/platform/2024/09/migrating-your-kotlin-plugin-to-k2-mode/)。
 
 ### PyCharm 2024.2
 
-Project setup
-: Note [changes in project setup](pycharm.md#python242) when targeting PyCharm Professional.
+项目配置
+: 当目标为 PyCharm 专业版时，请注意 [项目配置的变更](pycharm.md#python242)。
 
 ## 2024.1
 
-### IntelliJ Platform 2024.1
+### IntelliJ 平台 2024.1 {id="intellij-platform-20241"}
 
-Bundled Localization
-: Initial plugin [localization](providing_translations.md#translated-elements) capabilities.
+内置本地化
+: 初始插件 [本地化](providing_translations.md#translated-elements) 功能。
 
-Using Coroutines
-: It is now recommended to use [](kotlin_coroutines.md) for asynchronous code.
+使用协程
+: 现在建议使用 [](kotlin_coroutines.md) 来处理异步代码。
 
-Running highlighting
-: Highlighting is now performed more efficiently, please refer to [](syntax_highlighting_and_error_highlighting.md#order-of-running-highlighting).
+高亮运行
+: 高亮现在执行得更高效，请参阅 [](syntax_highlighting_and_error_highlighting.md#order-of-running-highlighting)。
 
-Status bar widget for LSP servers
-: Language plugins using LSP can now provide their status for [](language_server_protocol.md#status-bar-integration).
+LSP 服务器的状态栏组件
+: 使用 LSP 的语言插件现在可以为其提供状态给 [](language_server_protocol.md#status-bar-integration)。
 
-Cached Values and Dumb Mode
-: Note change for [](psi_performance.md#projectRootManagerDependency).
+缓存值与索引模式
+: 关于 [](psi_performance.md#projectRootManagerDependency) 的注意事项变更。
 
-Saving Settings on background thread
-: Saving project/application [settings](settings.md) is no longer performed on [EDT](threading_model.md) to avoid freezes.
-  [Issue](https://youtrack.jetbrains.com/issue/IJPL-127/Save-project-application-settings-on-background-thread)
+在后台线程中保存设置
+: 保存项目/应用 [设置](settings.md) 不再在 [EDT](threading_model.md) 上执行，以避免卡顿。
+  [问题](https://youtrack.jetbrains.com/issue/IJPL-127/Save-project-application-settings-on-background-thread)
 
 ### IntelliJ IDEA 2024.1
 
-Unbundled plugins
-: Several plugins (Cucumber Groovy, Cucumber Java) have been unbundled.
-  The IDE will suggest installation if the project contains related framework dependency.
-  If a plugin depends on them, users will need to install them from the [JetBrains Marketplace](https://plugins.jetbrains.com).
+解耦插件
+: 几个插件（Cucumber Groovy、Cucumber Java）已从内置中移除。
+  如果项目包含相关框架依赖，IDE 将提示安装。
+  如果插件依赖于它们，用户需要从 [JetBrains Marketplace](https://plugins.jetbrains.com) 中安装它们。

@@ -1,84 +1,84 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Implementing Lexer
+# 实现词法分析器
 
-<link-summary>A Lexer defines how a file's contents are broken into tokens.</link-summary>
+<link-summary>了解词法分析器如何将文件内容拆分为词法单元。</link-summary>
 
-The lexer, or [lexical analyzer](https://en.wikipedia.org/wiki/Lexical_analysis), defines how a file's contents are broken into tokens.
-The lexer serves as a foundation for nearly all features of custom language plugins, from basic syntax highlighting to advanced code analysis features.
+[词法分析器](https://en.wikipedia.org/wiki/Lexical_analysis)（lexer）负责将文件内容拆分为词法单元（token）。
+词法分析器是几乎所有自定义语言插件功能的基础，从基本的语法高亮到高级代码分析功能。
 
-The API for the lexer is defined by [`Lexer`](%gh-ic%/platform/core-api/src/com/intellij/lexer/Lexer.java).
+词法分析器的 API 由 [`Lexer`](%gh-ic%/platform/core-api/src/com/intellij/lexer/Lexer.java) 定义。
 
-The IDE invokes the lexer in three main contexts, and the plugin can provide different lexer implementations if needed:
+IDE 在三个主要上下文中调用词法分析器，如果需要，插件可以提供不同的词法分析器实现：
 
-*  [Syntax highlighting](syntax_highlighting_and_error_highlighting.md#lexer): The lexer is returned from the implementation of the
+*  [语法高亮](syntax_highlighting_and_error_highlighting.md#lexer): 从扩展点实现中返回词法分析器
    [`SyntaxHighlighterFactory`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/fileTypes/SyntaxHighlighterFactory.java)
-   interface which is registered in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.syntaxHighlighterFactory"/></include>.
+   在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.syntaxHighlighterFactory"/></include> 中注册的接口。
 
-*  [Building the syntax tree of a file](grammar_and_parser.md): the lexer is expected to be returned from
+*  [构建文件的语法树](grammar_and_parser.md): 词法分析器预期从这里返回
    [`ParserDefinition.createLexer()`](%gh-ic%/platform/core-api/src/com/intellij/lang/ParserDefinition.java)
-   implementation registered in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.parserDefinition"/></include>.
+   实现注册在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.parserDefinition"/></include> 中。
 
-*  Building the index of the words contained in the file:
-   if the lexer-based words scanner implementation is used, the lexer is passed to the
+*  构建文件中单词的索引：
+   如果使用基于词法分析器的单词扫描器实现，则会将词法分析器传递给
    [`DefaultWordsScanner`](%gh-ic%/platform/indexing-impl/src/com/intellij/lang/cacheBuilder/DefaultWordsScanner.java)
-   constructor.
-   See also [](find_usages.md).
+   构造函数。
+   参阅 [](find_usages.md)。
 
-The lexer used for syntax highlighting can be invoked incrementally to process only the file's changed part.
-In contrast, lexers used in other contexts are always called to process an entire file or a complete language construction embedded in a different language file.
+用于语法高亮的词法分析器可以被增量调用，以仅处理文件的变更部分。
+相反，用于其他上下文的词法分析器总是被调用以处理整个文件或嵌入在不同语言文件中的完整语言结构。
 
-### Lexer State
+### 词法分析器状态 {id="lexer-state"}
 
-A lexer that can be used incrementally may need to return its *state*, which means the context corresponding to each position in a file.
-For example, a [Java lexer](%gh-ic%/java/java-syntax/src/com/intellij/java/syntax/lexer/JavaLexer.kt) could have separate states for top-level context, comment context, and string literal context.
+一个可以增量使用的词法分析器可能需要返回其 *状态*，这意味着对应文件中每个位置的上下文。
+例如，一个 [Java 词法分析器](%gh-ic%/java/java-syntax/src/com/intellij/java/syntax/lexer/JavaLexer.kt) 可以为顶层上下文、注释上下文和字符串字面量上下文拥有独立的状态。
 
-An essential requirement for a syntax highlighting lexer is that its state must be represented by a single integer number returned from `Lexer.getState()`.
-That state will be passed to the `Lexer.start()` method, along with the start offset of the fragment to process, when lexing is resumed from the middle of a file.
-Lexers used in other contexts can always return `0` from `getState()`.
+语法高亮词法分析器的一个基本要求是，其状态必须由从 `Lexer.getState()` 返回的单个整数表示。
+该状态将在词法分析从文件中间恢复时，传递给 `Lexer.start()` 方法，同时包含待处理片段的起始偏移量。
+在其他上下文中使用的词法分析器始终可以从 `getState()` 返回 `0`。
 
-### Lexer Implementation
+### 词法分析器实现 {id="lexer-implementation"}
 
-The easiest way to create a lexer for a custom language plugin is to use [JFlex](https://jflex.de).
+为自定义语言插件创建词法分析器的最简单方式是使用 [JFlex](https://jflex.de)。
 
-Classes [`FlexLexer`](%gh-ic%/platform/core-impl/src/com/intellij/lexer/FlexLexer.java) and [`FlexAdapter`](%gh-ic%/platform/core-impl/src/com/intellij/lexer/FlexAdapter.java) adapt JFlex lexers to the IntelliJ Platform Lexer API.
-A [patched version of JFlex](https://github.com/JetBrains/intellij-deps-jflex) can be used with the lexer skeleton file [`idea-flex.skeleton`](%gh-ic%/tools/lexer/idea-flex.skeleton) located in the [IntelliJ Platform](https://github.com/JetBrains/intellij-community) source to create lexers compatible with `FlexAdapter`.
-The patched version of JFlex provides a new command-line option `--charat` that changes the JFlex generated code to work with the IntelliJ Platform skeleton.
-Enabling `--charat` option passes the source data for lexing as a `java.lang.CharSequence` and not as an array of characters.
+类 [`FlexLexer`](%gh-ic%/platform/core-impl/src/com/intellij/lexer/FlexLexer.java) 和 [`FlexAdapter`](%gh-ic%/platform/core-impl/src/com/intellij/lexer/FlexAdapter.java) 将 JFlex 词法分析器适配到 IntelliJ 平台词法分析器 API。
+一个 [JFlex 的修补版本](https://github.com/JetBrains/intellij-deps-jflex) 可以与位于 [IntelliJ 平台](https://github.com/JetBrains/intellij-community) 源代码中的词法分析器骨架文件 [`idea-flex.skeleton`](%gh-ic%/tools/lexer/idea-flex.skeleton) 配合使用，以创建与 `FlexAdapter` 兼容的词法分析器。
+JFlex 的修补版本提供了一个新的命令行选项 `--charat`，该选项会将 JFlex 生成的代码修改为与 IntelliJ 平台骨架兼容。
+启用 `--charat` 选项会将词法分析的源数据作为 `java.lang.CharSequence` 传递，而不是字符数组。
 
-For developing lexers using JFlex, the [Grammar-Kit plugin](https://plugins.jetbrains.com/plugin/6606-grammar-kit) can be useful.
-It provides syntax highlighting and other useful features for editing JFlex files (<path>*.flex</path>).
+在使用 JFlex 开发词法分析器时，[Grammar-Kit 插件](https://plugins.jetbrains.com/plugin/6606-grammar-kit) 可能非常有用。
+它为编辑 JFlex 文件提供了语法高亮及其他有用功能（<path>*.flex</path>）。
 
-> Lexers, and in particular JFlex-based lexers, need to be created so that they always match the entire contents of the file, without any gaps between tokens, and generate special tokens for characters which are not valid at their location.
-> Lexers must never abort prematurely because of an invalid character.
+> 词法分析器（尤其是基于 JFlex 的词法分析器）必须覆盖整个文件，词法单元之间不能有遗漏。遇到当前位置不允许出现的字符时，应生成专用的词法单元。
+> 词法分析器绝不能因遇到无效字符而提前中止。
 >
 {style="note"}
 
-**Examples:**
-- [JFlex](%gh-ic%/plugins/properties/properties-common/src/com/intellij/lang/properties/parsing/Properties.flex) definition file for [Properties language plugin](%gh-ic%/plugins/properties)
-- [Custom Language Support Tutorial: Lexer](lexer_and_parser_definition.md)
+**示例：**
+- [JFlex](%gh-ic%/plugins/properties/properties-common/src/com/intellij/lang/properties/parsing/Properties.flex) 的定义文件用于 [属性语言插件](%gh-ic%/plugins/properties)
+- [自定义语言支持教程：词法分析器](lexer_and_parser_definition.md)
 
-### Token Types
+### 词法单元类型 {id="token-types"}
 
-Types of tokens for lexers are defined by instances of [`IElementType`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/IElementType.java).
-Many token types common for all languages are defined in [`TokenType`](%gh-ic%/platform/core-api/src/com/intellij/psi/TokenType.java).
-Custom language plugins should reuse these token types wherever applicable.
-For all other token types, the plugin needs to create new [`IElementType`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/IElementType.java) instances and associate with the language in which the token type is used.
-The same [`IElementType`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/IElementType.java) instance should be returned every time a particular token type is encountered by the lexer.
+词法分析器中的词法单元类型由 [`IElementType`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/IElementType.java) 实例定义。
+所有语言共用的许多词法单元类型在 [`TokenType`](%gh-ic%/platform/core-api/src/com/intellij/psi/TokenType.java) 中定义。
+自定义语言插件应在适用时重用这些词法单元类型。
+对于其他词法单元类型，插件需要创建新的 [`IElementType`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/IElementType.java) 实例，并将其与使用该词法单元类型的语言关联。
+每当词法分析器遇到特定词法单元类型时，应始终返回相同的 [`IElementType`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/IElementType.java) 实例。
 
-**Example:**
-[Token types](%gh-ic%/plugins/properties/properties-psi-api/src/com/intellij/lang/properties/parsing/PropertiesTokenTypes.java) for [Properties language plugin](%gh-ic%/plugins/properties)
+**示例：**
+[词法单元类型](%gh-ic%/plugins/properties/properties-psi-api/src/com/intellij/lang/properties/parsing/PropertiesTokenTypes.java) 用于 [属性语言插件](%gh-ic%/plugins/properties)
 
-Groups of related types (e.g., keywords) can be defined using [`TokenSet`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/TokenSet.java).
-All `TokenSet` for a language should be grouped in a dedicated `$Language$TokenSets` class for re-use.
+相关类型组（如 例如关键字）可使用 [`TokenSet`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/TokenSet.java) 定义。
+一种语言的所有 `TokenSet` 应被组织在一个专用的 `$Language$TokenSets` 类中以供重用。
 
-**Example:**
+**示例：**
 [`GroovyTokenSets`](%gh-ic%/plugins/groovy/groovy-psi/src/org/jetbrains/plugins/groovy/lang/psi/GroovyTokenSets.java)
 
-### Embedded Language
+### 内嵌语言 {id="embedded-language"}
 
-An important feature that can be implemented at the lexer level is mixing languages within a file, such as embedding fragments of Java code in some template language.
-Suppose a language supports embedding its fragments in another language.
-In that case, it needs to define the chameleon token types for different types of fragments that can be embedded, and these token types need to implement [`ILazyParseableElementType`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/ILazyParseableElementType.java).
-The enclosing language's lexer needs to return the entire fragment of the embedded language as a single chameleon token, of the type defined by the embedded language.
-To parse the contents of the chameleon token, the IDE will call the parser of the embedded language through a call to [`ILazyParseableElementType.parseContents()`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/ILazyParseableElementType.java).
+在词法分析器层面可以实现的一个重要特性是，在单个文件中混合使用多种语言，例如在模板语言中嵌入 Java 代码片段。
+假设某种语言支持将其片段嵌入到另一种语言中。
+在这种情况下，它需要定义用于不同嵌入类型片段的变色标记（chameleon）词法单元类型，且这些词法单元类型需要实现 [`ILazyParseableElementType`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/ILazyParseableElementType.java)。
+包裹语言的词法分析器需要将嵌入语言的整个片段作为单一的变色标记返回，该标记的类型由嵌入语言定义。
+为了解析变色标记的内容，IDE 将通过调用 [`ILazyParseableElementType.parseContents()`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/ILazyParseableElementType.java) 来调用嵌入语言的解析器。

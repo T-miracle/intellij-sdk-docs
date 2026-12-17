@@ -6,8 +6,8 @@
 
 本节描述了 IntelliJ 平台的底层基础构建模块：
 
-* [Component model](component_model.md) - how the application, project, and module containers create, provide, and dispose services, extensions, and listeners
-* [Disposers](disposers.md) - 管理对象生命周期和资源清理
+* [组件模型](component_model.md)- 应用程序、项目和模块容器如何创建、提供和释放服务、扩展和监听器
+* [释放器](disposers.md) - 管理对象生命周期和资源清理
 * [线程模型](threading_model.md)
 * [消息机制](messaging_infrastructure.md)
-* [Queries and query executors](queries_and_query_executors.md) - running searches and contributing search results
+* [查询和查询执行器](queries_and_query_executors.md)- 执行搜索及贡献搜索结果

@@ -1,102 +1,102 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Tabs
+# 选项卡
 
-<link-summary>UI guidelines on using tabs.</link-summary>
+<link-summary>使用标签页的 UI 指南。</link-summary>
 
 <tldr>
 
-**Implementation**: [`JBTabbedPane`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBTabbedPane.java)
+**实现**：[`JBTabbedPane`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBTabbedPane.java)
 
 </tldr>
 
 
-![Tabs](01_Tabs.png){width=706}
+![选项卡](01_Tabs.png){width=706}
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-Use tabs to organize related content.
-Follow rules for [Groups of controls](groups_of_controls.md).
+使用标签页来组织相关的内容。
+遵循规则 [控件组](groups_of_controls.md)。
 
-> For editor tabs, use another component — [`JBEditorTabs`](%gh-ic%/platform/platform-api/src/com/intellij/ui/tabs/impl/JBEditorTabs.kt)
+> 对于编辑器标签页，使用另一个组件 — [`JBEditorTabs`](%gh-ic%/platform/platform-api/src/com/intellij/ui/tabs/impl/JBEditorTabs.kt)
 >
->In tool windows, tabs are generated automatically.
->See [Tool window](tool_window.md).
+>在工具窗口中，标签页会自动生成。
+>请参阅 [工具窗口](tool_window.md)。
 >
 {style="note"}
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-### Label
+### 标签 {id="label"}
 
-* Use title capitalization for tab labels.
-* Make labels short, preferably no more than 3 words.
-* Avoid generic words such as "General" or "Advanced".
-* See [Writing short and clear](writing_short.md).
-
-
-<format color="369650" style="bold">Correct</format>
-
-![Hiding tabs that do not fit](02_How_to_use_correct.png){width=706}
-
-<format color="E55765" style="bold">Incorrect</format>
-
-![Hiding tabs that do not fit](02_How_to_use_incorrect.png){width=706}
+* 为标签页标签使用标题大写格式。
+* 使标签简短，最好不超过三个词。
+* 避免使用通用词汇，如“通用”或“高级”。
+* 请参阅 [编写简短且清晰的](writing_short.md)。
 
 
-###  Tab Order and Layout
+<format color="369650" style="bold">正确</format>
 
-Place the most frequently used content in the first tab.
+![隐藏无法显示的标签页](02_How_to_use_correct.png){width=706}
 
-Tabs that do not fit allotted screen space automatically hide under the dropdown component.
-It is better to add no more than 8 tabs, but the number is not limited.
+<format color="E55765" style="bold">错误</format>
 
-![Hiding tabs that do not fit](03_How_to_use.png){width=706}
-
-### Unavailable content
-
-Do not remove or disable a tab when its functions are unavailable.
-Explain why a tab’s content is unavailable in the body of the tab.
-
-## Placement
-
-### Position
-
-Always place tabs on top of the content.
-It is possible to place them at other sides — bottom, left, or right — but such a placement is extremely rare and might confuse users.
+![隐藏无法显示的标签页](02_How_to_use_incorrect.png){width=706}
 
 
-### Independent content
+###  标签页顺序与布局 {id="tab-order-and-layout"}
 
-Do not place independent content under the tabs.
-Create separate tabs for such content.
+将最常使用的功能内容放置在第一个标签页中。
 
-<format color="369650" style="bold">Correct</format>
+当标签页无法容纳屏幕空间时，会自动隐藏在下拉组件下。
+建议标签页数量不超过 8 个，但数量并非严格限制。
 
-![Correct placment of independent content](06_Placement_correct.png){width=706}
+![隐藏无法显示的标签页](03_How_to_use.png){width=706}
 
-<format color="E55765" style="bold">Incorrect</format>
+### 无法使用的内容 {id="unavailable-content"}
 
-![Incorrect placement of independent content](06_Placement_incorrect.png){width=706}
+当功能不可用时，不要移除或禁用该标签页。
+在标签页内容区域中解释为何该标签页内容不可用。
 
-### Controls above tabs
-When there are other UI controls above tabs, separate them with a vertical indent.
+## 位置 {id="placement"}
 
-![UI controls above the tabs](07_Placement_correct.png){width=706}
+### 位置 {id="position"}
 
-### Tabs border
+始终将标签页置于内容上方。
+也可以放置在其他位置——底部、左侧或右侧——但此类布局极为罕见，可能会使用户困惑。
 
-* Make sure the border of the tab reaches the edges of the area tabs occupy.
-* Do **not** surround the tab content area with a visible border.
 
-<format color="369650" style="bold">Correct</format>
+### 独立内容 {id="independent-content"}
 
-![Correct bottom border](04_Placement_correct.png){width=706}
+不要在选项卡下放置独立的内容。
+对此类内容应创建独立的选项卡。
 
-<format color="E55765" style="bold">Incorrect</format>
+<format color="369650" style="bold">正确</format>
 
-![Incorrect bottom border](04_Placement_incorrect.png){width=706}
+![独立内容的正确放置](06_Placement_correct.png){width=706}
 
-<format color="E55765" style="bold">Incorrect</format>
+<format color="E55765" style="bold">错误</format>
 
-![Frame around the tab content](05_Placement_incorrect.png){width=706}
+![独立内容的错误放置](06_Placement_incorrect.png){width=706}
+
+### 选项卡上方的控件 {id="controls-above-tabs"}
+当选项卡上方存在其他 UI 控件时，应使用垂直缩进将其分开。
+
+![标签页上方的 UI 控件](07_Placement_correct.png){width=706}
+
+### 选项卡边框 {id="tabs-border"}
+
+* 确保选项卡边框延伸至选项卡所占区域的边缘。
+* 不要在选项卡内容区域周围添加可见边框。
+
+<format color="369650" style="bold">正确</format>
+
+![正确的底部边框](04_Placement_correct.png){width=706}
+
+<format color="E55765" style="bold">错误</format>
+
+![错误的底部边框](04_Placement_incorrect.png){width=706}
+
+<format color="E55765" style="bold">错误</format>
+
+![给标签内容添加边框](05_Placement_incorrect.png){width=706}

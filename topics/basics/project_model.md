@@ -1,126 +1,126 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Project Model
+# 项目模型
 
-<link-summary>Introduction to project structure and components.</link-summary>
+<link-summary>项目结构和组件的简介。</link-summary>
 
 [//]: # (TODO: split into parts accordingly to the table of contents)
 
-This topic considers the concept of projects based on the IntelliJ Platform and related subjects, such as modules, libraries, facets, and SDKs.
+本主题基于 IntelliJ 平台讨论项目概念及相关主题，例如模块、库、特性和 SDK。
 
-> The [](workspace_model.md) API is available since 2024.2 for use by third-party plugins and should be preferred over using the Project Model API.
-> See [](workspace_model.md#interoperability) and [](workspace_model_usages.md).
+> [](workspace_model.md)API 自 2024.2 版本起可供第三方插件使用，建议优先使用该 API 而非项目模型 API。
+> 参阅 [](workspace_model.md#interoperability) 和 [](workspace_model_usages.md)。
 >
-> Since the 2020.3 release, related internal changes are included;
-> see this [blog post](https://blog.jetbrains.com/platform/2020/10/new-implementation-of-project-model-interfaces-in-2020-3/) for details.
-> This shouldn't affect any plugins using the Project Model API properly and which don't access internal classes.
+> 自 2020.3 版本起，已包含相关内部变更；
+> 详情请参阅此 [博客文章](https://blog.jetbrains.com/platform/2020/10/new-implementation-of-project-model-interfaces-in-2020-3/)。
+> 这不会影响任何正确使用项目模型 API 且不访问内部类的插件。
 >
-{style="note" title="Workspace Model API (2024.2+)"}
+{style="note" title="工作区模型 API（2024.2 及更高版本）"}
 
-## Project Model Hierarchy
+## 项目模型层级结构 {id="project-model-hierarchy"}
 
-The project model organizes files into a four-level hierarchy:
+项目模型将文件组织成一个四层层级结构：
 
-1. **[Project](#project)** — the top-level container for all project content.
-2. **[Module](#module)** — a discrete unit of functionality within a project.
-   Each module's root configuration is available through [`ModuleRootManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootManager.java).
-3. **Content Root** ([`ContentEntry`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ContentEntry.java)) — a directory on disk owned by a module, defining the filesystem boundary for that module's files.
-   A module may have multiple content roots.
-4. **Source Root** and **Exclude Root** — designated subdirectories within a content root.
-   Represented by [`SourceFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/SourceFolder.java) and [`ExcludeFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ExcludeFolder.java),
-   both extending [`ContentFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ContentFolder.java).
-   See [](module.md) for details.
+1. **[项目](#project)** — 所有项目内容的顶层容器。
+2. **[模块](#module)** — 项目中功能的独立单元。
+   每个模块的根配置可通过 [`ModuleRootManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootManager.java) 获取。
+3. **内容根目录**（[`ContentEntry`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ContentEntry.java)）—— 模块所拥有的磁盘目录，定义该模块文件系统的边界。
+   一个模块可以拥有多个内容根目录。
+4. **源根目录** 和 **排除根目录** —— 内容根目录内的指定子目录。
+   由 [`SourceFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/SourceFolder.java) 和 [`ExcludeFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ExcludeFolder.java) 表示，
+   两者均扩展 [`ContentFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ContentFolder.java)。
+   详情请参阅 [](module.md)。
 
-Key entry points for querying the project model:
+查询项目模型的关键入口点：
 
-* [`ProjectRootManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectRootManager.java) — project-wide root information and change notifications.
-* [`ModuleRootManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootManager.java) — per-module access to content entries, source roots, and order entries.
-* [`ProjectFileIndex`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectFileIndex.java) — fast queries from a [`VirtualFile`](virtual_file.md) to its owning module, content root, and source root type.
+* [`ProjectRootManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectRootManager.java) — 项目范围内的根信息及变更通知。
+* [`ModuleRootManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootManager.java) — 按模块访问内容条目、源根和顺序条目。
+* [`ProjectFileIndex`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectFileIndex.java) — 从 [`VirtualFile`](virtual_file.md) 快速查询其所属模块、内容根目录和源根目录类型。
 
-## Project
-
-<tldr>
-
-**Reference**: [](project.md)
-
-**Product Help**: [Projects](https://www.jetbrains.com/help/idea/creating-and-managing-projects.html)
-
-</tldr>
-
-A project encapsulates all of a project's source code, libraries, and build instructions into a single organizational unit.
-
-> Everything in the IntelliJ Platform SDK is done within the context of a project.
-
-A project defines collections referred to as [Modules](#module) and [Libraries](#library).
-Depending on the project's logical and functional requirements, a _single-module_ or a _multi-module_ project can be created.
-
-## Module
+## 项目 {id="project"}
 
 <tldr>
 
-**Reference**: [](module.md)
+**引用**: [](project.md)
 
-**Product Help**: [Modules](https://www.jetbrains.com/help/idea/creating-and-managing-modules.html)
+**产品帮助**：[项目](https://www.jetbrains.com/help/idea/creating-and-managing-projects.html)
 
 </tldr>
 
-A module is a discrete unit of functionality that can be run, tested, and debugged independently.
-Modules include such things as source code, build scripts, unit tests, deployment descriptors, etc.
+一个项目将项目的源代码、库和构建指令封装到一个单一的组织单元中。
 
-In a project, each module can use a specific [Software Development Kit (SDK)](#sdk) or inherit the SDK defined at the project level.
-A module can depend on other modules of the project.
+> IntelliJ 平台 SDK 中的每一个功能都是在项目的上下文中完成的。
 
-## Library
+项目定义了被称为 [模块](#module) 和 [库](#library) 的集合。
+根据项目的逻辑和功能需求，可以创建 _单模块_ 或 _多模块_ 项目。
+
+## 模块 {id="module"}
 
 <tldr>
 
-**Reference**: [](library.md)
+**引用**: [](module.md)
 
-**Product Help**: [Libraries](https://www.jetbrains.com/help/idea/library.html)
+**产品帮助**：[模块](https://www.jetbrains.com/help/idea/creating-and-managing-modules.html)
 
 </tldr>
 
-A library is an archive of compiled code (such as JAR files) on which modules depend.
-The IntelliJ Platform supports three types of libraries: Module, Project, and Global Libraries.
+模块是功能的独立单元，可以独立运行、测试和调试。
+模块包含源代码、构建脚本、单元测试、部署描述符等。
+
+在项目中，每个模块可以使用特定的 [软件开发工具包（SDK）](#sdk) 或继承项目级别的 SDK 定义。
+模块可以依赖项目中的其他模块。
+
+## 库 {id="library"}
+
+<tldr>
+
+**引用**: [](library.md)
+
+**产品帮助**：[库](https://www.jetbrains.com/help/idea/library.html)
+
+</tldr>
+
+一个库是编译代码的存档（例如 JAR 文件），模块依赖于这些库。
+IntelliJ 平台支持三种类型的库：模块库、项目库和全局库。
 
 ## SDK
 
 <tldr>
 
-**Reference**: [](sdk.md)
+**引用**: [](sdk.md)
 
-**Product Help**: [SDK](https://www.jetbrains.com/help/idea/sdk.html)
+**产品帮助**：[SDK](https://www.jetbrains.com/help/idea/sdk.html)
 
 </tldr>
 
-Every project uses a Software Development Kit (SDK).
-For Java projects, SDK is referred to as JDK (Java Development Kit).
+每个项目都使用一个软件开发工具包（SDK）。
+对于 Java 项目，SDK 称为 JDK（Java 开发工具包）。
 
-The SDK determines which API library is used to build the project.
-For a multi-module project, the project SDK is common for all [modules](#module) within the project by default.
-Optionally, a project can configure an individual SDK for each module.
+SDK 决定项目使用哪个 API 库进行构建。
+对于多模块项目，项目 SDK 默认为项目内所有 [模块](#module) 共享。
+可选地，项目可以为每个模块配置单独的 SDK。
 
-## Facet
+## 模块配置（Facet） {id="facet"}
 
 <tldr>
 
-**Reference**: [](facet.md)
+**引用**: [](facet.md)
 
-**Product Help**: [Facets](https://www.jetbrains.com/help/idea/facet-page.html)
+**产品帮助**：[面向特性（Facets）](https://www.jetbrains.com/help/idea/facet-page.html)
 
 </tldr>
 
-A facet represents a certain configuration, specific for a particular framework or technology associated with a [module](#module).
-A module can have multiple facets.
+一个 facet 代表与特定框架或技术相关的特定配置，属于 [模块](#module)。
+一个模块可以包含多个 Facet。
 
-## Configuration
+## 配置 {id="configuration"}
 
 <tldr>
 
-**Product Help**: [Project Structure](https://www.jetbrains.com/help/idea/project-settings-and-structure.html)
+**产品帮助**：[项目结构](https://www.jetbrains.com/help/idea/project-settings-and-structure.html)
 
 </tldr>
 
-The user can configure all entities listed above in the <control>Project Structure</control> dialog.
+用户可以在 <control>Project Structure</control> 对话框中配置上述所有实体。
 
-Use [`ProjectSettingsService`](%gh-ic%/platform/lang-api/src/com/intellij/openapi/roots/ui/configuration/ProjectSettingsService.java) to open related entries programmatically.
+使用 [`ProjectSettingsService`](%gh-ic%/platform/lang-api/src/com/intellij/openapi/roots/ui/configuration/ProjectSettingsService.java) 程序化地打开相关条目。

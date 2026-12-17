@@ -29,7 +29,7 @@ IntelliJ 平台包括许多语言的[解析器](implementing_parser_and_psi.md) 
 ## 插件 {id="plugins"}
 
 在 IntelliJ 平台上构建的产品是可扩展的应用程序，该平台负责创建 [](plugin_extensions.md)。
-IntelliJ 平台完全支持 [plugins](developing_plugins.md)，JetBrains 托管 [JetBrains Marketplace](https://plugins.jetbrains.com)，可用于分发支持一种或多种产品的插件。
+IntelliJ 平台完全支持 [插件](developing_plugins.md)，JetBrains 托管 [JetBrains Marketplace](https://plugins.jetbrains.com)，可用于分发支持一种或多种产品的插件。
 还可以使用 [](custom_plugin_repository.md) 分发插件。
 
 插件可以通过多种方式扩展平台，从添加简单的菜单项到添加对完整语言、构建系统和调试器的支持。
@@ -40,7 +40,7 @@ IntelliJ 平台完全支持 [plugins](developing_plugins.md)，JetBrains 托管 
 
 > 在某些情况下，并非必须实现一个实际的 IntelliJ 平台插件，因为存在[替代解决方案](plugin_alternatives.md)。
 > 
-{style="note" title="Plugin Alternatives"}
+{style="note" title="插件开发的替代方案"}
 
 </snippet>
 
@@ -54,7 +54,7 @@ IntelliJ 平台的版本由对应的 IntelliJ IDEA 发行版本确定。
 例如，要针对 IntelliJ IDEA（2019.1.1），构建号为 #191.6707.61，需要在 `intellij-community` 仓库中指定相同的构建号标签，以获取正确的 IntelliJ 平台文件。
 有关构建号与版本编号对应关系的更多信息，请参阅[](build_number_ranges.md)页面。
 
-通常，基于 IntelliJ 平台的 IDE 将包含 “intellij-community” 存储库作为 Git 子模块，并提供配置来描述 “intellij-community” 中的哪些插件以及哪些自定义插件将构成产品。
+通常，基于 IntelliJ 平台的 IDE 将包含 “intellij-community” 仓库作为 Git 子模块，并提供配置来描述 “intellij-community” 中的哪些插件以及哪些自定义插件将构成产品。
 
 ## 基于 IntelliJ 平台的 IDE {id="ides-based-on-the-intellij-platform"}
 
@@ -65,7 +65,7 @@ IntelliJ 平台是许多 JetBrains IDE 的基础。
 
 以下 IDE 基于 IntelliJ 平台：
 
-* [JetBrains](https://www.jetbrains.com) IDEs:
+* [JetBrains](https://www.jetbrains.com)IDEs：
     * [AppCode](app_code.md)
     * [CLion](clion.md)
     * [DataGrip](data_grip.md)
@@ -79,7 +79,7 @@ IntelliJ 平台是许多 JetBrains IDE 的基础。
     * [RubyMine](rubymine.md)
     * [RustRover](https://www.jetbrains.com/rust/)
     * [WebStorm](webstorm.md)
-* [Android Studio](android_studio.md) IDE from Google
+* [Android Studio](android_studio.md)IDE 来自 Google
 * [Jmix Studio](https://www.jmix.io/tools/)
 
 ### Rider

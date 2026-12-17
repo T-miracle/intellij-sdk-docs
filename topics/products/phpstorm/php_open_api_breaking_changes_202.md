@@ -1,21 +1,21 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Incompatible PHP OpenAPI changes in PhpStorm 2020.2
+# PhpStorm 2020.2 中不兼容的 PHP OpenAPI 变更
 
-<link-summary>List of known breaking PHP Open API changes in 2020.2.</link-summary>
+<link-summary>2020.2 版本中已知的PHP Open API 不兼容变更列表。</link-summary>
 
-## Union Types Support
-PhpStorm 2020.2 introduced support for [PHP union types](https://wiki.php.net/rfc/union_types_v2), which resulted in some PSI-breaking changes.
+## 联合类型支持 {id="union-types-support"}
+PhpStorm 在 2020.2 版本中引入了对 [PHP 联合类型](https://wiki.php.net/rfc/union_types_v2) 的支持，这导致了一些 不兼容的 PSI 变更。
 
-In earlier versions, type hints in parameters, properties, and return types were parsed inconsistently:
-* Return types used a separate `PhpReturnType` wrapper element, which contained the nullability question mark and the actual type's class reference.
-* Parameters and properties used no wrapper element: class references and nullability question mark were plain children of `Parameter` or `CLASS_FIELDS`.
+在早期版本中，参数、属性和返回类型的类型提示解析不一致：
+* 返回类型使用了一个独立的 `PhpReturnType` 包装元素，其中包含空值性问号和实际类型类引用。
+* 参数和属性未使用包装元素：类引用和空值性问号是 `Parameter` 或 `CLASS_FIELDS` 的普通子元素。
 
-As of PhpStorm 2020.2, class references with the question mark are uniformly wrapped into the `PhpTypeDeclaration` element, which is the parent for `PhpReturnType`, `PhpFieldType`, and `PhpParameterType`.
+自 PhpStorm2020.2版本起，带有问号的类引用被统一包装到 `PhpTypeDeclaration` 元素中，该元素是 `PhpReturnType`、`PhpFieldType` 和 `PhpParameterType` 的父元素。
 
-If existing code fetches a class reference directly from the parent element, it is now required to get `PhpTypeDeclaration` first, and then call `PhpTypeDeclaration#getClassReferences()`.
+如果现有代码直接从父元素获取类引用，现在必须先获取 `PhpTypeDeclaration`，然后调用 `PhpTypeDeclaration#getClassReferences()`。
 
-Before 2020.2:
+在2020.2版本之前：
 
 ```java
 private void handleParameterBefore(Parameter parameter) {
@@ -24,7 +24,7 @@ private void handleParameterBefore(Parameter parameter) {
 }
 ```
 
-After 2020.2:
+在2020.2版本之后：
 
 ```java
 private void handleParameterAfter(Parameter parameter) {
@@ -35,11 +35,11 @@ private void handleParameterAfter(Parameter parameter) {
 }
 ```
 
-## Deprecated `PhpReturnType.getClassReference()`
-As of PhpStorm 2020.2, `PhpReturnType.getClassReference()` is deprecated, since there can be multiple class references.
-This method also became nullable, since in earlier versions an incomplete `?` type was parsed just as a question mark, but now it is parsed as `PhpTypeDeclaration` with empty `getClassReferences()`.
+## 已弃用 `PhpReturnType.getClassReference()` {id="deprecated-phpreturntypegetclassreference"}
+自 PhpStorm2020.2版本起，`PhpReturnType.getClassReference()` 已被弃用，因为可能存在多个类引用。
+此方法也变为可空，因为在早期版本中，不完整的 `?` 类型会被解析为问号，但现在它被解析为 `PhpTypeDeclaration` 并带有空的 `getClassReferences()`。
 
-Before 2020.2:
+在2020.2版本之前：
 
 ```java
 private void handleReturnTypeBefore(PhpReturnType returnType) {
@@ -48,7 +48,7 @@ private void handleReturnTypeBefore(PhpReturnType returnType) {
 }
 ```
 
-After 2020.2:
+在2020.2版本之后：
 
 ```java
 private void handleReturnTypeAfter(PhpReturnType returnType) {

@@ -9,9 +9,9 @@
 
 插件分发的 `<path>.jar</path>` 文件包含以下内容：
 
-- 配置文件 `<path>META-INF/plugin.xml</path>` ([Plugin Configuration File](plugin_configuration_file.md))
+- 配置文件 `<path>META-INF/plugin.xml</path>` ([插件配置文件](plugin_configuration_file.md))
 - 实现插件功能的类文件
-- 推荐的插件图标文件 `<path>META-INF/pluginIcon*.svg</path>` ([Plugin Logo](plugin_icon_file.md))
+- 推荐的插件图标文件 `<path>META-INF/pluginIcon*.svg</path>` ([插件图标](plugin_icon_file.md))
 
 > 参见[](plugin_user_experience.md#distribution-size)获取优化插件分发文件的重要步骤。
 
@@ -50,12 +50,12 @@ end title
 
 插件 `<path>.jar</path>` 文件与所有必需的捆绑库一起放置在插件的 "root" 文件夹下的 `<path>/lib</path>` 文件夹中。
 
-来自 `<path>/lib</path>` 文件夹的所有 JAR 文件会自动添加到类路径中（另见 [Plugin Class Loaders](plugin_class_loaders.md)）。
+来自 `<path>/lib</path>` 文件夹的所有 JAR 文件会自动添加到类路径中（另见 [插件类加载器](plugin_class_loaders.md)）。
 
 <snippet id="doNotRepackageLibraries">
 
 > 不要将库重新打包到主插件 JAR 文件中。
-> 否则，[Plugin Verifier](verifying_plugin_compatibility.md) 将会因未解析的类和方法产生误报。
+> 否则，[插件验证器](verifying_plugin_compatibility.md) 将会因未解析的类和方法产生误报。
 >
 {title="不要重新打包库" style="warning"}
 

@@ -1,83 +1,83 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Description Text
+# 控件说明文本
 
-<link-summary>UI guidelines on descriptions texts.</link-summary>
+<link-summary>UI指南关于描述文本。</link-summary>
 
-Description text provides explanatory information about a set of settings or a single item in a list or tree.
+描述文本为一组设置或列表/树中单个项提供解释性信息。
 
 ![](01_description_text_example.png){width=715}
 
-## When to Use
+## 何时使用 {id="when-to-use"}
 
-Use description text to:
+使用描述文本来：
 
-* Show details about items in a list or tree:
+* 展示列表或树中项的详细信息：
 
 ![](02_use_in_tree.png){width=665}
 
-* Describe a group of settings:
+* 描述一组设置：
 
 ![](03_use_in_settings.png){width=1012}
 
-## How to Use
+## 如何使用 {id="how-to-use"}
 
-### Text
+### 文本 {id="text"}
 
-Follow general rules in [Writing short and clear](writing_short.md) and [Punctuation](punctuation.md).
+遵循 [编写简短且清晰的](writing_short.md) 和 [标点符号](punctuation.md) 中的一般规则。
 
-Use the default text style for plain text.
-Increase line height by 3px from the default value.
+普通文本使用默认文本样式。
+行高比默认值增加 3px。
 
-Use [H4 bold](typography.md) (Default bold) for headings or to highlight important words:
+使用 [H4 加粗](typography.md)（默认粗体）用于标题或突出重要词语：
 
 ![](04_bold_header.png){width=320}
 
-Use the editor font to highlight code snippets:
+使用编辑器字体高亮代码片段：
 
 ![](05_editor_font.png){width=283}
 
-Use bullets for lists:
+使用项目符号列表：
 
 ![](06_bullets.png){width=283}
 
-Limit the width of the line to 70–80 symbols, as it is not convenient to read very long lines:
+将行宽限制在 70–80 个符号以内，因为过长的行不易阅读：
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](07_width_incorrect.png){width=878}
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](07_width_correct.png){width=878}
 
-If the text does not fit, add a scrollbar:
+如果文本无法显示，添加滚动条：
 
 ![](08_scroll.png){width=333}
 
-### Appearance
+### 外观 {id="appearance"}
 
-Do not add borders around the description text.
-Use the panel color for the background.
+不要在描述文本周围添加边框。
+背景使用面板颜色。
 
-| <format color="Red" style="bold">Incorrect</format> | <format color="Green" style="bold">Correct</format> |
+| <format color="Red" style="bold">错误</format> | <format color="Green" style="bold">正确</format> |
 |-----------------------------------------------------|-----------------------------------------------------|
 | ![](09_frame_incorrect.png){width="302"}            | ![](09_frame_correct.png){width="302"}              |
 
-For [links](link.md), use the default link color: `Link.activeForeground`.
-Underline links on hover:
+对于 [链接](link.md)，使用默认链接颜色：`Link.activeForeground`。
+鼠标悬停时对链接进行下划线：
 
 ![](10_link.png){width=283}
 
-### Insets
+### 内边距 {id="insets"}
 
-Separate the text from the surroundings with insets.
+使用内边距将文本与周围环境分隔开。
 
-Use a 12px horizontal inset if the description text’s area has other elements:
+如果描述文本区域包含其他元素，请使用 12px 的水平内边距：
 
 ![](11_insets_12.png){width=586}
 
-Increase inset up to 20px if the description text is the only element:
+如果描述文本是唯一元素，请将内边距增加到最多 20px：
 
 ![](11_insets_20.png){width=571}
 

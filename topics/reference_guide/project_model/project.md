@@ -1,85 +1,85 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Project
+# 项目
 
-<link-summary>Introduction to projects and their structure. Retrieving and modifying project setup.</link-summary>
+<link-summary>项目及其结构的简介。获取和修改项目设置。</link-summary>
 
 <tldr>
 
-**Product Help**: [Configure projects](https://www.jetbrains.com/help/idea/working-with-projects.html)
+**产品帮助**：[配置项目](https://www.jetbrains.com/help/idea/working-with-projects.html)
 
 </tldr>
 
-> Everything in the IntelliJ Platform SDK is done within the context of a project.
+> IntelliJ 平台 SDK 中的每一个功能都是在项目的上下文中完成的。
 
-The IntelliJ Platform stores the project configuration data in XML files.
-The list of those files depends on the chosen [project format](https://www.jetbrains.com/help/idea/creating-and-managing-projects.html#project-formats):
+IntelliJ 平台将项目配置数据存储在 XML 文件中。
+这些文件的列表取决于所选择的 [项目格式](https://www.jetbrains.com/help/idea/creating-and-managing-projects.html#project-formats)：
 
 <tabs>
-<tab title="Directory-Based">
+<tab title="基于目录的">
 
-Project and workspace settings are stored in a number of XML files under the <path>\$project_home_directory\$/.idea</path> directory.
-Each XML file is responsible for its own set of settings and can be recognized by its name: <path>projectCodeStyle.xml</path>, <path>encodings.xml</path>, <path>vcs.xml</path> etc.
-As for the file-based format projects, <path>.iml</path> files describe modules.
+项目和工作区设置存储在 <path>\$project_home_directory\$/.idea</path> 目录下的多个 XML 文件中。
+每个 XML 文件负责一组特定的设置，其名称可识别为：<path>projectCodeStyle.xml</path>、<path>encodings.xml</path>、<path>vcs.xml</path> 等。
+对于基于文件的格式项目，<path>.iml</path> 文件描述模块。
 
 </tab>
 
-<tab title="File-Based (Legacy)">
+<tab title="基于文件的（传统）">
 
-For file-based format projects (legacy), the information core to the project itself (e.g., location of the component modules, compiler settings, etc.) is stored in the <path>\$project_name\$.ipr</path> file.
-The information about modules the project includes is stored in <path>\$module_name\$.iml</path> files.
-Module files are created for each module.
+对于基于文件的格式项目（旧版），项目本身的核心信息（例如组件模块的位置，编译设置等）存储在 <path>\$project_name\$.ipr</path> 文件中。
+项目包含的模块信息存储在 <path>\$module_name\$.iml</path> 文件中。
+每个模块都会创建对应的模块文件。
 
 </tab>
 </tabs>
 
-Note that direct access to project files isn't required to load or save settings.
-See [Persisting State of Components](persisting_state_of_components.md) for more information.
+注意，直接访问项目文件并非加载或保存设置所必需。
+请参阅 [组件状态的持久化](persisting_state_of_components.md) 以获取更多信息。
 
-## Working with Projects
+## 项目操作 {id="working-with-projects"}
 
 <snippet id="useWorkspaceModelAPI">
 
-> The [](workspace_model.md) API is available since 2024.2 for use by third-party plugins and should be preferred over using the [Project Model](project_model.md) API.
+> [](workspace_model.md) API 自 2024.2 版本起可供第三方插件使用，建议优先使用 [项目模型](project_model.md) API。
 >
-> See [](workspace_model.md#interoperability) and [](workspace_model_usages.md).
+> 参阅 [](workspace_model.md#interoperability) 和 [](workspace_model_usages.md)。
 >
-{title="Workspace Model API (2024.2+)" style="note"}
+{title="工作区模型 API（2024.2 及更高版本）" style="note"}
 
 </snippet>
 
-To work with projects and project files, use the following classes and interfaces:
+为了操作项目和项目文件，可使用以下类和接口：
 
 * [`Project`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java)
 * [`ProjectRootManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectRootManager.java)
 * [`ProjectManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/project/ProjectManager.java)
 * [`ProjectFileIndex`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectFileIndex.java)
 
-Other classes for working with the project model are located in the [`projectModel-api.openapi`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi) package.
-Basic API classes and interfaces for the concepts of [`Project`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java), [`Module`](%gh-ic%/platform/core-api/src/com/intellij/openapi/module/Module.java) and [`Application`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java)  are placed in the [`core-api.openapi`](%gh-ic%/platform/core-api/src/com/intellij/openapi) package.
+其他用于操作项目模型的类位于 [`projectModel-api.openapi`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi) 包中。
+关于 [`Project`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java)、[`Module`](%gh-ic%/platform/core-api/src/com/intellij/openapi/module/Module.java) 和 [`Application`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java) 概念的基本 API 类和接口位于 [`core-api.openapi`](%gh-ic%/platform/core-api/src/com/intellij/openapi) 包中。
 
-### How to get a `Project` instance?
+### 如何获取一个 `Project` 实例？ {id="how-to-get-a-project-instance"}
 
-A Project instance is available in multiple contexts:
+一个 Project 实例可以在多个上下文中获取：
 
-| Context                    | API                                                                                                                                                                                                                                                      |
+| 上下文                    | API                                                                                                                                                                                                                                                      |
 |----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Action](action_system.md) | <p>[`AnActionEvent.getProject()`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnActionEvent.java)</p><p>[`DataContext.getData(CommonDataKeys.PROJECT)`](%gh-ic%/platform/core-ui/src/openapi/actionSystem/DataContext.java)</p> |
-| [Editor](editor_basics.md) | [`Editor.getProject()`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/Editor.java)                                                                                                                                                      |
-| [Module](module.md)        | [`Module.getProject()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/module/Module.java)                                                                                                                                                           |
+| [操作](action_system.md) | <p>[`AnActionEvent.getProject()`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnActionEvent.java)</p><p>[`DataContext.getData(CommonDataKeys.PROJECT)`](%gh-ic%/platform/core-ui/src/openapi/actionSystem/DataContext.java)</p> |
+| [编辑器](editor_basics.md) | [`Editor.getProject()`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/Editor.java)                                                                                                                                                      |
+| [模块](module.md)        | [`Module.getProject()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/module/Module.java)                                                                                                                                                           |
 | [PSI](psi.md)              | [`PsiElement.getProject()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiElement.java)                                                                                                                                                              |
-| [Tests](testing_plugins.md) | [`IdeaProjectTestFixture.getProject()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/fixtures/IdeaProjectTestFixture.java)                                                                                                              |
+| [测试](testing_plugins.md) | [`IdeaProjectTestFixture.getProject()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/fixtures/IdeaProjectTestFixture.java)                                                                                                              |
 
-It is also possible to retrieve projects in generic contexts:
-* Project from [`VirtualFile`](virtual_file.md):
-  * [`ProjectLocator.guessProjectForFile(VirtualFile)`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/ProjectLocator.kt) - returns any project containing a given file.
-  * [`ProjectLocator.getProjectsForFile(VirtualFile)`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/ProjectLocator.kt) - returns the list of projects that a given file is a part of.
-* List of currently opened projects: [`ProjectManager.getOpenProjects()`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/project/ProjectManager.java)
+也可以在通用上下文中获取项目：
+* 从 [`VirtualFile`](virtual_file.md) 获取项目：
+  * [`ProjectLocator.guessProjectForFile(VirtualFile)`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/ProjectLocator.kt) - 返回包含给定文件的任意项目。
+  * [`ProjectLocator.getProjectsForFile(VirtualFile)`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/ProjectLocator.kt) - 返回给定文件所属的项目列表。
+* 当前打开项目列表：[`ProjectManager.getOpenProjects()`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/project/ProjectManager.java)
 
-### Getting a List of Source Roots for All Modules in a Project
+### 获取项目中所有模块的源根列表 {id="getting-a-list-of-source-roots-for-all-modules-in-a-project"}
 
-Use the `ProjectRootManager.getContentSourceRoots()` method.
-To clarify this, consider the following code snippet:
+使用 `ProjectRootManager.getContentSourceRoots()` 方法。
+为了说明这一点，考虑以下代码片段：
 
 ```java
 String projectName = project.getName();
@@ -92,19 +92,19 @@ Messages.showInfoMessage("Source roots for the " + projectName +
     " plugin:\n" + sourceRootsList, "Project Properties");
 ```
 
-### Checking If a File Belongs to a Project
+### 检查文件是否属于某个项目 {id="checking-if-a-file-belongs-to-a-project"}
 
-Use [`ProjectFileIndex`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectFileIndex.java) to get this information:
+使用 [`ProjectFileIndex`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectFileIndex.java) 获取此信息：
 
 ```java
 ProjectFileIndex projectFileIndex =
     ProjectRootManager.getInstance(project).getFileIndex();
 ```
 
-### Getting the Content or Source Root to Which a File or Directory Belongs
+### 获取文件或目录所属的内容或源根 {id="getting-the-content-or-source-root-to-which-a-file-or-directory-belongs"}
 
-Use the `ProjectFileIndex.getContentRootForFile()` and `ProjectFileIndex.getSourceRootForFile()` methods.
-For example:
+使用 `ProjectFileIndex.getContentRootForFile()` 和 `ProjectFileIndex.getSourceRootForFile()` 方法。
+例如：
 
 ```java
 VirtualFile moduleContentRoot = ProjectRootManager.getInstance(project)
@@ -113,32 +113,32 @@ VirtualFile moduleSourceRoot = ProjectRootManager.getInstance(project)
     .getFileIndex().getSourceRootForFile(virtualFileOrDirectory);
 ```
 
-Note that this method returns `null` if the file or directory does not belong to any source root of modules in the project.
+注意，如果文件或目录不属于项目中任何模块的源根，该方法将返回 `null`。
 
-### Checking Whether a File or Directory Is Related to the Project Libraries
+### 检查文件或目录是否与项目库相关 {id="checking-whether-a-file-or-directory-is-related-to-the-project-libraries"}
 
-[`ProjectFileIndex`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectFileIndex.java) provides a number of methods to check whether the specified file belongs to the project library classes or library sources:
-* `isLibraryClassFile()`: Returns `true` if the specified `virtualFile` is a compiled class file.
-* `isInLibraryClasses()`: Returns `true` if the specified `virtualFileOrDirectory` belongs to library classes.
-* `isInLibrarySource()`: Returns `true` if the specified `virtualFileOrDirectory` belongs to library sources.
+[`ProjectFileIndex`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectFileIndex.java) 提供了一系列方法，用于检查指定文件是否属于项目库类或库源：
+* `isLibraryClassFile()`：如果指定的 `virtualFile` 是编译后的类文件，则返回 `true`。
+* `isInLibraryClasses()`：如果指定的 `virtualFileOrDirectory` 属于库类，则返回 `true`。
+* `isInLibrarySource()`：如果指定的 `virtualFileOrDirectory` 属于库源，则返回 `true`。
 
-### Getting the Project SDK
+### 获取项目 SDK {id="getting-the-project-sdk"}
 
-Note that by default, the project modules use the project SDK.
-Optionally, you can configure an individual SDK for each module.
-See [SDK](sdk.md) for more details.
+默认情况下，项目模块使用项目 SDK。
+可选地，你可以为每个模块配置单独的 SDK。
+请参阅 [SDK](sdk.md) 以获取更多详情。
 
-## Changing the Project Structure
+## 修改项目结构 {id="changing-the-project-structure"}
 
-Utility classes used for modifying the project structure can be found in the package [`projectModel-impl.openapi`](%gh-ic%/platform/projectModel-impl/src/com/intellij/openapi).
-Its [`roots`](%gh-ic%/platform/projectModel-impl/src/com/intellij/openapi/roots) subpackage contains instances and utilities intended for work with project and module source roots, including [`ModuleRootModificationUtil`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootModificationUtil.java) and [`ProjectRootUtil`](%gh-ic%/platform/projectModel-impl/src/com/intellij/openapi/projectRoots/impl/ProjectRootUtil.java).
-Project structure changes need to be performed in [write action](threading_model.md#write-actions).
+用于修改项目结构的工具类位于包 [`projectModel-impl.openapi`](%gh-ic%/platform/projectModel-impl/src/com/intellij/openapi) 中。
+其 [`roots`](%gh-ic%/platform/projectModel-impl/src/com/intellij/openapi/roots) 子包包含用于项目和模块源根操作的实例和工具，包括 [`ModuleRootModificationUtil`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootModificationUtil.java) 和 [`ProjectRootUtil`](%gh-ic%/platform/projectModel-impl/src/com/intellij/openapi/projectRoots/impl/ProjectRootUtil.java)。
+项目结构的变更需要在 [写操作](threading_model.md#write-actions) 中进行。
 
-Refer to the [project_model](%gh-sdk-samples-master%/project_model/src/main/java/org/intellij/sdk/project/model/ModificationAction.java) code sample to learn how project structure modification can be implemented.
+请参阅 [项目模型](%gh-sdk-samples-master%/project_model/src/main/java/org/intellij/sdk/project/model/ModificationAction.java) 代码示例，了解如何实现项目结构的修改。
 
-## Receiving Notifications About Project Structure Changes
+## 接收有关项目结构变更的通知 {id="receiving-notifications-about-project-structure-changes"}
 
-To receive notifications about changes in project structure (modules or libraries being added or removed, module dependencies being changed, and so on), use the [message bus](messaging_infrastructure.md) and the `ProjectTopics.PROJECT_ROOTS` topic:
+为了接收有关项目结构变更（如模块或库的添加或移除、模块依赖关系的更改等）的通知，请使用 [消息总线](messaging_infrastructure.md) 和 `ProjectTopics.PROJECT_ROOTS` 主题：
 
 ```java
 project.getMessageBus().connect().subscribe(
@@ -151,10 +151,10 @@ project.getMessageBus().connect().subscribe(
     });
 ```
 
-[Declarative registration](plugin_listeners.md) is available as well.
+[声明式注册](plugin_listeners.md) 也可单独使用。
 
-The event only notifies that something has changed; if more details are needed about what changes have occurred, keep a copy of the state of the project structure model which is relevant, and to compare it with the state after the change.
+该事件仅通知有变更发生；若需要了解变更的具体内容，应保留项目结构模型相关状态的副本，并将其与变更后的状态进行比较。
 
-## Receiving Notification About Project Close/Open Events
+## 接收有关项目关闭/打开事件的通知 {id="receiving-notification-about-project-closeopen-events"}
 
-Use [`ProjectManagerListener`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/project/ProjectManagerListener.java) [listener](plugin_listeners.md) or [project open activity](plugin_components.md#project-open).
+使用 [`ProjectManagerListener`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/project/ProjectManagerListener.java) [监听器](plugin_listeners.md) 或 [项目打开活动](plugin_components.md#project-open)。

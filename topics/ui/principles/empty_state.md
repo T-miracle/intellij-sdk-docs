@@ -1,220 +1,220 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Empty State
+# 空状态
 
-<link-summary>Providing instructions in an empty UI area on how to fill it with data.</link-summary>
+<link-summary>在空的 UI 区域中提供如何填充数据的说明。</link-summary>
 
 <tldr>
 
-**Implementation**: [`ComponentWithEmptyText`](%gh-ic%/platform/platform-api/src/com/intellij/util/ui/ComponentWithEmptyText.java)
+**实现**：[`ComponentWithEmptyText`](%gh-ic%/platform/platform-api/src/com/intellij/util/ui/ComponentWithEmptyText.java)
 
 </tldr>
 
-Empty states of tool windows, lists, trees, tables, master-detail layouts, or other container components should be informative for the users.
-Fill in the empty states with the following:
-- [A reason why the container is empty](#reason-why-empty)
-- [Actions to fill in the area](#actions-to-fill-the-area)
-- [A link to the corresponding help topic](#help-topic)
+工具窗口、列表、树形结构、表格、主-详情布局或其他容器组件的空状态应为用户提供建议信息。
+空状态应包含以下内容：
+- [容器为空的原因](#reason-why-empty)
+- [填充该区域的操作](#actions-to-fill-the-area)
+- [指向相应帮助主题的链接](#help-topic)
 
-<img src="empty_state_structure.png" alt="Empty state of a tool window" width="706"/>
+<img src="empty_state_structure.png" alt="工具窗口的空状态" width="706"/>
 
-## Reason why empty
+## 空的原因 {id="reason-why-empty"}
 
-### Explain the current state
+### 说明当前状态 {id="explain-the-current-state"}
 
-The default pattern is `No [entity] added.`
-If `added`, `created`, `configured`, or other words act as synonyms in a particular case, use `added` for consistency.
+默认模式为 `No [entity] added.`
+如果 `added`、`created`、`configured` 或其他词语在特定情况下是同义词，请使用 `added` 以保持一致性。
 
 <table style="none" border="false" column-width="fixed">
   <tr>
     <td>
-      <format color="369650" style="bold">Correct</format>
-      <img src="empty_state_reason_correct.png" alt="Correct text in the empty state" width="378" />
+      <format color="369650" style="bold">正确</format>
+      <img src="empty_state_reason_correct.png" alt="空状态中的正确文本" width="378" />
     </td>
     <td >
-      <format color="E55765" style="bold">Incorrect</format>
-      <img src="empty_state_reason_incorrect.png" alt="Incorrect text in the empty state" width="378"/>
+      <format color="E55765" style="bold">错误</format>
+      <img src="empty_state_reason_incorrect.png" alt="空状态中的文本错误" width="378"/>
     </td>
   </tr>
 </table>
 
-### Be precise
+### 保持精确性 {id="be-precise"}
 
-<p>Do not introduce new entities that are not used in the current context.
-Instead, use the terms from the current UI so that the user understands what exactly is missing:</p>
+<p>不引入当前上下文中未使用的实体。
+相反，应使用当前 UI 中的术语，以便用户清楚地了解缺少的是什么：</p>
 
 <table style="none" border="false" column-width="fixed">
   <tr>
     <td>
-      <format color="369650" style="bold">Correct</format>
-      <img src="empty_state_clear_reason.png" alt="The reason is clear"/>
+      <format color="369650" style="bold">正确</format>
+      <img src="empty_state_clear_reason.png" alt="原因明确"/>
     </td>
     <td>
-      <format color="E55765" style="bold">Incorrect</format>
-      <img src="empty_state_unclear_reason.png" alt="The reason is not clear"/></td>
+      <format color="E55765" style="bold">错误</format>
+      <img src="empty_state_unclear_reason.png" alt="原因不明确"/></td>
   </tr>
 </table>
 
-## Actions to fill the area
+## 填充区域的操作 {id="actions-to-fill-the-area"}
 
-An action makes it easier to understand what to start with instead of searching for the appropriate icon on the toolbar.
-It can also educate about the shortcut.
+操作有助于用户理解应从何处开始，而不是在工具栏中搜索合适的图标。
+它还可以介绍快捷键。
 
-### Use one or two actions
+### 使用一个或两个操作 {id="use-one-or-two-actions"}
 
-Three or more actions would make it harder to choose what to start from.
+三个或更多操作会使用户难以决定从何处开始。
 
 <table style="none" border="false" column-width="fixed">
   <tr>
     <td>
-      <format color="369650" style="bold">Correct</format>
-      <img src="empty_state_actions_correct.png" alt="One action"/>
+      <format color="369650" style="bold">正确</format>
+      <img src="empty_state_actions_correct.png" alt="一个操作"/>
     </td>
     <td>
-      <format color="E55765" style="bold">Incorrect</format>
-      <img src="empty_state_actions_incorrect.png" alt="Three actions"/>
+      <format color="E55765" style="bold">错误</format>
+      <img src="empty_state_actions_incorrect.png" alt="三个操作"/>
     </td>
   </tr>
 </table>
 
-In rare cases, when all possible starting points need to be listed, use the list layout.
+在极少数情况下，当需要列出所有可能的起始点时，使用列表布局。
 
-If there is enough space (for example, in horizontal tool windows), you can use the table layout to place action links, shortcuts, and action descriptions:
-<img src="empty_state_table.png" alt="Table layout for actions" width="706"/>
+如果有足够的空间（例如，在水平工具窗口中），可以使用表格布局来放置操作链接、快捷键和操作描述：
+<img src="empty_state_table.png" alt="操作的表格布局" width="706"/>
 
-### Open menus from the toolbar
+### 从工具栏打开菜单 {id="open-menus-from-the-toolbar"}
 
-If an action opens a toolbar menu, open it at the same position where it would be opened with the corresponding toolbar button.
-This would explain which toolbar icon opens the menu.
+如果某个操作会打开工具栏菜单，则应在与对应工具栏按钮相同的位置打开该菜单。
+这将解释哪个工具栏图标会打开该菜单。
 
 <table style="none" border="false" column-width="fixed">
   <tr>
     <td>
-      <format color="369650" style="bold">Correct</format>
-      <img src="empty_state_menu_correct.png" alt="Toolbar menu"/>
+      <format color="369650" style="bold">正确</format>
+      <img src="empty_state_menu_correct.png" alt="工具栏菜单"/>
     </td>
     <td>
-      <format color="E55765" style="bold">Incorrect</format>
-      <img src="empty_state_menu_incorrect.png" alt="Menu under the action"/>
+      <format color="E55765" style="bold">错误</format>
+      <img src="empty_state_menu_incorrect.png" alt="操作下的菜单"/>
     </td>
   </tr>
 </table>
 
-### Explain what to do when there is no action`
+### 说明在没有操作时应如何处理 {id="explain-what-to-do-when-there-is-no-action"}
 
-If there is no action that can be performed by clicking a link,
-add a text describing all the required steps:
+如果没有可以通过点击链接执行的操作，
+添加一段描述所有必需步骤的文本：
 
-<img src="empty_state_no_actions.png" alt="Explain what to do when there is no action" width="706"/>
+<img src="empty_state_no_actions.png" alt="说明在没有操作时应如何处理" width="706"/>
 
-### Hide the toolbar
+### 隐藏工具栏 {id="hide-the-toolbar"}
 
-Hide the area's toolbar if it does not have the same action as in the empty state.
-Usually, all other toolbar actions are not relevant in this case.
+如果该区域的工具栏与空状态中的操作不一致，则隐藏该区域的工具栏。
+在这种情况下，通常其他工具栏操作均不相关。
 
-<format color="369650" style="bold">Correct</format>
+<format color="369650" style="bold">正确</format>
 
-<img src="empty_state_no_actions.png" alt="Hide the toolbar for the empty state" width="706"/>
+<img src="empty_state_no_actions.png" alt="隐藏空状态的工具栏" width="706"/>
 
-<format color="E55765" style="bold">Incorrect</format>
+<format color="E55765" style="bold">错误</format>
 
-<img src="empty_state_toolbar.png" alt="Toolbar is not needed" width="706"/>
+<img src="empty_state_toolbar.png" alt="工具栏不需要" width="706"/>
 
-## Help topic
+## 帮助主题 {id="help-topic"}
 <table style="none" border="false" column-width="fixed">
   <tr>
     <td width="378">
-      <img src="empty_state_link_to_help.png" alt="Link to a help topic"/>
+      <img src="empty_state_link_to_help.png" alt="链接到帮助主题"/>
     </td>
     <td>
     <control>Link to a help topic</control>
-    <p>In tool windows and <a anchor="empty-state-of-the-master-detail-layout">master-detail layouts</a>,
-provide a link to a help topic that explains the functionality.
-Add the question mark icon in the beginning.</p>
+    <p>在工具窗口和 <a anchor="empty-state-of-the-master-detail-layout"> 主-详情布局 </a> 中，
+提供一个指向帮助主题的链接，以解释该功能。
+在开头添加问号图标。</p>
     </td>
   </tr>
   <tr>
     <td width="378">
-      <img src="empty_state_inline_help.png" alt="Inline hint under the table"/>
+      <img src="empty_state_inline_help.png" alt="表格下方的内联提示"/>
     </td>
     <td>
       <control>Context help in inline hints</control>
-      <p>In tables, trees, and lists, provide instructions according to the <a href="context_help.md" anchor="inline-help-text">inline text help</a> rules.
- Avoid using question mark links in these cases because such components rarely require deep explanations.</p>
+      <p>在表格、树形结构和列表中，根据 <a href="context_help.md" anchor="inline-help-text"> 内联文本帮助 </a> 规则提供说明。
+ 避免在这些情况下使用问号链接，因为这些组件通常不需要深入解释。</p>
 </td>
 </tr>
 </table>
 
-## Empty state of the master-detail layout
+## 主-详情布局的空状态 {id="empty-state-of-the-master-detail-layout"}
 
-Master-detail layouts include a list or a tree on the left (in the master part)
-and the details area on the right.
+主-详情布局包含左侧的列表或树形结构（主部分）
+和右侧的详情区域。
 
-- If the master area is empty, display the explanation, action, and link to the help article.
-- If the details area is empty, no explanations are needed.
-  In this case, show the actions to fill in the area.
+- 如果主区域为空，显示解释、操作以及指向帮助文章的链接。
+- 如果详情区域为空，无需提供解释。
+  此情况下，显示用于填充该区域的操作。
 
-<img src="empty_state_master_detail_layout.png" alt="Empty master-detail layout" width="706"/>
+<img src="empty_state_master_detail_layout.png" alt="空的主-详情布局" width="706"/>
 
 
 
-## Writing guidelines
+## 编写指南 {id="writing-guidelines"}
 
-### Punctuation
+### 标点符号 {id="punctuation"}
 
-Separate sentences in the empty state with periods, but do not put a period after the action link.
-Use the ellipses at the end of the action link if this link opens a dialog or a popup which requires some input from the user.
+空状态中的句子之间用句号分隔，但操作链接后不加句号。
+如果该操作链接打开需要用户输入的对话框或弹出窗口，请使用链接末尾的省略号。
 <table style="none" border="false" column-width="fixed">
   <tr>
     <td>
-      <format color="369650" style="bold">Correct</format>
-      <img src="empty_state_punctuation_correct.png" alt="Correct punctuation in the empty state"/>
+      <format color="369650" style="bold">正确</format>
+      <img src="empty_state_punctuation_correct.png" alt="空状态中的标点正确"/>
     </td>
     <td>
-      <format color="E55765" style="bold">Incorrect</format>
-      <img src="empty_state_punctuation_incorrect.png" alt="Incorrect punctuation in the empty state"/>
+      <format color="E55765" style="bold">错误</format>
+      <img src="empty_state_punctuation_incorrect.png" alt="空状态中的标点错误"/>
     </td>
   </tr>
 </table>
 
-### Capitalization
+### 大小写规范 {id="capitalization"}
 
-Use sentence capitalization in the empty state texts and links.
+在空状态文本和链接中使用句子大写。
 <table style="none" border="false" column-width="fixed">
   <tr>
     <td>
-      <format color="369650" style="bold">Correct</format>
-      <img src="empty_state_capitalization_correct.png" alt="Correct capitalization in the empty state"/>
+      <format color="369650" style="bold">正确</format>
+      <img src="empty_state_capitalization_correct.png" alt="修正空状态中的大写格式"/>
     </td>
     <td>
-      <format color="E55765" style="bold">Incorrect</format>
-      <img src="empty_state_capitalization_incorrect.png" alt="Incorrect capitalization in the empty state"/>
+      <format color="E55765" style="bold">错误</format>
+      <img src="empty_state_capitalization_incorrect.png" alt="空状态中大写格式错误"/>
     </td>
   </tr>
 </table>
 
-### Avoid excessive verbs
+### 避免使用过多动词 {id="avoid-excessive-verbs"}
 
-- In actions, avoid words that describe physical actions like `press` or `click` — they are obvious from how the link works.
+- 在操作中避免使用描述物理操作的词语，如 `press` 或 `click`——这些操作从链接的交互方式中已经显而易见。
 
-- Avoid saying `add new`.
-  Just use `add` because all that is added is new in the context of an empty UI area.
+- 避免使用 `add new`。
+  仅使用 `add`，因为在空 UI 区域的上下文中，这仅仅是新增内容。
 
 <table style="none" border="false" column-width="fixed">
   <tr>
     <td>
-      <format color="369650" style="bold">Correct</format>
-      <img src="empty_state_verbs_correct.png" alt="Correct usage of verbs in the empty state"/>
+      <format color="369650" style="bold">正确</format>
+      <img src="empty_state_verbs_correct.png" alt="空状态中动词使用正确"/>
     </td>
     <td>
-      <format color="E55765" style="bold">Incorrect</format>
-      <img src="empty_state_verbs_incorrect.png" alt="Incorrect usage of verbs in the empty state"/>
+      <format color="E55765" style="bold">错误</format>
+      <img src="empty_state_verbs_incorrect.png" alt="空状态中动词使用错误"/>
     </td>
   </tr>
 </table>
 
 
-## Sizes and placement
+## 尺寸和位置 {id="sizes-and-placement"}
 
 [//]: # (The minimum text width is 40 characters. If an area is too narrow to show the minimum text width, show text in area fields, and if no fields are left, under the area borders.)
 
@@ -236,26 +236,26 @@ Use sentence capitalization in the empty state texts and links.
 [//]: # ()
 [//]: # (![]&#40;database-tw-markup1.png&#41;{width=300})
 
-Vertical spacing:
+垂直间距：
 
-<img src="empty_state_vertical_spacing.png" alt="Empty state vertical spacing" width="706"/>
+<img src="empty_state_vertical_spacing.png" alt="空状态的垂直间距" width="706"/>
 
-Minimum right and left margins:
+最小的左右边距：
 
-<img src="empty_state_horizontal_spacing.png" alt="Empty state horizontal spacing" width="706"/>
+<img src="empty_state_horizontal_spacing.png" alt="空状态的水平间距" width="706"/>
 
-Use non-breaking spaces in the following cases:
-* Between action names and shortcuts
-* For articles and prepositions
+在以下情况下使用不间断空格：
+* 操作名称与快捷键之间
+* 用于冠词和介词
 <table style="none" border="false" column-width="fixed">
   <tr>
     <td>
-      <format color="369650" style="bold">Correct</format>
-      <img src="empty_state_non_breaking_space_correct.png" alt="Correct usage of non-breaking spaces in the empty state"/>
+      <format color="369650" style="bold">正确</format>
+      <img src="empty_state_non_breaking_space_correct.png" alt="空状态中非断行空格使用正确"/>
     </td>
     <td>
-      <format color="E55765" style="bold">Incorrect</format>
-      <img src="empty_state_non_breaking_space_incorrect.png" alt="Incorrect usage of non-breaking spaces in the empty state"/>
+      <format color="E55765" style="bold">错误</format>
+      <img src="empty_state_non_breaking_space_incorrect.png" alt="空状态中非断行空格使用错误"/>
     </td>
   </tr>
 </table>

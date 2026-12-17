@@ -1,223 +1,223 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Action System
+# 操作机制（Action System）
 
 <web-summary>
-Adding custom actions to menus and toolbars.
-Implement and register actions, and handle user interactions efficiently.
+为菜单和工具栏添加自定义操作。
+实现并注册操作，高效处理用户交互。
 </web-summary>
 
-<link-summary>Adding custom actions to IntelliJ Platform-based IDEs menus and toolbar.</link-summary>
+<link-summary>将自定义操作添加到基于 IntelliJ 平台的 IDE 菜单和工具栏中。</link-summary>
 
 <tldr>
 
-**Product Help**: [Menus and toolbars](https://www.jetbrains.com/help/idea/customize-actions-menus-and-toolbars.html)
+**产品帮助**：[菜单和工具栏](https://www.jetbrains.com/help/idea/customize-actions-menus-and-toolbars.html)
 
-**UI Guidelines**: [](toolbar.md)
+**UI 规范**：[](toolbar.md)
 
 </tldr>
 
-The _Action System_ allows plugins to add their items to IntelliJ Platform-based IDE menus and toolbars.
-For example, one of the action classes is responsible for the <ui-path>File | Open File...</ui-path> menu item and the <control>Open...</control> toolbar button.
+_操作机制（Action System）_ 允许插件向基于 IntelliJ 平台的 IDE 添加菜单项和工具栏按钮。
+例如，其中一个操作类负责 <ui-path>File | Open File...</ui-path> 菜单项和 <control>Open...</control> 工具栏按钮。
 
-Actions in the IntelliJ Platform require a [code implementation](#action-implementation) and must be [registered](#registering-actions).
-The action implementation determines the contexts in which an action is available and its functionality when selected in the UI.
-Registration determines where an action appears in the IDE UI.
-Once implemented and registered, an action receives callbacks from the IntelliJ Platform in response to user gestures.
+IntelliJ 平台中的操作必须先 [实现](#action-implementation)，再 [注册](#registering-actions)。
+操作的实现决定了操作在哪些上下文中可用，以及在 UI 中被选择时的功能。
+注册决定了操作在 IDE UI 中的显示位置。
+一旦实现并注册，操作将接收来自 IntelliJ 平台的回调，以响应用户的操作。
 
-The [](creating_actions_tutorial.md) tutorial describes the process of adding a custom action to a plugin.
-The [](grouping_actions_tutorial.md) tutorial demonstrates three types of groups that can contain actions.
+[](creating_actions_tutorial.md) 教程描述了在插件中添加自定义操作的过程。
+[](grouping_actions_tutorial.md) 教程演示了可以包含操作的三种组类型。
 
-## Action Implementation
+## 操作实现 {id="action-implementation"}
 
-An action is a class derived from [`AnAction`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnAction.java) (see also [](#useful-action-base-classes) below).
-The IntelliJ Platform calls methods of actions when a user interacts with a menu item or toolbar button.
+操作是一个从 [`AnAction`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnAction.java) 派生的类（另请参阅 [](#useful-action-base-classes) 下方）。
+IntelliJ 平台在用户与菜单项或工具栏按钮交互时，会调用操作方法。
 
-> Classes based on `AnAction` must not have class fields of any kind.
-> This is because an instance of `AnAction` exists for the entire lifetime of the application.
-> If an `AnAction` implementation uses a field to store data that has a shorter lifetime and doesn't clear this data promptly, the data leaks.
-> For example, any `AnAction` data that exists only within the context of a `Project` causes the `Project` to be kept in memory after the user has closed it.
+> 基于 `AnAction` 的类不得包含任何类字段。
+> 这是因为 `AnAction` 的实例在整个应用程序生命周期中都存在。
+> 如果 `AnAction` 的实现使用字段存储生命周期更短的数据，并且未能及时清除该数据，则会发生数据泄漏。
+> 例如，任何存在于 `Project` 上下文中的 `AnAction` 数据，都会导致 `Project` 在用户关闭后仍保留在内存中。
 >
-{style="warning" title="No fields allowed"}
+{style="warning" title="禁止声明字段"}
 
-> For actions available during [dumb mode](indexing_and_psi_stubs.md#dumb-mode), extend from
-> [`DumbAwareAction`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/project/DumbAwareAction.java) instead of `AnAction`.
+> 对于在 [索引模式（Dumb Mode）](indexing_and_psi_stubs.md#dumb-mode) 期间可用的操作，应扩展自
+> [`DumbAwareAction`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/project/DumbAwareAction.java) 而不是 `AnAction`。
 >
-> Do not override `AnAction.isDumbAware()` instead.
+> 不应重写 `AnAction.isDumbAware()` 而是。
 >
-{title="Actions available during indexing"}
+{title="索引期间可用的操作"}
 
-### Principal Implementation Overrides
+### 主实现重写 {id="principal-implementation-overrides"}
 
-Every IntelliJ Platform action should override `AnAction.update()` and must override `AnAction.actionPerformed()`.
+每个 IntelliJ 平台操作都应重写 `AnAction.update()`，并且必须重写 `AnAction.actionPerformed()`。
 
 #### `AnAction.update()`
 
-An action's method `AnAction.update()` is called by the IntelliJ Platform framework to update an action state.
-The state (enabled, visible) of an action determines whether the action is available in the UI.
-An object of the [`AnActionEvent`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnActionEvent.java) type is passed to this method and contains information about the current context for the action.
+IntelliJ 平台框架通过调用操作的 `AnAction.update()` 方法来更新操作状态。
+操作的状态（启用、可见）决定了该操作在 UI 中是否可用。
+该方法接收一个 [`AnActionEvent`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnActionEvent.java) 类型的对象，其中包含操作当前上下文的信息。
 
-Actions are made available by changing the state in the [`Presentation`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/Presentation.java) object associated with the event context.
-As explained in [Overriding the `AnAction.update()` Method](#overriding-the-anactionupdate-method), it is vital `update()` methods _execute quickly_ and return execution to platform.
+通过修改与事件上下文关联的 [`Presentation`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/Presentation.java) 对象中的状态，使操作变得可用。
+如 [重写 `AnAction.update()` 方法](#overriding-the-anactionupdate-method) 所述，必须确保 `update()` 方法_执行迅速_，并尽快将控制权返回给平台。
 
 #### `AnAction.getActionUpdateThread()`
 <primary-label ref="2022.3"/>
 
-`AnAction.getActionUpdateThread()` returns an [`ActionUpdateThread`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionUpdateThread.java),
-which specifies if the `update()` method is called on a [background thread (BGT) or the event-dispatching thread (EDT)](threading_model.md).
-The preferred method is to run the update on the BGT, which has the advantage of guaranteeing application-wide read access to
-[PSI](psi.md), [the virtual file system](virtual_file_system.md) (VFS), or [project models](project_model.md).
-Actions that run the update session on the BGT should not access the Swing component hierarchy directly.
-Conversely, actions that specify to run their update on EDT must not access PSI, VFS, or project data but have access to Swing components and other UI models.
+`AnAction.getActionUpdateThread()` 返回一个 [`ActionUpdateThread`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionUpdateThread.java)，
+该值指定了 `update()` 方法是否在 [背景线程（BGT）或事件分派线程（EDT）](threading_model.md) 上被调用。
+推荐的方法是在后台线程（BGT）上执行更新，这能保证整个应用对
+[PSI](psi.md)、[虚拟文件系统](virtual_file_system.md)（VFS）或 [项目模型](project_model.md) 的读取访问权限。
+在 BGT 上运行更新会话的操作不应直接访问 Swing 组件层次结构。
+相反，指定在其 EDT 上运行更新的操作不得访问 PSI、VFS 或项目数据，但可以访问 Swing 组件和其他 UI 模型。
 
-All accessible data is provided by the `DataContext` as explained in [](#determining-the-action-context).
-When switching from BGT to EDT is necessary, actions can use `AnActionEvent.getUpdateSession()` to access the
+所有可访问的数据均由 `DataContext` 提供，如 [](#determining-the-action-context) 中所述。
+当需要从 BGT 切换到 EDT 时，操作可以使用 `AnActionEvent.getUpdateSession()` 来访问
 [`UpdateSession`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/UpdateSession.java)
-and then call `UpdateSession.compute()` to run a function on EDT.
+并随后调用 `UpdateSession.compute()` 在 EDT 上执行函数。
 
-Inspection <ui-path>Plugin DevKit | Code | ActionUpdateThread is missing</ui-path> highlights missing implementation of `AnAction.getActionUpdateThread()`.
+检查 <ui-path>Plugin DevKit | Code | ActionUpdateThread is missing</ui-path> 会突出显示 `AnAction.getActionUpdateThread()` 实现的缺失。
 
 #### `AnAction.actionPerformed()`
 
-An action's method `AnAction.actionPerformed()` is called by the IntelliJ Platform if available and selected by the user.
-This method does the heavy lifting for the action: it contains the code executed when the action gets invoked.
-The `actionPerformed()` method also receives `AnActionEvent` as a parameter, which is used to access any context data like projects, files, selection, and similar.
-See [Overriding the `AnAction.actionPerformed()` Method](#overriding-the-anactionactionperformed-method) for more information.
+如果可用且被用户选择，操作的方法 `AnAction.actionPerformed()` 将由 IntelliJ 平台调用。
+此方法承担了操作的主要工作：它包含在操作被调用时执行的代码。
+`actionPerformed()` 方法也接收 `AnActionEvent` 作为参数，用于访问项目、文件、选择等上下文数据。
+请参阅 [重写 `AnAction.actionPerformed()` 方法](#overriding-the-anactionactionperformed-method) 以获取更多信息。
 
-#### Miscellaneous
-There are other methods to override in `AnAction`, such as changing the default `Presentation` object for the action.
-There is also a use case for overriding action constructors when registering them with dynamic action groups, demonstrated in the [Grouping Actions](grouping_actions_tutorial.md#adding-child-actions-to-the-dynamic-group) tutorial.
+#### 其他事项 {id="miscellaneous"}
+在 `AnAction` 中还有其他需要重写的 方法，例如更改操作的默认 `Presentation` 对象。
+在使用动态操作组注册操作时，重写操作构造函数也有一个使用场景，详见 [操作分组](grouping_actions_tutorial.md#adding-child-actions-to-the-dynamic-group) 教程。
 
-### Overriding the `AnAction.update()` Method
+### 重写 `AnAction.update()` 方法 {id="overriding-the-anactionupdate-method"}
 
-The method `AnAction.update()` is periodically called by the IntelliJ Platform in response to user gestures.
-The `update()` method gives an action to evaluate the current context and enable or disable its functionality.
-Implementors must ensure that changing presentation and availability status handles all variants and state transitions; otherwise, the given Action will get "stuck".
+`AnAction.update()` 方法会由 IntelliJ 平台周期性调用，以响应用户的操作。
+`update()` 方法使操作能够评估当前上下文，并启用或禁用其功能。
+实现者必须确保在更改呈现和可用性状态时处理所有变体和状态转换；否则，该操作将“卡住”。
 
-> The `AnAction.update()` method can be called frequently on [Event Dispatch Thread (EDT)](threading_model.md).
-> It must _execute very quickly_; no real work must be performed.
-> For example, checking selection in a tree or a list is considered valid, but working with the file system is not.
+> `AnAction.update()` 方法可以在 [事件分派线程（EDT）](threading_model.md) 上频繁调用。
+> 它必须_执行非常迅速_；不得执行任何实际工作。
+> 例如，检查树或列表中的选择是合理的，但操作文件系统则不是。
 >
-> If the new state of an action cannot be determined quickly, evaluation should be performed in the `AnAction.actionPerformed()` method
-> and the user [notified](informing_users.md) accordingly if the context isn't suitable.
+> 如果无法快速确定操作的新状态，则应在 `AnAction.actionPerformed()` 方法中进行评估
+> 并且如果上下文不合适，用户应 [被通知](informing_users.md) 相应处理。
 >
-{style="warning" title="Performance"}
+{style="warning" title="性能"}
 
-#### Determining the Action Context
+#### 确定操作上下文 {id="determining-the-action-context"}
 
-The `AnActionEvent` object passed to `update()` carries information about the current context for the action.
-Context information is available from the methods of `AnActionEvent`, providing information such as the Presentation and whether the action is triggered by a Toolbar.
-Additional context information is available using the method `AnActionEvent.getData()`.
-Keys defined, for example, in [`CommonDataKeys`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/CommonDataKeys.java) are passed to the `getData()` method to retrieve objects such as `Project`, `Editor`, `PsiFile`, and other information.
-Accessing this information is relatively light-weight and is suited for `AnAction.update()`.
+传递给 `update()` 的 `AnActionEvent` 对象携带了操作当前上下文的信息。
+上下文信息可通过 `AnActionEvent` 的方法获取，例如呈现信息以及操作是否由工具栏触发。
+可通过 `AnActionEvent.getData()` 方法获取额外的上下文信息。
+在 [`CommonDataKeys`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/CommonDataKeys.java) 中定义的键会被传递给 `getData()` 方法，以获取诸如 `Project`、`Editor`、`PsiFile` 以及其他信息的对象。
+获取这些信息的开销较小，适用于 `AnAction.update()`。
 
-#### Enabling and Setting Visibility for an Action
+#### 启用和设置操作的可见性 {id="enabling-and-setting-visibility-for-an-action"}
 
-Based on information about the action context, the `AnAction.update()` method can enable, disable, or hide an action.
-An action's enabled/disabled state and visibility are set using methods of the `Presentation` object, which is accessed using `AnActionEvent.getPresentation()`.
+基于操作上下文的信息，`AnAction.update()` 方法可以启用、禁用或隐藏一个操作。
+操作的启用/禁用状态和可见性是通过 `Presentation` 对象的方法设置的，该对象通过 `AnActionEvent.getPresentation()` 访问。
 
-The default `Presentation` object is a set of descriptive information about a menu or toolbar action.
-Every context for an action – it might appear in multiple menus, toolbars, or Navigation search locations – has a unique presentation.
-Attributes such as an action's text, description, and icons and visibility and enable/disable state, are stored in the presentation.
-The attributes in a presentation get initialized from the [action registration](#registering-actions).
-However, some can be changed at runtime using the methods of the `Presentation` object associated with an action.
+默认的 `Presentation` 对象是一组关于菜单或工具栏操作的描述性信息。
+每个操作的上下文——它可能出现在多个菜单、工具栏或导航搜索位置——都有一个唯一的呈现方式。
+操作的文本、描述、图标以及可见性和启用/禁用状态等属性，存储在呈现（presentation）中。
+呈现中的属性从 [操作注册](#registering-actions) 初始化。
+然而，某些属性可以在运行时通过与操作关联的 `Presentation` 对象的方法进行修改。
 
-The enabled/disabled state of an action is set using `Presentation.setEnabled()`.
-The visibility state of an action is set using `Presentation.setVisible()`.
-If an action is enabled, the `AnAction.actionPerformed()` can be called if a user selects an action in the IDE.
-A menu action shows in the UI location specified in its registration.
-A toolbar action displays its enabled (or selected) icon, depending on the user interaction.
+操作的启用/禁用状态使用 `Presentation.setEnabled()` 设置。
+操作的可见性状态使用 `Presentation.setVisible()` 设置。
+如果操作处于启用状态，当用户在 IDE 中选择该操作时，可以调用 `AnAction.actionPerformed()`。
+菜单操作显示在注册时指定的 UI 位置。
+工具栏操作根据用户交互显示其启用（或选中）图标。
 
-When an action is disabled, `AnAction.actionPerformed()` will not be called.
-Toolbar actions display their respective icons for the disabled state.
-The visibility of a disabled action in a menu depends on whether the host menu (for example, "ToolsMenu") containing the action has the `compact` attribute set.
-See [Grouping Actions](#grouping-actions) for more information about the `compact` attribute and menu actions' visibility.
+当操作被禁用时，`AnAction.actionPerformed()` 将不会被调用。
+工具栏操作在禁用状态下显示其相应的图标。
+一个禁用操作在菜单中的可见性取决于其所在主机菜单（例如，“ToolsMenu”）是否设置了 `compact` 属性。
+请参阅 [操作分组](#grouping-actions) 以获取关于 `compact` 属性以及菜单操作可见性的更多信息。
 
-> If an action is added to a toolbar, its `update()` can be called if there was any user activity or focus transfer.
-> If the action's availability changes in the absence of these events, then call [`ActivityTracker.getInstance().inc()`](%gh-ic%/platform/platform-api/src/com/intellij/ide/ActivityTracker.java) to notify the action subsystem to update all toolbar actions.
+> 如果将一个操作添加到工具栏，其 `update()` 可以在有用户活动或焦点转移时被调用。
+> 如果在没有这些事件的情况下操作的可用性发生变化，则需调用 [`ActivityTracker.getInstance().inc()`](%gh-ic%/platform/platform-api/src/com/intellij/ide/ActivityTracker.java) 以通知操作子系统更新所有工具栏操作。
 >
 {style="note"}
 
-An example of enabling a menu action based on whether a project is open is demonstrated in [`PopupDialogAction.update()`](%gh-sdk-samples-master%/action_basics/src/main/java/org/intellij/sdk/action/PopupDialogAction.java).
+一个根据项目是否打开来启用菜单操作的示例在 [`PopupDialogAction.update()`](%gh-sdk-samples-master%/action_basics/src/main/java/org/intellij/sdk/action/PopupDialogAction.java) 中演示。
 
-### Overriding the `AnAction.actionPerformed()` Method
+### 重写 `AnAction.actionPerformed()` 方法 {id="overriding-the-anactionactionperformed-method"}
 
-When the user selects an enabled action, be it from a menu or toolbar, the action's `AnAction.actionPerformed()` method is called.
-This method contains the code executed to perform the action, and it is here that the real work gets done.
+当用户从菜单或工具栏选择一个启用的操作时，该操作的 `AnAction.actionPerformed()` 方法会被调用。
+此方法包含执行该操作的代码，实际工作都在这里完成。
 
-> Reusable logic must *not* be exposed in the `AnAction` implementation via `static` methods (Java) or `companion object` (Kotlin).
+> 可重用的逻辑必须*不*通过 `AnAction` 实现中的 `static` 方法（Java）或 `companion object`（Kotlin）暴露。
 >
-> Instead, introduce dedicated methods in utility classes or [services](plugin_services.md).
+> 相反，应在工具类或 [服务](plugin_services.md) 中引入专用方法。
 >
-{title="Reusable Logic" style="warning"}
+{title="复用逻辑" style="warning"}
 
-By using the `AnActionEvent` methods and `CommonDataKeys`, objects such as the `Project`, `Editor`, `PsiFile`, and other information is available.
-For example, the `actionPerformed()` method can modify, remove, or add PSI elements to a file open in the editor.
+通过使用 `AnActionEvent` 方法和 `CommonDataKeys`，可以获取诸如 `Project`、`Editor`、`PsiFile` 以及其他信息的对象。
+例如，`actionPerformed()` 方法可以修改、删除或向编辑器中打开的文件添加 PSI 元素。
 
-The code that executes in the `AnAction.actionPerformed()` method should execute efficiently, but it does not have to meet the same stringent requirements as the `update()` method.
+在 `AnAction.actionPerformed()` 方法中执行的代码应高效运行，但不必满足 `update()` 方法同等严格的性能要求。
 
-An example of inspecting PSI elements is demonstrated in the `action_basics` SDK code sample in [`PopupDialogAction.actionPerformed()`](%gh-sdk-samples-master%/action_basics/src/main/java/org/intellij/sdk/action/PopupDialogAction.java).
+检查 PSI 元素的示例在 `action_basics`SDK 代码示例中 [`PopupDialogAction.actionPerformed()`](%gh-sdk-samples-master%/action_basics/src/main/java/org/intellij/sdk/action/PopupDialogAction.java) 有展示。
 
-### Action IDs
+### 操作 ID {id="action-ids"}
 
-Each action and action group must have a unique identifier (see the `id` attribute specification for [`action`](plugin_configuration_file.md#idea-plugin__actions__action) and [`group`](plugin_configuration_file.md#idea-plugin__actions__group)).
+每个操作和操作组都必须具有唯一标识符（请参阅 [`action`](plugin_configuration_file.md#idea-plugin__actions__action) 和 [`group`](plugin_configuration_file.md#idea-plugin__actions__group) 的 `id` 属性规范）。
 
-An action requires a unique identifier for every context where it appears in the IDE UI, even if the implementation FQN is shared.
-Standard IntelliJ Platform action IDs are defined in [`IdeActions`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/actionSystem/IdeActions.java).
+一个操作在 IDE UI 中的每个上下文中都需要唯一的标识符，即使其实现的全限定名（FQN）是共享的。
+IntelliJ 平台的标准操作 ID 定义在 [`IdeActions`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/actionSystem/IdeActions.java) 中。
 
-### Grouping Actions
+### 操作分组 {id="grouping-actions"}
 
-Groups organize actions into logical UI structures, which in turn can contain other groups.
-A group of actions can form a toolbar or a menu.
-Subgroups of a group can form submenus of a menu.
+组织将操作划分为逻辑 UI 结构，这些结构本身可以包含其他组。
+一组操作可以构成一个工具栏或一个菜单。
+组的子组可以形成菜单的子菜单。
 
-Actions can be included in multiple groups and thus appear in different places within the UI.
-An action must have a unique identifier for each place it appears in the UI.
-See the [Action Declaration Reference](#action-declaration-reference) section for information about how to specify locations.
+操作可以被包含在多个组中，因此会在 UI 的不同位置出现。
+操作必须在 UI 中每个出现的位置拥有唯一的标识符。
+请参阅 [操作声明参考](#action-declaration-reference) 部分，了解如何指定位置。
 
-#### Presentation
+#### 展示 {id="presentation"}
 
-A new [`Presentation`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/Presentation.java) gets created for every place where the action appears.
-Therefore, the same action can have a different text or icon when it appears in different places of the user interface.
-Different presentations for the action are created by copying the Presentation returned by the `AnAction.getTemplatePresentation()` method.
+每当操作出现在一个位置时，都会创建一个新的 [`Presentation`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/Presentation.java)。
+因此，同一操作在用户界面的不同位置显示时，可能具有不同的文本或图标。
+通过复制 `AnAction.getTemplatePresentation()` 方法返回的Presentation创建操作的不同呈现形式。
 
-#### The `compact` Attribute
+#### `compact` 属性 {id="the-compact-attribute"}
 
-A group's `compact` attribute specifies whether an action within that group is visible when disabled.
-See [Registering Actions in plugin.xml](#registering-actions-in-pluginxml) for an explanation of how the `compact` attribute is set for a group.
-If the `compact` attribute is `true` for a menu group, an action in the menu only appears if its state is both enabled and visible.
-In contrast, if the `compact` attribute is `false`, an action in the menu appears if its state is disabled but visible.
-Some menus like <ui-path>Tools</ui-path> have the `compact` attribute set, so there isn't a way to show an action on the <ui-path>Tools</ui-path> menu if it is not enabled.
+组的 `compact` 属性指定该组内操作在禁用时是否可见。
+请参阅 [在 plugin.xml 中注册操作](#registering-actions-in-pluginxml) 了解如何为组设置 `compact` 属性。
+如果菜单组的 `compact` 属性为 `true`，则菜单中的操作仅在状态为启用且可见时才显示。
+相反，如果 `compact` 属性为 `false`，则菜单中的操作在状态为禁用但可见时也会显示。
+一些菜单（如 <ui-path>Tools</ui-path>）设置了 `compact` 属性，因此如果操作未启用，则无法在 <ui-path>Tools</ui-path> 菜单中显示该操作。
 
-| Host Menu `compact`&nbsp;Setting | Action Enabled | Visibility Enabled | Menu Item Visible? | Menu Item Appears Gray? |
+| 主菜单 `compact`&nbsp; 设置 | 操作启用 | 可见性已启用 | 菜单项可见？ | 菜单项显示为灰色？ |
 |:--------------------------------:|:--------------:|:------------------:|:------------------:|:-----------------------:|
 |                T                 |     **F**      |         T          |       **F**        |           N/A           |
 |                T                 |       T        |         T          |         T          |            F            |
 |                F                 |     **F**      |         T          |       **T**        |          **T**          |
 |                F                 |       T        |         T          |         T          |            F            |
 
-All other combinations of `compact`, visibility, and enablement produce N/A for gray appearance because the menu item isn't visible.
+`compact` 与其他可见性、启用状态的组合均导致灰色外观为 N/A，因为菜单项不可见。
 
-See the [](grouping_actions_tutorial.md) tutorial for examples of creating action groups.
+请参阅 [](grouping_actions_tutorial.md) 教程以获取创建操作组的示例。
 
-## Registering Actions
+## 注册操作 {id="registering-actions"}
 
-There are two main ways to register an action: either by [registering it in the <path>plugin.xml</path> file](#registering-actions-in-pluginxml) or [through code](#registering-actions-from-code).
+注册操作主要有两种方式：通过 [在 <path>plugin.xml</path> 文件中注册它](#registering-actions-in-pluginxml) 或 [通过代码](#registering-actions-from-code)。
 
-### Registering Actions in plugin.xml
+### 在 plugin.xml 中注册操作 {id="registering-actions-in-pluginxml"}
 
-Registering actions in <path>[plugin.xml](plugin_configuration_file.md)</path> is demonstrated in the following reference examples, which document all elements and attributes used in the [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) section and describe each element's meaning.
+在 <path>[plugin.xml](plugin_configuration_file.md)</path> 中注册操作在以下参考示例中有所演示，这些示例详细说明了 [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) 部分中使用的所有元素和属性，并解释了每个元素的含义。
 
-#### Action Declaration Reference
+#### 操作声明参考 {id="action-declaration-reference"}
 
-The places where actions can appear are defined by constants in [`ActionPlaces`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/actionSystem/ActionPlaces.java).
-Group IDs for the IntelliJ Platform are defined in [`PlatformActions.xml`](%gh-ic%/platform/platform-impl/resources/idea/PlatformActions.xml).
+操作可能出现的位置由 [`ActionPlaces`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/actionSystem/ActionPlaces.java) 中的常量定义。
+IntelliJ 平台的操作组 ID 定义在 [`PlatformActions.xml`](%gh-ic%/platform/platform-impl/resources/idea/PlatformActions.xml) 中。
 
-This and additional information can also be found by using the [Code Completion](https://www.jetbrains.com/help/idea/auto-completing-code.html#invoke-basic-completion), [Quick Definition](https://www.jetbrains.com/help/idea/viewing-reference-information.html#view-definition-symbols), and [Quick Documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html#inline-quick-documentation) features.
+此信息及其他详情也可通过使用 [代码补全](https://www.jetbrains.com/help/idea/auto-completing-code.html#invoke-basic-completion)、[快速定义](https://www.jetbrains.com/help/idea/viewing-reference-information.html#view-definition-symbols) 和 [快速文档](https://www.jetbrains.com/help/idea/viewing-reference-information.html#inline-quick-documentation) 功能获取。
 
-> To look up existing Action ID (for example, for use in `relative-to-action`), [UI Inspector](internal_ui_inspector.md) can be used.
+> 为了查找现有的 Action ID（例如，在 `relative-to-action` 中使用），可以使用 [UI 检查器](internal_ui_inspector.md)。
 
-> See the [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) element and its children documentation for details.
+> 请参阅 [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) 元素及其子元素的文档以获取详细信息。
 >
 {style="note"}
 
@@ -321,29 +321,29 @@ This and additional information can also be found by using the [Code Completion]
 </actions>
 ```
 
-#### Localizing Actions and Groups
+#### 操作和组的本地化 {id="localizing-actions-and-groups"}
 
-> Hard-coding presentation in the `AnAction` constructor is discouraged, use inspection <control>Plugin DevKit | Code | Eager creation of action presentation</control> (2023.3) to highlight such problems.
+> 在 `AnAction` 构造函数中硬编码呈现方式是不推荐的，使用检查 <control>Plugin DevKit | Code | Eager creation of action presentation</control>（2023.3）来突出此类问题。
 >
-> See [Extending DefaultActionGroup](grouping_actions_tutorial.md#extending-defaultactiongroup) for a tutorial of localizing Actions and Groups.
+> 请参阅 [扩展 DefaultActionGroup](grouping_actions_tutorial.md#extending-defaultactiongroup) 以获取操作和组本地化的教程。
 
-Action and group localization use [resource bundles](internationalization.md#message-bundles) containing property files named <path>\$NAME\$Bundle.properties</path>, each file consisting of `key=value` pairs.
-The [`action_basics`](%gh-sdk-samples-master%/action_basics) plugin demonstrates using a resource bundle to localize the group and action entries added to the Editor Popup Menu.
+操作和组的本地化使用 [资源包](internationalization.md#message-bundles)，其中包含名为 <path>\$NAME\$Bundle.properties</path> 的属性文件，每个文件由 `key=value` 个键值对组成。
+[`action_basics`](%gh-sdk-samples-master%/action_basics) 插件演示了如何使用资源包来本地化添加到编辑器弹出菜单中的组和操作条目。
 
-When localizing actions and groups, the `text` and `description` attributes are not declared in <path>plugin.xml</path>.
-Instead, those attribute values vary depending on the locale and get declared in a resource bundle.
+在本地化操作和组时，`text` 和 `description` 属性不会在 <path>plugin.xml</path> 中声明。
+相反，这些属性值会根据区域设置而变化，并在资源包中声明。
 
-The name and location of the resource bundle must be declared in the <path>plugin.xml</path> file.
-In the case of `action_basics`, only a default localization resource bundle (<path>/resources/messages/BasicActionsBundle.properties</path>) is provided:
+资源包的名称和位置必须在 <path>plugin.xml</path> 文件中声明。
+在 `action_basics` 情况下，仅提供默认本地化资源包（<path>/resources/messages/BasicActionsBundle.properties</path>）：
 
 ```xml
 <resource-bundle>messages.BasicActionsBundle</resource-bundle>
 ```
 
-##### Dedicated Resource Bundle
+##### 专用资源包 {id="dedicated-resource-bundle"}
 <primary-label ref="2020.1"/>
 
-If necessary, a dedicated resource bundle to use for actions and groups can be defined on [`<actions>`](plugin_configuration_file.md#idea-plugin__actions):
+如有必要，可以在 [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) 中定义用于操作和组的专用资源包：
 
 ```xml
 <actions resource-bundle="messages.MyActionsBundle">
@@ -354,120 +354,120 @@ If necessary, a dedicated resource bundle to use for actions and groups can be d
 
 <tabs>
 
-<tab title="Actions">
+<tab title="操作">
 
-For Actions, the key in property files incorporates the action ID in this specific structure:
+对于操作，属性文件中的键采用此特定结构中的操作 ID：
 * `action.<action-id>.text=Translated Action Text`
 * `action.<action-id>.description=Translated Action Description`
 
 _2020.1_<br/>
-If `<override-text>` is used for an action ID, the key includes the `place` attribute:
+如果 `<override-text>` 用于操作 ID，键包含 `place` 属性：
 * `action.<action-id>.<place>.text=Place-dependent Translated Action Text`
 
 </tab>
 
-<tab title="Groups">
+<tab title="组">
 
-For Groups, the key in the property files incorporates the group ID in this specific structure:
+对于组，属性文件中的键采用此特定结构中的组 ID：
 * `group.<group-id>.text=Translated Group Text`
 * `group.<group-id>.description=Translated Group Description`
 
 _2020.3_<br/>
-If `<override-text>` is used for a group ID, the key includes the `place` attribute:
+如果 `<override-text>` 用于组 ID，键包含 `place` 属性：
 * `group.<group-id>.<place>.text=Place-dependent Translated Group Text`
 
 </tab>
 
 </tabs>
 
-### Registering Actions from Code
+### 从代码中注册操作 {id="registering-actions-from-code"}
 
-Two steps are required to register an action from code:
-* First, an instance of the class derived from `AnAction` must be passed to the `registerAction()` method of [`ActionManager`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionManager.java), to associate the action with an ID.
-* Second, the action needs to be added to one or more groups.
-  To get an instance of an action group by ID, it is necessary to call `ActionManager.getAction()` and cast the returned value to [`DefaultActionGroup`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/DefaultActionGroup.java).
+从代码中注册操作需要两个步骤：
+* 首先，必须将一个从 `AnAction` 派生的类实例传递给 [`ActionManager`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionManager.java) 的 `registerAction()` 方法，以将操作与一个ID关联起来。
+* 其次，该操作需要被添加到一个或多个组中。
+  通过ID获取一个操作组实例时，必须调用 `ActionManager.getAction()` 并将返回值强制转换为 [`DefaultActionGroup`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/DefaultActionGroup.java)。
 
 
-## Building a Toolbar/Popup Menu from Actions
+## 从操作构建工具栏/弹出菜单
 {id="buildingToolbarPopupMenu"}
 
-If a plugin needs to include a toolbar or popup menu built from a group of actions in its user interface, that is achieved through [`ActionPopupMenu`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionPopupMenu.java) and [`ActionToolbar`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionToolbar.java).
-These objects can be created through calls to the `ActionManager.createActionPopupMenu()` and `createActionToolbar()` methods.
-To get a Swing component from such an object, call the respective `getComponent()` method.
-See also [](popups.md#action-groups) for more advanced popups.
+如果插件需要在其用户界面中包含一个由操作组构建的工具栏或弹出菜单，则是通过 [`ActionPopupMenu`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionPopupMenu.java) 和 [`ActionToolbar`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionToolbar.java) 实现的。
+这些对象可以通过调用 `ActionManager.createActionPopupMenu()` 和 `createActionToolbar()` 方法创建。
+为了从此类对象获取一个Swing组件，需调用相应的 `getComponent()` 方法。
+参阅 [](popups.md#action-groups) 以了解更高级的弹出菜单。
 
-If an action toolbar is attached to a specific component (for example, a panel in a tool window), call `ActionToolbar.setTargetComponent()` and pass the related component's instance as a parameter.
-Setting the target ensures that the toolbar buttons' state depends on the state of the related component, not on the current focus location within the IDE frame.
+如果将一个操作工具栏附加到特定组件（例如工具窗口中的面板）上，请调用 `ActionToolbar.setTargetComponent()` 并传递相关组件的实例作为参数。
+设置目标可确保工具栏按钮的状态依赖于相关组件的状态，而不是IDE框架内的当前焦点位置。
 
-To add an action group to the list of customizable actions in <ui-path>Settings | Appearance & Behavior | Menus and Toolbars</ui-path>, implement
+要将一个操作组添加到可自定义操作列表的 <ui-path>Settings | Appearance & Behavior | Menus and Toolbars</ui-path> 中，请实现
 [`CustomizableActionGroupProvider`](%gh-ic%/platform/platform-impl/src/com/intellij/ide/ui/customization/CustomizableActionGroupProvider.java)
-and register in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.customizableActionGroupProvider"/></include>,
-and ensure that the [action group](plugin_configuration_file.md#idea-plugin__actions__group) defines the `text` attribute or is [localized](#localizing-actions-and-groups).
+并在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.customizableActionGroupProvider"/></include> 中注册，
+并确保 [操作组](plugin_configuration_file.md#idea-plugin__actions__group) 定义了 `text` 属性或为 [本地化的](#localizing-actions-and-groups)。
 
-See [](toolbar.md) in UI Guidelines for an overview.
+请参阅UI指南中的 [](toolbar.md) 以获取概览。
 
-## Useful Action Base Classes
+## 有用的行动基类 {id="useful-action-base-classes"}
 
-### Toggle/Selection
+### 切换/选择 {id="toggleselection"}
 
-Use [`ToggleAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/ToggleAction.java)
-or [`DumbAwareToggleAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/project/DumbAwareToggleAction.java)
-for actions with the "selected"/"pressed" state (for example, menu item with checkbox, toolbar action button).
-See also [`ToggleOptionAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/ToggleOptionAction.java).
+使用 [`ToggleAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/ToggleAction.java)
+或 [`DumbAwareToggleAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/project/DumbAwareToggleAction.java)
+用于具有“选中”/“按下”状态的操作（例如带复选框的菜单项、工具栏操作按钮）。
+参阅 [`ToggleOptionAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/ToggleOptionAction.java)。
 
-#### Popup Menus
+#### 弹出菜单
 {id="toggleActionPopupMenus"}
 
 <primary-label ref="2024.2"/>
 
-In popup menus, `ToggleAction` no longer closes the popup by default.
-Use [`Presentation.setKeepPopupOnPerform()`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/Presentation.java)
-with [`KeepPopupOnPerform.IfRequested`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/KeepPopupOnPerform.java)
-in the action constructor or its `update()` method.
+在下拉菜单中，`ToggleAction` 默认不再关闭下拉菜单。
+使用 [`Presentation.setKeepPopupOnPerform()`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/Presentation.java)
+与 [`KeepPopupOnPerform.IfRequested`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/KeepPopupOnPerform.java) 配合使用
+在操作构造函数或其 `update()` 方法中。
 
-### Back/Forward Navigation
+### 返回/前进导航 {id="backforward-navigation"}
 
-Use [`BackAction`](%gh-ic%/platform/platform-api/src/com/intellij/ui/navigation/BackAction.java) and
-[`ForwardAction`](%gh-ic%/platform/platform-api/src/com/intellij/ui/navigation/ForwardAction.java) to provide a navigation trail taken from
-[`History`](%gh-ic%/platform/platform-api/src/com/intellij/ui/navigation/History.java) provided by `History.KEY`.
+使用 [`BackAction`](%gh-ic%/platform/platform-api/src/com/intellij/ui/navigation/BackAction.java) 和
+[`ForwardAction`](%gh-ic%/platform/platform-api/src/com/intellij/ui/navigation/ForwardAction.java) 提供导航路径，路径信息来自
+[`History`](%gh-ic%/platform/platform-api/src/com/intellij/ui/navigation/History.java)（通过 `History.KEY` 获取）。
 
-### Runtime Placeholder Action
+### 运行时占位操作 {id="runtime-placeholder-action"}
 
-For actions registered at runtime (for example, in a tool window toolbar), add an [`<action>`](plugin_configuration_file.md#idea-plugin__actions__action) entry with
+对于在运行时注册的操作（例如，在工具窗口工具栏中），添加一个 [`<action>`](plugin_configuration_file.md#idea-plugin__actions__action) 条目，
 [`EmptyAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/EmptyAction.java)
-to "reserve" Action ID, so they become visible in <ui-path>Settings | Keymap</ui-path>.
+以“保留”操作 ID，使其在 <ui-path>Settings | Keymap</ui-path> 中可见。
 
-## Executing Actions Programmatically
+## 程序化执行操作 {id="executing-actions-programmatically"}
 
-Sometimes, it is required to execute actions programmatically, for example, executing an action implementing logic needed in another place, and the implementation is out of the plugin's control.
-Executing actions can be achieved with [`ActionUtils.invokeAction()`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/ex/ActionUtil.kt).
+有时需要程序化执行操作，例如执行一个实现其他位置所需逻辑的操作，而该实现超出了插件的控制范围。
+执行操作可以通过 [`ActionUtils.invokeAction()`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/ex/ActionUtil.kt) 实现。
 
-> Executing actions programmatically should be avoided whenever possible.
-> If an action executed programmatically is under the plugin's control, extract its logic to a [service](plugin_services.md) or utility class and call it directly, without the action execution context.
+> 尽可能避免程序化执行操作。
+> 如果一个由程序执行的操作在插件的控制之下，请将其逻辑提取到一个 [服务](plugin_services.md) 或工具类中，并直接调用该类，而无需操作执行上下文。
 >
 {style="warning"}
 
-## Action ID Code Insight{action-id-code-insight}
+## 操作 ID 代码洞察{action-id-code-insight} {id="action-id-code-insight"}
 <primary-label ref="2025.1"/>
 
-Code insight to defined Actions and Groups is provided by the _Plugin DevKit_ plugin.
+对定义的操作和分组提供代码洞察的插件是 _Plugin DevKit_ 插件。
 
-### Builtin Places
+### 内置位置 {id="builtin-places"}
 
-- IntelliJ Platform API, for example [`ActionManager.getAction()`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionManager.java)
-- Test Framework API, for example [`CodeInsightTestFixture.performEditorAction()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/fixtures/CodeInsightTestFixture.java)
-- String literal fields with the name `ACTION_ID`
-- Constants defined in [`IdeActions`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/actionSystem/IdeActions.java)
+- IntelliJ 平台 API，例如 [`ActionManager.getAction()`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionManager.java)
+- 测试框架 API，例如 [`CodeInsightTestFixture.performEditorAction()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/fixtures/CodeInsightTestFixture.java)
+- 命名为 `ACTION_ID` 的字符串字面量字段
+- 在 [`IdeActions`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/actionSystem/IdeActions.java) 中定义的常量
 
-### Custom Places
+### 自定义位置 {id="custom-places"}
 
-Additional places can be configured to provide _Action ID_ reference using the bundled _IntelliLang_ plugin.
-Common use cases include plugin-specific test utility code or configuration files.
+可通过内置的 _IntelliLang_ 插件配置额外位置，以提供 _操作 ID_ 引用。
+常见使用场景包括插件特定的测试工具代码或配置文件。
 
-#### Code
+#### 代码 {id="code"}
 
-For string literal constants, parameters, and return values, use [`@Language`](%gh-java-annotations%/common/src/main/java/org/intellij/lang/annotations/Language.java)
-annotation with `devkit-action-id`.
+对于字符串字面量常量、参数和返回值，使用 [`@Language`](%gh-java-annotations%/common/src/main/java/org/intellij/lang/annotations/Language.java)
+带有 `devkit-action-id` 的注解。
 
 ```Java
 public abstract class MyPluginTestCase
@@ -481,14 +481,14 @@ public abstract class MyPluginTestCase
 }
 ```
 
-#### Other Places
+#### 其他位置 {id="other-places"}
 
-To setup _Action ID_ references in other places (for example, XML files) perform the following steps:
+为其他位置（例如 XML 文件）设置 _Action ID_ 引用，请执行以下步骤：
 
-<procedure title="Injecting in other places">
+<procedure title="在其他位置注入">
 
-1. Navigate to the place in sources
-2. Invoke <control>Inject language or reference</control> intention
-3. Choose <control>Action ID Reference</control>
+1. 导航到源代码中的位置
+2. 触发 <control>Inject language or reference</control> 意图操作
+3. 选择 <control>Action ID Reference</control>
 
 </procedure>

@@ -2,33 +2,33 @@
 
 # 运行和调试主题
 
-<link-summary>Running and debugging a theme in the actual IDE instance.</link-summary>
+<link-summary>在实际的 IDE 实例中运行和调试主题。</link-summary>
 
-In most cases, the results of theme plugin can be previewed by running the <control>Preview Theme</control> action in the [theme description file](themes_customize.md) editor.
-Sometimes, when more advanced styling options are implemented, the previewing theme may not be enough to see all the changes.
-This page explains how to run or debug the theme plugin in the IDE configured as a part of [project SDK](setting_up_theme_environment.md).
+大多数情况下，可以通过在 [主题描述文件](themes_customize.md) 编辑器中执行 <control>Preview Theme</control> 操作来预览主题插件的结果。
+有时，当实现了更高级的样式选项时，预览主题可能不足以看到所有更改。
+本页面说明了如何在作为 [项目 SDK](setting_up_theme_environment.md) 一部分配置的 IDE 中运行或调试主题插件。
 
 ## 创建插件运行配置 {id="create-plugin-run-configuration"}
 
-To run and debug a plugin directly from a theme plugin project, a _Plugin_ run configuration must be added.
+要从主题插件项目直接运行和调试插件，必须添加一个 _Plugin_ 运行配置。
 
-> For more information about creating Run Configurations, refer to the [Run/Debug Configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html) section in IntelliJ IDEA Web Help.
+> 关于创建运行配置的更多信息，请参阅 IntelliJ IDEAWeb Help 中的 [运行/调试配置](https://www.jetbrains.com/help/idea/run-debug-configuration.html) 部分。
 >
 
-<procedure title="Add Plugin Run Configuration">
+<procedure title="添加插件运行配置">
 
-1. Go to <ui-path>Run | Edit Configurations...</ui-path>.
-2. Click the <control>Add New Configuration...</control> button (<control>+</control>) and select the <control>Plugin</control> type.
-3. Provide the configuration <control>Name</control>, e.g., _Run Theme_.
-4. Ensure that <control>Use classpath of module</control> specifies the current theme plugin module.
-5. Click the <control>Apply</control> button.
+1. 转到 <ui-path>Run | Edit Configurations...</ui-path>。
+2. 点击 <control>Add New Configuration...</control> 按钮（<control>+</control>）并选择 <control>Plugin</control> 类型。
+3. 提供配置 <control>Name</control>、例如_运行主题_。
+4. 确保 <control>Use classpath of module</control> 指定当前主题插件模块。
+5. 点击 <control>Apply</control> 按钮。
 
 </procedure>
 
-See the [](ide_development_instance.md) section for information about advanced run configuration settings.
-If additional settings, like system property, are needed, see [Run/Debug Configuration: Plugin](https://www.jetbrains.com/idea/help/run-debug-configuration-plugin.html) explaining how to configure them.
+请参阅 [](ide_development_instance.md) 部分以了解高级运行配置设置信息。
+如果需要额外设置，例如系统属性，请参阅 [运行/调试配置：插件](https://www.jetbrains.com/idea/help/run-debug-configuration-plugin.html) 中关于如何配置它们的说明。
 
-## Run/Debug Theme Plugin
+## 运行/调试主题插件 {id="rundebug-theme-plugin"}
 
-To run the theme in the IDE development instance, choose <ui-path>Run | Run...</ui-path> and select the created run configuration.
-Debugging a theme is similar, but instead of <control>Run...</control>, select the <control>Debug...</control> action.
+要在 IDE 开发实例中运行主题，请选择 <ui-path>Run | Run...</ui-path> 并选择已创建的运行配置。
+调试主题与之类似，但应选择 <control>Debug...</control> 操作而非 <control>Run...</control>。

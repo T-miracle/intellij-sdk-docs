@@ -1,18 +1,18 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Coroutines on EDT and Locks
+# EDT 上的协程与锁
 
-<link-summary>Explains the "Access is allowed with explicit read lock" assertion message, which is safe to ignore since 2025.1.</link-summary>
+<link-summary>解释了“允许通过显式读锁访问”的断言消息，自2025.1版本起该消息可安全忽略。</link-summary>
 
-> This page is outdated and will be removed in the future.
+> 本页面已过时，将来将被移除。
 >
-> It contained information about planned changes in the threading model and adjustments required in plugins to work correctly.
+> 它包含关于线程模型计划变更以及插件为正确运行所需调整的信息。
 >
-> Since 2025.1, the problem has been solved internally in the IntelliJ Platform, and **no code adjustments are required in plugins**.
+> 自 2025.1 版本起，该问题已在 IntelliJ 平台内部解决，**插件无需进行任何代码调整**。
 >
-{title="Page Obsolesence Notice" style="warning"}
+{title="本页内容已过时" style="warning"}
 
-Sometimes, errors similar to the below can be observed in the IDE running in the [internal mode](enabling_internal.md):
+有时在运行于 [内部模式](enabling_internal.md) 的 IDE 中会观察到类似以下的错误：
 
 ```text
 Access is allowed with explicit read lock.
@@ -27,8 +27,8 @@ to background threads, if you are sure that your code need
 to be executed on EDT, you need to use write intent read action.
 ```
 
-This is not an actual error.
-Nothing is broken and no data races occurred.
+这并非真正的错误。
+一切正常，未发生数据竞争。
 
-This assertion message was a way to prepare plugins for the changes in the IntelliJ Platform, but it is no longer necessary.
-It is safe to ignore it.
+该断言消息是为使插件能够适应 IntelliJ 平台变更而设计的，但现在已不再必要。
+可安全忽略该信息。

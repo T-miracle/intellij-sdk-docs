@@ -1,31 +1,31 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Facet
+# 模块配置（Facet）
 
-<link-summary>Introduction to facets representing a framework/technology configuration for a module.</link-summary>
+<link-summary>了解如何使用 Facet 表示模块中框架或技术的配置。</link-summary>
 
 <tldr>
 
-**Product Help**: [Facets](https://www.jetbrains.com/help/idea/facet-page.html), [Adding frameworks (facet)](https://www.jetbrains.com/help/idea/adding-support-for-frameworks-and-technologies.html)
+**产品帮助**：[面向特性（Facets）](https://www.jetbrains.com/help/idea/facet-page.html)，[添加框架（facet）](https://www.jetbrains.com/help/idea/adding-support-for-frameworks-and-technologies.html)
 
 </tldr>
 
-A facet represents configuration specific for a particular framework/technology, associated with a module.
-A module can have multiple facets.
-For example, Spring Framework-specific configuration is stored in a dedicated [Spring facet](https://www.jetbrains.com/help/idea/spring-projects.html).
+Facet 表示模块中某个框架或技术的配置。
+一个模块可以包含多个 Facet。
+例如，Spring 框架特定的配置存储在专用的 [Spring facet](https://www.jetbrains.com/help/idea/spring-projects.html) 中。
 
-## Working with Facets
+## 工作与 facet {id="working-with-facets"}
 
 <include from="project.md" element-id="useWorkspaceModelAPI"/>
 
-### Managing Facets
+### 管理 facet {id="managing-facets"}
 
-To create, search, and access the list of facets for a module, use [`FacetManager`](%gh-ic%/platform/lang-core/src/com/intellij/facet/FacetManager.java).
+要创建、搜索并访问模块的 facet 列表，请使用 [`FacetManager`](%gh-ic%/platform/lang-core/src/com/intellij/facet/FacetManager.java)。
 
-### Facet-Based Tool Window
+### 基于 facet 的工具窗口 {id="facet-based-tool-window"}
 
-A [tool window](tool_windows.md) dependent on the existence of given facet(s) can be registered via <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.facet.toolWindow"/></include>.
+依赖于给定面（facet）存在的 [工具窗口](tool_windows.md) 可通过 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.facet.toolWindow"/></include> 注册。
 
-## Facet Basics Sample
+## facet 基础知识示例 {id="facet-basics-sample"}
 
-See [Facet Basics](%gh-sdk-samples-master%/facet_basics) sample plugin project.
+参阅 [扩展基础](%gh-sdk-samples-master%/facet_basics) 示例插件项目。

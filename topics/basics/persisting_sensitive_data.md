@@ -1,24 +1,24 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Persisting Sensitive Data
+# 敏感数据的持久化
 
-<link-summary>Storing passwords, tokens, and other sensitive data securely with the Credentials Store API.</link-summary>
+<link-summary>使用 Credentials Store API 安全地存储密码、令牌及其他敏感数据。</link-summary>
 
-The Credentials Store API stores sensitive user data securely, including passwords, API keys, private keys, and server URLs.
+凭证存储 API 会安全地存储敏感用户数据，包括密码、API 密钥、私钥和服务器 URL。
 
-Use [`PasswordSafe`](%gh-ic%/platform/credential-store/src/ide/passwordSafe/PasswordSafe.kt) to manage credentials.
-The required elements are:
+使用 [`PasswordSafe`](%gh-ic%/platform/credential-store/src/ide/passwordSafe/PasswordSafe.kt) 来管理凭证。
+所需元素包括：
 
-- a human-readable description of the credentials in the form of a _service name_,
-- _credential attributes_ (metadata) that include a service name and an optional username or other identity,
-- the actual credential value, such as a password or API key, usually as a `String`.
+- 以 _服务名称_ 形式表示的凭证的人可读描述，
+- _凭证属性_（元数据），包含服务名称以及可选的用户名或其他身份，
+- 实际的凭证值，例如密码或 API 密钥，通常以 `String` 形式表示。
 
-This is a service-like class, and the [service retrieval rules apply](plugin_services.md#retrieving-a-service).
+这是一个类似服务的类，且为 [服务检索规则适用](plugin_services.md#retrieving-a-service)。
 
-## Human-Readable Description of Credentials with Service Names
+## 带服务名称的凭证可读描述 {id="human-readable-description-of-credentials-with-service-names"}
 
-The [`generateServiceName()`](%gh-ic%/platform/credential-store/src/credentialStore/CredentialAttributes.kt) function available in the IntelliJ SDK API helps name credentials in a consistent way so that they can be easily recognized in password managers and when users are asked to allow the IDE to access a secret.
-Pass a subsystem name that identifies the plugin or its area of functionality, and a key that identifies the specific secret, such as an account name for a password or server name for an access token.
+IntelliJ SDK API 中的 [`generateServiceName()`](%gh-ic%/platform/credential-store/src/credentialStore/CredentialAttributes.kt) 函数可一致地命名凭证，以便在密码管理器中或当用户被要求允许 IDE 访问密钥时能够被轻松识别。
+传递一个标识插件或其功能区域的子系统名称，以及一个标识特定密钥的键，例如密码的账户名称或访问令牌的服务器名称。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -41,18 +41,18 @@ String serviceName = CredentialAttributesKt
 </tab>
 </tabs>
 
-This will generate the following service name:
+这将生成以下服务名称：
 
 ```text
 IntelliJ Platform My Service - john.doe
 ```
 
-For example, such a service name appears in the macOS Keychain Access application as a keychain entry name.
+例如，此类服务名称会出现在 macOS Keychain Access 应用程序中作为钥匙串条目名称。
 
-## Attaching Identity to Credentials with Credentials Attributes
+## 使用凭证属性将身份附加到凭证上 {id="attaching-identity-to-credentials-with-credentials-attributes"}
 
-A [`CredentialAttributes`](%gh-ic%/platform/credential-store/src/credentialStore/CredentialAttributes.kt) instance wraps credential metadata.
-To store a username, account name or other identity, set it along with the service name.
+一个 [`CredentialAttributes`](%gh-ic%/platform/credential-store/src/credentialStore/CredentialAttributes.kt) 实例封装了凭证元数据。
+为了存储用户名、账户名称或其他身份信息，将其与服务名称一起设置。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -86,15 +86,15 @@ private static CredentialAttributes credentialAttributesOf(String username) {
 </tab>
 </tabs>
 
-## Password Management
+## 密码管理 {id="password-management"}
 
-### Storing Passwords
+### 存储密码 {id="storing-passwords"}
 
-To store a `String`-based password, use the `PasswordSafe` instance:
+要存储基于 `String` 的密码，请使用 `PasswordSafe` 实例：
 
-1. Generate [a service name](#human-readable-description-of-credentials-with-service-names).
-2. Create [credential attributes](#attaching-identity-to-credentials-with-credentials-attributes).
-3. Use the `setPassword()` method with [credential attributes](#attaching-identity-to-credentials-with-credentials-attributes) and the password value.
+1. 生成 [服务名称](#human-readable-description-of-credentials-with-service-names)。
+2. 创建 [凭证属性](#attaching-identity-to-credentials-with-credentials-attributes)。
+3. 使用 `setPassword()` 方法，结合 [凭证属性](#attaching-identity-to-credentials-with-credentials-attributes) 实例和密码值。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -134,19 +134,19 @@ public final class PasswordService {
 </tab>
 </tabs>
 
-> The `setPassword()` method of `PasswordSafe` is blocking and must not be invoked on EDT.
-> In Kotlin, it is recommended to declare a [Light Service](plugin_services.md#light-services) with a suspending function that calls `PasswordSafe` methods on the I/O dispatcher.
-{style="warning" title="Do not use `PasswordSafe` on EDT"}
+> `PasswordSafe` 的 `setPassword()` 方法是阻塞的，不得在EDT线程上调用。
+> 在Kotlin中，建议声明一个 [轻量级服务](plugin_services.md#light-services)，并使用在I/O调度器上调用 `PasswordSafe` 方法的挂起函数。
+{style="warning" title="不要在 EDT 上使用 `PasswordSafe`"}
 
-The password is persisted in [OS-specific storage](#storage).
+密码会持久化存储在 [操作系统特定的存储](#storage) 中。
 
-### Retrieving Passwords
+### 获取密码 {id="retrieving-passwords"}
 
-To retrieve a stored password:
+要获取已存储的密码：
 
-1. Generate [a service name](#human-readable-description-of-credentials-with-service-names).
-2. Create [credential attributes](#attaching-identity-to-credentials-with-credentials-attributes).
-3. Use the `getPassword()` method with these credential attributes to query for the password.
+1. 生成 [服务名称](#human-readable-description-of-credentials-with-service-names)。
+2. 创建 [凭证属性](#attaching-identity-to-credentials-with-credentials-attributes)。
+3. 使用 `getPassword()` 方法，结合这些凭证属性来查询密码。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -169,21 +169,21 @@ public String find(String username) {
 </tab>
 </tabs>
 
-> The `getPassword()` method of `PasswordSafe` is blocking and must not be invoked on EDT.
-{style="warning" title="Do not use `PasswordSafe` on EDT"}
+> `PasswordSafe` 的 `getPassword()` 方法是阻塞的，不得在EDT线程上调用。
+{style="warning" title="不要在 EDT 上使用 `PasswordSafe`"}
 
-> `PasswordSafe` does not provide an API to retrieve all stored credentials,
-> nor does it allow retrieving all stored usernames or similar identites.
-> If the current user identity must be persisted, for example, authenticated user, store it separately in a [persistent state component](persisting_state_of_components.md).
+> `PasswordSafe` 不提供获取所有已存储凭证的API，
+> 也不支持获取所有已存储的用户名或其他身份标识。
+> 如果当前用户身份必须持久化，例如已认证用户，请将其单独存储在 [持久化状态组件](persisting_state_of_components.md) 中。
 >
 {style="note"}
 
-## API Key Management
+## API 密钥管理 {id="api-key-management"}
 
-API key management is broadly similar to [password management](#password-management), with two distinct changes.
+API 密钥管理与 [密码管理](#password-management) 总体上类似，但有两个显著区别。
 
-1. The service name can be a constant string.
-2. The `userName` property in `CredentialAttributes` is not set.
+1. 服务名称可以是常量字符串。
+2. `CredentialAttributes` 中的 `userName` 属性未设置。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -233,16 +233,16 @@ public final class ApiKeyService {
 </tab>
 </tabs>
 
-> The same rules for thread-safety apply: both methods must not be invoked on EDT.
-> Running these suspending functions on the correct dispatcher ensures correctness.
-{style="warning" title="Do not use `PasswordSafe` on EDT"}
+> 与线程安全相同的规则适用：两个方法都不能在EDT上被调用。
+> 在正确的调度器上运行这些挂起函数可确保正确性。
+{style="warning" title="不要在 EDT 上使用 `PasswordSafe`"}
 
-## Private Keys and Other Non-String Credentials
+## 私钥及其他非字符串凭证 {id="private-keys-and-other-non-string-credentials"}
 
-When storing complex credentials that are not easily representable by strings, such as private keys, use map-like behavior of `PasswordSafe`.
-Use `CredentialAttributes` as keys, while `Credential` instances represent values.
+当存储无法简单用字符串表示的复杂凭证（如私钥）时，请使用 `PasswordSafe` 的类似映射行为。
+使用 `CredentialAttributes` 作为键，而 `Credential` 实例表示值。
 
-Use the following `PasswordSafe` methods:
+使用以下 `PasswordSafe` 方法：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -252,7 +252,7 @@ operator fun set(attributes: CredentialAttributes, credentials: Credentials?)
 operator fun get(attributes: CredentialAttributes): Credentials?
 ```
 
-Both functions [allow `[key]` shorthand syntax](https://kotlinlang.org/docs/map-operations.html#retrieve-keys-and-values).
+两个函数[支持 `[key]` 的简写语法](https://kotlinlang.org/docs/map-operations.html#retrieve-keys-and-values)。
 </tab>
 <tab title="Java" group-key="java">
 
@@ -263,10 +263,10 @@ public @Nullable Credentials get(CredentialAttributes attributes);
 </tab>
 </tabs>
 
-Construct a `Credential` instance that allows setting both the username and credential value from `String` instances, byte arrays, and char arrays.
+构造一个 `Credential` 实例，允许从 `String` 实例、字节数组和字符数组中设置用户名和凭证值。
 
-When retrieving `Credential` values, their credentials are represented by `OneTimeString`, a wrapper of sensitive data that can be used and cleared.
-Such string can be serialized to standard `String` instances, arrays of characters, or arrays of bytes.
+在获取 `Credential` 值时，其凭证由 `OneTimeString` 表示，这是一个封装敏感数据的包装器，可被使用并随后清除。
+这样的字符串可以序列化为标准的 `String` 实例、字符数组或字节数组。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -349,9 +349,9 @@ public final class PrivateKeyService {
 </tab>
 </tabs>
 
-## Removing Credentials
+## 移除凭证 {id="removing-credentials"}
 
-To remove stored credentials, pass `null` for the `credentials` parameter.
+为了移除已存储的凭证，请将 `null` 传递给 `credentials` 参数。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -368,10 +368,10 @@ PasswordSafe.getInstance().set(credentialAttributesOf(identity), null);
 </tab>
 </tabs>
 
-## Retrieving Credentials in Remote Development Context
+## 在远程开发上下文中获取凭证 {id="retrieving-credentials-in-remote-development-context"}
 <primary-label ref="2025.3"/>
 
-For [Remote Development](https://www.jetbrains.com/help/idea/remote-development-overview.html), `PasswordSafe` provides an alternative way to retrieve credentials in Kotlin code.
+对于 [远程开发](https://www.jetbrains.com/help/idea/remote-development-overview.html)，`PasswordSafe` 在 Kotlin 代码中提供了获取凭证的另一种方式。
 
 ```kotlin
 suspend fun getAsync(attributes: CredentialAttributes): Ephemeral<Credentials>
@@ -379,35 +379,35 @@ suspend fun getAsync(attributes: CredentialAttributes): Ephemeral<Credentials>
 
 [//]: # (TODO: add Java example or state that it is possible only in Kotlin)
 
-Besides being coroutine-friendly, it returns "ephemeral" credentials that are valid only while the client is connected to the backend in the [Remote Development](https://www.jetbrains.com/help/idea/remote-development-overview.html) context.
-When the client disconnects, the credentials are erased, preventing further actions on the user's behalf.
+除了对协程友好外，它还会返回“临时”凭证，这些凭证仅在客户端连接到后端的 [远程开发](https://www.jetbrains.com/help/idea/remote-development-overview.html) 上下文中有效。
+当客户端断开连接时，凭据将被清除，从而阻止对用户行为的进一步操作。
 
-> The `getAsync()` and `Ephemeral` APIs are under development and experimental.
-> Additionally, there are available in Kotlin only.
+> `getAsync()` 和 `Ephemeral`API 正在开发中，属于实验性功能。
+> 此功能目前仅在 Kotlin 中可用。
 >
-> Some aspects of it may change in future releases.
+> 其某些方面在未来版本中可能会发生变化。
 >
-{style="warning" title="Experimental"}
+{style="warning" title="实验性功能"}
 
-## Storage
+## 存储 {id="storage"}
 
-The default storage format depends on the OS.
+默认存储格式取决于操作系统。
 
-| OS      | Storage                                               |
+| OS      | 存储                                               |
 |---------|-------------------------------------------------------|
-| Windows | File in [KeePass][Windows] format                     |
-| macOS   | Keychain using [Security Framework][macOS]            |
-| Linux   | [Secret Service API][linux] using [libsecret][linux2] |
+| Windows | 文件格式为 [KeePass][Windows]                     |
+| macOS   | 使用 [Security Framework][macOS] 的钥匙串            |
+| Linux   | [Secret Service API][linux] 使用 [libsecret][linux2] |
 
 [Windows]: https://keepass.info
 [macOS]: https://developer.apple.com/documentation/security/keychain_services
 [linux]: https://specifications.freedesktop.org/secret-service-spec/latest/
 [linux2]: https://wiki.gnome.org/Projects/Libsecret
 
-Users can override the default behavior <ui-path>Settings | Appearance & Behavior | System Settings | Passwords</ui-path>.
+用户可以覆盖默认行为 <ui-path>Settings | Appearance & Behavior | System Settings | Passwords</ui-path>。
 
-### Storage in Remote Development Context
+### 远程开发环境中的存储 {id="storage-in-remote-development-context"}
 
-Since 2025.3, credentials are transparently redirected to the frontend and stored according to the local environment and settings, such as KeePass or macOS Keychain.
+自 2025.3 版本起，凭据将透明地重定向至前端，并根据本地环境和设置进行存储，例如 KeePass 或 macOS 钥匙串。
 
-Before 2025.3, credentials are stored on the backend side in plain text.
+在 2025.3 版本之前，凭据以明文形式存储在后端。

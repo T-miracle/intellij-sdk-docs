@@ -1,6 +1,6 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 行为
+# 操作
 
 <link-summary>介绍允许调用插件功能的操作。</link-summary>
 
@@ -16,4 +16,4 @@ IntelliJ 平台提供了 _操作_ 的概念。
 
 用户可以通过 [菜单和工具栏](https://www.jetbrains.com/help/idea/customize-actions-menus-and-toolbars.html) 设置自定义所有已注册的操作。
 
-请参见 [操作系统](action_system.md) 以了解如何在 IDE 中创建和注册操作。
+请参阅 [](action_system.md) 了解如何在 IDE 中创建和注册操作。

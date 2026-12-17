@@ -1,20 +1,20 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Adding New Steps to Project Wizard
+# 向项目向导中添加新步骤
 
-<link-summary>Tutorial on adding a new step to a custom project wizard.</link-summary>
+<link-summary>如何为自定义项目向导添加新步骤的教程。</link-summary>
 
-This tutorial shows how to add an extra step to the Project Wizard to provide additional project configuration settings.
+本教程演示如何为项目向导添加一个额外步骤，以提供额外的项目配置设置。
 
-## Pre-Requirements
+## 前置要求 {id="pre-requirements"}
 
-Create an empty plugin project.
-See the [](creating_plugin_project.md) section for details.
+创建一个空的插件项目。
+请参阅 [](creating_plugin_project.md) 部分以获取详细信息。
 
-## Register Module Builder
+## 注册模块构建器 {id="register-module-builder"}
 
-Project configuration settings depend on the project's module type.
-Register a new <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.moduleBuilder"/></include> in the <path>[plugin.xml](plugin_configuration_file.md)</path> configuration file.
+项目配置设置依赖于项目的模块类型。
+在 <path>[plugin.xml](plugin_configuration_file.md)</path> 配置文件中注册新的 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.moduleBuilder"/></include>。
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -25,9 +25,9 @@ Register a new <include from="snippets.topic" element-id="ep"><var name="ep" val
 </extensions>
 ```
 
-## Create a Custom Module Builder
+## 创建一个自定义模块构建器 {id="create-a-custom-module-builder"}
 
-Extend [`ModuleBuilder`](%gh-ic%/platform/lang-core/src/com/intellij/ide/util/projectWizard/ModuleBuilder.java) to provide custom configuration.
+扩展 [`ModuleBuilder`](%gh-ic%/platform/lang-core/src/com/intellij/ide/util/projectWizard/ModuleBuilder.java) 以提供自定义配置。
 
 ```java
 public class DemoModuleWizardStep extends ModuleBuilder {
@@ -38,10 +38,10 @@ public class DemoModuleWizardStep extends ModuleBuilder {
 }
 ```
 
-## Define Module Type
+## 定义模块类型 {id="define-module-type"}
 
-Set a module type for the extra wizard step to provide.
-In this example, choose an `EMPTY` module type.
+为额外的向导步骤指定一个模块类型。
+在本例中，选择一个 `EMPTY` 模块类型。
 
 ```java
 public class DemoModuleWizardStep extends ModuleBuilder {
@@ -56,10 +56,10 @@ public class DemoModuleWizardStep extends ModuleBuilder {
 }
 ```
 
-## Design and Implement Wizard Steps
+## 设计并实现向导步骤 {id="design-and-implement-wizard-steps"}
 
-Provide an implementation of a custom UI component to be added to the Wizard.
-In this case, leave it as a label.
+提供一个自定义 UI 组件的实现，以添加到向导中。
+在此情况下，将其保留为标签。
 
 ```java
 public class DemoModuleWizardStep extends ModuleBuilder {
@@ -91,14 +91,14 @@ public class DemoModuleWizardStep extends ModuleBuilder {
 }
 ```
 
-## Checking UI Appearance
+## 检查 UI 外观 {id="checking-ui-appearance"}
 
-After compiling and running the plugin, create a new project using a source-compiled instance of IntelliJ IDEA.
+编译并运行插件后，使用 IntelliJ IDEA 的源码编译实例创建一个新项目。
 
-![New Project](empty_project.png)
+![新项目](empty_project.png)
 
-Choose an *Empty Module* type, click next, and get to the just added extra step.
+选择一个*空模块*类型，点击下一步，进入刚刚添加的额外步骤。
 
-![Extra Step](extra_step.png)
+![额外步骤](extra_step.png)
 
-Modify and tune the UI component depending on requirements.
+根据需求修改和调整 UI 组件。

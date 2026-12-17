@@ -1,25 +1,25 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Integration Tests: API Interaction
+# 集成测试：API 交互
 
 <primary-label ref="2024.2"/>
 
-<link-summary>Walkthrough how to interact with API in integration tests.</link-summary>
+<link-summary>介绍如何在集成测试中与 API 交互。</link-summary>
 
-> This page is part of the [](integration_tests.md) tutorial.
+> 本页面是 [](integration_tests.md) 教程的一部分。
 
-For introduction and setting up dependencies, refer to [](integration_tests_intro.md).
+关于介绍和依赖项设置，请参阅 [](integration_tests_intro.md)。
 
-## Java Management Extension
+## Java 管理扩展 {id="java-management-extension"}
 
-The IDE and tests are running in different processes, which means some way to communicate between them is required.
+IDE 和测试在不同的进程中运行，这意味着需要一种它们之间的通信方式。
 
-Driver framework uses [Java Management Extensions](https://en.wikipedia.org/wiki/Java_Management_Extensions) (or JMX for short).
-JMX supports different connectors to manage the state of the JVM.
-Driver framework uses a standard Java Remote Method Invocation (RMI) protocol.
-This protocol allows tests to access objects and invoke methods in the JVM running the IDE.
+Driver 框架使用 [Java 管理扩展](https://en.wikipedia.org/wiki/Java_Management_Extensions)（Java Management Extensions，简称 JMX）。
+JMX 支持多种连接器来管理 JVM 的状态。
+Driver 框架使用标准的 Java 远程方法调用（RMI）协议。
+该协议允许测试在运行 IDE 的 JVM 中访问对象并调用方法。
 
-The architecture of RMI protocol is as follows:
+RMI 协议的架构如下：
 
 ```plantuml
 @startuml
@@ -57,22 +57,22 @@ end note
 @enduml
 ```
 
-When a test needs to invoke a method on a remote object:
+当测试需要在远程对象上调用方法时：
 
-1. The test looks up the remote object in the RMI registry (the IDE).
-2. The IDE returns a reference to the stub, which implements the same interface as the remote object.
-3. When the client calls a method on the stub:
-    1. The stub serializes the method call, including any parameters.
-    2. It sends the serialized data over the network to the remote server.
-    3. The RMI runtime inside the IDE unmarshals the request and invokes the corresponding method on the actual remote object.
-    4. The method executes, and the result is serialized and sent back to the client via the stub.
-    5. The stub unmarshals the response and returns the result to the caller.
+1. 测试在 RMI 注册表（IDE）中查找远程对象。
+2. IDE 返回一个指向存根（stub）的引用，该存根实现了与远程对象相同的接口。
+3. 当客户端在存根上调用方法时：
+    1. 存根序列化方法调用，包括任何参数。
+    2. 它将序列化数据通过网络发送到远程服务器。
+    3. IDE 内部的 RMI 运行时反序列化请求，并在实际远程对象上调用相应的方法。
+    4. 方法执行完毕，结果被序列化并通过存根发送回客户端。
+    5. 该存根将响应反序列化并将其结果返回给调用者。
 
-Thus, the stub makes remote calls feel like local method calls, without the caller worrying about low-level networking, data conversion, or request handling.
+因此，存根使远程调用看起来像本地方法调用，而调用者无需关心底层网络通信、数据转换或请求处理。
 
-## Creating Stubs
+## 创建存根 {id="creating-stubs"}
 
-To demonstrate how this works in practice, add the following code to the plugin:
+为了实际演示其工作方式，将以下代码添加到插件中：
 
 ```kotlin
 package com.example.demo
@@ -100,10 +100,10 @@ class PluginProjectService {
 data class Storage(val key: String, val attributes: List<String>)
 ```
 
-This file contains one class with the static method `getPluginStorage`, and two [light services](plugin_services.md#light-services) – one application-level `PluginService` and one project-level `PluginProjectService`.
+该文件包含一个类及其静态方法 `getPluginStorage`，以及两个 [轻量级服务](plugin_services.md#light-services)——一个应用级 `PluginService` 和一个项目级 `PluginProjectService`。
 
-The test needs to call the methods of these classes and verify their return values.
-To do this, the following stubs have to be created:
+测试需要调用这些类的方法并验证其返回值。
+为此，必须创建以下存根：
 
 ```kotlin
 import com.intellij.driver.client.Remote
@@ -130,25 +130,25 @@ interface Storage {
 }
 ```
 
-As seen above, a stub is an interface for the class with methods that will be used in the test.
-Stubs shouldn't be created for methods not used in tests.
+如上所示，存根是为类定义的接口，其中包含在测试中将被使用的那些方法。
+对于测试中未使用的类方法，不应创建存根。
 
-The first parameter is the fully qualified name of the class that will correspond to the stub using the [`Remote`](%gh-ic%/platform/remote-driver/client/src/com/intellij/driver/client/Remote.kt) annotation.
-Strings are used to avoid introducing dependency between production and test code.
+第一个参数是使用 [`Remote`](%gh-ic%/platform/remote-driver/client/src/com/intellij/driver/client/Remote.kt) 注解对应的类的完整限定名。
+使用字符串可以避免生产代码和测试代码之间引入依赖。
 
-The `plugin` parameter specifies the ID of a plugin, where classes are located.
-This parameter is required since IntelliJ-based IDEs use separate [class loaders](plugin_class_loaders.md) for each plugin, and the code that will call methods on the IDE side (Invoker) needs to know where to search for them.
+`plugin` 参数指定了插件的 ID，其中类的位置。
+由于基于 IntelliJ 的 IDE 为每个插件使用独立的 [类加载器](plugin_class_loaders.md)，因此该参数是必需的，IDE 侧调用方法的代码（Invoker）需要知道在何处查找这些类。
 
-There is built-in support for `@Remote` annotation inside IntelliJ IDEA:
+`@Remote` 注解在 IntelliJ IDEA 中有内置支持：
 
 ![](remote-support.png){width="717"}
 
-Rename and move the target class refactorings will update the annotation accordingly.
-Gutter icons can be used to navigate to the target class from a stub.
+重命名和移动目标类的重构操作会相应更新该注解。
+可以使用编辑器边栏图标导航到存根对应的目标类。
 
-## Calling IDE Methods from Tests
+## 从测试中调用 IDE 方法 {id="calling-ide-methods-from-tests"}
 
-The complete API test:
+完整的 API 测试：
 
 ```kotlin
 @Test
@@ -182,41 +182,41 @@ fun testStubs() {
 }
 ```
 
-The built-in `testUi` task sets `path.to.build.plugin` to the distribution archive produced by `buildPlugin`.
-`installPluginFromPath(Path)` unpacks that archive; use `installPluginFromDir(Path)` only for an already-unpacked plugin directory.
+内置的 `testUi` 任务将 `path.to.build.plugin` 设置为由 `buildPlugin` 生成的分发归档文件。
+`installPluginFromPath(Path)` 解压该归档文件；仅在已解压的插件目录时使用 `installPluginFromDir(Path)`。
 
-There are two [`Driver`](%gh-ic%/platform/remote-driver/client/src/com/intellij/driver/client/Driver.kt) extension methods that allow invoking methods: `service()` and `utility()`.
-The first one will return an instance of a service, and the second will return an instance of any class.
+有两个 [`Driver`](%gh-ic%/platform/remote-driver/client/src/com/intellij/driver/client/Driver.kt) 扩展方法可用于调用方法：`service()` 和 `utility()`。
+第一个会返回一个服务实例，第二个会返回任意类的实例。
 
-Project-level services require a `Project` stub.
-To get it, use the `singleProject` method, which is implemented in the same way as demonstrated above:
+项目级服务需要一个 `Project` 代理。
+要获取它，请使用 `singleProject` 方法，其实现方式与上述示例相同：
 
 ```kotlin
 service<ProjectManager>().getOpenProjects().singleOrNull()
 ```
 
-> Service and utility proxies can be acquired on each call, there is no need to cache them in clients.
+> 服务和工具代理可以在每次调用时获取，客户端无需缓存它们。
 >
 {style="note"}
 
-## Contexts and Remote References
+## 上下文和远程引用 {id="contexts-and-remote-references"}
 
-To prevent memory leaks, Driver uses `java.lang.ref.WeakReference` for call results.
+为防止内存泄漏，Driver 使用 `java.lang.ref.WeakReference` 来管理调用结果。
 
-Consider the following example:
+请考虑以下示例：
 
 ```kotlin
 val roots = driver.service(ProjectRootManager::class, driver.singleProject()).getContentRoots()
 val name = roots[0].getName() // may throw an error
 ```
 
-In many cases, it throws an exception:
+在许多情况下，它会抛出异常：
 
 ```text
 Weak reference to variable x expired. Please use `Driver.withContext { }` for hard variable references.
 ```
 
-To keep results alive across calls, wrap them in a context:
+为了在多次调用间保持结果的有效性，需将其包装在上下文中：
 
 ```kotlin
 driver.withContext {
@@ -227,7 +227,7 @@ driver.withContext {
 }
 ```
 
-Contexts can be nested, and they can be used independently in helper methods, e.g.:
+上下文可以嵌套，且可以在辅助方法中独立使用，例如：
 
 ```kotlin
 fun Driver.importGradleProject(project: Project? = null) {
@@ -238,18 +238,18 @@ fun Driver.importGradleProject(project: Project? = null) {
 }
 ```
 
-## JMX/RMI Limitations
+## JMX/RMI 限制 {id="jmxrmi-limitations"}
 
-The main inconvenience of using JMX/RMI is that stubs need to be created for all objects which are used in tests.
-On the other hand, they don't require modification of the production code.
+使用 JMX/RMI 的主要不便之处在于，所有在测试中使用的对象都需要创建代理。
+另一方面，它们不需要修改生产代码。
 
-As with any protocol, JMX/RMI has its limitations:
+与任何协议一样，JMX/RMI 也存在其局限性：
 
-* Parameters and return values can only be:
-    * Primitives and their wrappers: `Integer`, `Short`, `Long`, `Double`, `Float`, and `Byte`.
+* 参数和返回值只能是：
+    * 原始类型及其包装类：`Integer`, `Short`, `Long`, `Double`, `Float`, 和 `Byte`。
     * `String`.
-    * `@Remote` references.
-    * An array of primitive values or `String` or `@Remote` references.
-    * Lists of primitive values or `String` or `@Remote` references.
-* Only public methods can be called.
-* JMX/RMI can’t interact with suspend methods.
+    * `@Remote` 引用。
+    * 原始值数组或 `String` 或 `@Remote` 引用。
+    * 原始值列表或 `String` 或 `@Remote` 引用。
+* 只能调用公共方法。
+* JMX/RMI 无法与挂起方法进行交互。

@@ -1,6 +1,6 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 创建插件项目
+# 创建 IntelliJ 平台插件项目
 
 <web-summary>
 使用 IDE Plugin 向导创建并运行基于 Gradle 的 IntelliJ 平台插件。

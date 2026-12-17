@@ -1,6 +1,6 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 插件 Logo
+# 插件徽标
 
 <link-summary>插件徽标要求和最佳实践。</link-summary>
 

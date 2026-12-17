@@ -1,31 +1,31 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# File and Code Templates
+# 文件和代码模板
 
-<link-summary>File templates allow generating files and code fragments containing repetitive text and patterns.</link-summary>
+<link-summary>文件模板允许生成包含重复文本和模式的文件及代码片段。</link-summary>
 
 <tldr>
 
-**Product Help**: [File and Code Templates](https://www.jetbrains.com/help/idea/settings-file-and-code-templates.html), [File templates](https://www.jetbrains.com/help/idea/using-file-and-code-templates.html), [Templates with multiple files](https://www.jetbrains.com/help/idea/templates-with-multiple-files.html)
+**产品帮助**：[文件和代码模板](https://www.jetbrains.com/help/idea/settings-file-and-code-templates.html)，[文件模板](https://www.jetbrains.com/help/idea/using-file-and-code-templates.html)，[包含多个文件的模板](https://www.jetbrains.com/help/idea/templates-with-multiple-files.html)
 
 </tldr>
 
-The _File templates_ mechanism allows generating files and code fragments containing repetitive text and patterns.
-Its main purpose is to relieve users from unnecessary manual work by generating boilerplate code automatically.
+_文件模板_ 机制允许生成包含重复文本和模式的文件及代码片段。
+其主要目的是通过自动生成样板代码，减轻用户不必要的手动工作。
 
-File templates can be used to create new project files populated with predefined content like code scaffolds or license headers that are specific to a certain file type and context.
-For example, when a new Java class is created in IntelliJ IDEA, the file already contains a class declaration with the provided name and empty body.
-File Templates are not limited to creating a single file.
-It is possible to create [templates with child/multiple files](https://www.jetbrains.com/help/idea/templates-with-multiple-files.html) used for a set of related files, e.g., model, view and controller classes, at once in an MVC framework.
+文件模板可用于创建包含预定义内容的新项目文件，例如特定文件类型和上下文下的代码骨架或许可证头。
+例如，当在 IntelliJ IDEA 中创建一个新的 Java 类时，文件中已包含一个带有指定名称且空体的类声明。
+文件模板不仅限于创建单个文件。
+可以一次性创建用于一组相关文件的 [包含子文件/多个文件的模板](https://www.jetbrains.com/help/idea/templates-with-multiple-files.html)，包括 例如、模型、视图和控制器类，在 MVC 框架中。
 
-Another use case is generating code fragments from code intentions and fixes, e.g., adding a test method inside an existing test class or a quick fix for adding a missing interface method implementation.
+另一个使用场景是根据代码意图和修复生成代码片段，例如在现有测试类中添加测试方法，或为缺少的接口方法实现提供快速修复。
 
-As file templates are based on [Apache Velocity](https://velocity.apache.org/), their content is not static.
-A template can contain dynamic parts based on the context, e.g., project or package name, created entity name, author data, and more.
-It is also possible to create custom properties and populate them with the required values.
+由于文件模板基于 [Apache Velocity](https://velocity.apache.org/)，其内容并非静态。
+模板可以包含基于上下文的动态部分，例如项目或包名，创建实体的名称，作者数据等。
+也可以创建自定义属性，并用所需的值填充它们。
 
-The contents of all listed file templates can be edited in the IDE settings so that users can adjust them to their specific needs.
+所有列出的文件模板内容都可以在 IDE 设置中编辑，以便用户根据自身需求进行调整。
 
-These sections describe how to add File and Code Templates, and their associated building blocks, to plugins:
+这些部分描述了如何在插件中添加文件和代码模板及其相关构建模块：
 * [](providing_file_templates.md)
 * [](using_file_templates.md)

@@ -1,15 +1,15 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Configuring IntelliJ Platform Gradle Plugin
+# 配置 IntelliJ Platform Gradle Plugin
 
-<web-summary>Essential configuration and tasks for IntelliJ Platform Gradle Plugin (2.x) plugin projects.</web-summary>
-<link-summary>Configuring the essential IntelliJ Platform Gradle Plugin (2.x) attributes and tasks.</link-summary>
+<web-summary>IntelliJ Platform Gradle Plugin(2.x) 插件项目的基本配置和任务。</web-summary>
+<link-summary>配置 IntelliJ Platform Gradle Plugin(2.x) 的核心属性和任务。</link-summary>
 
-This section presents a short overview of the most important Gradle plugin configuration elements to achieve commonly desired functionality.
+本节简要介绍实现常见功能所需的最核心 Gradle 插件配置元素。
 
-For more advanced options and topics, see:
+更高级的选项和主题请参阅：
 
-- [](tools_intellij_platform_gradle_plugin.md) reference
+- [](tools_intellij_platform_gradle_plugin.md) 参考文档
 - [](tools_intellij_platform_gradle_plugin_faq.md)
 - [](tools_intellij_platform_gradle_plugin_recipes.md)
 - [](tools_intellij_platform_gradle_plugin_migration.md)
@@ -17,76 +17,76 @@ For more advanced options and topics, see:
 
 <include from="snippets.topic" element-id="gradlePluginVersion"/>
 
-## Keep Up To Date
+## 保持更新 {id="keep-up-to-date"}
 
-IntelliJ Platform Gradle Plugin (2.x) and [Gradle](https://gradle.org/install/) build system are constantly developed,
-and every new release brings important bug fixes, new features, and improvements that make the development more efficient.
+IntelliJ Platform Gradle Plugin(2.x) 和 [Gradle](https://gradle.org/install/) 构建系统持续开发中，
+并且每次新版本发布都会带来重要的错误修复、新功能和改进，使开发更加高效。
 
-It is strongly recommended to keep updating both Gradle and IntelliJ Platform Gradle Plugin to the latest versions.
-Newer IDE releases might not be supported fully in older releases of the IntelliJ Platform Gradle Plugin.
+强烈建议持续更新 Gradle 和 IntelliJ Platform Gradle Plugin 到最新版本。
+更新的 IDE 版本在较旧的 IntelliJ Platform Gradle Plugin 版本中可能无法得到完全支持。
 
-> The current IntelliJ Platform Gradle Plugin (2.x) version is **%intellij-platform-gradle-plugin-version%**
+> 当前 IntelliJ Platform Gradle Plugin(2.x) 版本是 **%intellij-platform-gradle-plugin-version%**
 >
 {style="note"}
 
-## Setup
+## 配置 {id="setup"}
 
-The current 2.x release requires Gradle 9.0.0 or later and a target IDE based on IntelliJ Platform 2023.3 or later; see [](tools_intellij_platform_gradle_plugin.md#requirements).
+当前 2.x 版本需要 Gradle 9.0.0 或更高版本，以及基于 IntelliJ 平台 2023.3 或更高版本的目标 IDE；参阅 [](tools_intellij_platform_gradle_plugin.md#requirements)。
 
-See [](tools_intellij_platform_gradle_plugin.md#configuration) for the necessary declaration of repositories.
+有关仓库的必要声明，请参阅 [](tools_intellij_platform_gradle_plugin.md#configuration)。
 
-## Target Platform and Dependencies
+## 目标平台与依赖项 {id="target-platform-and-dependencies"}
 
 <snippet id="whichPlatformVersion">
 
-> For new plugins, it is recommended to support current and previous stable versions.
-> For example, if the current platform version is 2026.3.\*, start developing the plugin by targeting 2026.2.\*.
-> This will support:
-> - **2026.3**.* - current major version
-> - **2026.2**.* - previous major version
+> 对于新插件，建议支持当前及之前的稳定版本。
+> 例如，如果当前平台版本是 2026.3.\*，则应从目标 2026.2.\* 开始开发插件。
+> 这将支持：
+> - **2026.3**.* - 当前主要版本
+> - **2026.2**.* - 之前的主版本
 >
-> With this approach, plugins can use modern APIs, which makes them more performant.
+> 通过这种方式，插件可以使用现代 API，使其运行更高效。
 >
-> After the plugin is released, it is not strictly required to update plugin to support only two latest major versions.
-> Consider supporting some older versions based on download statistics in [Statistics: Product Versions in Use](https://plugins.jetbrains.com/docs/marketplace/product-versions-in-use-statistics.html).
+> 插件发布后，严格更新以支持仅两个最新主版本并非必需。
+> 可根据 [统计：在用的产品版本](https://plugins.jetbrains.com/docs/marketplace/product-versions-in-use-statistics.html) 中的下载统计数据考虑支持一些较旧版本。
 >
-{title="Which versions should a plugin support?"}
+{title="插件应支持哪些版本？"}
 
 </snippet>
 
-If a matching version of the specified IntelliJ Platform is not present on the local machine, the Gradle plugin will download it.
-IntelliJ IDEA then indexes the build and any associated source code and [JetBrains Java Runtime](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md).
+如果本地机器上不存在指定的 IntelliJ 平台版本，Gradle 插件将自动下载它。
+IntelliJ IDEA 然后对构建及其关联的源代码进行索引，并 [JetBrains Java 运行时](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md)。
 
-To build a plugin for more than one target platform version, see [](build_number_ranges.md#multipleIDEVersions) for important notes.
+要为多个目标平台版本构建插件，请参阅 [](build_number_ranges.md#multipleIDEVersions) 中的重要说明。
 
-### IntelliJ Platform Configuration
+### IntelliJ 平台配置 {id="intellij-platform-configuration"}
 
-The target IDE platform is set in the `dependencies {}` block,
-see [](tools_intellij_platform_gradle_plugin.md#setting-up-intellij-platform) for a minimal sample.
+目标 IDE 平台在 `dependencies {}` 块中设置，
+参阅 [](tools_intellij_platform_gradle_plugin.md#setting-up-intellij-platform) 以获取最小示例。
 
-[](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-platforms) lists all available extension functions for known target IDE platforms.
+[](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-platforms) 列出了所有已知目标 IDE 平台的可用扩展函数。
 
-### Plugin Dependencies
+### 插件依赖关系 {id="plugin-dependencies"}
 
-IntelliJ Platform plugin projects may depend on either bundled or third-party plugins defined in the `dependencies {}` block,
-see [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#plugins) for details.
+IntelliJ 平台插件项目可以依赖于定义在 `dependencies {}` 块中的内置或第三方插件，
+详情请参阅 [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#plugins)。
 
-The runtime dependency must be added in the [Plugin Configuration](plugin_configuration_file.md) (<path>plugin.xml</path>) file as described in [Plugin Dependencies](plugin_dependencies.md#dependency-declaration-in-pluginxml).
+运行时依赖必须在 [插件配置](plugin_configuration_file.md)（<path>plugin.xml</path>）文件中按照 [插件依赖关系](plugin_dependencies.md#dependency-declaration-in-pluginxml) 所述添加。
 
-## Run IDE Task
+## 运行 IDE 任务 {id="run-ide-task"}
 
-By default, the [`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde) task will use the same version of the IntelliJ Platform for the IDE Development instance as was used for building the plugin.
+默认情况下，[`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde) 任务将使用与插件构建时相同的 IntelliJ 平台版本，用于 IDE 开发实例。
 
-## Verifying Plugin
+## 验证插件 {id="verifying-plugin"}
 
-The following tasks allow running integrity and compatibility tests:
+以下任务可用于运行完整性与兼容性测试：
 
-- [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin) - runs the [](verifying_plugin_compatibility.md#plugin-verifier) tool to check the binary compatibility with the specified IDE builds
-- [`verifyPluginStructure`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginStructure) — validates completeness and contents of [plugin.xml descriptors](plugin_configuration_file.md) as well as the plugin's archive structure
-- [`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration) — validates the plugin project configuration
+- [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin) - 运行 [](verifying_plugin_compatibility.md#plugin-verifier) 工具以检查与指定 IDE 构建的二进制兼容性
+- [`verifyPluginStructure`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginStructure) — 验证 [plugin.xml 描述文件](plugin_configuration_file.md) 的完整性和内容，以及插件的归档结构
+- [`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration) — 验证插件项目配置
 
-## Publishing Plugin
+## 发布插件 {id="publishing-plugin"}
 
-Review the [](publishing_plugin.md) page before using the [`publishPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin) task.
+在使用 [`publishPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin) 任务前，请查看 [](publishing_plugin.md) 页面。
 
 <include from="snippets.topic" element-id="missingContent"/>

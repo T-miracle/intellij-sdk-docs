@@ -2,22 +2,22 @@
 
 # JetBrains Marketplace
 
-<link-summary>Overview of key JetBrains Marketplace Documentation topics.</link-summary>
+<link-summary>关键 JetBrains Marketplace 文档主题概览。</link-summary>
 
-JetBrains provides an official plugin repository [JetBrains Marketplace](https://plugins.jetbrains.com) for all IntelliJ Platform-based IDEs, as well as other products.
+JetBrains 为所有基于 IntelliJ 平台的 IDE 以及其他产品提供了官方插件仓库 [JetBrains Marketplace](https://plugins.jetbrains.com)。
 
-> These pages have moved to [JetBrains Marketplace Documentation](https://plugins.jetbrains.com/docs/marketplace).
-> Please update bookmarks.
+> 这些页面已迁移至 [JetBrains 市场中心文档](https://plugins.jetbrains.com/docs/marketplace)。
+> 请更新书签。
 >
 {style="warning"}
 
-For convenience, pages previously part of this documentation are linked below:
+为方便起见，此前属于本文档的部分页面已链接如下：
 
-* [API Reference](https://plugins.jetbrains.com/docs/marketplace/api-reference.html)
-  * [Plugin Upload](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html)
-  * [Plugins List](https://plugins.jetbrains.com/docs/marketplace/plugins-list.html)
-  * [Plugin Details](https://plugins.jetbrains.com/docs/marketplace/plugin-details.html)
-  * [Plugin Update Download](https://plugins.jetbrains.com/docs/marketplace/plugin-update-download.html)
-  * [Maven Interface](https://plugins.jetbrains.com/docs/marketplace/maven-interface.html)
-* [Plugin Recommendations](https://plugins.jetbrains.com/docs/marketplace/intellij-plugin-recommendations.html)
-* [Custom Release Channels](https://plugins.jetbrains.com/docs/marketplace/custom-release-channels.html)
+* [API 参考](https://plugins.jetbrains.com/docs/marketplace/api-reference.html)
+  * [插件上传](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html)
+  * [插件列表](https://plugins.jetbrains.com/docs/marketplace/plugins-list.html)
+  * [插件详情](https://plugins.jetbrains.com/docs/marketplace/plugin-details.html)
+  * [插件更新下载](https://plugins.jetbrains.com/docs/marketplace/plugin-update-download.html)
+  * [Maven 接口](https://plugins.jetbrains.com/docs/marketplace/maven-interface.html)
+* [推荐插件](https://plugins.jetbrains.com/docs/marketplace/intellij-plugin-recommendations.html)
+* [自定义发布渠道](https://plugins.jetbrains.com/docs/marketplace/custom-release-channels.html)

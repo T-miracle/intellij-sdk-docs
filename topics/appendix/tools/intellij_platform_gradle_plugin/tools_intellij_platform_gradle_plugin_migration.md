@@ -1,26 +1,26 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Migrating from Gradle IntelliJ Plugin (1.x)
+# 从 Gradle IntelliJ Plugin (1.x) 迁移
 
-<link-summary>IntelliJ Platform Gradle Plugin (2.x) migration guide from Gradle IntelliJ Plugin (1.x)</link-summary>
+<link-summary>从 Gradle IntelliJ Plugin (1.x) 迁移到 IntelliJ Platform Gradle Plugin (2.x) 的迁移指南</link-summary>
 
-## Plugin Name Change
+## 插件名称变更 {id="plugin-name-change"}
 
-As the **2.x** branch brings significant breaking changes to the plugin, the name was changed from _Gradle IntelliJ Plugin_ to
-_IntelliJ Platform Gradle Plugin_ as the old one was confused with the bundled Gradle support plugin in the IDE.
+随着 **2.x** 分支为插件带来了重大不兼容变更，名称已从 _Gradle IntelliJ Plugin_ 更改为
+_IntelliJ Platform Gradle Plugin_，因为旧名称容易与 IDE 内置的 Gradle 支持插件混淆。
 
-The plugin is published to the Gradle Plugin Portal with a new name as a new entry, and the old one is marked as deprecated.
+该插件以新名称发布到 Gradle Plugin Portal，作为新的条目，而旧版本已标记为已弃用。
 
-## Minimum Gradle and Java Versions
+## 最低 Gradle 和 Java 版本 {id="minimum-gradle-and-java-versions"}
 
-The minimum required Gradle version is now **9.0.0** running on Java **17** or later.
-The target IntelliJ Platform must be **2023.3** or later and may require a newer Java runtime than the JVM running Gradle.
-See [](tools_intellij_platform_gradle_plugin.md#requirements).
+当前所需的最低 Gradle 版本为 **9.0.0**，运行在 Java **17** 或更高版本上。
+所需的 IntelliJ 平台目标版本必须为 **2023.3** 或更高版本，且可能需要比运行 Gradle 的 JVM 更新的 Java 运行时。
+请参阅 [](tools_intellij_platform_gradle_plugin.md#requirements)。
 
-## Plugin ID Change
+## 插件 ID 变更 {id="plugin-id-change"}
 
-Plugin ID has changed from `org.jetbrains.intellij` to `org.jetbrains.intellij.platform`.
-To apply it, use:
+插件 ID 已从 `org.jetbrains.intellij` 更改为 `org.jetbrains.intellij.platform`。
+为应用此变更，请使用：
 
 ```kotlin
 plugins {
@@ -28,25 +28,25 @@ plugins {
 }
 ```
 
-## Migration Plugin
+## 迁移插件 {id="migration-plugin"}
 
-Early 2.x releases introduced a dedicated migration plugin to ease the transition from Gradle IntelliJ Plugin 1.x.
+早期 2.x 版本引入了专用的迁移插件，以简化从 Gradle IntelliJ Plugin 1.x 向新版本的过渡。
 
-After applying the [](#plugin-id-change), Gradle will fail to process the <path>build.gradle.kts</path> file as the old [](#intellij-extension) doesn't exist anymore.
+应用 [](#plugin-id-change) 后，Gradle 将无法处理 <path>build.gradle.kts</path> 文件，因为旧的 [](#intellij-extension) 已不再存在。
 
-> The `org.jetbrains.intellij.platform.migration` plugin was removed in IntelliJ Platform Gradle Plugin `2.12.0`.
-> Use this migration guide as a manual checklist and apply only `org.jetbrains.intellij.platform`.
+> `org.jetbrains.intellij.platform.migration` 插件已在 IntelliJ Platform Gradle Plugin`2.12.0` 中被移除。
+> 请将本迁移指南作为手动检查清单，并仅应用 `org.jetbrains.intellij.platform`。
 >
 {style="note"}
 
-## `intellij {}` Extension
+## `intellij {}` 扩展 {id="intellij-extension"}
 
-The `intellij {}` extension is no longer available and was replaced with `intellijPlatform {}`.
-Note that the available properties differ, see [](tools_intellij_platform_gradle_plugin_extension.md) for details.
+`intellij {}` 扩展已不再可用，已被 `intellijPlatform {}` 取代。
+注意可用属性有所不同，请参阅 [](tools_intellij_platform_gradle_plugin_extension.md) 以获取详细信息。
 
 ### `intellij.pluginName`
 
-Use: [`intellijPlatform.pluginConfiguration.name`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginConfiguration-name):
+使用：[`intellijPlatform.pluginConfiguration.name`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginConfiguration-name)：
 
 ```kotlin
 intellijPlatform {
@@ -58,7 +58,7 @@ intellijPlatform {
 
 ### `intellij.type`, `intellij.version`
 
-Define the IntelliJ Platform dependency in `dependencies{}` block:
+在 `dependencies{}` 块中定义 IntelliJ 平台依赖：
 
 ```kotlin
 repositories {
@@ -75,21 +75,21 @@ dependencies {
 }
 ```
 
-See: [](tools_intellij_platform_gradle_plugin_dependencies_extension.md)
+参阅：[](tools_intellij_platform_gradle_plugin_dependencies_extension.md)
 
 ### `intellij.plugins`
 
-The `intellij.plugins` property is no longer available.
+`intellij.plugins` 属性已不再可用。
 
-> Bundled plugins are now defined separately from plugins of other sources (like JetBrains Marketplace).
+> 内置插件现在与来自其他来源（如 JetBrains Marketplace）的插件分开定义。
 >
 {style="note"}
 
-Define dependencies on plugins or bundled plugins in `dependencies {}` block instead:
+请在 `dependencies {}` 块中定义对插件或内置插件的依赖：
 
-**Example:**
+**示例：**
 
-Setting up dependencies on comma-separated plugins listed in `platformPlugins` and `platformBundledPlugins` properties from <path>gradle.properties</path>.
+配置对 <path>gradle.properties</path> 中 `platformPlugins` 和 `platformBundledPlugins` 属性列出的逗号分隔插件的依赖关系。
 
 ```kotlin
 repositories {
@@ -107,7 +107,7 @@ dependencies {
 }
 ```
 
-See:
+参阅：
 - [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#plugins)
 - [](tools_intellij_platform_gradle_plugin_faq.md#migrateToPluginId)
 
@@ -115,7 +115,7 @@ See:
 
 ### `intellij.localPath`
 
-Define dependencies on local IDE instance in `dependencies {}` block:
+在 `dependencies {}` 块中定义对本地 IDE 实例的依赖：
 
 ```kotlin
 repositories {
@@ -132,58 +132,58 @@ dependencies {
 }
 ```
 
-See: [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#custom-target-platforms)
+参阅：[](tools_intellij_platform_gradle_plugin_dependencies_extension.md#custom-target-platforms)
 
 <include from="tools_intellij_platform_gradle_plugin_repositories_extension.md" element-id="localPlatformArtifacts_required"/>
 
 ### `intellij.updateSinceUntilBuild`, `intellij.sameSinceUntilBuild`
 
-The since/until properties in the <path>plugin.xml</path> file are now managed by the [`intellijPlatform`](tools_intellij_platform_gradle_plugin_extension.md) extension.
+<path>plugin.xml</path> 文件中的 since/until 属性现在由 [`intellijPlatform`](tools_intellij_platform_gradle_plugin_extension.md) 扩展点管理。
 
 ### `intellij.intellijRepository`, `intellij.pluginsRepositories`, `intellij.jreRepository`
 
-Use the `repositories {}` block to manage repositories instead.
+使用 `repositories {}` 块来管理仓库。
 
-See: [](tools_intellij_platform_gradle_plugin_repositories_extension.md)
+参阅：[](tools_intellij_platform_gradle_plugin_repositories_extension.md)
 
 ### `intellij.sandboxDir`
 
-Use the [`intellijPlatform.sandboxContainer`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-sandboxContainer).
+使用 [`intellijPlatform.sandboxContainer`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-sandboxContainer)。
 
 ### `intellij.downloadSources`
 
-Downloading and attaching sources is managed by the _Plugin DevKit_ plugin.
-See [](tools_intellij_platform_gradle_plugin.md#attaching-sources-in-the-ide) and the [`downloadSources`](tools_intellij_platform_gradle_plugin_gradle_properties.md#downloadSources) Gradle property.
+下载和附加源码由 _Plugin DevKit_ 插件管理。
+请参阅 [](tools_intellij_platform_gradle_plugin.md#attaching-sources-in-the-ide) 以及 [`downloadSources`](tools_intellij_platform_gradle_plugin_gradle_properties.md#downloadSources)Gradle 属性。
 
 ### `intellij.ideaDependency`
 
-Access the [`ProductInfo`](tools_intellij_platform_gradle_plugin_types.md#ProductInfo) object using the [`intellijPlatform.productInfo`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-productInfo) property.
+通过 [`intellijPlatform.productInfo`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-productInfo) 属性访问 [`ProductInfo`](tools_intellij_platform_gradle_plugin_types.md#ProductInfo) 对象。
 
-## Tasks
+## 任务 {id="tasks"}
 
-The verification task names changed meaning between 1.x and 2.x:
+1.x 和 2.x 之间验证任务的名称含义发生了变化：
 
-| Gradle IntelliJ Plugin 1.x task | IntelliJ Platform Gradle Plugin 2.x task |
+| Gradle IntelliJ Plugin 1.x 任务 | IntelliJ Platform Gradle Plugin 2.x 任务 |
 |--------------------------------|-----------------------------------------|
-| `runPluginVerifier` | [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin), which runs the IntelliJ Plugin Verifier |
-| `verifyPlugin` | [`verifyPluginStructure`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginStructure), which validates the archive and descriptors |
-| `verifyPluginConfiguration` | [`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration), which checks the build configuration |
+| `runPluginVerifier` | [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin)，用于运行 IntelliJ 插件验证器 |
+| `verifyPlugin` | [`verifyPluginStructure`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginStructure)，用于验证归档文件和描述文件 |
+| `verifyPluginConfiguration` | [`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration)，用于检查构建配置 |
 
-### Running Tests
+### 运行测试 {id="running-tests"}
 
-For JVM plugin tests, declare the required [test framework dependencies](tools_intellij_platform_gradle_plugin_dependencies_extension.md#testing).
-The Starter-based [`testUi`](tools_intellij_platform_gradle_plugin_tasks.md#testIdeUi) task supplies its framework dependencies automatically.
+对于 JVM 插件测试，需声明所需的 [测试框架依赖](tools_intellij_platform_gradle_plugin_dependencies_extension.md#testing)。
+基于 Starter 的 [`testUi`](tools_intellij_platform_gradle_plugin_tasks.md#testIdeUi) 任务会自动提供其框架依赖。
 
 ### `downloadRobotServerPlugin`
 
-The Robot Server Plugin can now be downloaded using `plugins { robotServerPlugin() }` dependency helper when declaring a custom task.
+现在可以通过 `plugins { robotServerPlugin() }` 依赖助手在声明自定义任务时下载 Robot Server 插件。
 
 
 ### `runIdeForUiTests`
 
-The `runIdeForUiTests` task is obsolete and should be replaced with an explicit declaration.
+`runIdeForUiTests` 任务已过时，应使用显式声明替代。
 
-The task running IDE with the Robot Server Plugin should be declared now as a custom `runIde` task with plugin loaded:
+运行包含 Robot Server 插件的 IDE 任务现在应声明为一个自定义 `runIde` 任务，并加载插件：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -237,45 +237,45 @@ intellijPlatformTesting.runIde {
 
 ### `runPluginVerifier`
 
-The task for running the IntelliJ Plugin Verifier is now called [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin).
+运行 IntelliJ 插件验证器的任务现在称为 [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin)。
 
-Use [`intellijPlatform.pluginVerification`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginVerification) extension to configure it.
+使用 [`intellijPlatform.pluginVerification`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginVerification) 扩展来配置它。
 
 ### `setupDependencies`
 
-To make the IntelliJ SDK dependency available in the IDE, the `setupDependencies` task was provided by Gradle IntelliJ Plugin 1.x.
-This task is no longer required, but when switching from 1.x, Gradle may still want to execute it in the _afterSync_ phase.
+为了在 IDE 中使 IntelliJ SDK 依赖项可用，`setupDependencies` 任务由 Gradle IntelliJ Plugin 1.x 提供。
+该任务不再必要，但在从 1.x 迁移时，Gradle 可能仍希望在 _afterSync_ 阶段执行它。
 
-> Due to the presence of the `setupDependencies` task in the <control>Tasks Activation</control>, the IDE may fail with the following exception if the task is not present:
+> 由于 <control>Tasks Activation</control> 中存在 `setupDependencies` 任务，如果该任务不存在，IDE 可能会抛出以下异常：
 > ```
 > Task 'setupDependencies' not found in root project 'projectName'.
 > ```
 >
-> To fix this problem, remove any references to `setupDependencies` task from the project.
+> 为了解决此问题，请从项目中移除对 `setupDependencies` 任务的所有引用。
 >
-{title="Task 'setupDependencies' not found" style="warning"}
+{title="找不到 setupDependencies 任务" style="warning"}
 
-To completely drop this approach, it is mandatory to remove its reference manually in the IDE.
+若要完全移除该方法，必须在 IDE 中手动删除其引用。
 
-<procedure title="Removing 'setupDependencies' Task">
+<procedure title="移除 'setupDependencies' 任务">
 
-1. Open <control>Gradle</control> Tool Window
-2. Right-click on the main module and select <control>Tasks Activation</control>
-3. In the <control>Tasks Activation</control> modal window, find and remove the `setupDependencies` entry.
+1. 打开 <control>Gradle</control> 工具窗口
+2. 右键单击主模块并选择 <control>Tasks Activation</control>
+3. 在 <control>Tasks Activation</control> 对话框中，找到并删除 `setupDependencies` 条目。
 
 </procedure>
 
-Alternatively, edit the <path>.idea/workspace.xml</path> file and remove the `setupDependencies` entry.
+另外，编辑 <path>.idea/workspace.xml</path> 文件并删除 `setupDependencies` 条目。
 
-> The `setupDependencies` task has been removed in IntelliJ Platform Gradle Plugin 2.19.0.
+> `setupDependencies` 任务已在 IntelliJ Platform Gradle Plugin 2.19.0 中被移除。
 >
 {style="warning"}
 
-## Other
+## 其他 {id="other"}
 
-### Unresolved 'idea-ext' Plugin
+### 未解析的 'idea-ext' 插件 {id="unresolved-idea-ext-plugin"}
 
-Add an explicit dependency on [the plugin](https://github.com/JetBrains/gradle-idea-ext-plugin) in <path>build.gradle.kts</path>:
+在 <path>build.gradle.kts</path> 中显式添加对 [插件](https://github.com/JetBrains/gradle-idea-ext-plugin) 的依赖：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -298,17 +298,17 @@ plugins {
 </tab>
 </tabs>
 
-## Upgrading Within 2.x
+## 在 2.x 版本内升级 {id="upgrading-2-x"}
 {#upgrading-2-x}
 
-The current reference describes the latest released 2.x APIs.
-When upgrading an older 2.x build, check the following compatibility and configuration changes as well as the [release notes](https://github.com/JetBrains/intellij-platform-gradle-plugin/releases).
+当前引用描述了最新发布的 2.x API。
+在升级较旧的 2.x 构建时，请检查以下兼容性与配置变更，以及 [发布说明](https://github.com/JetBrains/intellij-platform-gradle-plugin/releases)。
 
-### Minimum Versions
+### 最低版本要求 {id="minimum-versions"}
 
-The minimum supported versions changed at these releases:
+最低支持版本在这些发布版本中发生变化：
 
-| Gradle plugin version | Minimum Gradle | Minimum target IntelliJ Platform |
+| Gradle 插件版本 | 最低 Gradle 版本 | IntelliJ 平台的最低目标版本 |
 |-----------------------|----------------|----------------------------------|
 | `2.0.0` | `8.2` | `2022.3` |
 | `2.2.0` | `8.5` | `2022.3` |
@@ -317,31 +317,31 @@ The minimum supported versions changed at these releases:
 | `2.12.0` | `9.0.0` | `2022.3` |
 | `2.14.0` | `9.0.0` | `2023.3` |
 
-The JVM running Gradle and the target IDE's required Java version are separate requirements.
-See [](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md).
+运行 Gradle 的 JVM 与目标 IDE 所需的 Java 版本是两个独立的要求。
+请参阅 [](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md)。
 
-### Dependency and Cache Configuration
+### 依赖项和缓存配置 {id="dependency-and-cache-configuration"}
 
-#### Module Packaging
+#### 模块打包 {id="module-packaging"}
 
 <secondary-label ref="gradle-plugin-changed-2.7.0"/>
 
-`pluginModule(project(...))` packages a separate JAR under <path>lib/modules/</path> in the plugin distribution.
-To merge a module into the main plugin JAR, use `pluginComposedModule(project(...))` instead.
+`pluginModule(project(...))` 在插件分发中将一个独立的 JAR 包打包到 <path>lib/modules/</path> 下。
+要将模块合并到主插件 JAR 中，请使用 `pluginComposedModule(project(...))`。
 
-#### Project Cache Root
+#### 项目缓存根目录 {id="project-cache-root"}
 
 <secondary-label ref="gradle-plugin-changed-2.8.0"/>
 
-[`intellijPlatform.caching.path`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-caching-path) is read-only.
-Configure the project cache root through [`org.jetbrains.intellij.platform.intellijPlatformCache`](tools_intellij_platform_gradle_plugin_gradle_properties.md#intellijPlatformCache), not by assigning to `caching.path`.
+[`intellijPlatform.caching.path`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-caching-path) 是只读的。
+通过 [`org.jetbrains.intellij.platform.intellijPlatformCache`](tools_intellij_platform_gradle_plugin_gradle_properties.md#intellijPlatformCache) 配置项目缓存根目录，而不是通过赋值给 `caching.path`。
 
-#### Removed Dependency APIs
+#### 已移除的依赖 API {id="removed-dependency-apis"}
 
 <secondary-label ref="gradle-plugin-changed-2.12.0"/>
 
-Deprecated positional `useInstaller` and `productMode` arguments were removed from dependency helpers.
-Set them in the configuration block instead:
+已弃用的位置参数 `useInstaller` 和 `productMode` 已从依赖项辅助类中移除。
+请在配置块中设置它们：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -372,117 +372,117 @@ dependencies {
 </tab>
 </tabs>
 
-Other deprecated APIs removed in `2.12.0` include:
+在 `2.12.0` 中移除的其他已弃用 API 包括：
 
-| Removed API | Replacement |
+| 已移除的 API | 替代方案 |
 |-------------|-------------|
-| `intellijPlatform.cachePath` | Read-only `intellijPlatform.caching.path`; configure the root with the Gradle property above |
-| Dependency configuration `useCustomCache` | `useCache` |
-| `instrumentationTools()` | Automatic compiler dependency; use `javaCompiler(version)` to override it |
+| `intellijPlatform.cachePath` | 只读的 `intellijPlatform.caching.path`；请使用上述 Gradle 属性配置根目录 |
+| 依赖配置 `useCustomCache` | `useCache` |
+| `instrumentationTools()` | 自动编译器依赖；使用 `javaCompiler(version)` 来覆盖它 |
 | `intellijPlatform.verifyPlugin` | `intellijPlatform.pluginVerification` |
-| `pluginVerification.ides.ide()` / `ides()` | `create()` or `select()` |
-| `aqua()` / `writerside()` | Discontinued target products; the dependency helpers are no longer available |
+| `pluginVerification.ides.ide()` / `ides()` | `create()` 或 `select()` |
+| `aqua()` / `writerside()` | 已停用的目标产品；依赖辅助类已不可用 |
 
-The `org.jetbrains.intellij.platform.migration` plugin and its legacy stub task classes, including `RunPluginVerifierTask`, were also removed in `2.12.0`.
+`org.jetbrains.intellij.platform.migration` 插件及其遗留的 stub 任务类，包括 `RunPluginVerifierTask`，也在 `2.12.0` 中被移除。
 
-### Changed Defaults
+### 默认值变更 {id="changed-defaults"}
 
-#### Upper Compatibility Bound
+#### 上限兼容版本 {id="upper-compatibility-bound"}
 
 <secondary-label ref="gradle-plugin-changed-2.6.0"/>
 
-`ideaVersion.untilBuild` has no default.
-Explicitly configured values are still written to <path>plugin.xml</path>.
+`ideaVersion.untilBuild` 没有默认值。
+显式配置的值仍会写入 <path>plugin.xml</path>。
 
-#### Minimum Compatible Build
+#### 最小兼容构建版本 {id="minimum-compatible-build"}
 
 <secondary-label ref="gradle-plugin-changed-2.14.0"/>
 
-`sinceBuild` defaults to the target IDE's major build number, such as `243`, rather than a major/minor pair.
-Explicitly configured values are still written to <path>plugin.xml</path>.
+`sinceBuild` 默认为目标 IDE 的主版本号，例如 `243`，而非主/次版本对。
+显式配置的值仍会写入 <path>plugin.xml</path>。
 
-#### Sandbox Container
+#### 沙箱容器 {id="sandbox-container"}
 
 <secondary-label ref="gradle-plugin-changed-2.12.0"/>
 
-The default sandbox container is <path>.intellijPlatform/sandbox/</path>, outside the build directory.
-Use [`cleanSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#cleanSandbox), not `clean`, to remove these persistent sandboxes.
+默认沙箱容器为 <path>.intellijPlatform/sandbox/</path>，位于构建目录之外。
+使用 [`cleanSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#cleanSandbox)，而非 `clean`，来移除这些持久沙箱。
 
-#### Per-Project Sandbox Paths
+#### 按项目配置的沙箱路径 {id="per-project-sandbox-paths"}
 
 <secondary-label ref="gradle-plugin-changed-2.13.0"/>
 
-Sandbox paths also contain the project name.
+沙箱路径也包含项目名称。
 
-#### Toolchain and Verification
+#### 工具链与验证 {id="toolchain-and-verification"}
 
 <secondary-label ref="gradle-plugin-changed-2.14.0"/>
 
-- The Java toolchain language version follows the target platform unless overridden, and recommended verifier IDEs are selected when no explicit targets are configured.
-  Signing and publishing credentials default to `CERTIFICATE_CHAIN`, `PRIVATE_KEY`, `PRIVATE_KEY_PASSWORD`, and `PUBLISH_TOKEN` environment variables.
+- Java 工具链的语言版本遵循目标平台，除非被覆盖，且在未配置明确目标时，会自动选择推荐的验证器 IDE。
+  签名和发布凭据默认使用 `CERTIFICATE_CHAIN`、`PRIVATE_KEY`、`PRIVATE_KEY_PASSWORD` 和 `PUBLISH_TOKEN` 环境变量。
 
-#### Verifier Failure Levels
+#### 验证器失败等级 {id="verifier-failure-levels"}
 
 <secondary-label ref="gradle-plugin-changed-2.15.0"/>
 
-The default verifier failure levels also include internal and override-only API usages.
+默认的验证器失败等级也包含内部 API 和仅重写 API 的使用。
 
-#### Product Release Metadata
+#### 产品发布元数据 {id="product-release-metadata"}
 
 <secondary-label ref="gradle-plugin-changed-2.18.0"/>
 
-Product release metadata uses JSON; custom Android Studio release mirrors must no longer serve XML.
-The `productsReleasesJetBrainsIdesUrl` property was removed in favor of [`productsReleasesCdnBuildsUrl`](tools_intellij_platform_gradle_plugin_gradle_properties.md#productsReleasesCdnBuildsUrl).
+产品发布元数据使用 JSON 格式；自定义 Android Studio 发布镜像必须不再提供 XML。
+`productsReleasesJetBrainsIdesUrl` 属性已被移除，改用 [`productsReleasesCdnBuildsUrl`](tools_intellij_platform_gradle_plugin_gradle_properties.md#productsReleasesCdnBuildsUrl)。
 
-#### Sandbox Runtime Dependencies
+#### 安全沙箱运行时依赖 {id="sandbox-runtime-dependencies"}
 
 <secondary-label ref="gradle-plugin-changed-2.19.0"/>
 
-Kotlin Standard Library and coroutines dependencies are excluded from sandbox runtime classpaths by default.
-The Settings plugin also defaults `kotlin.stdlib.default.dependency` to `false` unless explicitly configured.
+Kotlin 标准库和协程依赖默认从沙箱运行时类路径中排除。
+设置插件也默认将 `kotlin.stdlib.default.dependency` 设置为 `false`，除非明确配置。
 
-### Task Configuration Changes
+### 任务配置变更 {id="task-configuration-changes"}
 
-#### Split Mode
+#### 分离模式 {id="split-mode"}
 
 <secondary-label ref="gradle-plugin-changed-2.14.0"/>
 
-[`pluginInstallationTarget`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginInstallationTarget) replaces `splitModeTarget`, which remains as a deprecated compatibility alias.
-The dedicated [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend) and [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend) tasks can launch the two processes separately.
+[`pluginInstallationTarget`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginInstallationTarget) 替代了 `splitModeTarget`，后者仍作为已弃用的兼容别名保留。
+专用的 [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend) 和 [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend) 任务可以分别启动两个进程。
 
-#### Distribution Archives and Setup
-
-<secondary-label ref="gradle-plugin-changed-2.19.0"/>
-
-- In `2.19.0`, `PublishPluginTask.archiveFile` was replaced with [`archiveFiles`](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin-archiveFiles) to support multiple native distributions.
-  Native variant archives are not signed automatically before publishing.
-- The no-op `setupDependencies` task was removed in `2.19.0`; remove old IDE task-activation references as described [above](#setupdependencies).
-
-#### Plugin Verifier Runtime
+#### 分发归档和安装设置 {id="distribution-archives-and-setup"}
 
 <secondary-label ref="gradle-plugin-changed-2.19.0"/>
 
-Plugin Verifier uses each IDE's bundled runtime by default.
-Set [`pluginVerification.useBundledRuntime`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginVerification-useBundledRuntime) to `false` to use the build runtime instead.
-An explicit assignment to the [`verifyPlugin.useBundledRuntime`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-useBundledRuntime) task property takes precedence over the extension value.
+- 在 `2.19.0` 中，`PublishPluginTask.archiveFile` 已被 [`archiveFiles`](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin-archiveFiles) 替换，以支持多个原生分发版本。
+  原生变体归档在发布前不会自动签名。
+- 无操作的 `setupDependencies` 任务在 `2.19.0` 中被移除；请按照 [上述内容](#setupdependencies) 中描述的方式移除旧的 IDE 任务激活引用。
 
-#### UI Tests and Bundled-Plugin Classpaths
+#### 插件验证运行时 {id="plugin-verifier-runtime"}
+
+<secondary-label ref="gradle-plugin-changed-2.19.0"/>
+
+插件验证默认使用每个 IDE 的内置运行时。
+将 [`pluginVerification.useBundledRuntime`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginVerification-useBundledRuntime) 设置为 `false` 可以使用构建运行时。
+显式赋值给 [`verifyPlugin.useBundledRuntime`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-useBundledRuntime) 任务属性将优先于扩展值。
+
+#### UI 测试和内置插件类路径 {id="ui-tests-and-bundled-plugin-classpaths"}
 
 <secondary-label ref="gradle-plugin-changed-2.20.0"/>
 
-- The preconfigured Starter UI task is named [`testUi`](tools_intellij_platform_gradle_plugin_tasks.md#testIdeUi) and uses <path>src/testUi</path>.
-  The custom-task container remains `intellijPlatformTesting.testIdeUi`.
-- In `2.20.0`, `testIdeBundledPluginsClasspathEnabled` was removed; bundled plugins are always considered for test classpaths.
-  Use [`testIdeBundledPluginsClasspathExcludes`](tools_intellij_platform_gradle_plugin_gradle_properties.md#testIdeBundledPluginsClasspathExcludes) for optional exclusions.
-  Required and explicitly declared plugin dependencies are retained.
+- 预配置的 Starter UI 任务名为 [`testUi`](tools_intellij_platform_gradle_plugin_tasks.md#testIdeUi)，并使用 <path>src/testUi</path>。
+  自定义任务容器仍为 `intellijPlatformTesting.testIdeUi`。
+- 在 `2.20.0` 中，`testIdeBundledPluginsClasspathEnabled` 已被移除；内置插件始终会包含在测试类路径中。
+  使用 [`testIdeBundledPluginsClasspathExcludes`](tools_intellij_platform_gradle_plugin_gradle_properties.md#testIdeBundledPluginsClasspathExcludes) 进行可选排除。
+  所需及显式声明的插件依赖关系得以保留。
 
-### Compiled Integrations
+### 编译集成 {id="compiled-integrations"}
 
 <secondary-label ref="gradle-plugin-changed-2.20.1"/>
 
-`org.jetbrains.intellij.platform.gradle.extensions.IntelliJPlatformTestingExtension.CommonParameters.getBuildDependencies()` now returns the public Gradle `org.gradle.api.tasks.TaskDependency`.
-It previously returned the internal `org.gradle.api.internal.tasks.DefaultTaskDependency`.
-The former concrete-return JVM method signature was removed.
-Recompile convention plugins and other compiled integrations linked to that signature to avoid `NoSuchMethodError`.
-Migrate source code that uses `DefaultTaskDependency`-specific methods to public Gradle APIs.
-Ordinary build scripts that only use the testing DSL are not generally affected.
+`org.jetbrains.intellij.platform.gradle.extensions.IntelliJPlatformTestingExtension.CommonParameters.getBuildDependencies()` 现在返回公共 Gradle `org.gradle.api.tasks.TaskDependency`。
+之前返回的是内部 `org.gradle.api.internal.tasks.DefaultTaskDependency`。
+前一个具体返回 JVM 方法签名已被移除。
+请重新编译常规插件和其他依赖该签名的编译集成，以避免 `NoSuchMethodError`。
+将使用 `DefaultTaskDependency` 特定方法的源代码迁移到公共 Gradle API。
+仅使用测试 DSL 的普通构建脚本通常不受影响。

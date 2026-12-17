@@ -4,7 +4,7 @@
 
 <link-summary>使用 Plugin DevKit 开发基于 IntelliJ 平台的 IDE 主题。</link-summary>
 
-本文档部分将帮助您开始为基于 IntelliJ 平台的 IDE 开发主题插件。
+本文档部分介绍了如何开始为基于 IntelliJ 平台的 IDE 开发主题插件。
 
 基于 DevKit 的主题开发工作流程包括：
 
@@ -17,8 +17,8 @@
 
 <snippet id="themeSamplePlugin">
 
-> To see a full example theme project, see the [Theme Basics](%gh-sdk-samples-master%/theme_basics) in IntelliJ SDK Code Samples.
+> 要查看完整的主题项目示例，请参阅 IntelliJ SDK 代码示例中的 [主题基础](%gh-sdk-samples-master%/theme_basics)。
 >
-{title="Theme Plugin Sample" style="note"}
+{title="主题插件示例" style="note"}
 
 </snippet>

@@ -1,28 +1,28 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 1. Working with Text
+# 1. 文本操作
 
-<link-summary>Tutorial demonstrating how to retrieve and replace text in the editor.</link-summary>
+<link-summary>演示如何在编辑器中检索和替换文本。</link-summary>
 
-This tutorial shows how to use actions to access a caret placed in a document open in an editor.
-Using information about the caret, replace selected text in a document with a string.
+本教程展示如何使用操作来访问文档中编辑器内放置的光标。
+利用光标信息，将文档中选中的文本替换为字符串。
 
-The approach in this tutorial relies heavily on creating and registering actions.
-To review the fundamentals of creating and registering actions, refer to the [](action_system.md) tutorial.
+本教程的方法高度依赖于创建和注册操作。
+为了解决创建和注册操作的基本原理，请参阅 [](action_system.md) 教程。
 
-Multiple examples are used from the [editor_basics](%gh-sdk-samples-master%/editor_basics) plugin code sample from the IntelliJ Platform SDK.
-It may be helpful to open that project in an IntelliJ Platform-based IDE, build the project, run it, select some text in the editor, and invoke the **Editor Replace Text** menu item on the editor context menu.
+本教程中使用了来自 IntelliJ 平台 SDK 的 [editor_basics](%gh-sdk-samples-master%/editor_basics) 插件代码示例。
+可能有助于在基于 IntelliJ 平台的 IDE 中打开该项目，构建项目，运行项目，选择编辑器中的文本，并在编辑器上下文菜单中调用 **Editor Replace Text** 菜单项。
 
-![Editor Basics Menu](basics.png){width="600"}
+![编辑器基础菜单](basics.png){width="600"}
 
-## Creating a New Menu Action
+## 创建一个新的菜单操作 {id="creating-a-new-menu-action"}
 
-This example accesses the `Editor` from an action.
-The source code for the Java class in this example is [EditorIllustrationAction](%gh-sdk-samples-master%/editor_basics/src/main/java/org/intellij/sdk/editor/EditorIllustrationAction.java).
+该示例从一个操作中访问了 `Editor`。
+本示例中 Java 类的源代码是 [EditorIllustrationAction](%gh-sdk-samples-master%/editor_basics/src/main/java/org/intellij/sdk/editor/EditorIllustrationAction.java)。
 
-To register the action, add the corresponding elements to the [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) section of the plugin configuration file [plugin.xml](%gh-sdk-samples-master%/editor_basics/src/main/resources/META-INF/plugin.xml).
-For more information, refer to the [](creating_actions_tutorial.md#registering-a-custom-action) section.
-The `EditorIllustrationAction` action is registered in the group `EditorPopupMenu` so it will be available from the context menu when the focus is on the editor:
+为了注册该操作，需要将相应的元素添加到插件配置文件 [plugin.xml](%gh-sdk-samples-master%/editor_basics/src/main/resources/META-INF/plugin.xml) 的 [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) 部分。
+有关更多信息，请参阅 [](creating_actions_tutorial.md#registering-a-custom-action) 部分。
+`EditorIllustrationAction` 操作被注册在组 `EditorPopupMenu` 中，因此当焦点在编辑器上时，它将出现在上下文菜单中：
 
 ```xml
 <action
@@ -35,22 +35,22 @@ The `EditorIllustrationAction` action is registered in the group `EditorPopupMen
 </action>
 ```
 
-## Defining the Menu Action's Visibility
+## 定义菜单操作的可见性 {id="defining-the-menu-action-s-visibility"}
 
-Determining conditions by which the action will be visible and available requires `EditorIllustrationAction` to override the `AnAction.update()` method.
-For more information, refer to [](action_system.md#overriding-the-anactionupdate-method).
+为了确定操作在何种条件下可见且可用，需要 `EditorIllustrationAction` 来覆盖 `AnAction.update()` 方法。
+有关更多信息，请参阅 [](action_system.md#overriding-the-anactionupdate-method)。
 
-To work with a selected part of the text, it's reasonable to make the menu action available only when the following requirements are met:
-* There is a [`Project`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java) object,
-* There is an instance of [`Editor`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/Editor.java) available,
-* There is a text selection in `Editor`.
+为了处理文本的选定部分，使菜单操作仅在满足以下条件时才可用是合理的：
+* 存在一个 [`Project`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java) 对象，
+* 存在一个 [`Editor`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/Editor.java) 实例，
+* 在 `Editor` 中存在文本选择。
 
-Additional steps will show how to check these conditions through getting instances of `Project` and `Editor` objects, and how to show or hide the action's menu items based on them.
+进一步的步骤将说明如何通过获取 `Project` 和 `Editor` 对象的实例，来检查这些条件，以及如何根据这些条件显示或隐藏操作的菜单项。
 
-### Getting an Instance of the Active Editor from an Action Event
+### 从操作事件中获取活动编辑器的实例 {id="getting-an-instance-of-the-active-editor-from-an-action-event"}
 
-Using the [`AnActionEvent`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnActionEvent.java) event passed into the `update` method, a reference to an instance of the `Editor` can be obtained by calling `getData(CommonDataKeys.EDITOR)`.
-Similarly, to get a project reference, use the `getProject()` method.
+使用传递给 `update` 方法的 [`AnActionEvent`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnActionEvent.java) 事件，通过调用 `getData(CommonDataKeys.EDITOR)` 可以获取一个 `Editor` 实例的引用。
+类似地，要获取项目引用，使用 `getProject()` 方法。
 
 ```java
 public class EditorIllustrationAction extends AnAction {
@@ -64,17 +64,17 @@ public class EditorIllustrationAction extends AnAction {
 }
 ```
 
-**Note:**
-There are other ways to access an `Editor` instance:
-* If a [`DataContext`](%gh-ic%/platform/core-ui/src/openapi/actionSystem/DataContext.java) object is available: `CommonDataKeys.EDITOR.getData(context);`
-* If only a `Project` object is available, use `FileEditorManager.getInstance(project).getSelectedTextEditor()`
+**注意：**
+还有其他方式可以访问 `Editor` 实例：
+* 如果有 [`DataContext`](%gh-ic%/platform/core-ui/src/openapi/actionSystem/DataContext.java) 对象可用：`CommonDataKeys.EDITOR.getData(context);`
+* 如果仅有一个 `Project` 对象可用，则使用 `FileEditorManager.getInstance(project).getSelectedTextEditor()`
 
-### Getting a Caret Model and Selection
+### 获取光标模型和选择 {id="getting-a-caret-model-and-selection"}
 
-After making sure a project is open, and an instance of the `Editor` is obtained, check if any selection is available.
-[`SelectionModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/SelectionModel.java) is accessed from the `Editor` object.
-Determining whether some text is selected is achieved by calling the `SelectionModel.hasSelection()` method.
-Here's how the `EditorIllustrationAction.update(AnActionEvent event)` method should look:
+在确保项目已打开，并获取到 `Editor` 实例之后，检查是否存在任何选择。
+[`SelectionModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/SelectionModel.java) 从 `Editor` 对象中获取。
+判断某些文本是否被选中，是通过调用 `SelectionModel.hasSelection()` 方法实现的。
+`EditorIllustrationAction.update(AnActionEvent event)` 方法应如下所示：
 
 ```java
 public class EditorIllustrationAction extends AnAction {
@@ -94,39 +94,39 @@ public class EditorIllustrationAction extends AnAction {
 }
 ```
 
-**Note:**
-`Editor` also allows access to different models of text representation.
-The model classes are located in the [editor](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor) and include:
+**注意：**
+`Editor` 还允许访问不同文本表示模型。
+模型类位于 [编辑器](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor) 中，包括：
 * [`CaretModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/CaretModel.java),
 * [`FoldingModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/FoldingModel.java),
 * [`IndentsModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/IndentsModel.java),
 * [`ScrollingModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/ScrollingModel.java),
 * [`SoftWrapModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/SoftWrapModel.java)
 
-## Safely Replacing Selected Text in the Document
+## 安全替换文档中的选中文本 {id="safely-replacing-selected-text-in-the-document"}
 
-Based on the evaluation of conditions by `EditorIllustrationAction.update()`, the `EditorIllustrationAction` action menu item is visible.
-To make the menu item do something, `EditorIllustrationAction` must override the `AnAction.actionPerformed()` method.
-As explained below, this will require the `EditorIllustrationAction.actionPerformed()` method to:
-* Gain access to the document.
-* Get the character locations defining the selection.
-* Safely replace the contents of the selection.
+基于 `EditorIllustrationAction.update()` 对条件的评估，`EditorIllustrationAction` 操作菜单项可见。
+为了让菜单项执行操作，`EditorIllustrationAction` 必须重写 `AnAction.actionPerformed()` 方法。
+如下所述，这需要 `EditorIllustrationAction.actionPerformed()` 方法完成以下操作：
+* 获取对文档的访问权限。
+* 获取定义选区的字符位置。
+* 安全地替换选区的内容。
 
-Modifying the selected text requires an instance of [`Document`](%gh-ic%/platform/core-api/src/com/intellij/openapi/editor/Document.java), which is accessed from the `Editor` object.
-The [Document](documents.md) represents the contents of a text file loaded into memory and opened in an IntelliJ Platform-based IDE editor.
-An instance of the `Document` will be used later when a text replacement is performed.
+修改选中文本需要一个 [`Document`](%gh-ic%/platform/core-api/src/com/intellij/openapi/editor/Document.java) 实例，该实例从 `Editor` 对象中获取。
+[Document](documents.md) 表示加载到内存中并在基于 IntelliJ 平台的 IDE 编辑器中打开的文本文件内容。
+当执行文本替换时，将使用 `Document` 的实例。
 
-The text replacement will also require information about where the selection is in the document, which is provided by the primary `Caret` object, obtained from the `CaretModel`.
-Selection information is measured in terms of [Offset](coordinates_system.md#caret-offset), the count of characters from the beginning of the document to a caret location.
+文本替换还需要关于文档中选择位置的信息，该信息由来自 `CaretModel` 的主 `Caret` 对象提供。
+选择信息以 [偏移量](coordinates_system.md#caret-offset) 为单位进行测量，即从文档开头到光标位置的字符数量。
 
-Text replacement could be done by calling the `Document` object's `replaceString()` method.
-However, safely replacing the text requires the `Document` to be locked and any changes performed in a write action.
-See the [Threading Issues](threading_model.md) section to learn more about synchronization issues and changes safety on the IntelliJ Platform.
-This example changes the document within a [`WriteCommandAction`](%gh-ic%/platform/core-api/src/com/intellij/openapi/command/WriteCommandAction.java).
+可通过调用 `Document` 对象的 `replaceString()` 方法来执行文本替换。
+然而，安全地替换文本需要将 `Document` 锁定，并且所有更改必须在写操作中完成。
+请参阅 [线程问题](threading_model.md) 部分以了解 IntelliJ 平台中的同步问题和变更安全性的详细信息。
+本示例在 [`WriteCommandAction`](%gh-ic%/platform/core-api/src/com/intellij/openapi/command/WriteCommandAction.java) 中修改文档。
 
-The complete `EditorIllustrationAction.actionPerformed()` method is shown below:
-* Note the selection in the document is replaced by a string using a method on the `Document` object, but the method call is wrapped in a write action.
-* After the document changes, the new text is deselected by a call to the primary caret.
+完整的 `EditorIllustrationAction.actionPerformed()` 方法如下所示：
+* 注意，文档中的选择被一个字符串替换，使用了 `Document` 对象上的方法，但该方法调用被包裹在写操作中。
+* 文档修改后，通过调用主光标将新文本取消选择。
 
 ```java
 public class EditorIllustrationAction extends AnAction {

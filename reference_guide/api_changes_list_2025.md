@@ -1,6 +1,6 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Incompatible Changes in IntelliJ Platform and Plugins API 2025.*
+# IntelliJ 平台和插件 API 2025.* 中的不兼容变更
 
 <!--
 Before documenting a breaking API change, please make sure that the change cannot be avoided in an alternative way.
@@ -61,7 +61,7 @@ NOTE: You are allowed to prettify the pattern using links: [`org.example.Foo`](h
 NOTE: Entries not starting with code quotes (`name`) can be added to document non-code changes and will be skipped in API verification.
 -->
 
-<link-summary>List of known Breaking API Changes in 2025.*</link-summary>
+<link-summary>2025.* 中已知的不兼容 API 变更列表</link-summary>
 
 <include from="snippets.topic" element-id="apiChangesHeader"/>
 
@@ -71,10 +71,10 @@ NOTE: Entries not starting with code quotes (`name`) can be added to document no
 
 ## 2025.3
 
-### IntelliJ Platform 2025.3
+### IntelliJ 平台 2025.3 {id="intellij-platform-20253"}
 
-Several modules were extracted from the core plugin to separate modules with their own classloaders.
-This shouldn't affect binary compatibility, but an explicit dependency should be added in `build.gradle.kts` using `bundledModule(<moduleName>)` if a plugin uses API from these modules:
+几个模块从核心插件中提取出来，形成独立模块并拥有各自类加载器。
+这不应影响二进制兼容性，但如果插件使用了这些模块的 API，应在 `build.gradle.kts` 中显式添加依赖项，使用 `bundledModule(<moduleName>)`：
 * `intellij.platform.collaborationTools.auth.base`
 * `intellij.platform.collaborationTools.auth`
 * `intellij.platform.scriptDebugger.backend`
@@ -85,289 +85,289 @@ This shouldn't affect binary compatibility, but an explicit dependency should be
 * `intellij.platform.vcs.log.graph`
 
 The annotation `com.intellij.openapi.components.Storage` cannot be used at top-level
-: Actually, it has never been correct.
-The annotation can be used only in [`@State.storages`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/State.java).
-See [IJPL-207245](https://youtrack.jetbrains.com/issue/IJPL-207245) for details.
+: 实际上，它从未是正确的.
+该注解只能用于 [`@State.storages`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/State.java) 中。
+详情请参阅 [IJPL-207245](https://youtrack.jetbrains.com/issue/IJPL-207245)。
 
 The `org.intellij.intelliLang` plugin requires Gradle dependency on bundled module `intellij.platform.langInjection`
-: Change `bundledPlugin("org.intellij.intelliLang")` to `bundledModule("intellij.platform.langInjection")` in Gradle build script.
+: 在 Gradle 构建脚本中将 `bundledPlugin("org.intellij.intelliLang")` 更改为 `bundledModule("intellij.platform.langInjection")`.
 
 Write-Intent lock acquisition was removed during processing of input events in Swing and AWT
-: Consider using explicit calls to `com.intellij.openapi.application.WriteIntentReadAction#run` in input event listeners.
-  See [IJPL-219144](https://youtrack.jetbrains.com/issue/IJPL-219144) for details.
+: 考虑在输入事件监听器中显式调用 `com.intellij.openapi.application.WriteIntentReadAction#run`.
+  详情请参阅 [IJPL-219144](https://youtrack.jetbrains.com/issue/IJPL-219144)。
 
 com.intellij.openapi.application.Application.acquireReadActionLock() method removed
-: Consider using higher-order functions like `com.intellij.openapi.application.Application#runReadAction`.
+: 考虑使用如 `com.intellij.openapi.application.Application#runReadAction` 这样的高阶函数.
 
 com.intellij.openapi.application.Application.acquireWriteActionLock() method removed
-: Consider using higher-order functions like `com.intellij.openapi.application.Application#runWriteAction`.
+: 考虑使用如 `com.intellij.openapi.application.Application#runWriteAction` 这样的高阶函数.
 
 com.intellij.openapi.application.WriteAction.start() method removed
-: Consider using higher-order functions like `com.intellij.openapi.application.Application#runWriteAction`.
+: 考虑使用如 `com.intellij.openapi.application.Application#runWriteAction` 这样的高阶函数.
 
 com.intellij.openapi.application.WriteIntentReadAction.compute(com.intellij.openapi.util.ThrowableComputable) method removed
-: Use `com.intellij.openapi.application.WriteIntentReadAction.computeThrowable`. See [IJPL-221464](https://youtrack.jetbrains.com/issue/IJPL-221464) for details.
+: 使用 `com.intellij.openapi.application.WriteIntentReadAction.computeThrowable`。详情请参阅 [IJPL-221464](https://youtrack.jetbrains.com/issue/IJPL-221464).
 
 com.intellij.openapi.application.WriteIntentReadAction.run(com.intellij.openapi.util.ThrowableRunnable) method removed
-: Use `com.intellij.openapi.application.WriteIntentReadAction.runThrowable`. See [IJPL-221464](https://youtrack.jetbrains.com/issue/IJPL-221464) for details.
+: 使用 `com.intellij.openapi.application.WriteIntentReadAction.runThrowable`。详情请参阅 [IJPL-221464](https://youtrack.jetbrains.com/issue/IJPL-221464).
 
-### Cucumber for Java 2025.3
+### Cucumber for Java 2025.3 {id="cucumber-for-java-20253"}
 
 `org.jetbrains.plugins.cucumber.java.steps.JavaStep1xDefinition` class removed
-: Use `org.jetbrains.plugins.cucumber.java.steps.JavaAnnotatedStepDefinition`.
+: 使用 `org.jetbrains.plugins.cucumber.java.steps.JavaAnnotatedStepDefinition`.
 
 `org.jetbrains.plugins.cucumber.java.steps.JavaStep2xDefinition` class removed
-: Use `org.jetbrains.plugins.cucumber.java.steps.JavaAnnotatedStepDefinition`.
+: 使用 `org.jetbrains.plugins.cucumber.java.steps.JavaAnnotatedStepDefinition`.
 
 `org.jetbrains.plugins.cucumber.java.steps.factory.JavaStepDefinitionFactory` abstract class removed
-: Create instances of `org.jetbrains.plugins.cucumber.java.steps.JavaAnnotatedStepDefinition` or `org.jetbrains.plugins.cucumber.java.steps.Java8StepDefinition` directly.
+: 直接创建 `org.jetbrains.plugins.cucumber.java.steps.JavaAnnotatedStepDefinition` 或 `org.jetbrains.plugins.cucumber.java.steps.Java8StepDefinition` 的实例.
 
 `org.jetbrains.plugins.cucumber.java.steps.factory.JavaStep1xDefinitionFactory` class removed
-: Create instances of `org.jetbrains.plugins.cucumber.java.steps.JavaAnnotatedStepDefinition` or `org.jetbrains.plugins.cucumber.java.steps.Java8StepDefinition` directly.
+: 直接创建 `org.jetbrains.plugins.cucumber.java.steps.JavaAnnotatedStepDefinition` 或 `org.jetbrains.plugins.cucumber.java.steps.Java8StepDefinition` 的实例.
 
 `org.jetbrains.plugins.cucumber.java.steps.factory.JavaStep2xDefinitionFactory` class removed
-: Create instances of `org.jetbrains.plugins.cucumber.java.steps.JavaAnnotatedStepDefinition` or `org.jetbrains.plugins.cucumber.java.steps.Java8StepDefinition` directly.
+: 直接创建 `org.jetbrains.plugins.cucumber.java.steps.JavaAnnotatedStepDefinition` 或 `org.jetbrains.plugins.cucumber.java.steps.Java8StepDefinition` 的实例.
 
-### JSON KMP-compatible parser 2025.3
+### JSON KMP 兼容解析器 2025.3 {id="json-kmp-compatible-parser-20253"}
 
 `com.intellij.json.JsonParserDefinition.createParser(Project)` method removed
-: Instantiate `com.intellij.json.JsonParser` directly.
+: 直接实例化 `com.intellij.json.JsonParser`.
 
-After porting JSON parsers to syntax-api, `com.intellij.json.JsonParserDefinition.createParser(Project)` that creates `com.intellij.lang.PsiParser` became obsolete.
-`com.intellij.json.JsonFileElementTypesKt#JSON_FILE` has been refactored to use syntax-api to parse JSON files, but it is still possible to instantiate the legacy `com.intellij.json.JsonParser`.
-The `createParser` method can't be removed from the `com.intellij.lang.ParserDefinition` interface, so to prevent accidental usage of this method, it throws `UnsupportedOperationException` now.
-These changes shouldn't affect plugins that implement `ParserDefinition` on their own or that call `JsonParser` directly in any other way.
-However, if the plugin uses `com.intellij.psi.tree.IFileElementType(JsonLanguage.INSTANCE)` for non-JSON files, it can cause an exception to be thrown.
-To avoid this, instantiate `JsonParser` directly or consider using `com.intellij.platform.syntax.psi.SyntaxGrammarKitFileElementType(JsonLanguage.INSTANCE)` instead.
+在将 JSON 解析器迁移到语法 API 后，创建 `com.intellij.lang.PsiParser` 的 `com.intellij.json.JsonParserDefinition.createParser(Project)` 已变得过时。
+`com.intellij.json.JsonFileElementTypesKt#JSON_FILE` 已重构以使用语法 API 解析 JSON 文件，但仍可以实例化旧版 `com.intellij.json.JsonParser`。
+`createParser` 方法无法从 `com.intellij.lang.ParserDefinition` 接口移除，因此为防止意外使用该方法，现在会抛出 `UnsupportedOperationException`。
+这些变更不应影响那些自行实现 `ParserDefinition` 或以其他方式直接调用 `JsonParser` 的插件。
+然而，如果插件在非 JSON 文件上使用 `com.intellij.psi.tree.IFileElementType(JsonLanguage.INSTANCE)`，可能会导致异常抛出。
+为了避免这种情况，应直接实例化 `JsonParser`，或考虑改用 `com.intellij.platform.syntax.psi.SyntaxGrammarKitFileElementType(JsonLanguage.INSTANCE)`。
 
 ## 2025.2
 
-### IntelliJ Platform 2025.2
+### IntelliJ 平台 2025.2 {id="intellij-platform-20252"}
 
-Several modules were extracted from the core plugin to separate modules with their own classloaders.
-This shouldn't affect binary compatibility, but an explicit dependency should be added in `build.gradle.kts` using `bundledModule(<moduleName>)` if a plugin uses API from these modules:
+几个模块从核心插件中提取出来，形成独立模块并拥有各自类加载器。
+这不应影响二进制兼容性，但如果插件使用了这些模块的 API，应在 `build.gradle.kts` 中显式添加依赖项，使用 `bundledModule(<moduleName>)`：
 * `intellij.platform.tasks`
 * `intellij.spellchecker`
 * `intellij.relaxng`
 
 `icons.JavaUltimateIcons` class moved to package `com.intellij.java.ultimate.icons`
-: Update code usages and make sure the plugin [depends](plugin_dependencies.md) on the Java plugin.
+: 更新代码使用方式，并确保插件在 Java 插件上实现了 [依赖](plugin_dependencies.md).
 
 `com.intellij.psi.xml.HtmlFileElementType.getHtmlStubVersion()` method removed
-: Use `com.intellij.xml.HtmlLanguageStubVersionUtil.getHtmlStubVersion()` instead.
+: 请使用 `com.intellij.xml.HtmlLanguageStubVersionUtil.getHtmlStubVersion()` 代替.
 
 `com.intellij.openapi.actionSystem.ActionGroup.getChildren(AnActionEvent, ActionManager)` method removed
-: Avoid expanding an action group manually
+: 避免手动展开操作组
 
 `com.intellij.openapi.actionSystem.DefaultActionGroup.getChildren(AnActionEvent, ActionManager)` method removed
-: Avoid expanding an action group manually or use `DefaultActionGroup.getChildren(ActionManager)`
+: 避免手动展开操作组，或使用 `DefaultActionGroup.getChildren(ActionManager)`
 
 `com.intellij.diff.util.ThreeSide.map(Function)` method parameter type changed from `com.intellij.util.Function` to `kotlin.jvm.functions.Function1`
-: Use `kotlin.jvm.functions.Function1` as a parameter.
+: 将 `kotlin.jvm.functions.Function1` 作为参数使用.
 
 The `com.intellij.webSymbols` package together with all the classes and extension points has been renamed to `com.intellij.polySymbols`.
-: The classes were renamed using pattern `WebSymbol[s]?(.*)` -> `PolySymbol$1`.
+: 类按 `WebSymbol[s]?(.*)` → `PolySymbol$1` 的规则重命名.
   Some classes have also been moved to more specific packages.
-: From other notable changes:
-1. `PolySymbol` interface no longer extends `PolySymbolScope`
-2. `PolySymbol` interface no longer contains documentation-specific properties (`description`, `docUrl`, `sections` and `defaultValue`),
-   instead `getDocumentationTarget` method should be overridden
-   and the new `PolySymbolDocumentationTarget.create` method used to lazily build documentation for the symbol
-3. `PolySymbol` no longer has `abstract`, `required` and `virtual` properties.
-   They've been replaced by a more generic `modifiers` property
-4. `PolySymbol` no longer has `properties` property, which returned a map of properties.
-   It's been replaced by `get` method, which should return value for the requested property.
-5. `PolySymbol` no longer has `attributeValue` property,
-   instead `get` method should be overridden to return the value for `com.intellij.polySymbols.html.PROP_HTML_ATTRIBUTE_VALUE` property
-6. The `WebSymbolsQueryConfigurator$getScope` has been removed and replaced with a pattern-based `PolySymbolQueryScopeContributor` API
-7. The `PolySymbolDelegate` and `PsiSourcePolySymbolDelegate` are interfaces now
-8. All APIs have been refactored to use `PolySymbolQualifiedKind` instead of separate parameters `namespace` and `kind`
-9. Builder patterns have been introduced in various classes,
+: 其他显著变更包括：
+1. `PolySymbol` 接口不再继承 `PolySymbolScope`
+2. `PolySymbol` 接口不再包含与文档相关的属性（`description`、`docUrl`、`sections` 和 `defaultValue`）
+   instead `getDocumentationTarget` 方法应被重写
+   以及用于懒加载符号文档的新的 `PolySymbolDocumentationTarget.create` 方法
+3. `PolySymbol` 不再具有 `abstract`、`required` 和 `virtual` 属性。
+   它们已被一个更通用的 `modifiers` 属性替代
+4. `PolySymbol` 不再具有 `properties` 属性，该属性返回属性映射。
+   已由 `get` 方法替代，该方法应返回请求属性的值。
+5. `PolySymbol` 方法不再包含 `attributeValue` 属性，
+   取而代之的是应重写 `get` 方法以返回 `com.intellij.polySymbols.html.PROP_HTML_ATTRIBUTE_VALUE` 属性的值。
+6. `WebSymbolsQueryConfigurator$getScope` 已被移除，改用基于模式的 `PolySymbolQueryScopeContributor` API 替代。
+7. `PolySymbolDelegate` 和 `PsiSourcePolySymbolDelegate` 现在是接口。
+8. 所有 API 已重构，改用 `PolySymbolQualifiedKind` 而非独立参数 `namespace` 和 `kind`。
+9. 多个类中引入了构建器模式，
    like `PolySymbolQueryExecutor`, `PolySymbolQueryParams`, or `PolySymbolDocumentation` instead of now removed Kotlin methods with default parameters.
-: Please note that the module is under active development and further major API changes are to be expected in the upcoming releases.
+: 请注意，该模块正处于积极开发中，未来版本中仍可能有重大 API 变更.
 
-### Package Checker 2025.2
+### 包检查器 2025.2 {id="package-checker-20252"}
 
 `com.intellij.packageChecker.api.PackageDeclaration(Package)` method parameter type changed from `org.jetbrains.security.package.Package` to `com.intellij.packageChecker.model.Package`
-: Use `com.intellij.packageChecker.model.Package` as a parameter.
+: 将 `com.intellij.packageChecker.model.Package` 作为参数使用.
 
 `com.intellij.packageChecker.api.PackageDeclaration(Package, PsiElement, TextRange)` method parameter type changed from `org.jetbrains.security.package.Package` to `com.intellij.packageChecker.model.Package`
-: Use `com.intellij.packageChecker.model.Package` as a parameter.
+: 将 `com.intellij.packageChecker.model.Package` 作为参数使用.
 
 `com.intellij.packageChecker.api.PackageDeclaration.getPkg()` method return type changed from `org.jetbrains.security.package.Package` to `com.intellij.packageChecker.model.Package`
-: Update code usages.
+: 更新代码使用方式.
 
 `com.intellij.packageChecker.PackagesInterner.intern(Package)` method parameter type changed from `org.jetbrains.security.package.Package` to `com.intellij.packageChecker.model.Package`
-: Use `com.intellij.packageChecker.model.Package` as a parameter.
+: 将 `com.intellij.packageChecker.model.Package` 作为参数使用.
 
 `com.intellij.packageChecker.PackagesInterner.intern(Package)` method return type changed from `org.jetbrains.security.package.Package` to `com.intellij.packageChecker.model.Package`
-: Update code usages.
+: 更新代码使用方式.
 
-### JavaScript and TypeScript Plugin 2025.2
+### JavaScript 和 TypeScript 插件 2025.2 {id="javascript-and-typescript-plugin-20252"}
 
 `com.intellij.lang.javascript.JSStubElementTypes.DEFINITION_EXPRESSION` field type changed from `com.intellij.lang.javascript.psi.JSStubElementType` to `com.intellij.lang.javascript.psi.JSElementType`
-: Recompile code usages.
+: 重新编译代码使用情况.
 
 `com.intellij.lang.javascript.JSStubElementTypes.XML_ATTRIBUTE` field type changed from `com.intellij.psi.stubs.IStubElementType` to `com.intellij.psi.tree.IElementType`
-: Recompile code usages.
+: 重新编译代码使用情况.
 
 `com.intellij.lang.javascript.JSStubElementTypes.XML_JS_SCRIPT` field type changed from `com.intellij.psi.tree.IElementType` to `com.intellij.lang.javascript.psi.JSElementType`
-: Recompile code usages.
+: 重新编译代码使用情况.
 
 `com.intellij.lang.javascript.JSStubElementTypes.ES6_EMBEDDED_CONTENT` field type changed from `com.intellij.psi.tree.IElementType` to `com.intellij.lang.javascript.psi.JSElementType`
-: Recompile code usages.
+: 重新编译代码使用情况.
 
 `com.intellij.lang.javascript.JSStubElementTypes.VARIABLE` field type changed from `com.intellij.lang.javascript.psi.JSStubElementType` to `com.intellij.lang.javascript.psi.JSElementType`
-: Recompile code usages.
+: 重新编译代码使用情况.
 
 `com.intellij.lang.javascript.JSStubElementTypes.LITERAL_EXPRESSION` field type changed from `com.intellij.lang.javascript.psi.JSStubElementType` to `com.intellij.lang.javascript.psi.JSElementType`
-: Recompile code usages.
+: 重新编译代码使用情况.
 
 `com.intellij.lang.javascript.JSStubElementTypes.EMBEDDED_EXPRESSION` field type changed from `com.intellij.psi.tree.IElementType` to `com.intellij.lang.javascript.psi.JSElementType`
-: Recompile code usages.
+: 重新编译代码使用情况.
 
 `com.intellij.lang.typescript.TypeScriptStubElementTypes.TYPESCRIPT_VARIABLE` field type changed from `com.intellij.lang.javascript.psi.JSStubElementType` to `com.intellij.lang.javascript.psi.JSElementType`
-: Recompile code usages.
+: 重新编译代码使用情况.
 
 `com.intellij.lang.javascript.JSStubElementTypes.ARRAY_LITERAL_EXPRESSION` field type changed from `com.intellij.lang.javascript.psi.JSStubElementType` to `com.intellij.lang.javascript.psi.JSElementType`
-: Recompile code usages.
+: 重新编译代码使用情况.
 
 `com.intellij.lang.javascript.JSStubElementTypes.CALL_EXPRESSION` field type changed from `com.intellij.lang.javascript.psi.JSStubElementType` to `com.intellij.lang.javascript.psi.JSElementType`
-: Recompile code usages.
+: 重新编译代码使用情况.
 
 `com.intellij.lang.ecmascript6.ES6StubElementTypes.FIELD_STATEMENT` field type changed from `com.intellij.lang.javascript.psi.JSStubElementType` to `com.intellij.lang.javascript.psi.JSElementType`
-: Recompile code usages.
+: 重新编译代码使用情况.
 
 `com.intellij.lang.javascript.JSStubElementTypes.EMBEDDED_CONTENT` field type changed from `com.intellij.psi.tree.IElementType` to `com.intellij.lang.javascript.psi.JSElementType`
-: Recompile code usages.
+: 重新编译代码使用情况.
 
 `org.jetbrains.vuejs.lang.expr.VueJSLanguage.Companion` class removed
-: Use `org.jetbrains.vuejs.lang.expr.VueJSLanguage` instead.
+: 请使用 `org.jetbrains.vuejs.lang.expr.VueJSLanguage` 代替.
 
-### Kubernetes Plugin 2025.2
+### Kubernetes 插件 2025.2 {id="kubernetes-plugin-20252"}
 
 `com.intellij.kubernetes.api.KubernetesApiProvider.getInstance(Project)` method return type changed from `com.intellij.kubernetes.api.KubernetesApiProvider` to `com.intellij.kubernetes.api.KubernetesApiProviderInterface`
-: Update code usages.
+: 更新代码使用方式.
 
 `com.intellij.kubernetes.api.KubernetesApiProvider.State`class renamed to `com.intellij.kubernetes.api.KubernetesApiProviderInterface.KubeconfigState`
-: Update code usages.
+: 更新代码使用方式.
 
 ## 2025.1
 
-### IntelliJ Platform 2025.1
+### IntelliJ 平台 2025.1 {id="intellij-platform-20251"}
 
 Code scheduled with `SwingUtilities.invokeLater` and `SwingUtilities.invokeAndWait` does not hold the write-intent lock
-: Consider using an explicit wrapping with [`ReadAction.compute()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/ReadAction.java) or [`WriteAction.run(ThrowableRunnable<E>)`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/WriteAction.java).
-See [](threading_model.md).
+: 考虑使用显式的 [`ReadAction.compute()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/ReadAction.java) 或 [`WriteAction.run(ThrowableRunnable<E>)`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/WriteAction.java) 包装.
+请参阅 [](threading_model.md)。
 
 Coroutines running under `Dispatchers.Main` do not hold the write-intent lock
-: To restore the old behavior, consider using `Dispatchers.EDT`.
-See [](threading_model.md).
+: 为恢复旧行为，可考虑使用 `Dispatchers.EDT`.
+请参阅 [](threading_model.md)。
 
 `com.intellij.psi.xml.XmlTokenType` class now interface
-: Use `XmlTokenType` constants directly.
+: 直接使用 `XmlTokenType` 常量.
 
 Class `com.intellij.psi.xml.XmlElementType` no longer extends `com.intellij.psi.xml.XmlTokenType`
-: Update code usages.
+: 更新代码使用方式.
 
 `filetype.xml.description` property removed from resource bundle `messages.XmlPsiBundle`
-: Use property from resource bundle `messages.XmlParserBundle`
+: 从资源包 `messages.XmlParserBundle` 中使用属性
 
 `xml.parsing.closing.tag.matches.nothing` property removed from resource bundle `messages.XmlPsiBundle`
-: Use property from resource bundle `messages.XmlParserBundle`
+: 从资源包 `messages.XmlParserBundle` 中使用属性
 
 `xml.parsing.unclosed.attribute.value` property removed from resource bundle `messages.XmlPsiBundle`
-: Use property from resource bundle `messages.XmlParserBundle`
+: 从资源包 `messages.XmlParserBundle` 中使用属性
 
 `xml.parsing.unescaped.ampersand.or.nonterminated.character.entity.reference` property removed from resource bundle `messages.XmlPsiBundle`
-: Use property from resource bundle `messages.XmlParserBundle`
+: 从资源包 `messages.XmlParserBundle` 中使用属性
 
 Old version of Kotlin UI DSL must not be used from 2025.1
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
-### Database Plugin 2025.1
+### 数据库插件 2025.1 {id="database-plugin-20251"}
 
 `com.intellij.database.view.models` package removed
-: Old table modification dialog was finally removed.
-  Use `com.intellij.database.actions.ddl.ModifyObjectAction.showDialog()` for new dialog invocation.
+: 旧的表修改对话框最终被移除.
+  新的对话框调用请使用 `com.intellij.database.actions.ddl.ModifyObjectAction.showDialog()`。
 
 `com.intellij.database.schemaEditor.model.DeObject` class removed
-: Old table modification dialog was finally removed.
-  Use `com.intellij.database.actions.ddl.ModifyObjectAction.showDialog()` for new dialog invocation.
+: 旧的表修改对话框最终被移除.
+  新的对话框调用请使用 `com.intellij.database.actions.ddl.ModifyObjectAction.showDialog()`。
 
 `com.intellij.database.view.editors.DatabaseEditorContext` class removed
-: Old table modification dialog was finally removed.
-  Use `com.intellij.database.actions.ddl.ModifyObjectAction.showDialog()` for new dialog invocation.
+: 旧的表修改对话框最终被移除.
+  新的对话框调用请使用 `com.intellij.database.actions.ddl.ModifyObjectAction.showDialog()`。
 
 `com.intellij.database.view.editors.DatabaseTableEditor` class removed
-: Old table modification dialog was finally removed.
-  Use `com.intellij.database.actions.ddl.ModifyObjectAction.showDialog()` for new dialog invocation.
+: 旧的表修改对话框最终被移除.
+  新的对话框调用请使用 `com.intellij.database.actions.ddl.ModifyObjectAction.showDialog()`。
 
 `com.intellij.database.view.ui.DbRefactoringDialogHelper` class removed
-: Old table modification dialog was finally removed.
-  Use `com.intellij.database.actions.ddl.ModifyObjectAction.showDialog()` for new dialog invocation.
+: 旧的表修改对话框最终被移除.
+  新的对话框调用请使用 `com.intellij.database.actions.ddl.ModifyObjectAction.showDialog()`。
 
 `com.intellij.database.view.ui.DbTableDialog` class removed
-: Old table modification dialog was finally removed.
-  Use `com.intellij.database.actions.ddl.ModifyObjectAction.showDialog()` for new dialog invocation.
+: 旧的表修改对话框最终被移除.
+  新的对话框调用请使用 `com.intellij.database.actions.ddl.ModifyObjectAction.showDialog()`。
 
-### External System 2025.1
+### 外部系统 2025.1 {id="external-system-20251"}
 
 `com.intellij.openapi.externalSystem.service.internal.ExternalSystemProcessingManager` class now interface
-: Recompile code usages.
+: 重新编译代码使用情况.
 
-### JavaScript and TypeScript Plugin 2025.1
+### JavaScript 和 TypeScript 插件 2025.1 {id="javascript-and-typescript-plugin-20251"}
 
 `com.intellij.lang.javascript.service.JSAsyncLanguageServiceBase.JSLanguageServiceInfoReporter` class moved to package `com.intellij.lang.javascript.service`
-: Update all usages
+: 更新所有用法
 
 `com.intellij.lang.javascript.JSElementTypes.toModuleContentType(IElementType type)` method removed
-: Use `com.intellij.lang.javascript.JSModuleContentType.toModuleContentType(IElementType type)` method instead
+: 使用 `com.intellij.lang.javascript.JSModuleContentType.toModuleContentType(IElementType type)` 方法代替
 
 `com.intellij.lang.javascript.BaseJSTokenTypes` class removed
-: Use `com.intellij.lang.javascript.JSTokenTypes` class instead
+: 使用 `com.intellij.lang.javascript.JSTokenTypes` 类代替
 
 `com.intellij.lang.javascript.highlighting.TypeScriptHighlighter(DialectOptionHolder dialectOptionsHolder, boolean skipKeywordHighlights)` constructor removed
-: Use constructor without `skipKeywordHighlights` parameter
+: 使用不带 `skipKeywordHighlights` 参数的构造函数
 
 `com.intellij.lang.javascript.dialects.ECMA6SyntaxHighlighterFactory.ECMA6SyntaxHighlighter(DialectOptionHolder dialectOptionsHolder, boolean skipKeywordHighlights)` constructor removed
-: Use constructor without `skipKeywordHighlights` parameter
+: 使用不带 `skipKeywordHighlights` 参数的构造函数
 
 `com.intellij.lang.javascript.highlighting.JSHighlighter(DialectOptionHolder dialectOptionsHolder, boolean skipKeywordHighlights)` constructor removed
-: Use constructor without `skipKeywordHighlights` parameter
+: 使用不带 `skipKeywordHighlights` 参数的构造函数
 
-### Kotlin Plugin 2025.1
+### Kotlin 插件 2025.1 {id="kotlin-plugin-20251"}
 
 `org.jetbrains.kotlin.KtFakeSourceElement` class renamed to `org.jetbrains.kotlin.KtFakePsiSourceElement`
-: Update code usages.
+: 更新代码使用方式.
 
 `org.jetbrains.kotlin.ir.linkage.IrDeserializer.IrLinkerExtension` class removed
-: This class was removed from the Kotlin compiler and is no longer available.
+: 该类已从 Kotlin 编译器中移除，不再可用.
 
 `org.jetbrains.kotlin.ir.builders.TranslationPluginContext` class removed
-: This class was removed from the Kotlin compiler and is no longer available.
+: 该类已从 Kotlin 编译器中移除，不再可用.
 
 `org.jetbrains.kotlin.analysis.decompiler.stub.file.ClsClassFinder.isKotlinInternalCompiledFile$default(ClsClassFinder, VirtualFile, byte[], int, Object)` method removed
-: Recompile code usages.
+: 重新编译代码使用情况.
 
-### Remote Development 2025.1
+### 远程开发 2025.1 {id="remote-development-20251"}
 
 `com.jetbrains.rd.ide.model.AddToGroupRuleModel` class removed
-: Remove all usages.
+: 移除所有用法.
 
 `com.jetbrains.rd.ide.model.ActionConstraintModel` class removed
-: Remove all usages.
+: 移除所有用法.
 
-### Terminal Plugin 2025.1
+### 终端插件 2025.1 {id="terminal-plugin-20251"}
 
 `com.jediterm.terminal.model.TextBufferChangesListener.historyCleared()` abstract method added
-: Must be implemented.
+: 必须实现.
 
 `com.intellij.terminal.ui.TerminalWidget.connectToSession(TerminalSession session)` abstract method added
-: Must be implemented.
+: 必须实现.
 
 `com.intellij.terminal.ui.TerminalWidget.getSession()` abstract method added
-: Must be implemented.
+: 必须实现.
 
 `com.intellij.terminal.ui.TerminalWidget.getTerminalSizeInitializedFuture()` abstract method added
-: Must be implemented.
+: 必须实现.

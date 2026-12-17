@@ -1,22 +1,22 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Gradle IntelliJ Plugin (1.x) – Build Features
+# Gradle IntelliJ Plugin (1.x) – 构建特性
 <primary-label ref="Obsolete"/>
 
-<link-summary>Overview of Gradle IntelliJ Plugin (1.x) feature flags.</link-summary>
+<link-summary>Gradle IntelliJ Plugin (1.x) 特性标志的概述。</link-summary>
 
 <include from="tools_gradle_intellij_plugin.md" element-id="gradlePluginObsolete"/>
 
-With ongoing Gradle IntelliJ Plugin releases, new features are introduced that require additional research, collecting more feedback from developers, or should be enabled or disabled under particular conditions.
-Build Features are an implementation of the feature flags concept and control some behaviors of the Gradle IntelliJ Plugin.
+随着 Gradle IntelliJ Plugin 的持续发布，新功能被引入，这些功能需要进一步研究，收集更多开发者反馈，或在特定条件下启用或禁用。
+构建特性是特性标志概念的实现，用于控制 Gradle IntelliJ Plugin 的某些行为。
 
-To enable or disable a particular feature, add a Project property to the <path>gradle.properties</path> file with the following pattern:
+为了启用或禁用某个特定功能，请在 <path>gradle.properties</path> 文件中添加一个项目属性，其格式如下：
 
 ```properties
 org.jetbrains.intellij.buildFeature.<buildFeatureName>=<true|false>
 ```
 
-E.g., to disable the [`selfUpdateCheck`](#selfupdatecheck) feature, add this line:
+E.g., 以禁用 [`selfUpdateCheck`](#selfupdatecheck) 功能，请添加以下行：
 
 ```properties
 org.jetbrains.intellij.buildFeature.selfUpdateCheck=false
@@ -25,13 +25,13 @@ org.jetbrains.intellij.buildFeature.selfUpdateCheck=false
 
 ## `noSearchableOptionsWarning`
 
-When the [`buildSearchableOptions`](tools_gradle_intellij_plugin.md#tasks-buildsearchableoptions) doesn't produce any results, e.g., when the plugin doesn't implement any [Settings](settings.md), a warning is shown to suggest [disabling the task](tools_gradle_intellij_plugin_faq.md#how-to-disable-building-searchable-options) for better performance.
+当 [`buildSearchableOptions`](tools_gradle_intellij_plugin.md#tasks-buildsearchableoptions) 未产生任何结果时，例如 当插件未实现任何 [设置](settings.md) 时，会显示警告提示，建议 [禁用该任务](tools_gradle_intellij_plugin_faq.md#how-to-disable-building-searchable-options) 以提升性能。
 
 {type="narrow"}
-Default value
+默认值
 : `true`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.buildFeature.noSearchableOptionsWarning=false
@@ -40,15 +40,15 @@ org.jetbrains.intellij.buildFeature.noSearchableOptionsWarning=false
 
 ## `paidPluginSearchableOptionsWarning`
 
-Due to IDE limitations, it is impossible to run the IDE in headless mode to collect searchable options for a paid plugin.
-As paid plugins require providing a valid license and presenting a UI dialog, it is impossible to handle such a case, and the task will fail.
-This feature flag displays the given warning when the task is run by a paid plugin.
+由于 IDE 的限制，无法以无界面模式运行 IDE 以收集付费插件的可搜索选项。
+由于付费插件需要提供有效许可证并显示 UI 对话框，无法处理此类情况，任务将失败。
+此功能标志在付费插件运行任务时显示指定警告。
 
 {type="narrow"}
-Default value
+默认值
 : `true`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.buildFeature.paidPluginSearchableOptionsWarning=false
@@ -57,22 +57,22 @@ org.jetbrains.intellij.buildFeature.paidPluginSearchableOptionsWarning=false
 
 ## `selfUpdateCheck`
 
-Checks whether the currently used Gradle IntelliJ Plugin is outdated and if a new release is available.
-The plugin performs an update check on every run asking the GitHub Releases page for the redirection URL to the latest version with `HEAD` HTTP request:
+检查当前使用的 Gradle IntelliJ Plugin 是否过时，并判断是否有新版本可用。
+插件在每次运行时都会执行更新检查，向 GitHub 发布页面请求最新的版本重定向 URL，通过 `HEAD`HTTP 请求：
 `https://github.com/JetBrains/intellij-platform-gradle-plugin/releases/latest`.
 
-If the current version is outdated, the plugin will emit a warning with its current and the latest version.
+如果当前版本已过时，插件将发出警告，显示当前版本和最新版本信息。
 
-Feature respects the Gradle [`--offline`](https://docs.gradle.org/current/userguide/command_line_interface.html#sec:command_line_execution_options) mode.
+功能支持 Gradle [`--offline`](https://docs.gradle.org/current/userguide/command_line_interface.html#sec:command_line_execution_options) 模式。
 
-> It is strongly suggested to always use the latest available version.
-> Older plugin versions may also not fully support the latest IDE releases.
+> 强烈建议始终使用最新可用版本。
+> 更早版本的插件可能无法完全支持最新的 IDE 版本。
 
 {type="narrow"}
-Default value
+默认值
 : `true`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.buildFeature.selfUpdateCheck=false

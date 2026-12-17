@@ -1,45 +1,45 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
-# Element Patterns
+# 元素模式
 
-<link-summary rel="excerpt"/>
+<link-summary>使用元素模式匹配特定结构的 PSI 元素。</link-summary>
 <p id="excerpt">
-Element patterns provide a generic way to specify conditions on objects.
+元素模式提供了一种通用方式来指定对象上的条件。
 </p>
-Plugin authors use them to check whether PSI elements match a particular structure.
-Just as regular expressions for strings test whether a (sub-)string matches a particular pattern, element patterns are used to put conditions on the nested structure of PSI elements.
-Their two main applications inside the IntelliJ Platform are:
+插件作者使用它们来检查 PSI 元素是否符合特定结构。
+就像正则表达式对字符串测试一个（子）字符串是否匹配特定模式一样，元素模式用于对 PSI 元素的嵌套结构设置条件。
+它们在 IntelliJ 平台中的两个主要应用是：
 
-1. Specifying where auto-completion should occur when implementing [a completion contributor](completion_contributor.md) for a custom language.
-2. Specifying PSI elements that provide further references via [a PSI reference contributor](psi_references.md#contributed-references).
+1. 指定在为自定义语言实现 [一个补全贡献者](completion_contributor.md) 时，自动补全应发生的场景。
+2. 指定通过 [一个 PSI 引用贡献者](psi_references.md#contributed-references) 提供额外引用的 PSI 元素。
 
-However, plugin authors rarely implement [`ElementPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/ElementPattern.java) directly.
-Instead, use the high-level pattern classes provided by the IntelliJ Platform:
+然而，插件开发者很少直接实现 [`ElementPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/ElementPattern.java)。
+相反，使用 IntelliJ 平台提供的高层模式类：
 
-| Class                                                                                               | Main Contents                                                                                                             | Notable Examples                                                                                                                                                                                                                                                                          |
+| 类                                                                                               | 主要内容                                                                                                             | 典型示例                                                                                                                                                                                                                                                                          |
 |-----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`StandardPatterns`](%gh-ic%/platform/core-api/src/com/intellij/patterns/StandardPatterns.java)     | Factory for string and char pattern (see below); Logical operations like and, or, not                                     | [`LogbackReferenceContributor`](%gh-ic%/plugins/groovy/src/org/jetbrains/plugins/groovy/ext/logback/LogbackReferenceContributor.kt), [`RegExpCompletionContributor`](%gh-ic%/RegExpSupport/src/org/intellij/lang/regexp/RegExpCompletionContributor.java)                                 |
-| [`PlatformPatterns`](%gh-ic%/platform/core-api/src/com/intellij/patterns/PlatformPatterns.java)     | Factory for PSI-, IElement-, and VirtualFile-patterns                                                                     | [`FxmlReferencesContributor`](%gh-ic%/plugins/javaFX/src/org/jetbrains/plugins/javaFX/fxml/refs/FxmlReferencesContributor.java), [`PyDataclassCompletionContributor`](%gh-ic%/python/python-psi-impl/src/com/jetbrains/python/codeInsight/completion/PyDataclassCompletionContributor.kt) |
-| [`PsiElementPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/PsiElementPattern.java)   | Patterns for PSI; Checks for children, parents, or neighboring leaves                                                     | [`XmlCompletionContributor`](%gh-ic%/xml/impl/src/com/intellij/codeInsight/completion/XmlCompletionContributor.java)                                                                                                                                                                      |
-| [`CollectionPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/CollectionPattern.java)   | Filter and check pattern collections; Mainly used to provide functionality for other high-level pattern classes           | [`PsiElementPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/PsiElementPattern.java)                                                                                                                                                                                         |
-| [`TreeElementPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/TreeElementPattern.java) | Patterns specifically for checking (PSI) tree structure                                                                   | [`PyMetaClassCompletionContributor`](%gh-ic%/python/python-psi-impl/src/com/jetbrains/python/codeInsight/completion/PyMetaClassCompletionContributor.java)                                                                                                                                |
-| [`StringPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/StringPattern.java)           | Check if strings match, have a certain length, have a specific beginning or ending, or are one of a collection of strings | [`AbstractGradleCompletionContributor`](%gh-ic%/plugins/gradle/java/src/codeInsight/AbstractGradleCompletionContributor.kt)                                                                                                                                                               |
-| [`CharPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/CharPattern.java)               | Check if characters are whitespace, digits, or Java identifier parts                                                      | [`CompletionUtil`](%gh-ic%/platform/analysis-impl/src/com/intellij/codeInsight/completion/CompletionUtil.java)                                                                                                                                                                            |
+| [`StandardPatterns`](%gh-ic%/platform/core-api/src/com/intellij/patterns/StandardPatterns.java)     | 字符串和字符模式的工厂（见下文）；逻辑运算如 and、or、not                                     | [`LogbackReferenceContributor`](%gh-ic%/plugins/groovy/src/org/jetbrains/plugins/groovy/ext/logback/LogbackReferenceContributor.kt), [`RegExpCompletionContributor`](%gh-ic%/RegExpSupport/src/org/intellij/lang/regexp/RegExpCompletionContributor.java)                                 |
+| [`PlatformPatterns`](%gh-ic%/platform/core-api/src/com/intellij/patterns/PlatformPatterns.java)     | PSI、IElement 和 VirtualFile 模式的工厂                                                                     | [`FxmlReferencesContributor`](%gh-ic%/plugins/javaFX/src/org/jetbrains/plugins/javaFX/fxml/refs/FxmlReferencesContributor.java), [`PyDataclassCompletionContributor`](%gh-ic%/python/python-psi-impl/src/com/jetbrains/python/codeInsight/completion/PyDataclassCompletionContributor.kt) |
+| [`PsiElementPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/PsiElementPattern.java)   | 用于 PSI 的模式；用于检查子节点、父节点或相邻叶子节点                                                     | [`XmlCompletionContributor`](%gh-ic%/xml/impl/src/com/intellij/codeInsight/completion/XmlCompletionContributor.java)                                                                                                                                                                      |
+| [`CollectionPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/CollectionPattern.java)   | 过滤和检查模式集合；主要用于为其他高层模式类提供功能           | [`PsiElementPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/PsiElementPattern.java)                                                                                                                                                                                         |
+| [`TreeElementPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/TreeElementPattern.java) | 专门用于检查（PSI）树结构的模式                                                                   | [`PyMetaClassCompletionContributor`](%gh-ic%/python/python-psi-impl/src/com/jetbrains/python/codeInsight/completion/PyMetaClassCompletionContributor.java)                                                                                                                                |
+| [`StringPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/StringPattern.java)           | 检查字符串是否匹配，具有特定长度，具有特定的开头或结尾，或属于一组字符串中的某一个 | [`AbstractGradleCompletionContributor`](%gh-ic%/plugins/gradle/java/src/codeInsight/AbstractGradleCompletionContributor.kt)                                                                                                                                                               |
+| [`CharPattern`](%gh-ic%/platform/core-api/src/com/intellij/patterns/CharPattern.java)               | 检查字符是否为空白字符、数字或 Java 标识符部分                                                      | [`CompletionUtil`](%gh-ic%/platform/analysis-impl/src/com/intellij/codeInsight/completion/CompletionUtil.java)                                                                                                                                                                            |
 
-Some built-in languages in the IntelliJ Platform implement their own pattern classes and can provide additional examples:
+IntelliJ 平台中的一些内置语言实现了自己的模式类，并可提供额外示例：
 
-- [`XmlPatterns`](%gh-ic%/xml/xml-psi-api/src/com/intellij/patterns/XmlPatterns.java) provides patterns for XML attributes, values, entities, and texts.
-- [`PsiJavaPatterns`](%gh-ic%/java/java-psi-api/src/com/intellij/patterns/PsiJavaPatterns.java) provides patterns for literals, strings, arguments, and function/method arguments for Java.
-- [`DomPatterns`](%gh-ic%/xml/dom-openapi/src/com/intellij/patterns/DomPatterns.java) builds upon `XmlPatterns` and acts as a wrapper to provide further patterns for [DOM API](xml_models_dom.md).
+- [`XmlPatterns`](%gh-ic%/xml/xml-psi-api/src/com/intellij/patterns/XmlPatterns.java) 为 XML 属性、值、实体和文本提供了模式。
+- [`PsiJavaPatterns`](%gh-ic%/java/java-psi-api/src/com/intellij/patterns/PsiJavaPatterns.java) 为 Java 中的字面量、字符串、参数以及方法/函数参数提供了模式。
+- [`DomPatterns`](%gh-ic%/xml/dom-openapi/src/com/intellij/patterns/DomPatterns.java) 建立在 `XmlPatterns` 之上，并作为包装器，为 [DOM API](xml_models_dom.md) 提供进一步的模式。
 
-## Examples
+## 示例 {id="examples"}
 
-A good starting point for element patterns is the [Custom Language Support Tutorial](custom_language_support_tutorial.md).
-They are used in the [completion](completion_contributor.md#define-a-completion-contributor) and [reference](reference_contributor.md#define-a-reference-contributor) contributor section of the tutorial.
-However, the IntelliJ Platform source code provides many more examples of element patterns for built-in languages like JSON, XML, Groovy, Markdown, and so on.
-Checking the references in the table above or searching for usages of the high-level pattern classes will provide a comprehensive list that shows how element patterns are used in production code.
+元素模式的良好起点是 [自定义语言支持教程](custom_language_support_tutorial.md)。
+它们被用于教程中的 [补全](completion_contributor.md#define-a-completion-contributor) 和 [引用](reference_contributor.md#define-a-reference-contributor) 贡献者部分。
+然而，IntelliJ 平台源代码中提供了许多内置语言（如 JSON、XML、Groovy、Markdown 等）的元素模式示例。
+查看上表中的引用或搜索高级模式类的使用情况，将提供一个全面的列表，展示元素模式在实际代码中的应用方式。
 
-For instance, an example can be found in the JavaFX plugin [`FxmlReferencesContributor`](%gh-ic%/plugins/javaFX/src/org/jetbrains/plugins/javaFX/fxml/refs/FxmlReferencesContributor.java) that tests if the given PSI element is an XML attribute value inside a <path>*.fxml</path> file.
+例如，在 JavaFX 插件 [`FxmlReferencesContributor`](%gh-ic%/plugins/javaFX/src/org/jetbrains/plugins/javaFX/fxml/refs/FxmlReferencesContributor.java) 中，可以找到一个示例，用于判断给定的 PSI 元素是否是位于 <path>*.fxml</path> 文件中的 XML 属性值。
 
 ```java
 XmlAttributeValuePattern attributeValueInFxml =
@@ -48,8 +48,8 @@ XmlAttributeValuePattern attributeValueInFxml =
     );
 ```
 
-As shown in the code above, element patterns can be stacked and combined to create more complex conditions.
-[`JsonCompletionContributor`](%gh-ic%/json/backend/src/com/intellij/json/codeinsight/JsonCompletionContributor.java) contains another example with more requirements on the PSI element.
+如上代码所示，元素模式可以堆叠和组合，以创建更复杂的条件。
+[`JsonCompletionContributor`](%gh-ic%/json/backend/src/com/intellij/json/codeinsight/JsonCompletionContributor.java) 中还包含另一个对 PSI 元素有更多要求的示例。
 
 ```java
 PsiElementPattern.Capture<PsiElement> AFTER_COMMA_OR_BRACKET_IN_ARRAY =
@@ -61,42 +61,42 @@ PsiElementPattern.Capture<PsiElement> AFTER_COMMA_OR_BRACKET_IN_ARRAY =
         );
 ```
 
-The above pattern makes sure that the PSI element:
+以上模式确保了 PSI 元素：
 
-1. Appears after either an open bracket or a comma, which is expressed by putting a restriction on the neighboring leaf element.
-2. Has `JsonArray` as a level-two parent, which indicates that the PSI element must be inside a JSON array.
-3. Does not have a `JsonStringLiteral` as a parent, which prevents situations where a string with a bracket or comma inside an array would give a false-positive match.
+1. 在打开括号或逗号之后出现，通过在相邻的叶子元素上施加限制来表达这一点。
+2. 具有 `JsonArray` 作为二级父元素，这表明 PSI 元素必须位于 JSON 数组内部。
+3. 不具有 `JsonStringLiteral` 作为父元素，从而避免了数组内部包含括号或逗号的字符串导致误匹配的情况。
 
-This last example shows that corner cases need to be considered carefully even for simple patterns.
+这个最后的例子表明，即使对于简单的模式，也必须仔细考虑边界情况。
 
-## Tools and Debugging
+## 工具与调试 {id="tools-and-debugging"}
 
-Working with element patterns can be tricky, and plugin authors need a solid understanding of the underlying PSI structure to get it right.
-Therefore, it is recommended to use the [PsiViewer plugin or built-in PSI viewer](explore_api.md#internalMode) and verify that elements indeed have the expected structure and properties.
+处理元素模式可能比较棘手，插件开发者需要对底层 PSI 结构有扎实的理解才能正确实现。
+因此，建议使用 [PsiViewer 插件或内置的 PSI 查看器](explore_api.md#internalMode) 并验证元素确实具有预期的结构和属性。
 
-### Debugging
+### 调试 {id="debugging"}
 
-For this section, it is assumed that plugin authors have a basic understanding of how to work with [a debugger](https://www.jetbrains.com/help/idea/debugging-code.html), how to [set breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html#set-breakpoints), and how to set [conditions on breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html#properties).
+在本节中，假设插件开发者已经具备基本的 [一个调试器](https://www.jetbrains.com/help/idea/debugging-code.html) 使用知识，了解如何 [设置断点](https://www.jetbrains.com/help/idea/using-breakpoints.html#set-breakpoints)，以及如何设置 [断点的条件](https://www.jetbrains.com/help/idea/using-breakpoints.html#properties)。
 
-When debugging element patterns, plugin authors need to keep in mind that the places where element patterns are instantiated are unrelated to where they are actually used.
-For instance, while patterns for completion contributors are instantiated when registering the contributor, the patterns are checked during completion while typing.
-Therefore, finding the correct locations in the IntelliJ Platform for debugging element patterns is the first important step.
+在调试元素模式时，插件开发者需要牢记，元素模式的实例化位置与其实际使用位置是无关的。
+例如，补全贡献者的模式在注册贡献者时被实例化，但补全时输入过程中才会进行模式检查。
+因此，找到 IntelliJ 平台中调试元素模式的正确位置是第一步重要工作。
 
-However, setting breakpoints inside `ElementPattern` will result in many false-positives since element patterns are used extensively throughout the IDE.
-One way to filter out these false-positives is to use a condition on the breakpoints.
-To find where patterns are checked, follow these steps:
+然而，在 `ElementPattern` 内部设置断点会导致大量误报，因为元素模式在 IDE 中被广泛使用。
+一种过滤这些误报的方法是在断点上设置条件。
+要找到模式被检查的位置，请按照以下步骤操作：
 
-1. Set breakpoints at the `ElementPattern.accepts()` methods.
-2. Set a condition on the breakpoints that checks whether the string representation of the pattern contains an _identifiable part_ of the pattern.
-3. Debug, and when the breakpoint triggers, make sure it is the right pattern and investigate the call stack to find relevant methods that use the pattern check.
-4. Debug the relevant methods, e.g. methods that fill completion variants or find references.
+1. 在 `ElementPattern.accepts()` 方法上设置断点。
+2. 为断点设置条件，检查模式字符串是否包含模式的_可识别部分_。
+3. 进行调试，当断点触发时，确保是正确的模式，并检查调用栈以找到使用模式检查的相关方法。
+4. 调试相关方法，例如 那些填充补全变体或查找引用的方法。
 
-Note that finding an identifiable part of a pattern can be achieved by setting a breakpoint where the pattern is **instantiated** and checking its string representation.
+注意，可以通过在模式被**实例化**的位置设置断点，并检查其字符串表示来找到模式的可识别部分。
 
-### Debugging Example
+### 调试示例 {id="debugging-example"}
 
-In the Markdown code example from above, `MarkdownLinkDestinationImpl` is used in the element pattern.
-Now, set a breakpoint at:
+在上述 Markdown 代码示例中，`MarkdownLinkDestinationImpl` 被用于元素模式中。
+现在，在以下位置设置断点：
 
 ```text
 com.intellij.patterns.ElementPattern#accepts(
@@ -105,12 +105,12 @@ com.intellij.patterns.ElementPattern#accepts(
 )
 ```
 
-Right-click on the breakpoint and set the following as a condition:
+在断点上右键单击，并设置以下条件：
 
 ```java
 toString().contains("MarkdownLinkDestinationImpl")
 ```
 
-Now start a debug session and open a Markdown file.
-When the breakpoint hits, the call stack in the [debug tool window](https://www.jetbrains.com/help/idea/debug-tool-window.html) shows that reference-providers are checked in the method `doGetReferencesFromProviders` within [`ReferenceProvidersRegistryImpl`](%gh-ic%/platform/core-impl/src/com/intellij/psi/impl/source/resolve/reference/ReferenceProvidersRegistryImpl.java).
-This provides a good starting point for further investigation.
+现在启动一个调试会话，并打开一个 Markdown 文件。
+当断点命中时，[调试工具窗口](https://www.jetbrains.com/help/idea/debug-tool-window.html) 中的调用堆栈显示在方法 `doGetReferencesFromProviders` 内于 [`ReferenceProvidersRegistryImpl`](%gh-ic%/platform/core-impl/src/com/intellij/psi/impl/source/resolve/reference/ReferenceProvidersRegistryImpl.java) 中检查了引用提供者。
+这为后续调查提供了良好的起点。

@@ -1,37 +1,37 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# CLion Plugin Development
+# CLion 插件开发
 
-<link-summary>Introduction to developing plugins for CLion.</link-summary>
+<link-summary>CLion 插件开发入门。</link-summary>
 
 <var name="productID" value="clion"/>
 <var name="marketplaceProductID" value="clion"/>
 <include from="snippets.topic" element-id="jetbrainsIDE_TLDR"/>
 
-[CLion](https://www.jetbrains.com/clion/) is an IntelliJ Platform-based product.
-Plugin projects for CLion can be developed using [IntelliJ IDEA](idea.md).
+[CLion](https://www.jetbrains.com/clion/) 是基于 IntelliJ 平台的产品。
+CLion 的插件项目可使用 [IntelliJ IDEA](idea.md) 进行开发。
 
-> CLion is free for non-commercial use
+> CLion 对非商业用途免费
 
-> Since CLion 2025.3, CLion Nova — the C/C++ language engine based on the ReSharper C++ engine — is enabled by default.
-> Since CLion 2026.2, the previous _Classic_ engine is no longer bundled with the IDE distribution.
-> If a plugin uses the classic C/C++ language APIs (`OCFileType`, `OCLanguage`, `OCFile`, and other `com.jetbrains.cidr.lang` classes), see [C/C++ Language Engine: Nova and Classic](#language-engine) for the required changes.
+> 自 CLion 2025.3 版本起，CLion Nova — 基于 ReSharperC++ 引擎的 C/C++ 语言引擎 — 默认启用。
+> 自 CLion 2026.2 版本起，之前的 _Classic_ 引擎不再随 IDE 分发包内置。
+> 如果插件使用了经典 C/C++ 语言 API（`OCFileType`、`OCLanguage`、`OCFile` 及其他 `com.jetbrains.cidr.lang` 类），请参阅 [C/C++ 语言引擎：Nova 和经典引擎](#language-engine) 以获取必要的变更。
 >
 {style="warning"}
 
-## CLion Plugin Setup
+## CLion 插件设置 {id="clion-plugin-setup"}
 
-### Gradle Build Script
+### Gradle 构建脚本 {id="gradle-build-script"}
 
 <tabs>
-<tab title="IntelliJ Platform Gradle Plugin (2.x)">
+<tab title="IntelliJ Platform Gradle Plugin（2.x）">
 
-Define a dependency using [`clion()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md), see _Versions_ link on top of this page for all available versions.
-See [](tools_intellij_platform_gradle_plugin.md#dependenciesLocalPlatform) for using a local installation.
+使用 [`clion()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md) 定义依赖项，请参阅本页顶部的 _Versions_ 链接以获取所有可用版本。
+如需使用本地安装，请参阅 [](tools_intellij_platform_gradle_plugin.md#dependenciesLocalPlatform)。
 
-A dependency on the bundled `com.intellij.clion` plugin must be added using the [`bundledPlugin()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#plugins) helper.
+需要对内置的 `com.intellij.clion` 插件添加依赖项时，必须使用 [`bundledPlugin()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#plugins) 辅助工具。
 
-Minimum <path>build.gradle.kts</path> setup:
+最小 <path>build.gradle.kts</path> 配置：
 
 ```kotlin
 repositories {
@@ -51,54 +51,54 @@ dependencies {
 
 </tab>
 
-<tab title="Gradle IntelliJ Plugin (1.x)">
+<tab title="Gradle IntelliJ Plugin（1.x）">
 
-> When targeting 2020.3, see this [migration guide](https://blog.jetbrains.com/clion/2020/12/migration-guide-for-plugins-2020-3/).
+> 针对 2020.3 版本时，请参阅此 [迁移指南](https://blog.jetbrains.com/clion/2020/12/migration-guide-for-plugins-2020-3/)。
 >
 {style="warning"}
 
-The configuration of CLion plugin projects follows the methods described in [Configuring Plugin Projects using a Product-Specific Attribute](dev_alternate_products.md#using-a-product-specific-attribute), and [Configuring the plugin.xml File](dev_alternate_products.md#configuring-pluginxml).
+CLion 插件项目的配置遵循 [使用产品特定属性配置插件项目](dev_alternate_products.md#using-a-product-specific-attribute) 和 [配置 plugin.xml 文件](dev_alternate_products.md#configuring-pluginxml) 中描述的方法。
 
-The table below summarizes the [](tools_gradle_intellij_plugin.md) attributes to set in the plugin project's Gradle build script.
-Click on an entry in the table's *Attribute* column to go to the documentation about that attribute.
+下表总结了在插件项目 Gradle 构建脚本中需要设置的 [](tools_gradle_intellij_plugin.md) 属性。
+点击表中 *属性* 列中的条目，可跳转至该属性的文档。
 
-| `gradle-intellij-plugin` Attribute                                                               | Attribute Value                                                                |
+| `gradle-intellij-plugin` 属性                                                               | 属性值                                                                |
 |--------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
-| [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type)                       | `CL` for the product CLion.                                                    |
-| [`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version)                 | Set to the targeted CLion version, e.g. `2019.3.1`.                            |
-| [`intellij.plugins`](tools_gradle_intellij_plugin.md#intellij-extension-plugins)                 | No specific declaration is needed.                                             |
-| [`intellij.downloadSources`](tools_gradle_intellij_plugin.md#intellij-extension-downloadsources) | `false` is required because no public source code is available.                |
-| [`runIde.ideDir`](tools_gradle_intellij_plugin.md#tasks-runide-idedir)                           | Not needed; the Development Instance will automatically match `intellij.type`. |
+| [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type)                       | `CL` 适用于产品 CLion。                                                    |
+| [`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version)                 | 设置为目标 CLion 版本，例如`2019.3.1`。                            |
+| [`intellij.plugins`](tools_gradle_intellij_plugin.md#intellij-extension-plugins)                 | 无需特定声明。                                             |
+| [`intellij.downloadSources`](tools_gradle_intellij_plugin.md#intellij-extension-downloadsources) | `false` 是必需的，因为没有公开的源代码可用。                |
+| [`runIde.ideDir`](tools_gradle_intellij_plugin.md#tasks-runide-idedir)                           | 无需声明；开发实例将自动匹配 `intellij.type`。 |
 
 </tab>
 </tabs>
 
 ### plugin.xml
 
-The dependency on the CLion APIs must be declared in the <path>[plugin.xml](plugin_configuration_file.md)</path> file.
-As described in [Modules Specific to Functionality](plugin_compatibility.md#modules-specific-to-functionality) table, the [`<depends>`](plugin_configuration_file.md#idea-plugin__depends) tags must declare `com.intellij.modules.clion` module dependency,
-or `com.intellij.clion` plugin dependency when targeting only versions 2020.3+.
+对 CLion API 的依赖必须在 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件中声明。
+如 [功能专用模块](plugin_compatibility.md#modules-specific-to-functionality) 表中所述，[`<depends>`](plugin_configuration_file.md#idea-plugin__depends) 标签必须声明 `com.intellij.modules.clion` 模块依赖。
+或在仅针对 2020.3 及更高版本时使用 `com.intellij.clion` 插件依赖。
 
-## C/C++ Language Engine: Nova and Classic {id="language-engine"}
+## C/C++ 语言引擎：Nova 和经典引擎 {id="language-engine"}
 
-CLion provides two C/C++ language engines:
+CLion 提供了两个 C/C++ 语言引擎：
 
-* **Nova** – the current engine based on the ReSharper C++ engine.
-  It is enabled by default since CLion 2025.3 and is the only engine bundled with the IDE since CLion 2026.2.
-* **Classic** – the original in-IDE engine, backed by the `com.intellij.cidr.lang` plugin and the `com.jetbrains.cidr.lang` APIs.
-  Since CLion 2026.2, it is no longer bundled and is distributed only as a separate JetBrains Marketplace plugin.
+* **Nova** – 基于 ReSharper C++ 引擎的当前引擎。
+  自 CLion 2025.3 起默认启用，并且自 CLion 2026.2 起成为 IDE 内唯一捆绑的引擎。
+* **Classic** – 原始的 IDE 内部引擎，依赖于 `com.intellij.cidr.lang` 插件和 `com.jetbrains.cidr.lang` API。
+  自 CLion 2026.2 起不再捆绑，仅作为独立的 JetBrains Marketplace 插件分发。
 
-> **The Classic C/C++ engine is deprecated.**
-> Nova is the default engine, and the two are mutually exclusive, so a Classic-based plugin works only for users who switch back to Classic.
-> Target the Nova APIs for new plugins and migrate existing ones — otherwise their users remain stuck on Classic.
+> **Classic C/C++ 引擎已被弃用。**
+> Nova 为默认引擎，两者互斥，因此基于 Classic 的插件仅适用于用户切换回 Classic 的情况。
+> 新插件应针对 Nova API 进行开发，并迁移现有插件——否则其用户仍被锁定在 Classic 上。
 >
 {style="warning"}
 
-### Using the Classic C/C++ Language APIs
+### 使用 Classic C/C++ 语言 API {id="using-the-classic-cc-language-apis"}
 
-The classic C/C++ language support — including `OCFileType`, `OCLanguage`, `OCFile`, and the rest of the `com.jetbrains.cidr.lang` package — is available in the [C/C++ Language Support via Classic Engine](https://plugins.jetbrains.com/plugin/32355-c-c--language-support-via-classic-engine) plugin (ID `com.intellij.cidr.lang`).
+经典的 C/C++ 语言支持 — 包括 `OCFileType`、`OCLanguage`、`OCFile` 以及 `com.jetbrains.cidr.lang` 包中的其余内容 — 可在 [通过经典引擎实现 C/C++ 语言支持](https://plugins.jetbrains.com/plugin/32355-c-c--language-support-via-classic-engine) 插件（ID `com.intellij.cidr.lang`）中获得。
 
-As this plugin is no longer bundled, declare a dependency on its Marketplace version using the [`plugin()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#non-bundled-plugin) function:
+由于该插件不再内置，需使用 [`plugin()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#non-bundled-plugin) 函数声明对其市场版本的依赖：
 
 ```kotlin
 
@@ -113,57 +113,57 @@ dependencies {
 }
 ```
 
-> The [`compatiblePlugin()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#compatible-plugins) helper can be used instead to resolve a version compatible with the targeted CLion automatically.
+> 可使用 [`compatiblePlugin()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#compatible-plugins) 辅助工具来自动解析与目标 CLion 兼容的版本。
 >
 {style="tip"}
 
-The `com.intellij.modules.cidr.lang` module dependency in the <path>[plugin.xml](plugin_configuration_file.md)</path> file stays unchanged:
+<path>[plugin.xml](plugin_configuration_file.md)</path> 文件中的 `com.intellij.modules.cidr.lang` 模块依赖保持不变：
 
 ```xml
 <depends>com.intellij.modules.cidr.lang</depends>
 ```
 
-### Migrating to Nova
+### 迁移到 Nova {id="migrating-to-nova"}
 
-Nova represents C/C++ files with different classes located in the `com.jetbrains.rider.cpp.fileType` package:
+Nova 使用位于 `com.jetbrains.rider.cpp.fileType` 包中的不同类来表示 C/C++ 文件：
 
-| Classic (`com.jetbrains.cidr.lang`) | Nova (`com.jetbrains.rider.cpp.fileType`) |
+| 经典版（`com.jetbrains.cidr.lang`） | Nova 版（`com.jetbrains.rider.cpp.fileType`） |
 |-------------------------------------|-------------------------------------------|
 | `OCFileType`                        | `CppFileType`                             |
 | `OCLanguage`                        | `CppLanguage`                             |
 | `psi.OCFile`                        | `psi.CppFile`                             |
 
-Nova performs C/C++ code analysis in a separate backend process and does not expose a frontend PSI model.
-Apart from the file type and language above (and basic traversal via `com.jetbrains.rider.cpp.fileType.psi.CppElement`), there is no replacement for the Classic frontend APIs, including:
+Nova 在独立的后端进程中执行 C/C++ 代码分析，并不暴露前端 PSI 模型。
+除了上述文件类型和语言（以及通过 `com.jetbrains.rider.cpp.fileType.psi.CppElement` 进行的基本遍历）之外，经典前端 API 无任何替代方案，包括：
 
-* PSI elements — `com.jetbrains.cidr.lang.psi.OCFile`, `com.jetbrains.cidr.lang.psi.OCIncludeDirective`, `com.jetbrains.cidr.lang.psi.OCPragma`, and the rest of the `com.jetbrains.cidr.lang.psi` package
-* symbols — the `com.jetbrains.cidr.lang.symbols` package
-* types — `com.jetbrains.cidr.lang.types.OCType`
-* resolve and references — the `com.jetbrains.cidr.lang.resolve` package
+* PSI 元素 — `com.jetbrains.cidr.lang.psi.OCFile`、`com.jetbrains.cidr.lang.psi.OCIncludeDirective`、`com.jetbrains.cidr.lang.psi.OCPragma` 以及 `com.jetbrains.cidr.lang.psi` 包中的其余部分
+* symbols — `com.jetbrains.cidr.lang.symbols` 包
+* 类型 — `com.jetbrains.cidr.lang.types.OCType`
+* 解析与引用 — `com.jetbrains.cidr.lang.resolve` 包
 
-> Plugins relying on these APIs cannot be fully ported to Nova.
-> Keep depending on the [C/C++ Language Support via Classic Engine](https://plugins.jetbrains.com/plugin/32355-c-c--language-support-via-classic-engine) plugin if these APIs are required.
+> 依赖这些 API 的插件无法完全迁移到 Nova。
+> 如果需要这些 API，请继续依赖 [通过经典引擎实现 C/C++ 语言支持](https://plugins.jetbrains.com/plugin/32355-c-c--language-support-via-classic-engine) 插件。
 >
 {style="note"}
 
-If a plugin cannot be migrated to CLion Nova yet, follow and vote for [CPP-36085](https://youtrack.jetbrains.com/issue/CPP-36085) to track improvements to Classic-to-Nova plugin migration.
+如果插件目前尚无法迁移到 CLion Nova，请关注并投票支持 [CPP-36085](https://youtrack.jetbrains.com/issue/CPP-36085) 以跟踪经典插件向 Nova 迁移的改进。
 
-## Available CLion APIs
+## CLion 可用 API {id="available-clion-apis"}
 
-> See [](clion_extension_point_list.md) for the complete list.
+> 请参阅 [](clion_extension_point_list.md) 以获取完整列表。
 >
 {style="note"}
 
-Use the [Exploring APIs as a Consumer](plugin_compatibility.md#exploring-apis-as-a-consumer) process to identify the JAR files under the External Library `Gradle:com.jetbrains:clion:<version>`.
-Test the plugin with all supported CLion versions.
+使用 [从使用者的角度探索 API](plugin_compatibility.md#exploring-apis-as-a-consumer) 流程来识别外部库 `Gradle:com.jetbrains:clion:<version>` 下的 JAR 文件。
+使用所有受支持的 CLion 版本对插件进行测试。
 
-## Open Source Plugins for CLion
+## CLion 开源插件 {id="open-source-plugins-for-clion"}
 
-When learning new APIs, it is helpful to have some representative projects for reference:
+在学习新 API 时，参考一些代表性项目会很有帮助：
 
-* [C/C++ Coverage](https://github.com/zero9178/C-Cpp-Coverage-for-CLion)
-* [C/C++ Single File Execution](https://github.com/corochann/SingleFileExecutionPlugin)
+* [C/C++ 覆盖率](https://github.com/zero9178/C-Cpp-Coverage-for-CLion)
+* [C/C++ 单文件执行](https://github.com/corochann/SingleFileExecutionPlugin)
 
-## Getting Help
+## 获取帮助 {id="getting-help"}
 
 <include from="snippets.topic" element-id="implementationSupport"></include>

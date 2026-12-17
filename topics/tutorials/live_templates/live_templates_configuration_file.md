@@ -1,14 +1,14 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Live Templates Configuration File
+# 实时模板配置文件
 
 <show-structure for="chapter" depth="4"/>
 
-<link-summary>Live templates configuration file contains all the information about templates provided by the plugin.</link-summary>
+<link-summary>实时模板配置文件包含插件提供的所有模板信息。</link-summary>
 
-This page lists and describes all the elements and attributes used in live templates configuration files.
+本页面列出了实时模板配置文件中使用的所有元素和属性的说明。
 
-## Configuration Structure Overview
+## 配置结构概览 {id="configuration-structure-overview"}
 
 <include from="snippets.topic" element-id="descriptorDocumentationProviderNote"/>
 

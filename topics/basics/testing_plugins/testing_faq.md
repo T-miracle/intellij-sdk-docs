@@ -1,19 +1,19 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Testing FAQ
+# 测试常见问题
 
 <web-summary>
-Common FAQ, techniques, and issues for testing plugins.
-Writing automated tests, avoid flaky tests, debug, and handle common scenarios.
+插件测试的常见问题、技巧和问题。
+编写自动化测试、避免不稳定测试、调试以及处理常见场景。
 </web-summary>
 
-<link-summary>Common questions and issues for testing plugins.</link-summary>
+<link-summary>插件测试的常见问题和问题。</link-summary>
 
-This page lists a number of common questions/issues and techniques useful for testing plugins.
+本页列出了若干常见问题/问题及对插件测试有用的技巧。
 
 <include from="testing_plugins.md" element-id="testSamples"/>
 
-## Useful Classes
+## 有用类 {id="useful-classes"}
 
 - [`UsefulTestCase`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/UsefulTestCase.java)
 - [`PlatformTestUtil`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/PlatformTestUtil.java)
@@ -27,7 +27,7 @@ This page lists a number of common questions/issues and techniques useful for te
 
 ### UI
 
-See the [plugin UI test example](integration_tests_ui.md#plugin-ui-test-example) for an end-to-end UI integration test that installs and exercises a plugin.
+请参阅 [插件 UI 测试示例](integration_tests_ui.md#plugin-ui-test-example) 以了解一个端到端的 UI 集成测试，该测试安装并运行一个插件。
 
 - [`ProjectViewTestUtil`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/ProjectViewTestUtil.java)
 - [`TestLookupElementPresentation`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/fixtures/TestLookupElementPresentation.java)
@@ -35,21 +35,21 @@ See the [plugin UI test example](integration_tests_ui.md#plugin-ui-test-example)
 - [`TreeTestUtil`](%gh-ic%/platform/testFramework/src/com/intellij/ui/tree/TreeTestUtil.java)
 - [`EdtTestUtil`](%gh-ic%/platform/testFramework/common/src/EdtTestUtil.java)
 
-## Issues
+## 问题 {id="issues"}
 
-### Unresolved test-framework dependencies
+### 未解析的测试框架依赖项 {id="unresolved-test-framework-dependencies"}
 <primary-label ref="2024.2"/>
 
 <include from="tests_and_fixtures.md" element-id="testFrameworkDependencies"/>
 
-### "No Tests Found" targeting 2021.3+
+### 针对 2021.3+ 版本的“未找到测试”问题 {id="no-tests-found-targeting-20213"}
 <primary-label ref="2021.3"/>
 
-See [notes](api_changes_list_2021.md#20213).
+请参阅 [说明](api_changes_list_2021.md#20213)。
 
-### How to avoid flaky tests?
+### 如何避免测试不稳定（flaky tests）？ {id="how-to-avoid-flaky-tests"}
 
-Always call `super.tearDown()` inside the `finally {}` block of the test class to avoid leaks and side effects from previously run (failed) tests:
+始终在测试类的 `finally {}` 块中调用 `super.tearDown()`，以避免先前运行（失败）测试导致的泄漏和副作用：
 
 <tabs>
 <tab title="Java" group-key="java">
@@ -83,26 +83,26 @@ override fun tearDown() {
 </tab>
 </tabs>
 
-Avoid OS-specific assumptions (e.g., filesystem case-sensitivity, hardcoded separator instead of `java.io.File.separator`, default encoding, line endings).
+避免对操作系统特定的假设（例如文件系统大小写敏感性，硬编码分隔符而非 `java.io.File.separator`，默认编码，行结束符）。
 
-Use _ordered_ collections or [`UsefulTestCase.assertUnorderedCollection()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/UsefulTestCase.java).
+使用 _有序_ 集合或 [`UsefulTestCase.assertUnorderedCollection()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/UsefulTestCase.java)。
 
-Code-deferring execution (e.g., via `Application.invokeLater()`) might not run during test execution (and possibly fails in production, too).
-Use `Application.invokeLater(runnable, myProject.getDisposed())`.
+代码延迟执行（例如通过 `Application.invokeLater()`）可能在测试执行期间不会运行（并且在生产环境中也可能失败）。
+使用 `Application.invokeLater(runnable, myProject.getDisposed())`。
 
-When targeting 2024.2 or later, see also [](#how-to-handle-projectactivity).
+当目标版本为 2024.2 或更高版本时，请参阅 [](#how-to-handle-projectactivity)。
 
-### How to avoid test failure when using resources?
+### 如何在使用资源时避免测试失败？ {id="how-to-avoid-test-failure-when-using-resources"}
 
-In some situations, added or changed files (e.g. XML DTDs provided by a plugin) are not refreshed in the [Virtual File System](virtual_file_system.md).
-In such cases, delete the <path>test-system/caches</path> folder in the [sandbox directory](ide_development_instance.md#the-development-instance-sandbox-directory) and try again.
+在某些情况下，新增或修改的文件（例如 插件提供的 XML DTD）不会在 [虚拟文件系统](virtual_file_system.md) 中刷新。
+在这种情况下，请删除 <path>test-system/caches</path> 文件夹中的 [安全沙箱目录](ide_development_instance.md#the-development-instance-sandbox-directory) 并重新尝试。
 
-### How to enable DEBUG/TRACE logging?
+### 如何启用 DEBUG/TRACE 日志记录？ {id="how-to-enable-debugtrace-logging"}
 
-Provide JVM system properties `idea.log.debug.categories` or `idea.log.trace.categories` to specify logger category name, respectively.
-Multiple categories can be set using a comma-separated value list.
+提供 JVM 系统属性 `idea.log.debug.categories` 或 `idea.log.trace.categories` 来指定日志记录类别名称。
+可以使用逗号分隔的值列表设置多个类别。
 
-**Sample** Set DEBUG level for categories `com.my.plugin.ui` and `com.my.plugin.backend`:
+**示例** 将 DEBUG 级别设置为类别 `com.my.plugin.ui` 和 `com.my.plugin.backend`：
 
 <tabs group="gradle">
 <tab title="Kotlin" group-key="kotlin">
@@ -127,68 +127,68 @@ test {
 </tab>
 </tabs>
 
-### How to get separate logs for failing tests?
+### 如何为失败的测试生成独立的日志？ {id="how-to-get-separate-logs-for-failing-tests"}
 <primary-label ref="2021.3"/>
 
-Set system property `idea.split.test.logs` to `true` to generate separate test log files in the <path>splitTestLogs</path> subdirectory for failing tests (WARN/ERROR level messages).
+设置系统属性 `idea.split.test.logs` 为 `true`，以在 <path>splitTestLogs</path> 子目录中为失败的测试生成独立的日志文件（WARN/ERROR 级别消息）。
 
-## Techniques
+## 技巧 {id="techniques"}
 
-### How to mark test-only elements in production code?
+### 如何在生产代码中标记仅用于测试的元素？ {id="how-to-mark-test-only-elements-in-production-code"}
 
-Annotate with [`@TestOnly`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/TestOnly.java), usages will be highlighted via inspection <control>JVM languages | Test-only usage in production code</control>.
+使用 [`@TestOnly`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/TestOnly.java) 注解，其使用情况将通过检查 <control>JVM languages | Test-only usage in production code</control> 高亮显示。
 
-To mark members whose visibility is higher than necessary to be used from tests, use [`@VisibleForTesting`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/VisibleForTesting.java)
+用于标记其可见性高于测试使用所需成员，请使用 [`@VisibleForTesting`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/VisibleForTesting.java)
 
-### How to run tests for all files in a directory?
+### 如何为目录中的所有文件运行测试？ {id="how-to-run-tests-for-all-files-in-a-directory"}
 
-Use [`FileBasedTestCaseHelper`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/FileBasedTestCaseHelper.java), please see its Javadoc for instructions.
+请使用 [`FileBasedTestCaseHelper`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/FileBasedTestCaseHelper.java)，有关详细说明请参阅其 Javadoc。
 
-### How to modify setup on a per-test basis?
+### 如何在每个测试基础上修改设置？ {id="how-to-modify-setup-on-a-per-test-basis"}
 
-Use `UsefulTestCase.getTestName()` or create a custom annotation which can be checked via `UsefulTestCase.annotatedWith()`.
+请使用 `UsefulTestCase.getTestName()` 或创建一个可通过 `UsefulTestCase.annotatedWith()` 检查的自定义注解。
 
-### How to run a performance test?
+### 如何运行性能测试？ {id="how-to-run-a-performance-test"}
 
-Use [`PlatformTestUtil.startPerformanceTest()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/PlatformTestUtil.java) to assert machine-adjusted metrics.
+使用 [`PlatformTestUtil.startPerformanceTest()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/PlatformTestUtil.java) 来断言机器调整的指标。
 
-### How to dispatch pending UI events?
+### 如何分发待处理的 UI 事件？ {id="how-to-dispatch-pending-ui-events"}
 
-Use [`PlatformTestUtil.dispatchAllInvocationEventsInIdeEventQueue()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/PlatformTestUtil.java).
+使用 [`PlatformTestUtil.dispatchAllInvocationEventsInIdeEventQueue()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/PlatformTestUtil.java)。
 
-### How to disable stderr logging?
+### 如何禁用 stderr 日志记录？ {id="how-to-disable-stderr-logging"}
 
-Use [`DefaultLogger.disableStderrDumping()`](%gh-ic%/platform/util/src/com/intellij/openapi/diagnostic/DefaultLogger.java) passing `getTestRootDisposable()`.
+使用 [`DefaultLogger.disableStderrDumping()`](%gh-ic%/platform/util/src/com/intellij/openapi/diagnostic/DefaultLogger.java) 并传递 `getTestRootDisposable()`。
 
-### How to register a resource (DTD, XSD) temporarily?
+### 如何临时注册资源（DTD、XSD）？ {id="how-to-register-a-resource-dtd-xsd-temporarily"}
 
 
-Use [`ExternalResourceManagerExBase.registerResourceTemporarily()`](%gh-ic%/xml/xml-psi-impl/src/com/intellij/javaee/ExternalResourceManagerExBase.kt) passing `getTestRootDisposable()`.
+使用 [`ExternalResourceManagerExBase.registerResourceTemporarily()`](%gh-ic%/xml/xml-psi-impl/src/com/intellij/javaee/ExternalResourceManagerExBase.kt) 并传递 `getTestRootDisposable()`。
 
-### How to replace a component/service in tests?
+### 如何在测试中替换组件/服务？ {id="how-to-replace-a-componentservice-in-tests"}
 
-Provide dedicated test implementation via `testServiceImplementation` in [service declaration](plugin_services.md#declaring-a-service), or use [`ServiceContainerUtil`](%gh-ic%/platform/testFramework/common/src/ServiceContainerUtil.kt).
+通过在 [服务声明](plugin_services.md#declaring-a-service) 中提供专用的测试实现使用 `testServiceImplementation`，或使用 [`ServiceContainerUtil`](%gh-ic%/platform/testFramework/common/src/ServiceContainerUtil.kt)。
 
-### How to replace extension points in tests?
+### 如何在测试中替换扩展点？ {id="how-to-replace-extension-points-in-tests"}
 
-Use [`ExtensionTestUtil`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/ExtensionTestUtil.kt).
+使用 [`ExtensionTestUtil`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/ExtensionTestUtil.kt)。
 
-### How to wait for a specified amount of time?
+### 如何等待指定的时间量？ {id="how-to-wait-for-a-specified-amount-of-time"}
 
-If possible, use the [](#how-to-wait-for-condition-with-timeout) approach.
-Otherwise, call `com.intellij.util.TimeoutUtil.sleep()`.
+如果可能，请使用 [](#how-to-wait-for-condition-with-timeout) 方法。
+否则，请调用 `com.intellij.util.TimeoutUtil.sleep()`。
 
-### How to wait for condition with timeout?
+### 如何在超时条件下等待条件？ {id="how-to-wait-for-condition-with-timeout"}
 
-Use [`WaitFor`](%gh-ic%/platform/util/src/com/intellij/util/WaitFor.java).
+使用 [`WaitFor`](%gh-ic%/platform/util/src/com/intellij/util/WaitFor.java)。
 
-### How to test a JVM language?
+### 如何测试 JVM 语言？ {id="how-to-test-a-jvm-language"}
 <primary-label ref="IntelliJIDEA"/>
 
-Plugins supporting a JVM language may require JDK and language standard library to be set up in a test project, so that classes like `java.lang.String` can be correctly resolved during tests.
-Tests extending [`LightJavaCodeInsightFixtureTestCase`](%gh-ic%/java/testFramework/src/com/intellij/testFramework/fixtures/LightJavaCodeInsightFixtureTestCase.java) use one of the mock JDKs in the [Java plugin](%gh-ic%/java) sources (notice <path>mockJDK-\$JAVA_VERSION\$</path> directories).
-These JAR files are not available in plugin project dependencies, so the IntelliJ Platform sources must be checked out to the machine running the tests, and sources' location must be provided to the test framework.
-It's done by setting the `idea.home.path` system property to the absolute path of the checked-out sources in the `test` task configuration:
+支持 JVM 语言的插件可能需要在测试项目中配置 JDK 和语言标准库，以便在测试期间正确解析如 `java.lang.String` 这样的类。
+继承 [`LightJavaCodeInsightFixtureTestCase`](%gh-ic%/java/testFramework/src/com/intellij/testFramework/fixtures/LightJavaCodeInsightFixtureTestCase.java) 的测试使用了 [Java 插件](%gh-ic%/java) 源中的其中一个模拟 JDK（注意 <path>mockJDK-\$JAVA_VERSION\$</path> 目录）。
+这些 JAR 文件不在插件项目依赖中，因此必须将 IntelliJ 平台源码检出到运行测试的机器上，并将源码位置提供给测试框架。
+通过在 `test` 任务配置中设置 `idea.home.path` 系统属性为检出源码的绝对路径来实现：
 
 <tabs group="gradle">
 <tab title="Kotlin" group-key="kotlin">
@@ -212,40 +212,40 @@ test {
 </tabs>
 
 
-The default JDK version used by the test framework depends on the target platform version and is the latest supported version.
-The easiest way to change the JDK version to a custom one is by overriding `LightJavaCodeInsightFixtureTestCase.getProjectDescriptor()` and using one of the predefined project descriptors in `LightJavaCodeInsightFixtureTestCase`.
-If a project descriptor requires more customizations, its `getSdk()` method can use one of the [`IdeaTestUtil.getMockJdk*()`](%gh-ic%/java/testFramework/shared/src/com/intellij/testFramework/IdeaTestUtil.java) methods.
+测试框架默认使用的 JDK 版本取决于目标平台版本，且为最新支持版本。
+更简单地将 JDK 版本更改为自定义版本的方法是通过重写 `LightJavaCodeInsightFixtureTestCase.getProjectDescriptor()` 并使用 `LightJavaCodeInsightFixtureTestCase` 中定义的一个预设项目描述符。
+如果项目描述符需要更多自定义配置，其 `getSdk()` 方法可以调用 [`IdeaTestUtil.getMockJdk*()`](%gh-ic%/java/testFramework/shared/src/com/intellij/testFramework/IdeaTestUtil.java) 方法中的某一个。
 
-Sometimes, testing a JVM language requires adding standard or other libraries to a test project.
-If a required library is available in the Maven repository, use [`MavenDependencyUtil`](%gh-ic%/java/testFramework/shared/src/com/intellij/testFramework/fixtures/MavenDependencyUtil.java), e.g.:
+有时在测试 JVM 语言时，需要向测试项目中添加标准库或其他库。
+如果所需的库在 Maven 仓库中可用，使用 [`MavenDependencyUtil`](%gh-ic%/java/testFramework/shared/src/com/intellij/testFramework/fixtures/MavenDependencyUtil.java)，e.g：
 
 ```java
 MavenDependencyUtil.addFromMaven(model,
     "org.jetbrains.kotlin:kotlin-stdlib:1.6.10");
 ```
 
-For [light tests](light_and_heavy_tests.md), use convenience method [`DefaultLightProjectDescriptor.withRepositoryLibrary()`](%gh-ic%/java/testFramework/src/com/intellij/testFramework/fixtures/DefaultLightProjectDescriptor.java)
-and [`JavaModuleFixtureBuilder.addMavenLibrary()`](%gh-ic%/java/testFramework/src/com/intellij/testFramework/builders/JavaModuleFixtureBuilder.java) for [heavy tests](light_and_heavy_tests.md).
+对于 [轻量级测试](light_and_heavy_tests.md)，使用便捷方法 [`DefaultLightProjectDescriptor.withRepositoryLibrary()`](%gh-ic%/java/testFramework/src/com/intellij/testFramework/fixtures/DefaultLightProjectDescriptor.java)
+并使用 [`JavaModuleFixtureBuilder.addMavenLibrary()`](%gh-ic%/java/testFramework/src/com/intellij/testFramework/builders/JavaModuleFixtureBuilder.java) 来处理 [重量级测试](light_and_heavy_tests.md)。
 
-If a required library is an unpublished JAR file, use [`PsiTestUtil.addLibrary()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/PsiTestUtil.java) or `addProjectLibrary()` method and the JAR file path, e.g.:
+如果所需的库是未发布的 JAR 文件，使用 [`PsiTestUtil.addLibrary()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/PsiTestUtil.java) 或 `addProjectLibrary()` 方法以及 JAR 文件路径 例如：
 
 ```java
 PsiTestUtil.addLibrary(model,
     "internal-library", getTestDataPath(), "internal-library-2.0.jar");
 ```
 
-### How to handle `ProjectActivity`?
+### 如何处理 `ProjectActivity`？ {id="how-to-handle-projectactivity"}
 <primary-label ref="2024.2"/>
 
-[`ProjectActivity`](%gh-ic%/platform/core-api/src/com/intellij/openapi/startup/StartupActivity.kt) is no longer awaited when opening a project in tests.
-If tests depend on some job done in `ProjectActivity` (e.g., automatic project re-import), implement a dedicated [event/listener](messaging_infrastructure.md) and wait for it explicitly.
-As a workaround, use [`StartupActivityTestUtil.waitForProjectActivitiesToComplete()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/StartupActivityTestUtil.kt).
+[`ProjectActivity`](%gh-ic%/platform/core-api/src/com/intellij/openapi/startup/StartupActivity.kt) 在测试中打开项目时不再被等待。
+如果测试依赖于 `ProjectActivity`（例如自动项目重新导入）中执行的某个任务，请实现一个专用的 [事件/监听器](messaging_infrastructure.md) 并显式等待它。
+作为临时方案，使用 [`StartupActivityTestUtil.waitForProjectActivitiesToComplete()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/StartupActivityTestUtil.kt)。
 
-### How to handle indexing?
+### 如何处理索引？ {id="how-to-handle-indexing"}
 <primary-label ref="2024.2"/>
 
-Indexing is now run asynchronously in a background thread.
-Use [`IndexingTestUtil.waitUntilIndexesAreReady()/suspendUntilIndexesAreReady()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/IndexingTestUtil.kt)
-to wait for fully populated indexes.
+索引现在在后台线程中异步运行。
+使用 [`IndexingTestUtil.waitUntilIndexesAreReady()/suspendUntilIndexesAreReady()`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/IndexingTestUtil.kt)
+等待索引完全填充。
 
 <include from="snippets.topic" element-id="missingContent"/>

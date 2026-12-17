@@ -1,73 +1,73 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Documents
+# 编辑器文档（Document）
 
-<link-summary>Introduction to documents - an editable sequence of Unicode characters, typically storing the content of a virtual file.</link-summary>
+<link-summary>文档简介 - 一个可编辑的 Unicode 字符序列，通常用于存储虚拟文件的内容。</link-summary>
 
-A [`Document`](%gh-ic%/platform/core-api/src/com/intellij/openapi/editor/Document.java) is an editable sequence of Unicode characters, typically corresponding to the text contents of a [virtual file](virtual_file.md).
+一个 [`Document`](%gh-ic%/platform/core-api/src/com/intellij/openapi/editor/Document.java) 是一个可编辑的 Unicode 字符序列，通常对应于一个 [虚拟文件](virtual_file.md) 的文本内容。
 
-Line breaks in a document are _always_ normalized to `\n`.
-The IntelliJ Platform handles encoding and line break conversions when loading and saving documents transparently.
+文档中的换行符始终被规范化为 `\n`。
+IntelliJ 平台在加载和保存文档时，透明地处理编码和换行符转换。
 
-## How do I get a `Document`?
+## 如何获取一个 `Document`？ {id="how-do-i-get-a-document"}
 
-| Context                         | API                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 上下文                         | API                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Action](action_system.md)      | [`AnActionEvent.getData(CommonDataKeys.EDITOR).getDocument()`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnActionEvent.java)                                                                                                                                                                                                                                                                             |
-| [PSI File](psi_files.md)        | [`PsiDocumentManager.getDocument()`/`getCachedDocument()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiDocumentManager.java)                                                                                                                                                                                                                                                                                                  |
-| [Virtual File](virtual_file.md) | <p>[`FileDocumentManager.getDocument()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileEditor/FileDocumentManager.java) (forces the document content to be loaded from a disk if it wasn't loaded previously)</p><p>[`FileDocumentManager.getCachedDocument()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileEditor/FileDocumentManager.java) (use if only open or possibly modified documents are relevant)</p> |
+| [操作](action_system.md)      | [`AnActionEvent.getData(CommonDataKeys.EDITOR).getDocument()`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnActionEvent.java)                                                                                                                                                                                                                                                                             |
+| [PSI 文件](psi_files.md)        | [`PsiDocumentManager.getDocument()`/`getCachedDocument()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiDocumentManager.java)                                                                                                                                                                                                                                                                                                  |
+| [虚拟文件](virtual_file.md) | <p>[`FileDocumentManager.getDocument()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileEditor/FileDocumentManager.java)（如果之前未加载，则强制从磁盘加载文档内容）</p><p>[`FileDocumentManager.getCachedDocument()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileEditor/FileDocumentManager.java)（仅当打开或可能被修改的文档相关时使用）</p> |
 
-## What can I do with a `Document`?
+## 我可以对一个 `Document` 做什么？ {id="what-can-i-do-with-a-document"}
 
-It supports any operations that access or modify the file contents on the "plain text" level (as a sequence of characters, not as a tree of [PSI](psi.md) elements).
+它支持任何在“纯文本”级别访问或修改文件内容的操作（作为字符序列，而不是 [PSI](psi.md) 元素的树结构）。
 
-## Where does a `Document` come from?
+## 一个 `Document` 从哪里来？ {id="where-does-a-document-come-from"}
 
-`Document` instances are created when some operation needs to access the text contents of a file (in particular, this is necessary to build the PSI for a file).
-Also, document instances not linked to any [virtual file](virtual_file.md) can be created temporarily, for example, representing the contents of a text editor field in a dialog.
+`Document` 实例在某些操作需要访问文件内容时被创建（特别是，这需要用于为文件构建 PSI）。
+此外，未与任何 [虚拟文件](virtual_file.md) 关联的文档实例也可以临时创建，例如表示对话框中文本编辑器字段的内容。
 
-## How long does a `Document` persist?
+## `Document` 会持续多长时间？ {id="how-long-does-a-document-persist"}
 
-Document instances are weakly referenced from `VirtualFile` instances.
-Thus, an unmodified `Document` instance can be garbage-collected if no one references it, and a new instance is created if the document contents are reaccessed later.
+文档实例从 `VirtualFile` 实例处被弱引用。
+因此，如果一个 `Document` 实例未被修改且无人引用，它就可以被垃圾回收；如果之后再次访问文档内容，将创建一个新的实例。
 
-> Storing `Document` references in long-term data structures of a plugin will cause memory leaks.
+> 将 `Document` 引用存储在插件的长期数据结构中会导致内存泄漏。
 >
 {style="warning"}
 
-## How do I create a `Document`?
+## 如何创建一个 `Document`？ {id="how-do-i-create-a-document"}
 
-For creating a new file on disk, please do not create a `Document` but a PSI file and get its `Document` (see [](psi_files.md#how-do-i-create-a-psi-file)).
-To create a `Document` instance not bound to anything, use [`EditorFactory.createDocument()`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/EditorFactory.java).
+对于在磁盘上创建新文件，不要创建 `Document`，而是创建 PSI 文件并获取其 `Document`（参阅 [](psi_files.md#how-do-i-create-a-psi-file)）。
+要创建一个未绑定任何内容的 `Document` 实例，请使用 [`EditorFactory.createDocument()`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/EditorFactory.java)。
 
-## How do I get notified when documents change?
+## 我该如何在文档发生变化时收到通知？ {id="how-do-i-get-notified-when-documents-change"}
 
-* `Document.addDocumentListener()` allows receiving notifications about changes in a particular `Document` instance.
-* `EditorFactory.getEventMulticaster().addDocumentListener()` allows receiving notifications about changes in all open documents.
-* Register a [`FileDocumentManagerListener`](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileEditor/FileDocumentManagerListener.java) [listener](plugin_listeners.md) or subscribe to `AppTopics.FILE_DOCUMENT_SYNC` on any level bus to receive notifications when a `Document` is saved or reloaded from disk.
+* `Document.addDocumentListener()` 允许接收关于特定 `Document` 实例内容变化的通知。
+* `EditorFactory.getEventMulticaster().addDocumentListener()` 允许接收关于所有打开文档内容变化的通知。
+* 注册一个 [`FileDocumentManagerListener`](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileEditor/FileDocumentManagerListener.java)[监听器](plugin_listeners.md) 或订阅 `AppTopics.FILE_DOCUMENT_SYNC` 到任意层级的总线，以在 `Document` 被保存或从磁盘重新加载时接收通知。
 
-## What are the rules of working with documents?
+## 文档操作有哪些规则？ {id="what-are-the-rules-of-working-with-documents"}
 
-The general [read/write action rules](threading_model.md#read-write-lock) are in effect.
-Besides, any operations that modify the contents of the document must be wrapped in a command ([`CommandProcessor.executeCommand()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/command/CommandProcessor.java)).
-`executeCommand()` calls can be nested, and the outermost `executeCommand()` call is added to the undo stack.
-If multiple documents are modified within a command, undoing this command will, by default, show a confirmation dialog to the user.
+通用 [读/写操作规则](threading_model.md#read-write-lock) 规则适用。
+此外，任何修改文档内容的操作都必须被封装在命令（[`CommandProcessor.executeCommand()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/command/CommandProcessor.java)）中。
+`executeCommand()` 调用可以嵌套，最外层的 `executeCommand()` 调用会被添加到撤销栈中。
+如果在命令内同时修改多个文档，撤销该命令时，默认会向用户显示确认对话框。
 
-If the file corresponding to a `Document` is read-only (for example, not checked out from the version control system), document modifications will fail.
-Thus, before modifying the `Document`, it is necessary to call [`ReadonlyStatusHandler.ensureFilesWritable()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/vfs/ReadonlyStatusHandler.java) to check out the file.
+如果对应于 `Document` 的文件是只读的（例如，未从版本控制系统检出），则文档修改将失败。
+因此，在修改 `Document` 之前，必须调用 [`ReadonlyStatusHandler.ensureFilesWritable()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/vfs/ReadonlyStatusHandler.java) 来检出该文件。
 
-All text strings passed to `Document` modification methods (`setText()`, `insertString()`, `replaceString()`) must use only `\n` as line separators.
+所有传递给 `Document` 修改方法（`setText()`、`insertString()`、`replaceString()`）的文本字符串必须仅使用 `\n` 作为行分隔符。
 
-See also [Working with Text](working_with_text.md#safely-replacing-selected-text-in-the-document) in Editors Basics tutorial.
+参阅 [文本操作](working_with_text.md#safely-replacing-selected-text-in-the-document) 在“编辑器基础”教程中的说明。
 
-## Are there any utilities available for working with documents?
+## 是否有可用于处理文档的工具类？ {id="are-there-any-utilities-available-for-working-with-documents"}
 
-[`DocumentUtil`](%gh-ic%/platform/core-impl/src/com/intellij/util/DocumentUtil.java) contains utility methods for `Document` processing.
-They provide information like the text offsets of particular lines.
-This is particularly useful for obtaining text location/offset information about a given `PsiElement`.
+[`DocumentUtil`](%gh-ic%/platform/core-impl/src/com/intellij/util/DocumentUtil.java) 包含用于 `Document` 处理的实用方法。
+它们提供诸如特定行文本偏移量等信息。
+这对于获取给定 `PsiElement` 的文本位置/偏移信息尤其有用。
 
-## How can I mark a region as read-only?
+## 如何标记一个区域为只读？ {id="how-can-i-mark-a-region-as-read-only"}
 
-Use `Document.createGuardedBlock()`.
+使用 `Document.createGuardedBlock()`。
 
-[`EditorActionManager.setReadonlyFragmentModificationHandler()`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/EditorActionManager.java) can be used to customize the behavior when the user attempts to modify a read-only region.
+[`EditorActionManager.setReadonlyFragmentModificationHandler()`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/EditorActionManager.java) 可用于自定义当用户尝试修改只读区域时的行为。

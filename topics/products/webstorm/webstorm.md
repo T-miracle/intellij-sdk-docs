@@ -1,36 +1,36 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# WebStorm Plugin Development
+# WebStorm 插件开发
 
-<link-summary>Introduction to developing plugins for WebStorm.</link-summary>
+<link-summary>开发 WebStorm 插件的简介。</link-summary>
 
 <var name="productID" value="webstorm"/>
 <var name="marketplaceProductID" value="webstorm"/>
 <include from="snippets.topic" element-id="jetbrainsIDE_TLDR"/>
 
-[WebStorm](https://www.jetbrains.com/webstorm/) is an IntelliJ Platform-based product.
-Plugin projects for WebStorm can be developed using [IntelliJ IDEA](idea.md).
+[WebStorm](https://www.jetbrains.com/webstorm/) 是基于 IntelliJ 平台的产品。
+可使用 [IntelliJ IDEA](idea.md) 开发 WebStorm 的插件项目。
 
-> WebStorm is free for non-commercial use
+> WebStorm 适用于非商业用途
 
-> Follow [Building a Plugin for WebStorm – Tutorial for JavaScript Developers](learning_resources.md#articles) blog post series to get started
-> and [How To Build a Plugin for JetBrains IDEs (Analog.js Example)](learning_resources.md#webinars) webinar.
+> 请参考 [为 WebStorm 编写插件——面向 JavaScript 开发者的教程](learning_resources.md#articles) 博客系列文章开始学习
+> 并观看 [如何为 JetBrains IDE 编写插件（Analog.js 示例）](learning_resources.md#webinars) 网络研讨会。
 >
 {style="note"}
 
-## WebStorm Plugin Setup
+## WebStorm 插件设置 {id="webstorm-plugin-setup"}
 
-### Gradle Build Script
+### Gradle 构建脚本 {id="gradle-build-script"}
 
 <tabs>
-<tab title="IntelliJ Platform Gradle Plugin (2.x)">
+<tab title="IntelliJ Platform Gradle Plugin（2.x）">
 
-Define a dependency using [`webstorm()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md), see _Versions_ link on top of this page for all available versions.
-See [](tools_intellij_platform_gradle_plugin.md#dependenciesLocalPlatform) for using a local installation.
+使用 [`webstorm()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md) 定义依赖项，请参阅本页顶部的 _Versions_ 链接以获取所有可用版本。
+如需使用本地安装，请参阅 [](tools_intellij_platform_gradle_plugin.md#dependenciesLocalPlatform)。
 
-A dependency on the bundled `JavaScript` plugin must be added using the [`bundledPlugin()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#plugins) helper.
+需要对内置的 `JavaScript` 插件添加依赖项时，必须使用 [`bundledPlugin()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#plugins) 辅助工具。
 
-Minimum <path>build.gradle.kts</path> setup:
+最小 <path>build.gradle.kts</path> 配置：
 
 ```kotlin
 repositories {
@@ -50,58 +50,58 @@ dependencies {
 
 </tab>
 
-<tab title="Gradle IntelliJ Plugin (1.x)">
+<tab title="Gradle IntelliJ Plugin（1.x）">
 
-The configuration of WebStorm plugin projects follows the methods described in [Configuring Plugin Projects using the IntelliJ IDEA Product Attribute](dev_alternate_products.md#using-the-intellij-idea-product-attribute) and [Configuring the plugin.xml File](dev_alternate_products.md#configuring-pluginxml) for PhpStorm.
+WebStorm 插件项目的配置方法遵循 [使用 IntelliJ IDEA 产品属性配置插件项目](dev_alternate_products.md#using-the-intellij-idea-product-attribute) 和 [配置 plugin.xml 文件](dev_alternate_products.md#configuring-pluginxml) 中关于 PhpStorm 的说明。
 
-The table below summarizes the [](tools_gradle_intellij_plugin.md) attributes to set in the plugin project's Gradle build script.
-Click on an entry in the table's *Attribute* column to go to the documentation about that attribute.
-To see how these attributes appear in a similar Gradle build script for PhpStorm, see [](dev_alternate_products.md#configuring-gradle-build-script-using-the-intellij-idea-product-attribute).
+下表总结了在插件项目 Gradle 构建脚本中需要设置的 [](tools_gradle_intellij_plugin.md) 属性。
+点击表中 *属性* 列中的条目，可跳转至该属性的文档。
+要了解这些属性在 PhpStorm 的类似 Gradle 构建脚本中如何体现，请参阅 [](dev_alternate_products.md#configuring-gradle-build-script-using-the-intellij-idea-product-attribute)。
 
-| `gradle-intellij-plugin` Attribute                                               | Attribute Value                                                                                                                                                                                                                 |
+| `gradle-intellij-plugin` 属性                                               | 属性值                                                                                                                                                                                                                 |
 |----------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type)       | `IU` for [](idea.md).                                                                                                                                                                                                           |
-| [`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version) | `192.7142.36` Set to the same BRANCH.BUILD as the WebStorm target version.                                                                                                                                                      |
-| [`intellij.plugins`](tools_gradle_intellij_plugin.md#intellij-extension-plugins) | Dependency on the `JavaScript` plugin.                                                                                                                                                                                          |
-| [`runIde.ideDir`](tools_gradle_intellij_plugin.md#tasks-runide-idedir)           | <p>Path to locally installed target version of WebStorm. For example, for macOS:</p><p><path>/Users/\$USERNAME\$/Library/Application Support/JetBrains/Toolbox/apps/WebStorm/ch-0/192.7142.35/WebStorm.app/Contents</path>.</p> |
+| [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type)       | `IU` 用于 [](idea.md)。                                                                                                                                                                                                           |
+| [`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version) | `192.7142.36` 设置为与 BRANCH.BUILD 相同的 WebStorm 目标版本。                                                                                                                                                      |
+| [`intellij.plugins`](tools_gradle_intellij_plugin.md#intellij-extension-plugins) | 依赖于 `JavaScript` 插件。                                                                                                                                                                                          |
+| [`runIde.ideDir`](tools_gradle_intellij_plugin.md#tasks-runide-idedir)           | <p>本地安装的 WebStorm 目标版本路径。例如，对于 macOS：</p><p><path>/Users/\$USERNAME\$/Library/Application Support/JetBrains/Toolbox/apps/WebStorm/ch-0/192.7142.35/WebStorm.app/Contents</path>。</p> |
 
 </tab>
 </tabs>
 
 ### plugin.xml
 
-The dependency on the WebStorm APIs must be declared in the <path>[plugin.xml](plugin_configuration_file.md)</path> file.
-As described in the [Modules Specific to Functionality](plugin_compatibility.md#modules-specific-to-functionality) table, the [`<depends>`](plugin_configuration_file.md#idea-plugin__depends) tags must declare `JavaScript`.
+对 WebStorm API 的依赖必须在 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件中声明。
+如 [功能专用模块](plugin_compatibility.md#modules-specific-to-functionality) 表中所述，[`<depends>`](plugin_configuration_file.md#idea-plugin__depends) 标签必须声明 `JavaScript`。
 
-Note that for WebStorm, the <path>plugin.xml</path> file must also declare a dependency on `com.intellij.modules.platform` because `JavaScript` is not recognized as a module.
-Otherwise, the plugin is assumed to be a [legacy plugin](plugin_compatibility.md#declaring-plugin-dependencies) and will not load in WebStorm.
+注意，对于 WebStorm，<path>plugin.xml</path> 文件也必须声明对 `com.intellij.modules.platform` 的依赖，因为 `JavaScript` 不被视为模块。
+否则，该插件将被假定为 [旧版插件](plugin_compatibility.md#declaring-plugin-dependencies)，且不会在 WebStorm 中加载。
 
-## Available WebStorm APIs
+## 可用的 WebStormAPI {id="available-webstorm-apis"}
 
-> See [](webstorm_extension_point_list.md) for the complete list.
+> 请参阅 [](webstorm_extension_point_list.md) 以获取完整列表。
 >
 {style="note"}
 
-See [Exploring APIs as a Consumer](plugin_compatibility.md#exploring-apis-as-a-consumer).
-Test the plugin with every supported version of WebStorm.
+请参阅 [从使用者的角度探索 API](plugin_compatibility.md#exploring-apis-as-a-consumer)。
+使用每个受支持版本的 WebStorm 对插件进行测试。
 
-### JavaScript Test Framework
+### JavaScript 测试框架 {id="javascript-test-framework"}
 
 <primary-label ref="2020.3"/>
 
-To use existing test base classes, add `TestFrameworkType.Plugin.JavaScript` test-framework available from [](tools_intellij_platform_gradle_plugin_types.md#TestFrameworkType-Plugin).
+为使用现有测试基类，请添加来自 [](tools_intellij_platform_gradle_plugin_types.md#TestFrameworkType-Plugin) 的 `TestFrameworkType.Plugin.JavaScript` 测试框架。
 
-Alternatively, specify `com.jetbrains.intellij.javascript:javascript-test-framework:$VERSION$` as `testImplementation` dependency explicitly (see [IntelliJ Platform Artifacts Repositories](intellij_artifacts.md#gradle-example-for-an-individual-module-from-the-intellij-platform)).
+或者，显式指定 `com.jetbrains.intellij.javascript:javascript-test-framework:$VERSION$` 作为 `testImplementation` 依赖项（请参阅 [IntelliJ 平台构件仓库](intellij_artifacts.md#gradle-example-for-an-individual-module-from-the-intellij-platform)）。
 
-## Open Source Plugins for WebStorm
+## WebStorm 的开源插件 {id="open-source-plugins-for-webstorm"}
 
-When learning new plugin development, it is helpful to have some representative projects for reference:
+在学习新插件开发时，参考一些代表性项目会很有帮助：
 
 * [Vue.js](%gh-ij-plugins%/vuejs)
-* [JS Toolbox](https://github.com/andresdominguez/jsToolbox)
+* [JS 工具箱](https://github.com/andresdominguez/jsToolbox)
 * [deep-js-completion](https://github.com/klesun/deep-js-completion)
-* [Run Configuration for TypeScript](https://github.com/bluelovers/idea-run-typescript)
+* [TypeScript 的运行配置](https://github.com/bluelovers/idea-run-typescript)
 
-## Getting Help
+## 获取帮助 {id="getting-help"}
 
 <include from="snippets.topic" element-id="implementationSupport"></include>

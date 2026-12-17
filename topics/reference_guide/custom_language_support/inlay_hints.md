@@ -14,7 +14,7 @@
 一个常见的示例是参数提示，通常显示函数参数的名称，如其声明中所示。
 它们与 [参数信息](parameter_info.md) 紧密相关，后者显示函数所有可能重载的参数类型，但以弹出窗口的形式覆盖在代码上。
 
-内联提示具有灵活性，并在 IntelliJ Platform 中有广泛的应用。
+内联提示用法灵活，在 IntelliJ 平台中应用广泛。
 例如，以下是使用内联提示的知名示例：
 
 - Java 使用内联提示在 Java 链式方法调用中显示类型注解。
@@ -24,10 +24,10 @@
 ## 实现 {id=implementation}
 
 内联提示的主要特征是其在编辑器中的显示方式：
-- **内联** - 内联提示显示在代码令牌之间
-- **块状** - 内联提示显示在代码块上方
+- **行内** 提示显示在代码的词法单元之间
+- **块级** 提示显示在代码块上方
 
-根据需求和目标 IntelliJ Platform 版本，实施内联提示时可以选择多个扩展点。
+实现内联提示时，请根据需求和目标 IntelliJ 平台版本选择合适的扩展点。
 
 本节描述了可用的 API 及其使用案例。
 
@@ -36,7 +36,7 @@
 
 ### 内联参数提示提供者 {id=inlay-parameter-hints-provider}
 
-内联参数提示是简单的字符串 **内联** 提示，放置在方法和函数调用的参数名称之前。
+内联参数提示是以纯文本显示的 **行内** 提示，放置在方法和函数调用的参数名称之前。
 无法提供高级的展示和行为自定义。
 
 要提供内联参数提示，需实现
@@ -46,7 +46,7 @@
 
 **示例：**
 - [`GroovyInlayParameterHintsProvider`](%gh-ic%/plugins/groovy/src/org/jetbrains/plugins/groovy/codeInsight/hint/GroovyInlayParameterHintsProvider.kt) - 在 Groovy 代码中显示参数提示
-- [`JavaInlayParameterHintsProvider`](%gh-ic%/java/java-impl/src/com/intellij/codeInsight/hints/JavaInlayParameterHintsProvider.kt) - shows parameter hints in Java code
+- [`JavaInlayParameterHintsProvider`](%gh-ic%/java/java-impl/src/com/intellij/codeInsight/hints/JavaInlayParameterHintsProvider.kt) - 在 Java 代码中显示参数提示
 
 要在特定位置抑制内联参数提示，实现
 [`ParameterNameHintsSuppressor`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/ParameterNameHintsSuppressor.kt)
@@ -55,26 +55,26 @@
 ### 声明式内联提示提供者 {id=declarative-inlay-hints-provider}
 <primary-label ref="2023.1"/>
 
-声明式内联提示是 **内联** 文本提示，可以包含可展开的可点击项列表。
+声明式内联提示是 **行内** 文本提示，可以包含可展开的可点击项列表。
 请注意，由于其与 UI 无关的设计，该 API 的展示定制可能性有限，这允许其由不同的前端技术（不仅仅是 Swing）使用。
 
 要提供声明式内联提示，实现声明式
 [`InlayHintsProvider`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/declarative/InlayHintsProvider.kt)
 并在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.codeInsight.declarativeInlayProvider"/></include> 扩展点 (EP) 中注册。
-有关详细信息，请参见 API 文档。
+有关详细信息，请参阅 API 文档。
 
 **示例：**
 - [`JavaImplicitTypeDeclarativeInlayHintsProvider`](%gh-ic%/java/java-impl/src/com/intellij/codeInsight/hints/JavaImplicitTypeDeclarativeInlayHintsProvider.kt) - 在 Java 代码中显示用 `var` 关键字声明的变量的推断类型，当推断类型可能不清晰时
 - [`JavaMethodChainsDeclarativeInlayProvider`](%gh-ic%/java/java-impl/src/com/intellij/codeInsight/hints/JavaMethodChainsDeclarativeInlayProvider.kt) - 在 Java 代码中的方法调用链中显示方法返回类型
 
-To provide a custom configuration UI, implement
+为了提供自定义配置界面，需实现
 [`InlayHintsCustomSettingsProvider`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/declarative/InlayHintsCustomSettingsProvider.kt)
-registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.codeInsight.declarativeInlayProviderCustomSettingsProvider"/></include>.
+在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.codeInsight.declarativeInlayProviderCustomSettingsProvider"/></include> 中注册。
 
-Preview texts displayed for inlay hint providers under <ui-path>Settings | Editor | Inlay Hints</ui-path> must be located in plugin resources in <path>inlayProviders/\$provider_id\$</path> directory, for example, <path>inlayProviders/java.implicit.types</path>.
-The <path>\$provider_id\$</path> value must match the `providerId` attribute of <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.codeInsight.declarativeInlayProvider"/></include>.
-The preview file name must be <path>preview.\$ext\$</path>, where <path>\$ext\$</path> is a default extension of a supported file type, for example, <path>preview.java</path>.
-Hints displayed in the preview panel are defined with the dedicated markup:
+在 <ui-path>Settings | Editor | Inlay Hints</ui-path> 下为内联提示提供者显示的预览文本必须位于插件资源的 <path>inlayProviders/\$provider_id\$</path> 目录中，例如，<path>inlayProviders/java.implicit.types</path>。
+<path>\$provider_id\$</path> 的值必须与 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.codeInsight.declarativeInlayProvider"/></include> 的 `providerId` 属性一致。
+预览文件名必须为 <path>preview.\$ext\$</path>，其中 <path>\$ext\$</path> 是支持文件类型的默认扩展名，例如，<path>preview.java</path>。
+预览面板中显示的提示使用专用标记定义：
 
 <tabs>
 <tab title="2023.2+">
@@ -84,7 +84,7 @@ Hints displayed in the preview panel are defined with the dedicated markup:
 ```
 
 </tab>
-<tab title="Pre-2023.2">
+<tab title="2023.2 之前版本">
 
 ```text
 <# Displayed Hint #>
@@ -93,7 +93,7 @@ Hints displayed in the preview panel are defined with the dedicated markup:
 </tab>
 </tabs>
 
-**Examples:**
+**示例：**
 - [`inlayProviders/java.implicit.types/preview.java`](%gh-ic%/java/java-impl/resources/inlayProviders/java.implicit.types/preview.java)
 - [`inlayProviders/groovy.lambda.parameter.inlay.provider/preview.groovy`](%gh-ic%/plugins/groovy/resources/inlayProviders/groovy.lambda.parameter.inlay.provider/preview.groovy)
 
@@ -104,7 +104,7 @@ Hints displayed in the preview panel are defined with the dedicated markup:
 >
 {style="note"}
 
-代码视图提供者允许为类、方法、字段等元素提供 **块状** 内联提示。
+代码视图提供者允许为类、方法、字段等元素提供 **块级** 内联提示。
 如果为单个元素提供了多个提示，则所有提示将显示在同一行上以节省垂直空间。
 
 代码视图提示可以显示在元素上方或右侧行末。
@@ -123,40 +123,40 @@ Hints displayed in the preview panel are defined with the dedicated markup:
 `groupId` 必须与 `CodeVisionProvider` 实现中指定的值匹配；如果未指定，则默认为 `id`。
 `groupName` 是在代码视图组中显示的名称，`description` 将在右侧详细信息面板中可见。
 
-Code vision preview is available under <ui-path>Settings | Editor | Inlay Hints | Code vision</ui-path>.
-If multiple preview examples in different languages are provided for an existing code vision provider, the IDE chooses the most relevant one.
-For example, IntelliJ IDEA will use Java preview, PhpStorm will use PHP preview, etc.
+代码视图预览可在 <ui-path>Settings | Editor | Inlay Hints | Code vision</ui-path> 中获取。
+如果为现有的代码视觉提供者提供了多种不同语言的预览示例，IDE 会选择最相关的一个。
+例如，IntelliJ IDEA 将使用 Java 预览，PhpStorm 将使用 PHP 预览，等等。
 
-To provide a preview example for a custom code vision provider:
-1. Create a <path>codeVisionProviders/\$modelId\$/preview.\$ext\$</path> file, for example, <path>codeVisionProviders/vcs.code.vision/preview.java</path>.
-   The <path>\$modelId\$</path> must match the `groupId` of `CodeVisionGroupSettingProvider` and `modelId` (see 2.).
-2. Register the preview in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.codeInsight.codeVisionSettingsPreviewLanguage"/></include>, specifying the preview `language` and `modelId`.
+为自定义代码视觉提供者提供预览示例：
+1. 创建一个 <path>codeVisionProviders/\$modelId\$/preview.\$ext\$</path> 文件，例如 <path>codeVisionProviders/vcs.code.vision/preview.java</path>。
+   <path>\$modelId\$</path> 必须与 `CodeVisionGroupSettingProvider` 和 `modelId` 的 `groupId` 匹配（参阅 2）。
+2. 在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.codeInsight.codeVisionSettingsPreviewLanguage"/></include> 中注册预览，指定预览的 `language` 和 `modelId`。
 
 **示例：**
-- [`KotlinScriptDefinitionCodeVisionProvider`](%gh-ic%/plugins/kotlin/base/scripting/scripting/src/org/jetbrains/kotlin/idea/core/script/definitions/KotlinScriptDefinitionCodeVisionProvider.kt) - shows the script definition hint.
-  Clicking the inlay opens the script definition settings.
-  This provider is `DaemonBoundCodeVisionProvider`.
-- [`VcsCodeVisionProvider`](%gh-ic%/platform/vcs-impl/lang/src/com/intellij/codeInsight/hints/VcsCodeVisionProvider.kt) - shows the author of a given element, e.g., class or method, based on VCS information.
-  This provider is `CodeVisionProvider`.
+- [`KotlinScriptDefinitionCodeVisionProvider`](%gh-ic%/plugins/kotlin/base/scripting/scripting/src/org/jetbrains/kotlin/idea/core/script/definitions/KotlinScriptDefinitionCodeVisionProvider.kt)- 显示脚本定义提示。
+  点击内联提示可打开脚本定义设置。
+  此提供者是 `DaemonBoundCodeVisionProvider`。
+- [`VcsCodeVisionProvider`](%gh-ic%/platform/vcs-impl/lang/src/com/intellij/codeInsight/hints/VcsCodeVisionProvider.kt)- 显示给定元素、例如、类或方法的作者，基于VCS信息。
+  此提供者是 `CodeVisionProvider`。
 
 ### 内联提示提供者 {id=inlay-hints-provider}
 
-内联提示提供者允许实现自定义展示和行为的 **内联** 和 **块状** 内联提示。有关详细信息，请参见 API 文档。
+通过内联提示提供者，可以自定义 **行内** 和 **块级** 提示的外观与行为。有关详细信息，请参阅 API 文档。
 
-> 对于在 2023.1 及更高版本中实现 **内联** 内联提示，建议使用 [](#declarative-inlay-hints-provider)。
+> 在 2023.1 及更高版本中实现 **行内** 提示时，建议使用 [](#declarative-inlay-hints-provider)。
 >
-> 对于在 2022.1 及更高版本中实现 **块状** 内联提示，建议使用 [](#code-vision-provider)。
+> 在 2022.1 及更高版本中实现 **块级** 提示时，建议使用 [](#code-vision-provider)。
 >
 {title="弃用通知" style="warning"}
 
-要提供内联提示，实现 [`InlayHintsProvider`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/InlayHintsProvider.kt) 并在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.codeInsight.inlayProvider"/></include> 扩展点 (EP) 中注册。有关详细信息，请参见 API 文档。
+要提供内联提示，实现 [`InlayHintsProvider`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/InlayHintsProvider.kt) 并在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.codeInsight.inlayProvider"/></include> 扩展点 (EP) 中注册。有关详细信息，请参阅 API 文档。
 
-**Examples:**
-- [`GroovyLocalVariableTypeHintsInlayProvider`](%gh-ic%/plugins/groovy/src/org/jetbrains/plugins/groovy/codeInsight/hint/types/GroovyLocalVariableTypeHintsInlayProvider.kt) - shows local variable types in Groovy code
-- [`MarkdownTableInlayProvider`](%gh-ic%/plugins/markdown/core/src/org/intellij/plugins/markdown/editor/tables/ui/MarkdownTableInlayProvider.kt) - _decorates_ tables in Markdown files.
+**示例：**
+- [`GroovyLocalVariableTypeHintsInlayProvider`](%gh-ic%/plugins/groovy/src/org/jetbrains/plugins/groovy/codeInsight/hint/types/GroovyLocalVariableTypeHintsInlayProvider.kt)- 在 Groovy 代码中显示局部变量类型。
+- [`MarkdownTableInlayProvider`](%gh-ic%/plugins/markdown/core/src/org/intellij/plugins/markdown/editor/tables/ui/MarkdownTableInlayProvider.kt)- 为 Markdown 文件中的表格添加装饰。
 
-### 进一步提示 {id="further-tips"}
+### 实用建议 {id="further-tips"}
 
 1. 前往 <ui-path>Settings | Editor | Inlay Hints</ui-path> ([产品帮助](https://www.jetbrains.com/help/idea/inlay-hints.html))，查看已实现的内联提示。
-2. 要支持多种语言的单一类型的内联提示，请参见声明式 [`InlayHintsProviderFactory`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/declarative/InlayHintsProviderFactory.kt)（2023.1+）或 [`InlayHintsProviderFactory`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/InlayHintsProviderFactory.kt)（2023.1 之前）。
-3. 要测试内联提示，请参见 [`InlayHintsProviderTestCase`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/utils/inlays/InlayHintsProviderTestCase.kt) 和 [`InlayParameterHintsTest`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/utils/inlays/InlayParameterHintsTest.kt)。
+2. 要支持多种语言的单一类型的内联提示，请参阅声明式 [`InlayHintsProviderFactory`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/declarative/InlayHintsProviderFactory.kt)（2023.1+）或 [`InlayHintsProviderFactory`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hints/InlayHintsProviderFactory.kt)（2023.1 之前）。
+3. 要测试内联提示，请参阅 [`InlayHintsProviderTestCase`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/utils/inlays/InlayHintsProviderTestCase.kt) 和 [`InlayParameterHintsTest`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/utils/inlays/InlayParameterHintsTest.kt)。

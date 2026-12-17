@@ -1,85 +1,85 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Banner
+# 顶部横幅
 
-<link-summary>UI guidelines on using banners.</link-summary>
+<link-summary>关于在界面中使用横幅的指南。</link-summary>
 
 <tldr>
 
-**Implementation**: [`EditorNotificationProvider`](%gh-ic%/platform/platform-api/src/com/intellij/ui/EditorNotificationProvider.java)
+**实现**：[`EditorNotificationProvider`](%gh-ic%/platform/platform-api/src/com/intellij/ui/EditorNotificationProvider.java)
 
-**Related**: [](informing_users.md#editor-banner)
+**相关**: [](informing_users.md#editor-banner)
 
 </tldr>
 
-A banner notification informs the user about the state of a specific context in the project.
-For example, when there is a missing or broken configuration for some file.
+一个横幅通知会向用户告知项目中特定上下文的状态。
+例如，当某个文件缺少或配置损坏时。
 
 ![](banner_error.png){width=796}
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-Use a banner if user actions should attract attention in a file tab, tool window, or dialog, but are not required immediately.
+如果用户操作需要在文件标签页、工具窗口或对话框中引起注意，但无需立即执行，则使用横幅。
 
 ![](tool-window.png){width=600 style=block}
-*Reconnecting to the database is required to make edits.*
+*需要重新连接数据库才能进行编辑。*
 
 ![](dialog-example.png){width=500 style=block}
-*The component needs to be installed to run the available virtual devices.*
+*需要安装组件才能运行可用的虚拟设备。*
 
-Do **not** use a banner if there is no particular UI component it can be tied to.
-Use a [balloon notification](balloon.md) in the main window instead.
+**不要**在没有特定 UI 组件可关联时使用横幅。
+此时请在主窗口中使用 [气泡通知](balloon.md)。
 
-For all other cases, choose another notification type.
+对于其他所有情况，请选择另一种通知类型。
 
-### Types of banners
+### 横幅的类型 {id="types-of-banners"}
 
-#### Information
+#### 信息 {id="information"}
 
-Use when actions can improve the user’s workflow but are considered optional and can be safely ignored.
+当操作可以提升用户的流程效率，但被视为可选且可安全忽略时，应使用横幅。
 
 ![](information-example.png){width=733 style=block}
-*The new tool window UI is suggested to improve the workflow for version control.*
+*新的工具窗口 UI 被建议用于优化版本控制的工作流程。*
 
-#### Warning
+#### 警告 {id="warning"}
 
-Use to suggest actions that can impact the user’s workflow.
+用于建议可能影响用户工作流程的操作。
 
 ![](warning-example.png){width=698 style=block}
-*Generated files should be edited directly.*
+*生成的文件应直接进行编辑。*
 
-#### Error
+#### 错误 {id="error"}
 
-Use to suggest actions that are required to unblock the user’s workflow.
+用于建议用户为解除工作流程阻塞而必须执行的操作。
 
 ![](banner_error.png){width=796 style=block}
-*Syntax highlighting and other inspections are broken until a JDK is defined for the project.*
+*语法高亮及其他检查在未为项目定义 JDK 时将失效。*
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
 ![](banner_structure.png){width=504}
 
-### Message
+### 提示信息 {id="message"}
 
-* The message should be [short and descriptive](writing_short.md) (two sentences at most) and follow the [Punctuation](punctuation.md) guide.
-* Use sentence case capitalization.
+* 提示信息应为 [简短且描述性](writing_short.md)（最多两句话），并遵循 [标点符号](punctuation.md) 指南。
+* 使用句子首字母大写的形式（句子大小写）。
 
-### Actions
+### 操作 {id="actions"}
 
-* The action name should be [short and descriptive](writing_short.md), preferably not longer than two–three words.
-* Use sentence case capitalization.
-* Limit the number of actions to two to make the call to action clear in the specific context.
-* Use the built-in 'Hide' action instead of creating a separate one.
+* 操作名称应为 [简短且描述性](writing_short.md)，最好不超过两个到三个词。
+* 使用句子首字母大写的形式（句子大小写）。
+* 将操作数量限制在两个以内，以确保在特定上下文中行动呼吁清晰明确。
+* 优先使用内置的 '隐藏' 操作，而不是创建独立的操作。
 
-### Icon (optional)
+### 图标（可选） {id="icon-optional"}
 
-* 16&times;16 icons can be used to complement the message, e.g., a gift icon to advertise functionality.
+* 可以使用 16&times;16 个图标来补充信息，例如一个礼物图标用于宣传功能。
 
-### Placement
+### 位置 {id="placement"}
 
-* Place the banner at the top of the related UI component.
-* It can float or be adjacent to the content, depending on the amount of available space and whether the content’s vertical shifting needs to be minimized.
+* 将横幅放置在相关 UI 组件的顶部。
+* 可以浮动或与内容相邻，具体取决于可用空间的大小以及是否需要最小化内容的垂直移动。
 
 ![](float-example.png){width=509}
 
-*The banner floats on top of the preview surface to reduce shifting during code editing.*
+*横幅会浮现在预览表面之上，以减少代码编辑过程中的移动。*

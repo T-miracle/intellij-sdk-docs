@@ -1,71 +1,71 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Working with DOM Elements
+# DOM 元素的操作
 
-<link-summary>Accessing the XML PSI, structure, validity, and other runtime aspects of DOM elements, and combining several DOM files into one model.</link-summary>
+<link-summary>访问 XML PSI、结构、有效性及其他 DOM 元素的运行时特性，并将多个 DOM 文件合并为一个模型。</link-summary>
 
-This page describes the most useful methods of [`DomElement`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/DomElement.java) and [`DomManager`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/DomManager.java) for working with a [defined DOM model](defining_dom_model.md) at runtime.
+本页描述了在运行时处理 [定义的 DOM 模型](defining_dom_model.md) 时最实用的 [`DomElement`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/DomElement.java) 和 [`DomManager`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/DomManager.java) 方法。
 
-## PSI Connection
+## PSI 连接 {id="psi-connection"}
 
-DOM is tightly connected to XML PSI.
-`DomElement.getXmlTag()` returns the underlying [`XmlTag`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/xml/XmlTag.java) instance, which can be `null` for fixed-number children and attributes.
-[`GenericAttributeValue`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/GenericAttributeValue.java) also provides `getXmlAttribute()`, and `getXmlElement()` returns the underlying XML element in the general case.
-To get the DOM element for an XML PSI element, use `DomManager.getDomElement()`.
+DOM 与 XML PSI 密切关联。
+`DomElement.getXmlTag()` 返回底层 [`XmlTag`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/xml/XmlTag.java) 实例，该实例可以 `null` 用于固定数量的子元素和属性。
+[`GenericAttributeValue`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/GenericAttributeValue.java) 还提供 `getXmlAttribute()`，而 `getXmlElement()` 在一般情况下返回底层 XML 元素。
+要获取 XML PSI 元素对应的 DOM 元素，请使用 `DomManager.getDomElement()`。
 
-To create the underlying XML element for a DOM element that has none, call `ensureTagExists()`.
-To delete it, call `undefine()`, which always deletes the underlying XML element (tag or attribute).
-If the element was a collection child, the element and its entire subtree become invalid.
+要为没有底层 XML 元素的 DOM 元素创建底层 XML 元素，请调用 `ensureTagExists()`。
+要删除该元素，请调用 `undefine()`，它始终会删除底层的 XML 元素（标签或属性）。
+如果该元素是集合的子元素，则该元素及其整个子树将变得无效。
 
-## Tree Structure
+## 树结构 {id="tree-structure"}
 
-`getParent()` returns the element's parent in the DOM tree.
+`getParent()` 返回元素在DOM树中的父元素。
 
-`<T extends DomElement> T getParentOfType(Class<T> requiredClass, boolean strict)` returns the nearest ancestor of the given class.
-If `strict` is `false` and the current DOM element is an instance of `requiredClass`, the method returns the element itself.
+`<T extends DomElement> T getParentOfType(Class<T> requiredClass, boolean strict)` 返回给定类的最近祖先元素。
+如果 `strict` 是 `false` 且当前DOM元素是 `requiredClass` 的实例，则该方法返回元素本身。
 
-`getRoot()` returns the [`DomFileElement`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/DomFileElement.java), which is the root of every DOM tree.
+`getRoot()` 返回 [`DomFileElement`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/DomFileElement.java)，即每个DOM树的根节点。
 
-## Validity
+## 有效性 {id="validity"}
 
-An element becomes invalid if it is deleted explicitly or due to external PSI changes.
-Fixed-number children and attributes stay valid as long as possible, regardless of XML changes.
-They become invalid only if their collection child ancestor is deleted.
+如果元素被显式删除或由于外部 PSI 变更而被删除，则该元素变为无效。
+固定数量的子元素和属性在 XML 变更的情况下尽可能保持有效。
+它们仅在其集合子祖先被删除时才变为无效。
 
-Newly created DOM elements are always valid, so their `isValid()` methods return `true`.
+新创建的DOM元素始终有效，因此其 `isValid()` 方法返回 `true`。
 
-Element validity is essential, as no methods except `isValid()` can be invoked on invalid elements.
+元素的有效性至关重要，因为除了 `isValid()` 之外，无法在无效元素上调用任何方法。
 
-## DOM Reflection
+## DOM反射 {id="dom-reflection"}
 
-DOM provides reflection, called _generic info_, which allows accessing children by tag names instead of calling getters.
-See [`DomGenericInfo`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/reflect/DomGenericInfo.java) and the `getGenericInfo()` methods in `DomElement` and `DomManager` for more information.
-`DomElement.getXmlElementName()` returns the name of the corresponding tag or attribute.
+DOM 提供了反射功能，称为 _通用信息_，允许通过标签名访问子元素，而无需调用getter方法。
+请参阅 [`DomGenericInfo`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/reflect/DomGenericInfo.java) 和 `getGenericInfo()` 方法在 `DomElement` 与 `DomManager` 中以获取更多信息。
+`DomElement.getXmlElementName()` 返回对应标签或属性的名称。
 
-## Presentation
+## 展示 {id="presentation"}
 
-`DomElement.getPresentation()` returns an [`ElementPresentation`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/ElementPresentation.java) instance,
-which provides the presentable element type, name, and optionally an icon.
-Presentations are obtained from presentation factory objects,
-which must be registered in [`ElementPresentationManager`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/ElementPresentationManager.java) as early as possible.
-It is possible to specify the type name and icon for all elements of a class, as well as ways of getting the type name, icon, and presentable name for particular objects.
-If not specified, the presentable name is taken from the object's method annotated with [`@NameValue`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/NameValue.java) that returns `String` or [`GenericValue`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/GenericValue.java).
-If there is no such method, the presentable name is `null`.
-For `DomElement`, the presentable name can also be obtained via `DomElement.getGenericInfo().getElementName()`.
+`DomElement.getPresentation()` 返回一个 [`ElementPresentation`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/ElementPresentation.java) 实例，
+该实例提供可呈现的元素类型、名称，以及可选的图标。
+呈现信息来自呈现工厂对象，
+这些对象必须在 [`ElementPresentationManager`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/ElementPresentationManager.java) 中尽早注册。
+可以指定某一类所有元素的类型名和图标，以及针对特定对象获取类型名、图标和可呈现名称的方式。
+如果未指定，则可呈现名称来自对象上带有 [`@NameValue`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/NameValue.java) 注解的、返回 `String` 或 [`GenericValue`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/GenericValue.java) 的方法。
+如果不存在这样的方法，可呈现名称为 `null`。
+对于 `DomElement`，可呈现名称也可通过 `DomElement.getGenericInfo().getElementName()` 获取。
 
-## Events
+## 事件 {id="events"}
 
-To receive notifications about every change in the DOM model, add a [`DomEventListener`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/DomEventListener.java) to `DomManager`.
-DOM supports the following events: tag value changed, element defined/undefined/changed, and collection child added/removed.
+为了接收关于 DOM 模型每次变更的通知，请将一个 [`DomEventListener`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/DomEventListener.java) 添加到 `DomManager` 中。
+DOM 支持以下事件：标签值更改、元素定义/未定义/更改，以及集合子元素添加/移除。
 
-## Visitor
+## 访问者 {id="visitor"}
 
-DOM provides a visitor, [`DomElementVisitor`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/DomElementVisitor.java), which is accepted by the `DomElement.accept()` and `acceptChildren()` methods.
-`DomElementVisitor` declares only one method: `visitDomElement(DomElement)`.
-It doesn't declare `visitT(T)` methods for specific types, as only the plugin knows its DOM interfaces.
-Instead, declare such methods in the visitor implementation, and DOM calls them.
-The methods can also be named `visit()`, with only the parameter type specified.
-For example, a visitor for the `Foo` and `Bar` DOM element classes can look like this:
+DOM 提供了一个访问者 [`DomElementVisitor`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/DomElementVisitor.java)，该访问者被 `DomElement.accept()` 和 `acceptChildren()` 方法所接受。
+`DomElementVisitor` 仅声明一个方法：`visitDomElement(DomElement)`。
+它不为特定类型声明 `visitT(T)` 方法，因为只有插件知晓其 DOM 接口。
+相反，在访问者实现中声明这些方法，DOM 会调用它们。
+这些方法也可以命名为 `visit()`，只需指定参数类型即可。
+例如，一个用于 `Foo` 和 `Bar` DOM 元素类的访问者可以如下所示：
 
 ```java
 class MyVisitor implements DomElementVisitor {
@@ -75,43 +75,43 @@ class MyVisitor implements DomElementVisitor {
 }
 ```
 
-## Mock and Stable Elements
+## 模拟与稳定元素 {id="mock-and-stable-elements"}
 
-DOM elements do not have to be tied to a physical file.
-`DomManager.createMockElement()` creates a virtual element of the given class for the given module.
-The element can be physical or not.
-For a physical element, DOM creates a mock document, so <control>Undo</control> is available if the document is passed to the file editor.
+DOM 元素不必与物理文件绑定。
+`DomManager.createMockElement()` 为给定模块创建指定类的虚拟元素。
+该元素可以是物理的，也可以不是。
+对于物理元素，DOM 会创建一个模拟文档，因此 <control>Undo</control> 在文档传递给文件编辑器时是可用的。
 
-`DomElement.copyFrom()` copies data from one `DomElement` to another by replacing its XML tags, so all old data is lost.
-However, the element's fixed-number children don't become invalid: they only get new tag values, attribute values, etc.
+`DomElement.copyFrom()` 通过替换其 XML 标签将数据从一个 `DomElement` 复制到另一个，因此所有旧数据都将丢失。
+然而，元素的固定数量子元素不会变为无效：它们只会获得新的标签值、属性值等。
 
-Combining `createMockElement()` and `copyFrom()` is useful for editing element contents in dialogs:
-create a mock copy of an element, edit it in the dialog, and if the user confirms the changes, copy it back to the main model.
-`DomElement.createMockCopy()` is a shortcut for creating such a copy.
+将 `createMockElement()` 与 `copyFrom()` 结合使用，有助于在对话框中编辑元素内容：
+创建一个元素的模拟副本，在对话框中编辑它，如果用户确认更改，则将其复制回主模型。
+`DomElement.createMockCopy()` 是创建此类副本的快捷方式。
 
-The IntelliJ Platform's XML parser is incremental: changes in the text don't cause the whole file to be reparsed.
-However, DOM elements can still become invalid as a result of manual edits of the XML file, even outside these elements.
-If a file editor depends on such an element, its tab may be closed, which disrupts the user.
-For example, the user opens an editor for an entity bean named "SomeEntity", then changes the tag name in XML from `entity` to `session` and back to `entity`.
-No DOM element survives such a change, but the editor should stay open.
-To handle this, use `DomManager.createStableValue(Factory factory)`.
-It creates a DOM element that delegates all calls to a real element returned by the factory.
-When the real element becomes invalid, DOM calls the factory again, and if it returns a valid element, the element becomes the new delegate.
-In the EJB example, the factory would look up the entity bean named "SomeEntity" again.
+IntelliJ 平台的 XML 解析器是增量的：文本中的更改不会导致整个文件被重新解析。
+然而，由于对 XML 文件的手动编辑，即使在这些元素之外，DOM 元素仍可能变得无效。
+如果文件编辑器依赖于这样的元素，其标签页可能会被关闭，从而干扰用户。
+例如，用户打开一个名为“SomeEntity”的实体bean的编辑器，然后将 XML 中的标签名从 `entity` 改为 `session`，再改回 `entity`。
+没有任何 DOM 元素能经受这样的变更，但编辑器应保持打开状态。
+为处理这种情况，使用 `DomManager.createStableValue(Factory factory)`。
+它创建一个 DOM 元素，将所有调用委托给工厂返回的真实元素。
+当真实元素变得无效时，DOM 会再次调用工厂，如果工厂返回一个有效元素，则该元素将成为新的代理。
+在 EJB 示例中，工厂会再次查找名为 "SomeEntity" 的实体bean。
 
-Stable DOM elements also implement [`StableElement`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/StableElement.java), which provides the following methods:
+稳定的 DOM 元素也实现了 [`StableElement`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/StableElement.java)，提供了以下方法：
 
-* `DomElement getWrappedElement()` - returns the current element to which all method calls are delegated.
-* `void invalidate()` - makes the wrapped element invalid.
-  The next method call causes the factory to create a new delegate.
-* `void revalidate()` - calls the factory, and if it returns a new element (different from the currently wrapped one), invalidates the old element and adopts the new one.
+* `DomElement getWrappedElement()` - 返回当前所有方法调用被委托的目标元素。
+* `void invalidate()` - 使包装的元素无效。
+  下一个方法调用将导致工厂创建一个新的代理。
+* `void revalidate()` - 调用工厂，如果返回的新元素（不同于当前包装的元素），则使旧元素无效并采用新元素。
 
-## Models Across Multiple Files
+## 多文件间的模型 {id="models-across-multiple-files"}
 
-Many frameworks require a set of XML configuration files (_fileset_) to work as one model, so resolving and navigation work across all related DOM files.
-Depending on the plugin, filesets can be provided implicitly (based on the existing framework setup in the project) or configured by the user (usually via a dedicated [`Facet`](%gh-ic%/platform/lang-core/src/com/intellij/facet/Facet.java)).
+许多框架需要一组 XML 配置文件（_fileset_）共同构成一个模型，因此解析和导航操作需在所有相关 DOM 文件之间进行。
+根据插件的不同，文件集可以隐式提供（基于项目中现有的框架设置）或由用户配置（通常通过一个专用的 [`Facet`](%gh-ic%/platform/lang-core/src/com/intellij/facet/Facet.java)）。
 
-Extend [`DomModelFactory`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/model/impl/DomModelFactory.java)
-(or [`BaseDomModelFactory`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/model/impl/BaseDomModelFactory.java) for non-[`Module`](%gh-ic%/platform/core-api/src/com/intellij/openapi/module/Module.java) scope)
-and provide an implementation of [`DomModel`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/model/DomModel.java).
-Usually, the `DomModel` implementation also provides search and utility methods.
+扩展 [`DomModelFactory`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/model/impl/DomModelFactory.java)
+（或 [`BaseDomModelFactory`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/model/impl/BaseDomModelFactory.java) 用于非 [`Module`](%gh-ic%/platform/core-api/src/com/intellij/openapi/module/Module.java) 作用域）
+并提供 [`DomModel`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/model/DomModel.java) 的实现。
+通常，`DomModel` 的实现也提供搜索和工具方法。

@@ -1,71 +1,71 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-<link-summary>Configuring and getting information about a project SDK.</link-summary>
+<link-summary>配置并获取项目 SDK 信息。</link-summary>
 
 # SDK
 
 <tldr>
 
-**Product Help**: [SDKs](https://www.jetbrains.com/help/idea/working-with-sdks.html)
+**产品帮助**：[SDKs](https://www.jetbrains.com/help/idea/working-with-sdks.html)
 
 </tldr>
 
-Every project uses a Software Development Kit (SDK).
-For Java projects, the SDK is referred to as the JDK (Java Development Kit).
-The SDK determines which API library is used to build the project.
-If a project is multi-module, the project SDK by default is common for all modules within the project.
-Optionally, individual SDKs for each module can be configured.
+每个项目都使用一个软件开发工具包（SDK）。
+对于 Java 项目，SDK 称为 JDK（Java 开发工具包）。
+SDK 决定项目使用哪个 API 库进行构建。
+如果项目是多模块项目，项目 SDK 默认对项目内所有模块通用。
+可选地，可以为每个模块单独配置 SDK。
 
-## Working with SDKs
+## 工作与 SDK {id="working-with-sdks"}
 
 <include from="project.md" element-id="useWorkspaceModelAPI"/>
 
-### Getting Project SDK Information
+### 获取项目 SDK 信息 {id="getting-project-sdk-information"}
 
-The information about the project SDK is accessed via [`ProjectRootManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectRootManager.java) like the following example shows
+项目 SDK 的信息通过 [`ProjectRootManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectRootManager.java) 获取，如下示例所示
 
 ```java
 Sdk projectSdk = ProjectRootManager.getInstance(project).getProjectSdk();
 ```
 
-### Getting and Setting Project SDK Attributes
+### 获取和设置项目 SDK 属性 {id="getting-and-setting-project-sdk-attributes"}
 
-* To get the project-level SDK:
+* 获取项目级别的 SDK：
 
   ```java
   Sdk projectSdk = ProjectRootManager.getInstance(project).getProjectSdk();
   ```
 
-* To get the project-level SDK name:
+* 获取项目级别的 SDK 名称：
 
   ```java
   String projectSdkName = ProjectRootManager.getInstance(project).getProjectSdkName();
   ```
 
-* To set the project-level SDK:
+* 设置项目级别的 SDK：
 
   ```java
   ProjectRootManager.getInstance(project).setProjectSdk(sdk);
   ```
 
-* To set the project-level SDK name:
+* 设置项目级别的 SDK 名称：
 
   ```java
   ProjectRootManager.getInstance(project).setProjectSdkName(name, sdk.getSdkType().getName());
   ```
 
-See the [project_model](%gh-sdk-samples-master%/project_model/src/main/java/org/intellij/sdk/project/model/ProjectSdkAction.java) code sample to get more familiar with the SDK manipulation toolset.
+参阅 [项目模型](%gh-sdk-samples-master%/project_model/src/main/java/org/intellij/sdk/project/model/ProjectSdkAction.java) 代码示例以更熟悉 SDK 操作工具集。
 
-### Available SDKs
+### 可用的 SDK {id="available-sdks"}
 
-[`ProjectJdkTable`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/projectRoots/ProjectJdkTable.java) can be used to query and modify configured SDKs.
+[`ProjectJdkTable`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/projectRoots/ProjectJdkTable.java) 可用于查询和修改已配置的 SDK。
 
-### Working with a Custom SDK
+### 工作与自定义 SDK {id="working-with-a-custom-sdk"}
 
-To create a custom SDK, provide a class extending [`SdkType`](%gh-ic%/platform/lang-core/src/com/intellij/openapi/projectRoots/SdkType.java), leave `saveAdditionalData()` blank,
-and register it in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.sdkType"/></include>.
+要创建一个自定义 SDK，需提供一个继承自 [`SdkType`](%gh-ic%/platform/lang-core/src/com/intellij/openapi/projectRoots/SdkType.java) 的类，并留空 `saveAdditionalData()`
+并在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.sdkType"/></include> 中注册它。
 
-To make SDK settings persistent, override `setupSdkPaths()` and save settings by `modificator.commitChanges()`:
+为使 SDK 设置持久化，需重写 `setupSdkPaths()` 并通过 `modificator.commitChanges()` 保存设置：
 
 ```java
 
@@ -78,20 +78,20 @@ public boolean setupSdkPaths(@NotNull Sdk sdk, @NotNull SdkModel sdkModel) {
 }
 ```
 
-To let a user select an SDK, see [`ProjectJdksEditor`](%gh-ic%/java/idea-ui/src/com/intellij/openapi/projectRoots/ui/ProjectJdksEditor.java).
+为了让用户选择一个 SDK，请参阅 [`ProjectJdksEditor`](%gh-ic%/java/idea-ui/src/com/intellij/openapi/projectRoots/ui/ProjectJdksEditor.java)。
 
-However, it is not recommended to use "SDK" in non-IntelliJ IDEA IDEs.
-Although "SDK" is available in most JetBrains products, `ProjectJdksEditor` is specific to Java, making the operation around "SDK" difficult.
-The recommended way of managing "SDK" settings is to create a [`CustomStepProjectGenerator`](%gh-ic%/platform/lang-impl/src/com/intellij/ide/util/projectWizard/CustomStepProjectGenerator.java) implementation and save settings in a [`PersistentStateComponent`](persisting_state_of_components.md).
+然而，在非 IntelliJ IDEA 的 IDE 中使用 "SDK" 并不被推荐。
+尽管 "SDK" 在大多数 JetBrains 产品中可用，但 `ProjectJdksEditor` 仅适用于 Java，使得围绕 "SDK" 的操作变得困难。
+管理 "SDK" 设置的推荐方式是创建一个 [`CustomStepProjectGenerator`](%gh-ic%/platform/lang-impl/src/com/intellij/ide/util/projectWizard/CustomStepProjectGenerator.java) 实现，并将设置保存到 [`PersistentStateComponent`](persisting_state_of_components.md) 中。
 
-## Assisting in Setting Up an SDK
+## 协助设置 SDK {id="assisting-in-setting-up-an-sdk"}
 
-Prompting the user with a notification to set up an SDK can help them get up-and-running with a plugin faster.
-Use <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectSdkSetupValidator"/></include> to register an implementation of
+通过通知用户设置 SDK 可帮助他们更快地使用插件。
+使用 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectSdkSetupValidator"/></include> 注册一个实现
 [`ProjectSdkSetupValidator`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/daemon/ProjectSdkSetupValidator.java)
-to notify the user if they are missing an SDK.
+以在用户缺少 SDK 时通知他们。
 
-The following is a simplified example that checks whether an instance of "DemoSdk" has been configured in the project when the user opens a "DemoFileType":
+以下是一个简化示例，当用户打开一个 "DemoFileType" 时，检查项目中是否已配置了 "DemoSdk" 的实例：
 
 ```kotlin
 internal class DemoProjectSdkSetupValidator : ProjectSdkSetupValidator {
@@ -117,15 +117,15 @@ internal class DemoProjectSdkSetupValidator : ProjectSdkSetupValidator {
 }
 ```
 
-Within `DemoProjectSdkSetupValidator`:
+在 `DemoProjectSdkSetupValidator` 内部：
 
-* `isApplicableFor()` checks what condition(s) should be met to run the validation.
-* `getErrorMessage()` runs the validation and returns an appropriate error message if the validation fails.
-* If the validation is successful, then it should return null.
-* `getFixHandler()` returns an `EditorNotificationPanel.ActionHandler` that enables the user to execute a quick fix to resolve the validation issue.
+* `isApplicableFor()` 检查在运行验证时应满足的条件。
+* `getErrorMessage()` 执行验证，并在验证失败时返回适当错误信息。
+* 如果验证成功，则应返回 null。
+* `getFixHandler()` 返回一个 `EditorNotificationPanel.ActionHandler`，使用户能够执行快速修复以解决验证问题。
 
-> `ProjectSdkSetupValidator` will not work in IntelliJ Platform-based IDEs such as PyCharm.
-> In such cases, register an implementation of [`EditorNotificationProvider`](%gh-ic%/platform/platform-api/src/com/intellij/ui/EditorNotificationProvider.java)
-> via <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.editorNotificationProvider"/></include> and override the `createNotificationPanel()` method with the required conditionality and panel setup.
+> `ProjectSdkSetupValidator` 在基于 IntelliJ 平台的 IDE（如 PyCharm）中将无法使用。
+> 在此类情况下，注册 [`EditorNotificationProvider`](%gh-ic%/platform/platform-api/src/com/intellij/ui/EditorNotificationProvider.java) 的实现。
+> 通过 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.editorNotificationProvider"/></include> 注册，并重写 `createNotificationPanel()` 方法以包含所需的条件和面板设置。
 >
 {style="warning"}

@@ -1,6 +1,6 @@
 <!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Incompatible Changes in IntelliJ Platform and Plugins API
+# IntelliJ 平台和插件 API 的不兼容变更
 
 <!--
 =============== DO NOT RENAME OR MOVE THIS FILE ===============
@@ -63,32 +63,32 @@ NOTE: You are allowed to prettify the pattern using links: [`org.example.Foo`](h
 NOTE: Entries not starting with code quotes (`name`) can be added to document non-code changes and will be skipped in API verification.
 -->
 
-<link-summary>List of known Breaking API Changes by version</link-summary>
+<link-summary>按版本列出已知的不兼容 API 变更</link-summary>
 
-IntelliJ API may be occasionally changed between releases, leading to existing plugins' incompatibilities with newer IDE builds.
+IntelliJ API 在发布之间可能会偶尔发生变化，导致现有插件与新版本 IDE 构建不兼容。
 
-See [](verifying_plugin_compatibility.md) on how to use Plugin Verifier and IDE inspections to check such problems.
+请参阅 [](verifying_plugin_compatibility.md) 了解如何使用 插件验证器 和 IDE 检查来检测此类问题。
 
 <include from="snippets.topic" element-id="subscribeNews"/>
 
-## Known Breaking Changes
+## 已知的不兼容变更 {id="known-breaking-changes"}
 
-The following pages list the breaking changes in IDE and plugin releases with required/recommended steps to take by plugin authors.
+以下页面列出了 IDE 和插件发布中的不兼容变更，并为插件开发者提供了必须或推荐采取的步骤。
 
-* [Changes in 2027.*](api_changes_list_2027.md)
-* [Changes in 2026.*](api_changes_list_2026.md)
-* [Changes in 2025.*](api_changes_list_2025.md)
-* [Changes in 2024.*](api_changes_list_2024.md)
-* [Changes in 2023.*](api_changes_list_2023.md)
+* [2027.* 版变更](api_changes_list_2027.md)
+* [2026.* 版变更](api_changes_list_2026.md)
+* [2025.* 版变更](api_changes_list_2025.md)
+* [2024.* 版变更](api_changes_list_2024.md)
+* [2023.* 版变更](api_changes_list_2023.md)
 
-### Older Versions
+### 更早版本 {id="older-versions"}
 
 {collapsible="true" default-state="collapsed"}
 
-* [Changes in 2022.*](api_changes_list_2022.md)
-* [Changes in 2021.*](api_changes_list_2021.md)
-* [Changes in 2020.*](api_changes_list_2020.md)
+* [2022.* 版变更](api_changes_list_2022.md)
+* [2021.* 版变更](api_changes_list_2021.md)
+* [2020.* 版变更](api_changes_list_2020.md)
 
-## Bundled Library Updates
+## 内置库更新 {id="bundled-library-updates"}
 
-Information about bundled Third-Party Software/Libraries and their respective versions is available [here](https://www.jetbrains.com/legal/third-party-software/).
+关于内置第三方软件/库及其各自版本的信息，请参阅 [此处](https://www.jetbrains.com/legal/third-party-software/)。

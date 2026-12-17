@@ -1,16 +1,16 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Project Wizard Tutorial
+# 项目向导教程
 
-<link-summary>The Project Wizard Tutorial section overview.</link-summary>
+<link-summary>了解如何为 IDE 添加自定义项目向导。</link-summary>
 
-This set of tutorials shows how to manipulate the process of project creation.
-Configuring the Project Wizard enables the following:
+本系列教程展示了如何操作项目创建过程。
+配置项目向导可实现以下功能：
 
 1. [](adding_new_steps.md)
 2. [](module_types.md)
 
-**Note:**
+**注意：**
 
-The main utilities to configure a custom project wizard can be found in the package
+配置自定义项目向导的主要工具位于以下包中
 [lang-api.ide.util.projectWizard](%gh-ic%/platform/lang-api/src/com/intellij/ide/util/projectWizard).

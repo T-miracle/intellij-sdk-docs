@@ -1,47 +1,47 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Rider Plugin Development
+# Rider 插件开发
 
-<link-summary>Introduction to developing plugins for Rider.</link-summary>
+<link-summary>了解如何为 Rider 开发插件。</link-summary>
 
 <var name="productID" value="rider"/>
 <var name="marketplaceProductID" value="rider"/>
 <include from="snippets.topic" element-id="jetbrainsIDE_TLDR"/>
 
-Rider plugins are generally used to expose the functionality of a [ReSharper](https://www.jetbrains.com/resharper/) plugin.
-[Rider](https://www.jetbrains.com/rider/) uses the IntelliJ Platform somewhat [differently](intellij_platform.md#rider) than other Platform-based based IDEs.
-Rider uses the IntelliJ Platform to provide the user interface for a C# and .NET IDE but uses ReSharper to provide the language-specific features.
+Rider 插件通常用于暴露 [ReSharper](https://www.jetbrains.com/resharper/) 插件的功能。
+[Rider](https://www.jetbrains.com/rider/) 在 IntelliJ 平台上的使用方式比其他基于平台的 IDE 更为 [不同地](intellij_platform.md#rider)。
+Rider 基于 IntelliJ 平台构建 C# 和 .NET IDE 的用户界面，语言专属功能由 ReSharper 提供。
 
-> Rider is free for non-commercial use
+> Rider 免费用于非商业用途
 
-## IntelliJ IDEA Configuration for Rider Plugin Development
+## IntelliJ IDEA 配置用于 Rider 插件开发 {id="intellij-idea-configuration-for-rider-plugin-development"}
 
-Although there is no dedicated Rider SDK, the [ReSharper DevGuide](https://www.jetbrains.com/help/resharper/sdk/getting_started.html) addresses the subject of plugins for Rider.
-The documentation describes the [configuration](https://www.jetbrains.com/help/resharper/sdk/creating_plugin.html) of the Gradle build script and <path>settings.gradle</path> file to build a Rider plugin using the [Gradle build system](creating_plugin_project.md) in IntelliJ IDEA.
+尽管没有专用的 Rider SDK，但 [ReSharper 开发指南](https://www.jetbrains.com/help/resharper/sdk/getting_started.html) 涵盖了 Rider 插件的相关主题。
+文档描述了 [配置](https://www.jetbrains.com/help/resharper/sdk/creating_plugin.html) 中 Gradle 构建脚本和 <path>settings.gradle</path> 文件，用于使用 [Gradle 构建系统](creating_plugin_project.md) 在 IntelliJ IDEA 中构建 Rider 插件。
 
-> See [](rider_extension_point_list.md) for the complete list.
+> 请参阅 [](rider_extension_point_list.md) 以获取完整列表。
 >
 {style="note"}
 
-## Developing Rider Plugins with the IDEA and ReSharper SDKs
+## 使用 IDEA 和 ReSharper SDK 开发 Rider 插件 {id="developing-rider-plugins-with-the-idea-and-resharper-sdks"}
 
-Before starting a new Rider plugin project, review the article [Writing plugins for ReSharper and Rider](https://blog.jetbrains.com/dotnet/2019/02/14/writing-plugins-resharper-rider/).
-In particular, this article discusses _One Template to Rule Them All_, a way to quickly get started writing plugins for both Rider and ReSharper.
+在开始新的 Rider 插件项目之前，请查阅文章 [为 ReSharper 和 Rider 编写插件](https://blog.jetbrains.com/dotnet/2019/02/14/writing-plugins-resharper-rider/)。
+尤其是本文讨论了 _One Template to Rule Them All_，一种快速开始为 Rider 和 ReSharper 编写插件的方法。
 
-More background information is available in the [Building a .NET IDE with JetBrains Rider](https://www.codemag.com/Article/1811091/Building-a-.NET-IDE-with-JetBrains-Rider) article, which includes a high-level description of the _Rider Protocol_ communication process between Rider and ReSharper.
-The article is a good counterpoint to the ReSharper DevGuide content, which discusses the protocol at the code level.
+更多背景信息请参阅 [使用 JetBrains Rider 构建 .NET IDE](https://www.codemag.com/Article/1811091/Building-a-.NET-IDE-with-JetBrains-Rider) 文章，其中包含 Rider 与 ReSharper 之间 _Rider Protocol_ 通信过程的高层次描述。
+该文章是 ReSharper DevGuide 内容的良好补充，后者从代码层面讨论了该协议。
 
-## Including Custom Settings into a Plugin
+## 将自定义设置纳入插件 {id="including-custom-settings-into-a-plugin"}
 
-Rider plugins may introduce their own <path>.DotSettings</path> files with customized [ReSharper settings](https://www.jetbrains.com/help/resharper/Sharing_Configuration_Options.html).
-This is useful e.g., when a plugin brings its own file templates.
+Rider 插件可以引入自己的 <path>.DotSettings</path> 文件，并包含定制化的 [ReSharper 设置](https://www.jetbrains.com/help/resharper/Sharing_Configuration_Options.html)。
+这在 例如 中非常有用，当插件自带文件模板时。
 
-For the ReSharper part to pick these settings, the settings files should be available in the plugin JAR file under the path <path>dotnet/Extensions/\$backend-plugin-id\$/settings</path>, where `backend-plugin-id` is calculated according to the following rules:
+为了让 ReSharper 部分能够识别这些设置，设置文件应位于插件 JAR 文件的路径 <path>dotnet/Extensions/\$backend-plugin-id\$/settings</path> 下，其中 `backend-plugin-id` 根据以下规则计算：
 
-- if the IntelliJ plugin id (the [`<id>`](plugin_configuration_file.md#idea-plugin__id) element of the <path>[plugin.xml](plugin_configuration_file.md)</path>) includes a dot, then `backend-plugin-id` is the same as the IntelliJ plugin id;
-- otherwise, the `backend-plugin-id` is a concatenation of the IntelliJ plugin vendor name (the [`<vendor>`](plugin_configuration_file.md#idea-plugin__vendor) element of the <path>plugin.xml</path>) and the IntelliJ plugin id.
+- 如果 IntelliJ 插件 ID（即 <path>[plugin.xml](plugin_configuration_file.md)</path> 中的 [`<id>`](plugin_configuration_file.md#idea-plugin__id) 元素）包含点号，则 `backend-plugin-id` 与 IntelliJ 插件 ID 相同；
+- 否则，`backend-plugin-id` 是 IntelliJ 插件供应商名称（[`<vendor>`](plugin_configuration_file.md#idea-plugin__vendor) 元素的 <path>plugin.xml</path>）和 IntelliJ 插件 ID 的拼接。
 
-For example, for a plugin with the following <path>plugin.xml</path> contents, the file <path>dotnet/Extensions/com.example.awesomeplugin/settings/templates.DotSettings</path> would be picked up:
+例如，对于一个具有以下 <path>plugin.xml</path> 内容的插件，会选取文件 <path>dotnet/Extensions/com.example.awesomeplugin/settings/templates.DotSettings</path>：
 
 ```xml
 <idea-plugin>
@@ -50,7 +50,7 @@ For example, for a plugin with the following <path>plugin.xml</path> contents, t
 </idea-plugin>
 ```
 
-And the following <path>plugin.xml</path> would require placing the file under <path>dotnet/Extensions/Jean-Luc Picard.Enterprise/settings/templates.DotSettings</path> path:
+而以下 <path>plugin.xml</path> 则需要将文件放置在 <path>dotnet/Extensions/Jean-Luc Picard.Enterprise/settings/templates.DotSettings</path> 路径下：
 
 ```xml
 <idea-plugin>
@@ -60,11 +60,11 @@ And the following <path>plugin.xml</path> would require placing the file under <
 </idea-plugin>
 ```
 
-## Using Custom Icons from the Dotnet Rider Plugin Part
+## 从 Dotnet Rider 插件部分使用自定义图标 {id="using-custom-icons-from-the-dotnet-rider-plugin-part"}
 
-Some feature integrations, like adding a new gutter mark or a new line marker, require passing an Icon from the Dotnet plugin part to the IntelliJ plugin part.
+一些功能集成，比如添加新的 gutter 标记或新的行标记，需要将 Dotnet 插件部分的 Icon 传递给 IntelliJ 插件部分。
 
-A registration of an icon for such cases can be accomplished so:
+可以通过如下方式注册此类情况的图标：
 
 ```c#
 public static class MyIconIds
@@ -75,14 +75,14 @@ public static class MyIconIds
 }
 ```
 
-Then an icon should be turned into a model icon to be passed through the protocol with a call similar to the following:
+然后应将图标转换为模型图标，通过类似以下调用传递给协议：
 
 ```c#
 var modelIcon = Shell.Instance.GetComponent<IIconHost>()
         .Transform(frontendIconId);
 ```
 
-The complete lifting routine in the IntelliJ plugin part for a model yielded by `IIconHost` can be achieved in the following way:
+IntelliJ 插件部分针对由 `IIconHost` 生成的模型的完整提升流程可以按如下方式实现：
 
 ```kotlin
 // Get the first classloader from the list
@@ -107,33 +107,33 @@ fun liftIcon(model: FrontendIconModel): Icon {
 }
 ```
 
-If it is required for an implementation of a custom feature, the entry point for this conversion can be called so:
+如果需要为自定义功能的实现提供支持，可以调用此转换的入口点：
 
 ```kotlin
 val icon = service<ProtocolIconRegistryService>().createIcon(iconModel)
 ```
 
-The example for such icon passing can be found in the [JetBrains Rider Plugin Template](https://github.com/ForNeVeR/rider-plugin-template).
+这种图标传递的示例可以在 [JetBrains Rider 插件模板](https://github.com/ForNeVeR/rider-plugin-template) 中找到。
 
-Please note that this way of setting up backend icon IDs for a plugin will work _only_ in Rider.
-If the plugin is designed to work with _both_ ReSharper and Rider, add the icon as a _custom compiled icon_
-following the instructions in the [ReSharper DevGuide](https://www.jetbrains.com/help/resharper/sdk/Platform__Icons.html#custom-compiled-icons).
+请注意，这种方式设置插件后端图标 ID 只在 Rider 中有效。
+如果插件设计用于同时与 ReSharper 和 Rider 共同工作，请将图标作为 _自定义编译图标_ 添加。
+具体步骤见 [ReSharper 开发指南](https://www.jetbrains.com/help/resharper/sdk/Platform__Icons.html#custom-compiled-icons)。
 
-To be loaded in the IntelliJ Platform, such icons are expected to be present under <path>/resharper/$category/$iconName.svg</path> in _some_ plugin resources directory, where:
-- `$category` is the name of the generated `ThemedIcons` C# class without the `ThemedIcons` suffix
-- `$iconName` is the name of the generated icon C# class
-The classloader lookup routine is the same in this case as with the `FrontendIconModel`s.
+为了在 IntelliJ 平台中加载，此类图标应存在于 _某些_ 插件资源目录下的 <path>/resharper/$category/$iconName.svg</path> 中，其中：
+- `$category` 是生成的 `ThemedIcons` C# 类的名称，需去掉 `ThemedIcons` 后缀
+- 类加载器查找流程在此情况下与 `$iconName` 相同。
+类加载器的查找过程在此情况下与 `FrontendIconModel` 相同。
 
-## Open Source Rider Plugins
+## 开源 Rider 插件 {id="open-source-rider-plugins"}
 
-It can be useful to refer to existing projects to help understand how to build plugins for Rider.
-The following list of plugins is all open source and can demonstrate how to implement different functionality.
-Please note that the list includes ReSharper plugins as well as Rider plugins.
-Since a lot of Rider's language features are shared with the ReSharper engine, and since the Rider SDK includes the ReSharper SDK, then it can be useful to look at ReSharper plugins too.
-Also note that these plugins might not be up to date with the current SDK.
+参考现有项目有助于理解如何为 Rider 开发插件。
+以下列出的插件均为开源项目，可展示如何实现不同的功能。
+请注意，该列表包含 ReSharper 插件以及 Rider 插件。
+由于 Rider 的许多语言特性与 ReSharper 引擎共享，且 Rider SDK 包含 ReSharper SDK，因此查看 ReSharper 插件也可能很有帮助。
+同时请注意，这些插件可能与当前 SDK 的版本不一致。
 
-* [Unity support for both ReSharper and Rider](https://github.com/JetBrains/resharper-unity)
-* [F# support in JetBrains Rider](https://github.com/JetBrains/fsharp-support)
+* [ReSharper 和 Rider 对 Unity 的支持](https://github.com/JetBrains/resharper-unity)
+* [JetBrains Rider 对 F# 的支持](https://github.com/JetBrains/fsharp-support)
 * [AgentMulder](https://github.com/ERNICommunity/AgentMulder/)
 * [CognitiveComplexity](https://github.com/matkoch/resharper-cognitivecomplexity/)
 * [CyclomaticComplexity](https://github.com/JetBrains/resharper-cyclomatic-complexity/)
@@ -143,9 +143,9 @@ Also note that these plugins might not be up to date with the current SDK.
 * [PresentationAssistant](https://github.com/JetBrains/resharper-presentation-assistant/)
 * [StyleCop](https://github.com/StyleCop/StyleCop.ReSharper/)
 * [Xao](https://github.com/hmemcpy/ReSharper.Xao/)
-* [Azure Toolkit for Rider](https://github.com/JetBrains/azure-tools-for-intellij)
-* [T4 language support for both ReSharper and Rider](https://github.com/JetBrains/ForTea)
+* [Rider 中的 Azure 工具包](https://github.com/JetBrains/azure-tools-for-intellij)
+* [ReSharper 和 Rider 对 T4 语言的支持](https://github.com/JetBrains/ForTea)
 
-## Getting Help
+## 获取帮助 {id="getting-help"}
 
 <include from="snippets.topic" element-id="implementationSupport"></include>

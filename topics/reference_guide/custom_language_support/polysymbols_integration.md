@@ -1,21 +1,21 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Poly Symbols Integration with Language Features
+# Poly Symbols 与语言特性集成
 <primary-label ref="2025.2"/>
 
-<link-summary>How to integrate Poly Symbols with a particular language feature.</link-summary>
+<link-summary>如何将 Poly Symbols 与特定语言特性集成。</link-summary>
 
-IDEs provide built-in support for Poly Symbols integration with the main language features of HTML, CSS, JavaScript, and TypeScript.
-Contribution of static symbols can be achieved through Web Types or Custom Elements Manifest.
-The dynamic symbols, as a result of source code analysis, should be contributed through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt).
+IDE 为 Poly Symbols 与 HTML、CSS、JavaScript、TypeScript 等主要语言特性集成提供了内置支持。
+静态符号的贡献可以通过 Web Types 或自定义元素清单（Custom Elements Manifest）实现。
+通过源代码分析得到的动态符号，应通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt) 贡献。
 
-The concept of contributing symbols is similar to how code completion works.
-Platform runs multiple code completion contributors to build a list of available items for a particular place in the code.
-Later on,the list is displayed to the user.
-Query executor, on the other hand, uses a list of contributed [`PolySymbolScope`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolScope.kt)s at a given location to either list all available symbols, get code completions, or match a name against the list of available symbols.
+符号贡献的概念与代码补全的工作方式类似。
+平台运行多个代码补全贡献者，以构建特定代码位置下可用项的列表。
+之后，该列表会显示给用户。
+查询执行器则使用给定位置的贡献 [`PolySymbolScope`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolScope.kt) 列表，来列出所有可用符号、获取代码补全建议，或将名称与可用符号列表进行匹配。
 
-The implementations should register query scope providers by calling the `registrar` parameter methods.
-The registrar works as a builder, but each call creates a new instance, so build stages can be reused, for example:
+实现应通过调用 `registrar` 参数方法来注册查询作用域提供者。
+注册器充当构建器，但每次调用都会创建新实例，因此构建阶段可以被复用，例如：
 
 ```kotlin
 registrar
@@ -44,286 +44,286 @@ registrar
   }
 ```
 
-The order in which the builder methods are called does not affect the final performance.
-Framework reorders conditions in the best way to efficiently match contributors with locations in the code.
+构建方法调用的顺序不会影响最终性能。
+框架会以最高效的方式重新排列条件，以便将贡献者与代码中的位置进行匹配。
 
-### A Symbol Referencing Pattern
+### 一个符号引用模式 {id="a-symbol-referencing-pattern"}
 
-A common pattern for contributing symbols is to use a reference pattern to map from one kind of symbols to the other.
-Suppose a plugin can produce a list of symbols representing message bundle file property keys.
-Such symbols could have a qualified kind named: `message-bundle/properties`.
-Suppose that these message bundle properties can be used as string literal parameters to some Java method calls.
-A scope contributor would provide a scope containing all the `properties` symbols and a symbol with a reference pattern, which would map from `message-bundle/properties` to the ` java/string-literals ` kind.
-A convenient way of defining such a symbol is to use `ReferencingPolySymbol`.
+贡献符号的常见模式是使用引用模式将一种符号类型映射到另一种符号类型。
+假设一个插件可以生成一个表示消息包文件属性键的符号列表。
+这些符号可以具有一个带限定类型的名称：`message-bundle/properties`。
+假设这些消息包属性可以作为字符串字面量参数用于某些 Java 方法调用。
+一个作用域贡献者将提供一个包含所有 `properties` 符号的作用域，以及一个具有引用模式的符号，该模式将从 `message-bundle/properties` 映射到 ` java/string-literals ` 类型。
+定义此类符号的一种便捷方式是使用 `ReferencingPolySymbol`。
 
-As a result, in a particular place in the code, all provided message bundle properties should be treated as possible string literal values.
-Such an approach allows symbol contributors to abstract from the actual implementation details of registering completion providers or reference providers in a particular language and focus on building the symbol model.
+因此，在代码的某个位置，所有提供的消息包属性都应被视为可能的字符串字面量值。
+采用这种方法，符号贡献者可以抽象掉在特定语言中注册补全提供者或引用提供者的实际实现细节，专注于构建符号模型。
 
-## Supported Language Features
+## 支持的语言特性 {id="supported-language-features"}
 
 ### HTML
 
-#### Elements
+#### 元素 {id="html-elements"}
 {#html-elements}
 
-**Namespace**: `html`
+**命名空间**：`html`
 
-**Kind**: `elements`
+**类型**：`elements`
 
-Poly Symbols representing available HTML elements.
-HTML element symbols can be contributed statically or dynamically (through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)).
-The statically contributed symbols are available globally, depending on the context setting of the contributing Web Types file.
+表示可用 HTML 元素的 Poly Symbol。
+HTML 元素符号可以静态贡献或动态贡献（通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)）。
+静态贡献的符号在全局范围内可用，具体取决于贡献的 Web Types 文件的上下文设置。
 
-For dynamic contributions, the contributors should be registered with the following `PsiElement` classes:
-- [`HtmlTag`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/html/HtmlTag.java) - Poly Symbols should represent available HTML elements.
-  The HTML tag's actual name should not be taken into account when building the scope.
-- `CssElement` - Poly Symbols should represent available HTML elements within a particular CSS file.
+对于动态贡献，贡献者应使用以下 `PsiElement` 类进行注册：
+- [`HtmlTag`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/html/HtmlTag.java) - Poly Symbol 应表示可用的 HTML 元素。
+  在构建作用域时，不应考虑 HTML 标签的实际名称。
+- `CssElement`- Poly Symbols 应表示特定 CSS 文件中可用的 HTML 元素。
 
-The matched Poly Symbol tag is taken as a scope for matching HTML attributes of the tag.
+匹配到的 Poly Symbol 标签被用作匹配该标签 HTML 属性的范围。
 
-#### Attributes
+#### 属性 {id="html-attributes"}
 {#html-attributes}
 
-**Namespace**: `html`
+**命名空间**：`html`
 
-**Kind**: `attributes`
+**类型**：`attributes`
 
-Poly Symbols representing available HTML attributes.
-HTML attribute symbols can be contributed statically or dynamically (through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)).
-The statically contributed symbols are available globally, depending on the context setting of the contributing Web Types file.
-If the containing tag is matched to a Poly Symbol, it is added to the scope for attribute matching.
+Poly Symbols 表示可用的 HTML 属性。
+HTML 属性符号可以静态贡献或动态贡献（通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)）。
+静态贡献的符号在全局范围内可用，具体取决于贡献的 Web Types 文件的上下文设置。
+如果包含的标签匹配到一个 Poly Symbol，则该标签被添加到属性匹配的范围中。
 
-For dynamic contributions, the contributors should be registered with the following `PsiElement` classes:
-- [`XmlAttribute`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/xml/XmlAttribute.java) - Poly Symbols should represent available HTML attributes for matching.
-  The HTML attribute's actual name should not be taken into account when building the scope.
-  However, the parent HTML tag and other attributes can be taken into account when building the scope.
-- [`HtmlTag`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/html/HtmlTag.java) - Poly Symbols should represent available HTML attributes for matching.
-  The HTML tag and other attributes can be taken into account when building the scope.
+对于动态贡献，贡献者应使用以下 `PsiElement` 类进行注册：
+- [`XmlAttribute`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/xml/XmlAttribute.java)- Poly Symbols 应表示用于匹配的可用 HTML 属性。
+  在构建范围时，不应考虑 HTML 属性的实际名称。
+  然而，在构建范围时可以考虑父级 HTML 标签和其他属性。
+- [`HtmlTag`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/html/HtmlTag.java)- Poly Symbols 应表示用于匹配的可用 HTML 属性。
+  在构建范围时可以考虑 HTML 标签和其他属性。
 
-Dedicated support for `PolySymbol` modifiers:
-- `required` - if present, a warning will be shown if the attribute is missing.
-  Does not apply to `virtual` attributes.
-- `optional` - during `PolySymbolMatch` modifiers merge, only one of `required` and `optional` modifiers will be present in the final set.
-  The `optional` modifier may be used to force the attribute to be not `required`
-- `virtual` - specifies virtual attributes used by web frameworks.
-  Usually they are used during template compilation and missing from the final DOM.
+为 `PolySymbol` 修饰符提供专用支持：
+- `required` - 如果存在，当属性缺失时将显示警告。
+  不适用于 `virtual` 属性。
+- `optional` - 在 `PolySymbolMatch` 修饰符合并过程中，最终集合中仅会存在 `required` 和 `optional` 修饰符之一。
+  `optional` 修饰符可用于强制属性不为 `required`。
+- `virtual` - 指定由 Web 框架使用的虚拟属性。
+  通常在模板编译期间使用，最终 DOM 中不会包含这些属性。
 
-Dedicated support for `PolySymbol` `get` properties:
-- `HtmlAttributeValueProperty` - A special property to support symbols representing HTML attributes.
-  It can specify the kind (`plain`, `expression`, `no-value`), type (`boolean`, `number`, `string`, `enum`, `complex`, `of-match`), whether an attribute value is required, a default value, and the result type of value expression in the appropriate language.
-  If the `COMPLEX` type is set, the value of `langType` will be used, and if `OF_MATCH`, the type of the `symbol` will be used.
-  When merging information from several segments in the PolySymbolMatch, the first non-null property values take precedence.
-  By default - when properties are `null` - the attribute value is of plain type and is required.
+针对 `PolySymbol` `get` 属性的专用支持：
+- `HtmlAttributeValueProperty` - 一种特殊属性，用于支持表示 HTML 属性的符号。
+  它可以指定类型（`plain`, `expression`, `no-value`）、类型（`boolean`, `number`, `string`, `enum`, `complex`, `of-match`）、属性值是否必需、默认值，以及在适当语言中值表达式的返回类型。
+  如果 `COMPLEX` 类型被设置，则使用 `langType` 的值，如果 `OF_MATCH`，则使用 `symbol` 的类型。
+  当在 PolySymbolMatch 中合并多个段的信息时，优先使用第一个非空的属性值。
+  默认情况下——当属性是 `null` 时——属性值为普通类型且为必填项。
 
 ### CSS
 
-#### Properties
+#### 属性 {id="css-properties"}
 {#css-properties}
 
-**Namespace**: `css`
+**命名空间**：`css`
 
-**Kind**: `properties`
+**类型**：`properties`
 
-Poly Symbols representing available CSS properties.
-[Custom CSS properties (variables)](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) names should be prefixed with `--`.
-CSS properties can be contributed statically or dynamically (through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)).
-The statically contributed symbols are available globally, depending on the context setting of the contributing Web Types file.
+表示可用 CSS 属性的 Poly Symbols。
+[自定义 CSS 属性（变量）](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) 的名称应前缀以 `--`。
+CSS 属性可以通过静态方式或动态方式（通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)）进行贡献。
+静态贡献的符号在全局范围内可用，具体取决于贡献的 Web Types 文件的上下文设置。
 
-Within a CSS file, the additional scope for matching properties is built from Poly Symbols matching HTML element names from terminal selectors from the enclosing ruleset.
+在 CSS 文件中，匹配属性的额外作用域是从与包含规则集中的终端选择器匹配的 HTML 元素名称的 Poly Symbols 构建的。
 
-Within an HTML element `style` attribute value, an additional scope is built from Poly Symbols matching the enclosing HTML element.
+在 HTML 元素 `style` 的属性值中，额外作用域是从与包含的 HTML 元素匹配的 Poly Symbols 构建的。
 
-Scope for custom properties (variables) references (arguments for [`var()`](https://developer.mozilla.org/en-US/docs/Web/CSS/var) function) is built the same way as for properties.
-Only properties with names starting with `--` are taken into account.
+自定义属性（变量）引用（[`var()`](https://developer.mozilla.org/en-US/docs/Web/CSS/var) 函数的参数）的作用域构建方式与属性相同。
+仅考虑名称以 `--` 开头的属性。
 
-For dynamic contributions, the contributors should be registered with the following `PsiElement` classes:
-- `CssDeclaration` - Poly Symbols should represent available CSS properties for matching.
-  The CSS declaration's actual name should not be taken into account when building the scope.
+对于动态贡献，贡献者应使用以下 `PsiElement` 类进行注册：
+- `CssDeclaration`- Poly Symbols 应表示可用于匹配的 CSS 属性。
+  在构建作用域时，不应考虑 CSS 声明的实际名称。
 
-#### Pseudo-elements
+#### 伪元素 {id="css-pseudo-elements"}
 {#css-pseudo-elements}
 
-**Namespace**: `css`
+**命名空间**：`css`
 
-**Kind**: `pseudo-elements`
+**类型**：`pseudo-elements`
 
-Poly Symbols representing available [CSS pseudo-elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements).
-Symbols names *should not* be prefixed with `::`.
-CSS pseudo-elements can be contributed statically or dynamically (through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)).
-The statically contributed symbols are available globally, depending on the context setting of the contributing Web Types file.
+表示可用 [CSS 伪元素](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements) 的 Poly Symbols。
+符号名称*不应*以 `::` 开头。
+CSS 伪元素可以通过静态方式或通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt) 动态贡献。
+静态贡献的符号在全局范围内可用，具体取决于贡献的 Web Types 文件的上下文设置。
 
-The additional scope for matching pseudo-elements is built from Poly Symbols matching HTML element name preceding the pseudo-element keyword.
+用于匹配伪元素的额外作用域是从匹配 HTML 元素名称（位于伪元素关键字前）的 Poly Symbols 构建的。
 
-For dynamic contributions, the contributors should be registered with the following `PsiElement` classes:
-- `CssPseudoSelector` - Poly Symbols should represent available CSS pseudo-elements for matching.
-  The CSS pseudo-element actual name should not be taken into account when building the scope.
+对于动态贡献，贡献者应使用以下 `PsiElement` 类进行注册：
+- `CssPseudoSelector`- Poly Symbols 应表示可用于匹配的 CSS 伪元素。
+  构建作用域时不应考虑 CSS 伪元素的实际名称。
 
-Alternatively, `CSS_PSEUDO_ELEMENTS_SYMBOL_QUERY_PATTERNS` constant may be used as the pattern.
+可以使用 `CSS_PSEUDO_ELEMENTS_SYMBOL_QUERY_PATTERNS` 常量作为模式。
 
-Dedicated support for `PolySymbol` `get` properties:
-- `CssArgumentsProperty` - `true` if pseudo-element keyword accepts arguments.
+针对 `PolySymbol` `get` 属性的专用支持：
+- `CssArgumentsProperty` - `true` 如果伪元素关键字接受参数。
 
-#### Pseudo-classes
+#### 伪类 {id="css-pseudo-classes"}
 {#css-pseudo-classes}
 
-**Namespace**: `css`
+**命名空间**：`css`
 
-**Kind**: `pseudo-classes`
+**类型**：`pseudo-classes`
 
-Poly Symbols representing available [CSS pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes).
-Symbols names *should not* be prefixed with `:`.
-CSS pseudo-classes can be contributed statically or dynamically (through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)).
-The statically contributed symbols are available globally, depending on the context setting of the contributing Web Types file.
+表示可用 [CSS 伪类](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes) 的 Poly Symbols。
+符号名称*不应*以 `:` 开头。
+CSS 伪类可以静态或动态（通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)）贡献。
+静态贡献的符号在全局范围内可用，具体取决于贡献的 Web Types 文件的上下文设置。
 
-The additional scope for matching pseudo-classes is built from Poly Symbols matching HTML element name preceding the pseudo-class keyword.
+用于匹配伪类的额外作用域是从匹配 HTML 元素名称（位于伪类关键字前）的 Poly Symbols 构建的。
 
-For dynamic contributions, the contributors should be registered with the following `PsiElement` classes:
-- `CssPseudoSelector` - Poly Symbols should represent available CSS pseudo-classes for matching.
-  The CSS pseudo-class actual name should not be taken into account when building the scope.
+对于动态贡献，贡献者应使用以下 `PsiElement` 类进行注册：
+- `CssPseudoSelector` - Poly Symbols 应表示可用于匹配的 CSS 伪类。
+  构建作用域时不应考虑 CSS 伪类的实际名称。
 
-Alternatively, `CSS_PSEUDO_CLASSES_SYMBOL_QUERY_PATTERNS` constant may be used as the pattern.
+可以使用 `CSS_PSEUDO_CLASSES_SYMBOL_QUERY_PATTERNS` 常量作为模式。
 
-Dedicated support for `PolySymbol` `get` properties:
-- `CssArgumentsProperty` - `true` if pseudo-element keyword accepts arguments.
+针对 `PolySymbol` `get` 属性的专用支持：
+- `CssArgumentsProperty` - `true` 如果伪元素关键字接受参数。
 
-#### Functions
+#### 函数 {id="css-functions"}
 {#css-functions}
 
-**Namespace**: `css`
+**命名空间**：`css`
 
-**Kind**: `functions`
+**类型**：`functions`
 
-Poly Symbols representing available [CSS functions](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Functions).
-CSS functions can be contributed statically or dynamically (through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)).
-The statically contributed symbols are available globally, depending on the context setting of the contributing Web Types file.
+表示可用 [CSS 函数](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Functions) 的 Poly Symbols。
+CSS 函数可以静态或动态（通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)）贡献。
+静态贡献的符号在全局范围内可用，具体取决于贡献的 Web Types 文件的上下文设置。
 
-The additional scope for matching functions is built from Poly Symbols matching the CSS property name, the value of which is being calculated.
+匹配函数的额外作用域是基于与 CSS 属性名匹配的 Poly Symbols 构建的，其值将被计算。
 
-For dynamic contributions, the contributors should be registered with the following `PsiElement` classes:
-- `CssFunction` - Poly Symbols should represent available CSS functions for matching.
-  The CSS function actual name should not be taken into account when building the scope.
+对于动态贡献，贡献者应使用以下 `PsiElement` 类进行注册：
+- `CssFunction`- Poly Symbols 应表示可用于匹配的 CSS 函数。
+  在构建作用域时，不应考虑 CSS 函数的实际名称。
 
-Alternatively, `CSS_FUNCTIONS_SYMBOL_QUERY_PATTERNS` constant may be used as the pattern.
+可以使用 `CSS_FUNCTIONS_SYMBOL_QUERY_PATTERNS` 常量作为模式。
 
-#### Classes
+#### 类 {id="css-classes"}
 {#css-classes}
 
-**Namespace**: `css`
+**命名空间**：`css`
 
-**Kind**: `classes`
+**类型**：`classes`
 
-Poly Symbols representing available CSS classes.
-Symbols names *should not* be prefixed with `.`.
-CSS classes can be contributed statically or dynamically (through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)).
-The statically contributed symbols are available globally, depending on the context setting of the contributing Web Types file.
+表示可用 CSS 类的 Poly Symbols。
+符号名称*不应*以 `.` 开头。
+CSS 类可以静态或动态（通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)）贡献。
+静态贡献的符号在全局范围内可用，具体取决于贡献的 Web Types 文件的上下文设置。
 
-Within a CSS file, an additional scope for matching classes is built from Poly Symbols matching the HTML element name preceding the class keyword.
+在 CSS 文件中，匹配类的额外作用域是基于匹配 HTML 元素名称（在 class 关键字前）的 Poly Symbols 构建的。
 
-Within HTML attribute `class`, the additional scope for matching classes is built from Poly Symbols matching the enclosing HTML element name.
+在 HTML 属性 `class` 中，匹配类的额外作用域是基于匹配包含的 HTML 元素名称的 Poly Symbols 构建的。
 
-For dynamic contributions, the contributors should be registered with the following `PsiElement` classes:
-- `CssClass` - Poly Symbols should represent available CSS classes for matching.
-  The CSS class actual name should not be taken into account when building the scope.
-- [`XmlAttributeValue`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/xml/XmlAttributeValue.java) - Poly Symbols should represent available CSS classes for matching within the attribute value.
+对于动态贡献，贡献者应使用以下 `PsiElement` 类进行注册：
+- `CssClass`- Poly Symbols 应表示可用于匹配的 CSS 类。
+  构建作用域时不应考虑 CSS 类的实际名称。
+- [`XmlAttributeValue`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/xml/XmlAttributeValue.java) - Poly Symbol 应表示属性值中可匹配的 CSS 类。
 
-Alternatively, `CSS_CLASSES_SYMBOL_QUERY_PATTERNS` constant may be used as the pattern.
+可以使用 `CSS_CLASSES_SYMBOL_QUERY_PATTERNS` 常量作为模式。
 
-#### Parts
+#### 部分 {id="css-parts"}
 {#css-parts}
 
-**Namespace**: `css`
+**命名空间**：`css`
 
-**Kind**: `parts`
+**类型**：`parts`
 
-Poly Symbols representing available HTML element parts for matching with [CSS `::part`](https://developer.mozilla.org/en-US/docs/Web/CSS/::part) pseudo-element.
-CSS parts can be contributed statically or dynamically (through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)).
-The statically contributed symbols are available globally, depending on the context setting of the contributing Web Types file.
+表示与 [CSS `::part`](https://developer.mozilla.org/en-US/docs/Web/CSS/::part) 伪元素匹配的 HTML 元素部分的 Poly Symbol。
+CSS 部分可以静态或动态（通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)）贡献。
+静态贡献的符号在全局范围内可用，具体取决于贡献的 Web Types 文件的上下文设置。
 
-Within a CSS file, an additional scope for matching classes is built from Poly Symbols matching HTML element name preceding the `::part` keyword.
+在 CSS 文件中，会从匹配 `::part` 关键字前的 HTML 元素名称的 Poly Symbol 中构建额外的类匹配作用域。
 
-For dynamic contributions, the contributors should be registered with the following `PsiElement` classes:
-- `CssTermImpl` - Poly Symbols should represent available CSS parts for matching.
-  The CSS part's actual name should not be taken into account when building the scope.
+对于动态贡献，贡献者应使用以下 `PsiElement` 类进行注册：
+- `CssTermImpl` - Poly Symbol 应表示可匹配的 CSS 部分。
+  构建作用域时不应考虑 CSS 部分的实际名称。
 
-Alternatively, `CSS_PARTS_SYMBOL_QUERY_PATTERNS` constant may be used as the pattern.
+可以使用 `CSS_PARTS_SYMBOL_QUERY_PATTERNS` 常量作为模式。
 
 ### JavaScript
 
-#### String Literals
+#### 字符串字面量 {id="js-string-literals"}
 {#js-string-literals}
 
-**Namespace**: `js`
+**命名空间**：`js`
 
-**Kind**: `string-literals`
+**类型**：`string-literals`
 
-Poly Symbols representing JavaScript or TypeScript string literals available in a particular location.
-Only dynamically contributed string literal symbols (through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)) have built-in support.
+表示特定位置中可用的 JavaScript 或 TypeScript 字符串字面量的 Poly Symbol。
+仅通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt) 动态贡献的字符串字面量符号具有内置支持。
 
-For dynamic contributions, the contributors should be registered with the following `PsiElement` classes:
+对于动态贡献，贡献者应使用以下 `PsiElement` 类进行注册：
 - a `JSLiteralExpression`
-- an unqualified `JSReferenceExpression`, which parent is *not* `JSIndexedPropertyAccessExpression`, `JSCallExpression` or `JSProperty`
+- 一个无限定的 `JSReferenceExpression`，其父级不是 `JSIndexedPropertyAccessExpression`，也不是 `JSCallExpression` 或 `JSProperty`
 
-Alternatively, `JS_STRING_LITERALS_SYMBOL_QUERY_PATTERNS` constant may be used as the pattern.
+可以使用 `JS_STRING_LITERALS_SYMBOL_QUERY_PATTERNS` 常量作为模式。
 
-#### Properties
+#### 属性 {id="js-properties"}
 {#js-properties}
 
-**Namespace**: `js`
+**命名空间**：`js`
 
-**Kind**: `properties`
+**类型**：`properties`
 
-Poly Symbols represent properties of an object, which is a result of a JavaScript or TypeScript expression.
-Only dynamically contributed properties symbols (through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)) have built-in support.
+多态符号表示对象的属性，该对象是 JavaScript 或 TypeScript 表达式的结果。
+仅通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt) 动态贡献的属性符号具有内置支持。
 
-For dynamic contributions, the contributors should be registered with the following `PsiElement` classes:
-- `JSObjectLiteralExpression` - Poly Symbols should represent expected properties
-- `JSExpression` - Poly Symbols should represent available properties the expression's result.
-  Parent expression is `JSReferenceExpression` or `JSIndexedPropertyAccessExpression`.
+对于动态贡献，贡献者应使用以下 `PsiElement` 类进行注册：
+- `JSObjectLiteralExpression`- 多态符号应表示预期的属性
+- `JSExpression`- 多态符号应表示表达式结果可用的属性。
+  父表达式是 `JSReferenceExpression` 或 `JSIndexedPropertyAccessExpression`。
 
-Alternatively, `JS_PROPERTIES_SYMBOL_QUERY_PATTERNS` constant may be used as the pattern.
+可以使用 `JS_PROPERTIES_SYMBOL_QUERY_PATTERNS` 常量作为模式。
 
-Dedicated support for `PolySymbol` modifiers:
-- `required` - the JavaScript property is treated as non-optional
-- `readonly` - the JavaScript property is treated as read-only
+为 `PolySymbol` 修饰符提供专用支持：
+- `required`- JavaScript 属性被视为非可选
+- `readonly`- JavaScript 属性被视为只读
 
-Dedicated support for `PolySymbol` `get` properties:
-- `JSTypeProperty` - the type will be used in JavaScript type evaluator as the type of the property
+针对 `PolySymbol` `get` 属性的专用支持：
+- `JSTypeProperty`- 类型将在 JavaScript 类型评估器中作为属性的类型使用
 
-#### Symbols
+#### 符号 {id="js-symbols"}
 {#js-symbols}
 
-**Namespace**: `js`
+**命名空间**：`js`
 
-**Kind**: `symbols`
+**类型**：`symbols`
 
-Poly Symbols representing JavaScript or TypeScript symbols available for resolve of an unqualified JavaScript reference expression.
-Only dynamically contributed symbols (through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)) have built-in support.
+多态符号表示 JavaScript 或 TypeScript 符号，这些符号可用于解析无限定的 JavaScript 引用表达式。
+仅通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt) 动态贡献的符号具有内置支持。
 
-For dynamic contributions, the contributors should be registered with the following `PsiElement` classes:
-- an unqualified `JSReferenceExpression` - Poly Symbols should represent possible symbols to which JavaScript reference could resolve.
-  The reference to the actual name should not be taken into account when building the scope.
+对于动态贡献，贡献者应使用以下 `PsiElement` 类进行注册：
+- 一个无限定名的 `JSReferenceExpression`- Poly Symbols 应表示 JavaScript 引用可能解析到的符号。
+  在构建作用域时，不应考虑实际名称的引用。
 
-Alternatively, `JS_SYMBOLS_SYMBOL_QUERY_PATTERNS` constant may be used as the pattern.
+可以使用 `JS_SYMBOLS_SYMBOL_QUERY_PATTERNS` 常量作为模式。
 
-Dedicated support for `PolySymbol` `get` properties:
-- `JSTypeProperty` - the type will be used in JavaScript type evaluator as the type of the symbol
-- `JsSymbolKindProperty` - the kind of the symbol, one of [`JsSymbolSymbolKind`](%gh-ic%/platform/polySymbols-web/src/com/intellij/polySymbols/js/JsSymbolSymbolKind.kt) values.
-  The kind will be used to render the appropriate icon in the code completion popup
+针对 `PolySymbol` `get` 属性的专用支持：
+- `JSTypeProperty`- 类型将在 JavaScript 类型评估器中作为符号的类型使用。
+- `JsSymbolKindProperty`- 符号的种类，为 [`JsSymbolSymbolKind`](%gh-ic%/platform/polySymbols-web/src/com/intellij/polySymbols/js/JsSymbolSymbolKind.kt) 值之一。
+  种类将用于在代码补全弹出窗口中渲染适当的图标。
 
-  *Integration with unqualified reference resolution is not available in TypeScript code*
+  *与无限定引用解析的集成在 TypeScript 代码中不可用*
 
-#### DOM Events
+#### DOM 事件 {id="js-events"}
 {#js-events}
 
-**Namespace**: `js`
+**命名空间**：`js`
 
-**Kind**: `events`
+**类型**：`events`
 
-Poly Symbols representing available DOM events.
-DOM events can be contributed statically or dynamically (through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)).
-The statically contributed symbols are available globally, depending on the context setting of the contributing Web Types file.
+表示可用 DOM 事件的 Poly Symbols。
+DOM 事件可以通过静态方式或动态方式（通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)）贡献。
+静态贡献的符号在全局范围内可用，具体取决于贡献的 Web Types 文件的上下文设置。
 
-The additional scope for matching DOM events is built from Poly Symbols matching enclosing HTML element name.
+用于匹配 DOM 事件的额外作用域是从匹配封闭 HTML 元素名称的 Poly Symbols 构建的。
 
-For dynamic contributions, the contributors should be registered with the following `PsiElement` classes:
-- [`HtmlTag`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/html/HtmlTag.java) - Poly Symbols should represent available DOM events for matching.
+对于动态贡献，贡献者应使用以下 `PsiElement` 类进行注册：
+- [`HtmlTag`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/html/HtmlTag.java) - Poly Symbol 应表示可用于匹配的 DOM 事件。

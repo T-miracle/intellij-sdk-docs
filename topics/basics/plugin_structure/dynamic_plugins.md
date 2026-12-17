@@ -3,9 +3,9 @@
 # 动态插件
 <primary-label ref="2020.1"/>
 
-<link-summary>使插件动态化允许在不重启 IDE 的情况下安装、更新和卸载插件，以及在开发期间热重载插件更改。</link-summary>
+<link-summary>了解如何让插件支持免重启安装、更新和卸载，以及如何在开发期间热重载更改。</link-summary>
 
-对于所有遵循以下限制的插件，可以在不重启 IDE 的情况下安装、更新和卸载插件。
+只要插件满足以下限制条件，用户就可以在不重启 IDE 的情况下安装、更新和卸载它。
 
 在插件开发期间，[自动重载](ide_development_instance.md#enabling-auto-reload) 还允许代码更改在沙盒 IDE 实例中立即生效。
 要测试动态安装是否正常工作，请验证安装 [本地构建分发](publishing_plugin.md#building-distribution) 是否成功（请参阅 [故障排除](#troubleshooting)）。

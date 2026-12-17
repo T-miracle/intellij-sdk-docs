@@ -1,21 +1,21 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# IntelliJ Platform Extension
+# IntelliJ 平台扩展
 
-<link-summary>IntelliJ Platform Gradle Plugin extension.</link-summary>
+<link-summary>IntelliJ Platform Gradle Plugin 扩展。</link-summary>
 
 <include from="tools_intellij_platform_gradle_plugin.md" element-id="faq"/>
 
-The _IntelliJ Platform Gradle Plugin_ introduces a top-level `intellijPlatform` extension.
-It consists of sections dedicated to the general Gradle plugin configuration, <path>plugin.xml</path> definition, publishing, signing, and verifying of the output plugin for IntelliJ-based IDEs.
+_IntelliJ 平台 Gradle 插件_ 引入了一个顶层 `intellijPlatform` 扩展。
+它包含专门用于通用 Gradle 插件配置、<path>plugin.xml</path> 定义、发布、签名以及验证 IntelliJ 基于 IDE 输出插件的章节。
 
 
-## IntelliJ Platform
+## IntelliJ 平台 {id="intellijPlatform"}
 {#intellijPlatform}
 
-After the IntelliJ Platform Gradle Plugin is [applied](tools_intellij_platform_gradle_plugin.md#setup), the `intellijPlatform` extension can be used to configure the plugin and common settings of the provided tasks.
+在 IntelliJ Platform Gradle Plugin 被 [已应用](tools_intellij_platform_gradle_plugin.md#setup) 之后，`intellijPlatform` 扩展可用于配置插件及提供的任务的通用设置。
 
-**Example:**
+**示例：**
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -77,51 +77,51 @@ intellijPlatform {
 ### `platformPath`
 {#intellijPlatform-platformPath}
 
-Provides read-only access to the IntelliJ Platform dependency artifact path.
+提供对 IntelliJ 平台依赖构件路径的只读访问。
 
 {type="narrow"}
-Access
-: Read-only
+访问
+: 只读
 
-Type
+类型
 : `Path`
 
-Default value
-: Path of the current IntelliJ Platform
+默认值
+: 当前 IntelliJ 平台的路径
 
 
 ### `productInfo`
 {#intellijPlatform-productInfo}
 
-Provides read-only access to the [`ProductInfo`](tools_intellij_platform_gradle_plugin_types.md#ProductInfo) object associated with the IntelliJ Platform dependency configured for the current project.
+提供对当前项目中配置的 IntelliJ 平台依赖关联的 [`ProductInfo`](tools_intellij_platform_gradle_plugin_types.md#ProductInfo) 对象的只读访问。
 
 {type="narrow"}
-Access
-: Read-only
+访问
+: 只读
 
-Type
+类型
 : [`ProductInfo`](tools_intellij_platform_gradle_plugin_types.md#ProductInfo)
 
-Default value
-: [`ProductInfo`](tools_intellij_platform_gradle_plugin_types.md#ProductInfo) of the current IntelliJ Platform
+默认值
+: 当前 IntelliJ 平台的 [`ProductInfo`](tools_intellij_platform_gradle_plugin_types.md#ProductInfo)
 
 
 ### `autoReload`
 {#intellijPlatform-autoReload}
 
-Enables auto-reload of dynamic plugins.
-Dynamic plugin will be reloaded automatically when its content is modified.
+启用动态插件的自动重新加载。
+动态插件在内容修改时将自动重新加载。
 
-This allows a much faster development cycle by avoiding a full restart of the development instance after code changes.
+这可以显著加快开发周期，避免在代码更改后需要重新启动整个开发实例。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : `true`
 
-See also:
+参阅：
 - [](ide_development_instance.md#enabling-auto-reload)
 - [Task Awares: `AutoReloadAware`](tools_intellij_platform_gradle_plugin_task_awares.md#AutoReloadAware)
 
@@ -131,48 +131,48 @@ See also:
 
 <secondary-label ref="gradle-plugin-changed-2.15.0"/>
 
-Builds an index of UI components (searchable options) for the plugin.
-Controls the execution of the [`buildSearchableOptions`](tools_intellij_platform_gradle_plugin_tasks.md#buildSearchableOptions) task.
+构建插件的 UI 组件索引（可搜索选项）。
+控制 [`buildSearchableOptions`](tools_intellij_platform_gradle_plugin_tasks.md#buildSearchableOptions) 任务的执行。
 
-The task is skipped automatically when descriptor analysis finds no `Configurable` extension points.
-The [`forceBuildSearchableOptions`](tools_intellij_platform_gradle_plugin_gradle_properties.md#forceBuildSearchableOptions) Gradle property overrides both this optimization and an explicit `buildSearchableOptions = false` setting.
+当描述符分析未发现 `Configurable` 扩展点时，该任务将自动被跳过。
+[`forceBuildSearchableOptions`](tools_intellij_platform_gradle_plugin_gradle_properties.md#forceBuildSearchableOptions)Gradle 属性会覆盖此优化以及显式的 `buildSearchableOptions = false` 设置。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : `true`
 
-See also:
+参阅：
 - [Gradle Property: `noSearchableOptionsWarning`](tools_intellij_platform_gradle_plugin_gradle_properties.md#noSearchableOptionsWarning)
 
 
 ### `instrumentCode`
 {#intellijPlatform-instrumentCode}
 
-Enables the [code instrumentation](tools_intellij_platform_gradle_plugin_tasks.md#instrumentCode) of the compiled classes.
+启用编译类的 [代码注入](tools_intellij_platform_gradle_plugin_tasks.md#instrumentCode)。
 
-Controls the execution of the [`instrumentCode`](tools_intellij_platform_gradle_plugin_tasks.md#instrumentCode) task.
+控制 [`instrumentCode`](tools_intellij_platform_gradle_plugin_tasks.md#instrumentCode) 任务的执行。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : `true`
 
 
 ### `projectName`
 {#intellijPlatform-projectName}
 
-Defines the project name, which is used for creating file structure and the build archive.
+定义项目名称，用于创建文件结构和构建归档。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Default value
+默认值
 : `project.name`
 
 
@@ -182,21 +182,21 @@ Default value
 <secondary-label ref="gradle-plugin-changed-2.12.0"/>
 <secondary-label ref="gradle-plugin-changed-2.13.0"/>
 
-The path to the sandbox container where tests and IDE instances read and write data.
+测试和 IDE 实例读写数据的沙箱容器路径。
 
-The default moved from <path>build/idea-sandbox/</path> to <path>.intellijPlatform/sandbox/</path>, outside the build directory.
-The default sandboxes survive `clean`; use [`cleanSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#cleanSandbox) to remove them.
+默认值从 <path>build/idea-sandbox/</path> 移动到 <path>.intellijPlatform/sandbox/</path>，位于构建目录之外。
+默认沙箱在 `clean` 中得以保留；使用 [`cleanSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#cleanSandbox) 来移除它们。
 
-Sandbox paths beneath this container also include the project name.
+本容器下的沙箱路径也包含项目名称。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
-Default value
+默认值
 : <path>[intellijPlatform.caching.path](#intellijPlatform-caching-path)/sandbox</path>
 
-See also:
+参阅：
 - [Tasks: `prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox)
 - [Task Awares: `SandboxAware`](tools_intellij_platform_gradle_plugin_task_awares.md#SandboxAware)
 
@@ -207,17 +207,17 @@ See also:
 <primary-label ref="gradle-plugin-2.19.0"/>
 <secondary-label ref="incubating"/>
 
-Specifies the IntelliJ IDEA subscription key file used by sandbox-producing tasks.
-The key file is copied to <path>config/idea.key</path>, and `com.intellij.modules.ultimate` is removed from <path>config/disabled_plugins.txt</path> in each prepared sandbox.
-An individual [`PrepareSandboxTask`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox-subscriptionKey) can override this project-level value.
-Relative paths supplied through the Gradle property are resolved against the current project directory.
+指定用于沙箱生成任务的 IntelliJ IDEA 订阅密钥文件。
+密钥文件被复制到 <path>config/idea.key</path>，并在每个准备好的沙箱中从 <path>config/disabled_plugins.txt</path> 中移除 `com.intellij.modules.ultimate`。
+每个单独的 [`PrepareSandboxTask`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox-subscriptionKey) 可以覆盖该项目级别的值。
+通过 Gradle 属性提供的相对路径是相对于当前项目目录解析的。
 
 {type="narrow"}
-Type
+类型
 : `RegularFileProperty`
 
-Default value
-: [`subscriptionKey`](tools_intellij_platform_gradle_plugin_gradle_properties.md#subscriptionKey) Gradle property
+默认值
+: [`subscriptionKey`](tools_intellij_platform_gradle_plugin_gradle_properties.md#subscriptionKey) Gradle 属性
 
 
 ### `splitMode`
@@ -225,49 +225,49 @@ Default value
 
 <secondary-label ref="gradle-plugin-changed-2.14.0"/>
 
-> [Split Mode](split_mode_and_remote_development.md) requires the IntelliJ Platform in version `241.14473` or later.
+> [分离模式](split_mode_and_remote_development.md) 需要 IntelliJ 平台版本 `241.14473` 或更高版本。
 >
 {style="warning"}
 
-Allows for checking how a plugin works in remote development mode, when one machine is running the backend part and another is running a frontend part (JetBrains Client) which connects to the backend.
+允许在远程开发模式下检查插件的运行情况，当一台机器运行后端部分，另一台机器运行前端部分（JetBrains 客户端）并连接到后端。
 
-This property allows running the IDE with backend and frontend parts running in separate processes.
-Use [`pluginInstallationTarget`](#intellijPlatform-pluginInstallationTarget) to specify whether the developed plugin is installed in the frontend, backend, or both parts.
+该属性允许以后端和前端部分在独立进程中运行 IDE。
+使用 [`pluginInstallationTarget`](#intellijPlatform-pluginInstallationTarget) 指定开发的插件是安装在前端、后端，还是两者都安装。
 
-The dedicated [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend) and [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend) tasks can launch the two processes separately.
+专用的 [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend) 和 [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend) 任务可以分别启动两个进程。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : `false`
 
-See also:
+参阅：
 - [Task Awares: `SplitModeAware`](tools_intellij_platform_gradle_plugin_task_awares.md#SplitModeAware)
 
 
-### `pluginInstallationTarget` (formerly `splitModeTarget`)
+### `pluginInstallationTarget`（以前称为 `splitModeTarget`） {id="intellijPlatform-pluginInstallationTarget"}
 {#intellijPlatform-pluginInstallationTarget}
 
 <primary-label ref="gradle-plugin-2.14.0"/>
 
-> [Split Mode](split_mode_and_remote_development.md) requires the IntelliJ Platform in version `241.14473` or later.
+> [分离模式](split_mode_and_remote_development.md) 需要 IntelliJ 平台版本 `241.14473` 或更高版本。
 >
 {style="warning"}
 
-Specifies in which part of the product the developed plugin should be installed.
-The default is backend-only, but [split plugins](split_mode_and_remote_development.md) often use `BOTH`.
-Module projects can also configure this property to control which side receives their plugin dependencies.
+指定开发的插件应安装在产品中的哪个部分。
+默认仅安装在后端，但 [分离插件](split_mode_and_remote_development.md) 通常使用 `BOTH`。
+模块项目也可以配置此属性以控制哪个部分接收其插件依赖项。
 
 {type="narrow"}
-Type
+类型
 : [`Property<PluginInstallationTarget>`](tools_intellij_platform_gradle_plugin_types.md#SplitModeAware-PluginInstallationTarget)
 
-Default value
+默认值
 : [`PluginInstallationTarget.BACKEND`](tools_intellij_platform_gradle_plugin_types.md#SplitModeAware-PluginInstallationTarget)
 
-See also:
+参阅：
 - [Task Awares: `SplitModeAware`](tools_intellij_platform_gradle_plugin_task_awares.md#SplitModeAware)
 
 
@@ -276,35 +276,35 @@ See also:
 
 <secondary-label ref="gradle-plugin-changed-2.14.0"/>
 
-Deprecated in favor of [](#intellijPlatform-pluginInstallationTarget) and retained as a compatibility alias.
-Use `pluginInstallationTarget` for new configurations.
+已弃用，推荐使用 [](#intellijPlatform-pluginInstallationTarget)，并保留作为兼容性别名。
+新配置请使用 `pluginInstallationTarget`。
 
 {type="narrow"}
-Type
+类型
 : `Property<SplitModeTarget>`
 
-Default value
-: `SplitModeTarget.BACKEND` (effective default)
+默认值
+: `SplitModeTarget.BACKEND`（有效默认值）
 
 
-## Native Variants
+## 原生变体 {id="intellijPlatform-nativeVariants"}
 {#intellijPlatform-nativeVariants}
 
 <primary-label ref="gradle-plugin-2.19.0"/>
 
-The `nativeVariants` extension configures OS- and architecture-specific files that are added to plugin distributions.
-It is useful when a plugin ships native executables or libraries that differ between target platforms.
-Building the variant archives requires the [](tools_intellij_platform_gradle_plugin_plugins.md#platform) plugin.
+`nativeVariants` 扩展配置了根据操作系统和架构特定的文件，这些文件会被添加到插件分发包中。
+当插件打包原生可执行文件或库，并且在不同目标平台之间存在差异时，这非常有用。
+构建变体存档需要 [](tools_intellij_platform_gradle_plugin_plugins.md#platform) 插件。
 
-Enabling native variants activates all six combinations of Linux, macOS, and Windows with the `x86_64` and `arm64` architectures.
-Each file collection can be empty, but an empty collection does not disable its corresponding target.
+启用原生变体将激活 Linux、macOS 和 Windows 与 `x86_64` 和 `arm64` 架构的所有六种组合。
+每个文件集合可以为空，但空集合不会禁用其对应的目标。
 
-> Native variants require plugin compatibility to start at IntelliJ Platform 2026.1 ([`sinceBuild`](#intellijPlatform-pluginConfiguration-ideaVersion-sinceBuild) `261`) or later.
-> Variant preparation fails if the effective `sinceBuild` value is absent or lower than `261`.
+> 原生变体需要插件兼容性，在 IntelliJ 平台 2026.1（[`sinceBuild`](#intellijPlatform-pluginConfiguration-ideaVersion-sinceBuild) `261`）或更高版本中才能启动。
+> 如果有效值 `sinceBuild` 不存在或低于 `261`，变体准备将失败。
 >
 {style="warning"}
 
-**Example:**
+**示例：**
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -361,67 +361,67 @@ intellijPlatform {
 </tab>
 </tabs>
 
-The architecture-specific file collections can also be configured through direct property access, for example, with `windows.x86_64.from(...)`.
+架构特定的文件集合也可以通过直接属性访问进行配置，例如使用 `windows.x86_64.from(...)`。
 
-The contents of each file collection are copied to the plugin directory in the corresponding distribution while preserving their relative paths.
-The patched variant JAR and variant-specific files take precedence over duplicate paths from the shared plugin sandbox.
+每个文件集合的内容被复制到对应分发版本的插件目录中，同时保留其相对路径。
+修补后的变体 JAR 文件和特定变体的文件会覆盖共享插件沙箱中重复的路径。
 
-Each variant also receives a copy of the composed plugin JAR with its <path>META-INF/plugin.xml</path> descriptor adjusted for the target:
+每个变体还会获得一个组合后的插件 JAR 文件，其 <path>META-INF/plugin.xml</path> 描述文件已根据目标进行调整：
 
-- The plugin version is suffixed with `-<os>-<arch>`.
-- Dependencies on `com.intellij.modules.os.<os>` and `com.intellij.modules.arch.<arch>` are added if they are not already present.
+- 插件版本后缀为 `-<os>-<arch>`。
+- 如果不存在，则会添加对 `com.intellij.modules.os.<os>` 和 `com.intellij.modules.arch.<arch>` 的依赖。
 
-The [`buildPluginVariants`](tools_intellij_platform_gradle_plugin_tasks.md#buildPluginVariants) task builds all six distributions.
-Individual [`buildPluginVariants_<os>_<arch>`](tools_intellij_platform_gradle_plugin_tasks.md#buildPluginVariants-variant-tasks) tasks produce archives with an `-<os>-<arch>` classifier, for example, <path>myPlugin-1.0.0-linux-x86_64.zip</path>.
-The corresponding [`preparePluginVariant_<os>_<arch>`](tools_intellij_platform_gradle_plugin_tasks.md#preparePluginVariant) tasks prepare the patched plugin JARs.
+[`buildPluginVariants`](tools_intellij_platform_gradle_plugin_tasks.md#buildPluginVariants) 任务会构建所有六个分发版本。
+单个 [`buildPluginVariants_<os>_<arch>`](tools_intellij_platform_gradle_plugin_tasks.md#buildPluginVariants-variant-tasks) 任务生成的归档文件带有 `-<os>-<arch>` 分类器，例如，<path>myPlugin-1.0.0-linux-x86_64.zip</path>。
+对应的 [`preparePluginVariant_<os>_<arch>`](tools_intellij_platform_gradle_plugin_tasks.md#preparePluginVariant) 任务会准备修补后的插件 JAR 文件。
 
-The standard `runIde` and split-mode sandboxes, the ordinary Gradle `test` sandbox, the standard `testIdePerformance` sandbox, and custom `intellijPlatformTesting.runIde` sandboxes use the variant matching the operating system and architecture of the Gradle host.
-In these native-aware sandboxes, the matching files are overlaid onto the shared sandbox and the patched variant JAR replaces the base plugin JAR.
-The base [`prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox) and [`buildPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#buildPlugin) outputs remain platform-independent.
-Custom `testIde`, `testIdeUi`, and `testIdePerformance` sandboxes do not apply a native variant automatically.
+标准 `runIde` 和分离模式沙箱，普通的 Gradle`test` 沙箱，标准 `testIdePerformance` 沙箱以及自定义 `intellijPlatformTesting.runIde` 沙箱使用与 Gradle 主机操作系统和架构相匹配的变体。
+在这些原生感知的沙箱中，匹配的文件被叠加到共享沙箱上，修补后的变体 JAR 会替换基础插件 JAR。
+基础 [`prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox) 和 [`buildPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#buildPlugin) 输出保持平台无关性。
+自定义 `testIde`、`testIdeUi` 和 `testIdePerformance` 沙箱不会自动应用原生变体。
 
 
 ### `enabled`
 {#intellijPlatform-nativeVariants-enabled}
 
-Enables creation and use of native plugin variants.
+支持创建和使用原生插件变体。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : `false`
 
 
-### Variant File Collections
+### 变体文件集合 {id="intellijPlatform-nativeVariants-fileCollections"}
 {#intellijPlatform-nativeVariants-fileCollections}
 
-Each supported OS and architecture pair exposes a `ConfigurableFileCollection`:
+每个支持的操作系统和架构组合暴露一个 `ConfigurableFileCollection`：
 
-| Operating system | `x86_64` | `arm64` |
+| 操作系统 | `x86_64` | `arm64` |
 |------------------|----------|---------|
 | Linux | `linux.x86_64` | `linux.arm64` |
 | macOS | `mac.x86_64` | `mac.arm64` |
 | Windows | `windows.x86_64` | `windows.arm64` |
 
 {type="narrow"}
-Type
+类型
 : `ConfigurableFileCollection`
 
-Default value
-: Empty file collection
+默认值
+: 空文件集合
 
 
-## Plugin Configuration
+## 插件配置 {id="intellijPlatform-pluginConfiguration"}
 {#intellijPlatform-pluginConfiguration}
 
-Configures the plugin definition and stores values in the `plugin.xml` file.
-Data provided to the `intellijPlatform.pluginConfiguration {}` extension is passed to the [`patchPluginXml`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml) task, which augments the <path>plugin.xml</path> file with new values.
+配置插件定义，并将值存储在 `plugin.xml` 文件中。
+传递给 `intellijPlatform.pluginConfiguration {}` 扩展点的数据会被传递给 [`patchPluginXml`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml) 任务，该任务会为 <path>plugin.xml</path> 文件添加新值。
 
-Requires the [](tools_intellij_platform_gradle_plugin_plugins.md#platform) plugin to be applied.
+需要已应用 [](tools_intellij_platform_gradle_plugin_plugins.md#platform) 插件。
 
-**Example:**
+**示例：**
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -487,7 +487,7 @@ intellijPlatform {
 </tabs>
 
 
-See also:
+参阅：
 - [](#intellijPlatform-pluginConfiguration-productDescriptor)
 - [](#intellijPlatform-pluginConfiguration-ideaVersion)
 - [](#intellijPlatform-pluginConfiguration-vendor)
@@ -496,105 +496,105 @@ See also:
 ### `id`
 {#intellijPlatform-pluginConfiguration-id}
 
-The plugin's unique identifier.
-This should mirror the structure of fully qualified Java packages and must remain distinct from the IDs of existing plugins.
-This ID is a technical descriptor used not only within the IDE, but also on [JetBrains Marketplace](https://plugins.jetbrains.com/).
+插件的唯一标识符。
+这应与完全限定的 Java 包结构保持一致，并且必须与现有插件的 ID 相区别。
+此 ID 是一个技术描述符，不仅在 IDE 内部使用，也在 [JetBrains Marketplace](https://plugins.jetbrains.com/) 上使用。
 
-Please restrict input to characters, numbers, and `.`/`-`/`_` symbols, and aim for a concise length.
+请限制输入内容为字符、数字以及 `.`/`-`/`_` 符号，并尽量保持简洁。
 
-The provided value will populate the [`<id>`](plugin_configuration_file.md#idea-plugin__id) element.
+提供的值将填充 [`<id>`](plugin_configuration_file.md#idea-plugin__id) 元素。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.pluginId`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-pluginId)
 
 
 ### `name`
 {#intellijPlatform-pluginConfiguration-name}
 
-The plugin's display name, visible to users.
-It should use Title Case.
+插件的显示名称，对用户可见。
+应使用标题格式（Title Case）。
 
-The provided value is used to populate the [`<name>`](plugin_configuration_file.md#idea-plugin__name) element.
+提供的值将用于填充 [`<name>`](plugin_configuration_file.md#idea-plugin__name) 元素。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.pluginName`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-pluginName)
 
 
 ### `version`
 {#intellijPlatform-pluginConfiguration-version}
 
-The plugin version, presented in the Plugins settings dialog and on its JetBrains Marketplace page.
+插件版本，在插件设置对话框及其 JetBrains Marketplace 页面上显示。
 
-For plugins uploaded to the JetBrains Marketplace, [semantic versioning](https://plugins.jetbrains.com/docs/marketplace/semver.html) must be adhered to.
+对于上传到 JetBrains Marketplace 的插件，必须遵守 [语义化版本控制](https://plugins.jetbrains.com/docs/marketplace/semver.html)。
 
-The provided value is used as a [`<version>`](plugin_configuration_file.md#idea-plugin__version) element.
+提供的值作为 [`<version>`](plugin_configuration_file.md#idea-plugin__version) 元素使用。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Default value
-: `project.version`, or empty when the project version is `unspecified`
+默认值
+: `project.version`，当项目版本为 `unspecified` 时为空。
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.pluginVersion`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-pluginVersion)
 
 
 ### `description`
 {#intellijPlatform-pluginConfiguration-description}
 
-The plugin description, which is presented on the JetBrains Marketplace plugin page and in the Plugins settings dialog.
-Basic HTML elements such as text formatting, paragraphs, and lists are permitted.
+插件描述，显示在 JetBrains Marketplace 插件页面以及插件设置对话框中。
+允许使用基本的 HTML 元素，如文本格式化、段落和列表。
 
-The description content is automatically enclosed in `<![CDATA[... ]]>`.
+描述内容会自动被包裹在 `<![CDATA[... ]]>` 中。
 
-The provided value is used to populate the [`<description>`](plugin_configuration_file.md#idea-plugin__description) element.
+提供的值将用于填充 [`<description>`](plugin_configuration_file.md#idea-plugin__description) 元素。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.pluginDescription`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-pluginDescription)
 
 
 ### `changeNotes`
 {#intellijPlatform-pluginConfiguration-changeNotes}
 
-A concise summary of new features, bug fixes, and alterations provided in the latest plugin version.
-These change notes will be displayed on the JetBrains Marketplace plugin page and in the Plugins settings dialog.
-Basic HTML elements such as text formatting, paragraphs, and lists are permitted.
+最新插件版本中新增功能、错误修复和变更的简要摘要。
+这些变更说明将显示在 JetBrains Marketplace 插件页面以及插件设置对话框中。
+允许使用基本的 HTML 元素，如文本格式化、段落和列表。
 
-The change notes content is automatically enclosed in `<![CDATA[... ]]>`.
+变更说明内容会自动被包裹在 `<![CDATA[... ]]>` 中。
 
-The provided value is used to populate the [`<change-notes>`](plugin_configuration_file.md#idea-plugin__change-notes) element.
+提供的值将用于填充 [`<change-notes>`](plugin_configuration_file.md#idea-plugin__change-notes) 元素。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.changeNotes`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-changeNotes)
 
-If the Gradle Changelog Plugin (`org.jetbrains.changelog`) is applied, this value defaults to the rendered changelog entry for the current plugin version, or to the unreleased entry when no matching version exists.
-The entry is rendered as HTML without a header or empty sections.
-The IntelliJ Platform Gradle Plugin also configures the Changelog Plugin defaults for empty groups and the repository URL from `pluginRepositoryUrl`.
+如果应用了 Gradle Changelog 插件（`org.jetbrains.changelog`），则该值默认为当前插件版本的渲染变更日志条目，或在无匹配版本时为未发布条目。
+条目以 HTML 格式渲染，不包含标题或空的节。
+IntelliJ Platform Gradle Plugin 还配置了 Changelog 插件对空组的默认设置以及来自 `pluginRepositoryUrl` 的仓库 URL。
 
 
-## Product Descriptor
+## 产品描述符 {id="intellijPlatform-pluginConfiguration-productDescriptor"}
 {#intellijPlatform-pluginConfiguration-productDescriptor}
 
-A part of the [](#intellijPlatform-pluginConfiguration) which describes the `product-descriptor` element.
+[](#intellijPlatform-pluginConfiguration) 中描述 `product-descriptor` 元素的一部分。
 
-**Example:**
+**示例：**
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -642,23 +642,23 @@ intellijPlatform {
 </tabs>
 
 
-See also:
-- [How to add required parameters for paid plugins](https://plugins.jetbrains.com/docs/marketplace/add-required-parameters.html)
+参阅：
+- [如何为付费插件添加必需参数](https://plugins.jetbrains.com/docs/marketplace/add-required-parameters.html)
 
 
 ### `code`
 {#intellijPlatform-pluginConfiguration-productDescriptor-code}
 
-The product code for the plugin, used in the JetBrains Sales System.
-The value must be pre-approved by JetBrains and must adhere to [specified requirements](https://plugins.jetbrains.com/docs/marketplace/add-required-parameters.html).
+插件的产品代码，用于 JetBrains 销售系统中。
+该值必须经 JetBrains 预先批准，并符合 [指定要求](https://plugins.jetbrains.com/docs/marketplace/add-required-parameters.html) 的要求。
 
-The provided value is used for a `<product-descriptor code="">` element attribute.
+提供的值用于 `<product-descriptor code="">` 元素的属性。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.productDescriptorCode`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-productDescriptorCode)
 - [Plugin Configuration File: `product-descriptor`](plugin_configuration_file.md#idea-plugin__product-descriptor)
 
@@ -666,15 +666,15 @@ See also:
 ### `releaseDate`
 {#intellijPlatform-pluginConfiguration-productDescriptor-releaseDate}
 
-The release date of the major version, formatted as `YYYYMMDD`.
+主版本的发布日期，格式为 `YYYYMMDD`。
 
-The provided value is used for the `<product-descriptor release-date="">` element attribute.
+提供的值用于 `<product-descriptor release-date="">` 元素的属性。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.productDescriptorReleaseDate`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-productDescriptorReleaseDate)
 - [Plugin Configuration File: `product-descriptor`](plugin_configuration_file.md#idea-plugin__product-descriptor)
 
@@ -682,15 +682,15 @@ See also:
 ### `releaseVersion`
 {#intellijPlatform-pluginConfiguration-productDescriptor-releaseVersion}
 
-The major version, represented in a specific numerical format.
+主版本，以特定的数值格式表示。
 
-The provided value is used for the `<product-descriptor release-version="">` element attribute.
+提供的值用于 `<product-descriptor release-version="">` 元素的属性。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.productDescriptorReleaseVersion`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-productDescriptorReleaseVersion)
 - [Plugin Configuration File: `product-descriptor`](plugin_configuration_file.md#idea-plugin__product-descriptor)
 
@@ -698,18 +698,18 @@ See also:
 ### `optional`
 {#intellijPlatform-pluginConfiguration-productDescriptor-optional}
 
-The boolean value that indicates if the plugin is a [Freemium](https://plugins.jetbrains.com/docs/marketplace/freemium.html) plugin.
+表示插件是否为 [免费增值模式](https://plugins.jetbrains.com/docs/marketplace/freemium.html) 插件的布尔值。
 
-The provided value is used for the `<product-descriptor optional="">` element attribute.
+提供的值用于 `<product-descriptor optional="">` 元素的属性。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
-: Unset
+默认值
+: 未设置
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.productDescriptorOptional`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-productDescriptorOptional)
 - [Plugin Configuration File: `product-descriptor`](plugin_configuration_file.md#idea-plugin__product-descriptor)
 
@@ -717,28 +717,28 @@ See also:
 ### `eap`
 {#intellijPlatform-pluginConfiguration-productDescriptor-eap}
 
-Specifies the boolean value determining whether the plugin is an EAP release.
+指定布尔值，用于确定插件是否为 EAP 版本。
 
-The provided value is used for the `<product-descriptor eap="">` element attribute.
+提供的值用于 `<product-descriptor eap="">` 元素的属性。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
-: Unset
+默认值
+: 未设置
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.productDescriptorEap`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-productDescriptorEap)
 - [Plugin Configuration File: `product-descriptor`](plugin_configuration_file.md#idea-plugin__product-descriptor)
 
 
-## Idea Version
+## Idea 版本 {id="intellijPlatform-pluginConfiguration-ideaVersion"}
 {#intellijPlatform-pluginConfiguration-ideaVersion}
 
-A part of the [](#intellijPlatform-pluginConfiguration) which describes the [`<idea-version>`](plugin_configuration_file.md#idea-plugin__idea-version) element.
+[](#intellijPlatform-pluginConfiguration) 中描述 [`<idea-version>`](plugin_configuration_file.md#idea-plugin__idea-version) 元素的一部分。
 
-**Example:**
+**示例：**
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -780,7 +780,7 @@ intellijPlatform {
 </tabs>
 
 
-See also:
+参阅：
 
 - [](build_number_ranges.md)
 
@@ -789,22 +789,22 @@ See also:
 
 <secondary-label ref="gradle-plugin-changed-2.14.0"/>
 
-The earliest IDE version that is compatible with the plugin.
+插件兼容的最早 IDE 版本。
 
-The provided value is used for the `<idea-version since-build=""/>` element attribute.
+提供的值用于 `<idea-version since-build=""/>` 元素的属性。
 
-When [`nativeVariants`](#intellijPlatform-nativeVariants) are enabled, the effective value must resolve to `261` (IntelliJ Platform 2026.1) or later.
+当 [`nativeVariants`](#intellijPlatform-nativeVariants) 启用时，有效值必须解析为 `261`（IntelliJ 平台 2026.1）或更高版本。
 
-The default is the `MAJOR` build number of the currently selected IntelliJ Platform, like `233`, rather than `MAJOR.MINOR`.
+默认值为当前所选 IntelliJ 平台的 `MAJOR` 构建号，例如 `233`，而不是 `MAJOR.MINOR`。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Default value
+默认值
 : `MAJOR`
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.sinceBuild`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-sinceBuild)
 
 
@@ -813,16 +813,16 @@ See also:
 
 <secondary-label ref="gradle-plugin-changed-2.6.0"/>
 
-The latest IDE version that is compatible with the plugin.
-An undefined value signifies compatibility with all IDEs starting from the version mentioned in `since-build`,
-including potential future builds that may cause compatibility issues.
+插件兼容的最新 IDE 版本。
+未定义的值表示从 `since-build` 中提到的版本开始兼容所有 IDE，
+包括未来可能引起兼容性问题的构建版本。
 
-The provided value is used for the `<idea-version until-build=""/>` element attribute.
+提供的值用于 `<idea-version until-build=""/>` 元素的属性。
 
-The extension no longer assigns a default value (previously `MAJOR.*`).
-To configure an upper compatibility bound, set a value such as `233.*` explicitly.
+该扩展不再分配默认值（此前为 `MAJOR.*`）。
+为了配置上层兼容性边界，请显式设置一个值，例如 `233.*`。
 
-The `until-build` attribute can be unset by providing `provider { null }` as a value:
+可通过提供 `provider { null }` 作为值来清除 `until-build` 属性：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -855,22 +855,22 @@ intellijPlatform {
 </tabs>
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Default value
-: Unset
+默认值
+: 未设置
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.untilBuild`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-untilBuild)
 
 
-## Vendor
+## 开发商 {id="intellijPlatform-pluginConfiguration-vendor"}
 {#intellijPlatform-pluginConfiguration-vendor}
 
-A part of the [](#intellijPlatform-pluginConfiguration) which describes the [`<vendor>`](plugin_configuration_file.md#idea-plugin__vendor) element.
+[](#intellijPlatform-pluginConfiguration) 中描述 [`<vendor>`](plugin_configuration_file.md#idea-plugin__vendor) 元素的一部分。
 
-**Example:**
+**示例：**
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -917,61 +917,61 @@ intellijPlatform {
 ### `name`
 {#intellijPlatform-pluginConfiguration-vendor-name}
 
-The name of the vendor or the organization ID (if created), as displayed in the <control>Plugins</control> settings dialog and on the JetBrains Marketplace plugin page.
+在 <control>Plugins</control> 设置对话框和 JetBrains Marketplace 插件页面中显示的开发商名称或组织 ID（如果已创建）。
 
-The provided value is used as the value of the [`<vendor>`](plugin_configuration_file.md#idea-plugin__vendor) element.
+提供的值将作为 [`<vendor>`](plugin_configuration_file.md#idea-plugin__vendor) 元素的值。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.vendorName`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-vendorName)
 
 
 ### `email`
 {#intellijPlatform-pluginConfiguration-vendor-email}
 
-The email address of the vendor.
+开发商的电子邮件地址。
 
-The provided value is used for the `<vendor email="">` element attribute.
+提供的值用于 `<vendor email="">` 元素的属性。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.vendorEmail`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-vendorEmail)
 
 
 ### `url`
 {#intellijPlatform-pluginConfiguration-vendor-url}
 
-The URL to the vendor's homepage.
+开发商主页的 URL。
 
-The provided value is used for the `<vendor url="">` element attribute.
+提供的值用于 `<vendor url="">` 元素的属性。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `patchPluginXml.vendorUrl`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-vendorUrl)
 
 
 
-## Caching
+## 缓存 {id="intellijPlatform-caching"}
 {#intellijPlatform-caching}
 
 <primary-label ref="gradle-plugin-2.8.0"/>
 
-Configures caching related to resolving IntelliJ Platform dependencies and storing plugin-generated artifacts.
+配置与解析 IntelliJ 平台依赖关系以及存储插件生成构件相关的缓存。
 
-The caching extension provides:
-- Project cache path used by the IntelliJ Platform Gradle Plugin.
-- IDEs sub-extension to control caching of downloaded IDEs (enable/disable, storage path, IDE directories naming).
+缓存扩展提供：
+- 项目缓存路径，由 IntelliJ Platform Gradle Plugin 使用。
+- IDE 子扩展，用于控制已下载 IDE 的缓存（启用/禁用、存储路径、IDE 目录命名）。
 
-Example:
+示例：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -1019,36 +1019,36 @@ intellijPlatform {
 ### `path`
 {#intellijPlatform-caching-path}
 
-Provides read-only access to the IntelliJ Platform project cache location.
+提供对 IntelliJ 平台项目缓存位置的只读访问。
 
-The IntelliJ Platform cache is used for storing IntelliJ Platform Gradle Plugin-specific files, such as:
-- XML files generated for the [`localPlatformArtifacts()`](tools_intellij_platform_gradle_plugin_repositories_extension.md#additional-repositories) local Ivy repository
-- coroutines Java agent file resolved for tasks using [`CoroutinesJavaAgentAware`](tools_intellij_platform_gradle_plugin_task_awares.md#CoroutinesJavaAgentAware)
-- extracted IntelliJ Platform archives instead of using Gradle cache
-- serialized IDE layout indices used for bundled plugin and module dependency resolution
+IntelliJ 平台缓存用于存储 IntelliJ Platform Gradle Plugin-特定的文件，例如：
+- 为 [`localPlatformArtifacts()`](tools_intellij_platform_gradle_plugin_repositories_extension.md#additional-repositories) 本地 Ivy 仓库生成的 XML 文件
+- 用于使用 [`CoroutinesJavaAgentAware`](tools_intellij_platform_gradle_plugin_task_awares.md#CoroutinesJavaAgentAware) 的任务中解析的协程 Java 代理文件
+- 提取 IntelliJ 平台归档文件，而不是使用 Gradle 缓存
+- 用于内置插件和模块依赖解析的序列化 IDE 布局索引
 
-This path is read-only and finalized when the extension is registered.
-Configure it with the [`org.jetbrains.intellij.platform.intellijPlatformCache`](tools_intellij_platform_gradle_plugin_gradle_properties.md#intellijPlatformCache) Gradle property rather than assigning it in the extension.
+此路径为只读，并在扩展注册时最终确定。
+请通过 [`org.jetbrains.intellij.platform.intellijPlatformCache`](tools_intellij_platform_gradle_plugin_gradle_properties.md#intellijPlatformCache)Gradle 属性进行配置，而不是在扩展中直接赋值。
 
 {type="narrow"}
-Access
-: Read-only
+访问
+: 只读
 
-Type
+类型
 : `DirectoryProperty`
 
-Default value
+默认值
 : <path>[rootProject]/.intellijPlatform/</path>
 
 
-## Caching IDEs
+## 缓存 IDEs {id="intellijPlatform-caching-ides"}
 {#intellijPlatform-caching-ides}
 
 <primary-label ref="gradle-plugin-2.8.0"/>
 
-Controls caching of IntelliJ Platform IDE distributions downloaded by the plugin.
+控制插件下载的 IntelliJ 平台 IDE 分发版本的缓存行为。
 
-Example:
+示例：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -1083,33 +1083,33 @@ intellijPlatform.caching.ides {
 
 <secondary-label ref="gradle-plugin-changed-2.10.5"/>
 
-Indicates whether caching for IntelliJ Platform IDEs is enabled globally.
-Individual dependency declarations can override this value with `useCache`.
+指示 IntelliJ 平台 IDE 的缓存是否在全球范围内启用。
+单个依赖声明可以使用 `useCache` 覆盖该值。
 
-The default comes from the [`intellijPlatformIdesCacheEnabled`](tools_intellij_platform_gradle_plugin_gradle_properties.md#intellijPlatformIdesCacheEnabled) Gradle property.
-Caching remains disabled by default.
+默认值来自 [`intellijPlatformIdesCacheEnabled`](tools_intellij_platform_gradle_plugin_gradle_properties.md#intellijPlatformIdesCacheEnabled) Gradle 属性。
+缓存默认情况下保持禁用。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
-: [`intellijPlatformIdesCacheEnabled`](tools_intellij_platform_gradle_plugin_gradle_properties.md#intellijPlatformIdesCacheEnabled) Gradle property (`false` by default)
+默认值
+: [`intellijPlatformIdesCacheEnabled`](tools_intellij_platform_gradle_plugin_gradle_properties.md#intellijPlatformIdesCacheEnabled) Gradle 属性（默认为 `false`）
 
 
 #### `path`
 {#intellijPlatform-caching-ides-path}
 
-The cache root directory for storing downloaded IDEs.
+用于存储下载的 IDE 的缓存根目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
-Default value
+默认值
 : <path>[intellijPlatform.caching.path](#intellijPlatform-caching-path)/ides/</path>
 
-See also:
+参阅：
 - [Gradle Property: `intellijPlatformIdesCache`](tools_intellij_platform_gradle_plugin_gradle_properties.md#intellijPlatformIdesCache)
 
 
@@ -1118,31 +1118,31 @@ See also:
 
 <secondary-label ref="gradle-plugin-changed-2.14.0"/>
 
-Function that returns a cache directory name for a given requested IntelliJ Platform artifact.
-The default appends the lowercase product mode for backend and frontend requests to keep their writable IDE homes separate.
-Custom naming functions should also distinguish product modes.
+返回给定请求的 IntelliJ 平台构件的缓存目录名称的函数。
+默认值会附加后端和前端请求的低级产品模式，以保持其可写 IDE 家目录分离。
+自定义命名函数也应区分产品模式。
 
 {type="narrow"}
-Type
+类型
 : `Property<(RequestedIntelliJPlatform) -> String>`
 
-Default value
-: `$type-$version` for `MONOLITH`; `$type-$version-backend` or `$type-$version-frontend` otherwise
+默认值
+: `$type-$version` 用于 `MONOLITH`；`$type-$version-backend` 或 `$type-$version-frontend` 其他情况
 
-See also:
+参阅：
 - [Types: `RequestedIntelliJPlatform`](tools_intellij_platform_gradle_plugin_types.md#RequestedIntelliJPlatform)
 
 
-## Publishing
+## 发布 {id="intellijPlatform-publishing"}
 {#intellijPlatform-publishing}
 
-Configures the publishing process of the plugin.
-All values are passed to the [](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin) task.
-When the Gradle Changelog Plugin is applied, `publishPlugin` also depends on `patchChangelog`.
+配置插件的发布流程。
+所有值都会传递给 [](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin) 任务。
+当应用 Gradle Changelog 插件时，`publishPlugin` 也依赖于 `patchChangelog`。
 
-Requires the [](tools_intellij_platform_gradle_plugin_plugins.md#platform) plugin to be applied.
+需要已应用 [](tools_intellij_platform_gradle_plugin_plugins.md#platform) 插件。
 
-**Example:**
+**示例：**
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -1186,96 +1186,96 @@ intellijPlatform {
 ### `host`
 {#intellijPlatform-publishing-host}
 
-The hostname used for publishing the plugin.
+用于发布插件的主机名。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Default value
+默认值
 : `https://plugins.jetbrains.com`
 
-See also:
+参阅：
 - [Tasks: `publishPlugin.host`](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin-host)
 
 
 ### `token`
 {#intellijPlatform-publishing-token}
 
-Authorization token.
-Defaults to the `PUBLISH_TOKEN` environment variable.
+授权令牌。
+默认值为 `PUBLISH_TOKEN` 环境变量。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Required
-: yes
+必填
+: 是
 
-Default value
-: `PUBLISH_TOKEN` environment variable
+默认值
+: `PUBLISH_TOKEN` 环境变量
 
-See also:
+参阅：
 - [Tasks: `publishPlugin.token`](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin-token)
 
 
 ### `channels`
 {#intellijPlatform-publishing-channels}
 
-A list of channel names to upload plugin to.
+一个用于上传插件的频道名称列表。
 
 {type="narrow"}
-Type
+类型
 : `ListProperty<String>`
 
-Default value:
+默认值：
 : `listOf("default")`
 
-See also:
+参阅：
 - [Tasks: `publishPlugin.channels`](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin-channels)
 
 
 ### `ideServices`
 {#intellijPlatform-publishing-ideServices}
 
-Specify if the [IDE Services](https://www.jetbrains.com/ide-services/) plugin repository service should be used.
+指定是否使用 [IDE 服务](https://www.jetbrains.com/ide-services/) 插件仓库服务。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : `false`
 
-See also:
+参阅：
 - [Tasks: `publishPlugin.ideServices`](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin-ideServices)
 
 
 ### `hidden`
 {#intellijPlatform-publishing-hidden}
 
-Publish the plugin update and mark it as hidden to prevent public visibility after approval.
+发布插件更新并将其标记为隐藏，以在审批后防止公开可见。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : `false`
 
-See also:
+参阅：
 - [Tasks: `publishPlugin.hidden`](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin-hidden)
-- [Hidden release](https://plugins.jetbrains.com/docs/marketplace/hidden-plugin.html)
+- [隐藏版本](https://plugins.jetbrains.com/docs/marketplace/hidden-plugin.html)
 
 
-## Signing
+## 签名 {id="intellijPlatform-signing"}
 {#intellijPlatform-signing}
 
-Plugin signing configuration.
+插件签名配置。
 
-Requires the [](tools_intellij_platform_gradle_plugin_plugins.md#platform) plugin to be applied.
+需要已应用 [](tools_intellij_platform_gradle_plugin_plugins.md#platform) 插件。
 
-**Example:**
+**示例：**
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -1327,192 +1327,192 @@ intellijPlatform {
 </tabs>
 
 
-See also:
+参阅：
 - [](plugin_signing.md)
 - [Tasks: `signPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin)
 - [Task Awares: `SigningAware`](tools_intellij_platform_gradle_plugin_task_awares.md#SigningAware)
-- [Marketplace ZIP Signer](https://github.com/JetBrains/marketplace-zip-signer)
+- [市场场 ZIP 签名工具](https://github.com/JetBrains/marketplace-zip-signer)
 
 
 ### `cliPath`
 {#intellijPlatform-signing-cliPath}
 
-A path to the local Marketplace ZIP Signer CLI tool to be used.
+本地 Marketplace ZIP 签名 CLI 工具的路径。
 
 {type="narrow"}
-Type
+类型
 : `RegularFileProperty`
 
-See also:
+参阅：
 - [Task Awares: `SigningAware`](tools_intellij_platform_gradle_plugin_task_awares.md#SigningAware)
 
 
 ### `keyStore`
 {#intellijPlatform-signing-keyStore}
 
-KeyStore file path.
-Refers to `ks` CLI option.
+KeyStore 文件路径。
+指向 `ks` 命令行选项。
 
 {type="narrow"}
-Type
+类型
 : `RegularFileProperty`
 
-See also:
+参阅：
 - [Tasks: `signPlugin.keyStore`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-keyStore)
 
 
 ### `keyStorePassword`
 {#intellijPlatform-signing-keyStorePassword}
 
-KeyStore password.
-Refers to `ks-pass` CLI option.
+KeyStore 密码。
+指向 `ks-pass` 命令行选项。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `signPlugin.keyStorePassword`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-keyStorePassword)
 
 
 ### `keyStoreKeyAlias`
 {#intellijPlatform-signing-keyStoreKeyAlias}
 
-KeyStore key alias.
-Refers to `ks-key-alias` CLI option.
+KeyStore 密钥别名。
+指向 `ks-key-alias` 命令行选项。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `signPlugin.keyStoreKeyAlias`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-keyStoreKeyAlias)
 
 
 ### `keyStoreType`
 {#intellijPlatform-signing-keyStoreType}
 
-KeyStore type.
-Refers to `ks-type` CLI option.
+KeyStore 类型。
+指向 `ks-type` 命令行选项。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `signPlugin.keyStoreType`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-keyStoreType)
 
 
 ### `keyStoreProviderName`
 {#intellijPlatform-signing-keyStoreProviderName}
 
-JCA KeyStore Provider name.
-Refers to `ks-provider-name` CLI option.
+JCA KeyStore 提供者名称。
+指向 `ks-provider-name` 命令行选项。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-See also:
+参阅：
 - [Tasks: `signPlugin.keyStoreProviderName`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-keyStoreProviderName)
 
 
 ### `privateKey`
 {#intellijPlatform-signing-privateKey}
 
-Encoded private key in the PEM format.
-Refers to `key` CLI option.
+PEM 格式下的编码私钥。
+指向 `key` 命令行选项。
 
-Takes precedence over the [](#intellijPlatform-signing-privateKeyFile) property.
-Defaults to the `PRIVATE_KEY` environment variable when `privateKeyFile` is not set.
+优先于 [](#intellijPlatform-signing-privateKeyFile) 属性。
+当 `privateKeyFile` 未设置时，默认值为 `PRIVATE_KEY` 环境变量。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Default value
-: `PRIVATE_KEY` environment variable
+默认值
+: `PRIVATE_KEY` 环境变量
 
-See also:
+参阅：
 - [Tasks: `signPlugin.privateKey`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-privateKey)
 
 
 ### `privateKeyFile`
 {#intellijPlatform-signing-privateKeyFile}
 
-A file with an encoded private key in the PEM format.
-Refers to `key-file` CLI option.
+包含 PEM 格式编码私钥的文件。
+指向 `key-file` 命令行选项。
 
 {type="narrow"}
-Type
+类型
 : `RegularFileProperty`
 
-See also:
+参阅：
 - [Tasks: `signPlugin.privateKeyFile`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-privateKeyFile)
 
 
 ### `password`
 {#intellijPlatform-signing-password}
 
-Password required to decrypt the private key.
-Refers to `key-pass` CLI option.
-Defaults to the `PRIVATE_KEY_PASSWORD` environment variable.
+解密私钥所需的密码。
+指向 `key-pass` 命令行选项。
+默认值为 `PRIVATE_KEY_PASSWORD` 环境变量。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Default value
-: `PRIVATE_KEY_PASSWORD` environment variable
+默认值
+: `PRIVATE_KEY_PASSWORD` 环境变量
 
-See also:
+参阅：
 - [Tasks: `signPlugin.password`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-password)
 
 
 ### `certificateChain`
 {#intellijPlatform-signing-certificateChain}
 
-A string containing X509 certificates.
-The first certificate from the chain will be used as a certificate authority (CA).
-Refers to `cert` CLI option.
+包含 X509 证书的字符串。
+证书链中的第一个证书将被用作证书颁发机构（CA）。
+指向 `cert` 命令行选项。
 
-Takes precedence over the [](#intellijPlatform-signing-certificateChainFile) property.
-Defaults to the `CERTIFICATE_CHAIN` environment variable when `certificateChainFile` is not set.
+优先于 [](#intellijPlatform-signing-certificateChainFile) 属性。
+当 `certificateChainFile` 未设置时，默认值为 `CERTIFICATE_CHAIN` 环境变量。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Default value
-: `CERTIFICATE_CHAIN` environment variable
+默认值
+: `CERTIFICATE_CHAIN` 环境变量
 
-See also:
+参阅：
 - [Tasks: `signPlugin.certificateChain`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-certificateChain)
 
 
 ### `certificateChainFile`
 {#intellijPlatform-signing-certificateChainFile}
 
-Path to the file containing X509 certificates.
-The first certificate from the chain will be used as a certificate authority (CA).
-Refers to `cert-file` CLI option.
+包含 X509 证书的文件路径。
+证书链中的第一个证书将被用作证书颁发机构（CA）。
+指向 `cert-file` 命令行选项。
 
 {type="narrow"}
-Type
+类型
 : `RegularFileProperty`
 
-See also:
+参阅：
 - [Tasks: `signPlugin.certificateChainFile`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-certificateChainFile)
 
 
-## Verify Plugin
+## 验证插件 {id="intellijPlatform-pluginVerification"}
 {#intellijPlatform-pluginVerification}
 
-IntelliJ Plugin Verifier CLI tool configuration.
+IntelliJ 插件验证 CLI 工具的配置。
 
-Requires the [](tools_intellij_platform_gradle_plugin_plugins.md#platform) plugin to be applied.
+需要已应用 [](tools_intellij_platform_gradle_plugin_plugins.md#platform) 插件。
 
-**Example:**
+**示例：**
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -1574,24 +1574,24 @@ intellijPlatform {
 </tabs>
 
 
-See also:
+参阅：
 - [](verifying_plugin_compatibility.md)
 - [Tasks: `verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin)
 - [Task Awares: `PluginVerifierAware`](tools_intellij_platform_gradle_plugin_task_awares.md#PluginVerifierAware)
 - [](#intellijPlatform-pluginVerification-ides)
-- [IntelliJ Plugin Verifier CLI](https://github.com/JetBrains/intellij-plugin-verifier)
+- [IntelliJ 插件验证命令行工具](https://github.com/JetBrains/intellij-plugin-verifier)
 
 
 ### `cliPath`
 {#intellijPlatform-pluginVerification-cliPath}
 
-A path to the local IntelliJ Plugin Verifier CLI tool to be used.
+用于的本地 IntelliJ 插件验证 CLI 工具路径。
 
 {type="narrow"}
-Type
+类型
 : `RegularFileProperty`
 
-See also:
+参阅：
 - [Task Awares: `PluginVerifierAware`](tools_intellij_platform_gradle_plugin_task_awares.md#PluginVerifierAware)
 
 
@@ -1600,94 +1600,94 @@ See also:
 
 <secondary-label ref="gradle-plugin-changed-2.15.0"/>
 
-Defines the verification level at which the task should fail if any reported issue matches.
+定义当任何报告的问题匹配时，任务应失败的验证级别。
 
-The defaults also include `INTERNAL_API_USAGES` and `OVERRIDE_ONLY_API_USAGES`, in addition to `COMPATIBILITY_PROBLEMS`.
-An upgrade can therefore fail verification for issues that did not fail the build with earlier defaults.
+默认值还包括 `INTERNAL_API_USAGES` 和 `OVERRIDE_ONLY_API_USAGES`，以及 `COMPATIBILITY_PROBLEMS`。
+因此，升级可能会因早期默认设置下未导致构建失败的问题而失败验证。
 
 {type="narrow"}
-Type
+类型
 : [`ListProperty<FailureLevel>`](tools_intellij_platform_gradle_plugin_types.md#FailureLevel)
 
-Default value
+默认值
 : [`FailureLevel.COMPATIBILITY_PROBLEMS`](tools_intellij_platform_gradle_plugin_types.md#FailureLevel), [`FailureLevel.INTERNAL_API_USAGES`](tools_intellij_platform_gradle_plugin_types.md#FailureLevel), [`FailureLevel.OVERRIDE_ONLY_API_USAGES`](tools_intellij_platform_gradle_plugin_types.md#FailureLevel)
 
-See also:
+参阅：
 - [Tasks: `verifyPlugin.failureLevel`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-failureLevel)
 
 
 ### `externalPrefixes`
 {#intellijPlatform-pluginVerification-externalPrefixes}
 
-The list of class prefixes from the external libraries.
-The Plugin Verifier will not report `No such class` for classes of these packages.
+外部库类前缀的列表。
+插件验证器不会为这些包中的类报告 `No such class`。
 
 {type="narrow"}
-Type
+类型
 : `ListProperty<String>`
 
-See also:
+参阅：
 - [Tasks: `verifyPlugin.externalPrefixes`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-externalPrefixes)
 
 
 ### `freeArgs`
 {#intellijPlatform-pluginVerification-freeArgs}
 
-The list of free arguments is passed directly to the IntelliJ Plugin Verifier CLI tool.
+自由参数列表会直接传递给 IntelliJ 插件验证 CLI 工具。
 
-They can be used in addition to the arguments that are provided by dedicated options.
+它们可以与专用选项提供的参数一起使用。
 
 {type="narrow"}
-Type
+类型
 : `ListProperty<String>`
 
-See also:
+参阅：
 - [Tasks: `verifyPlugin.freeArgs`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-freeArgs)
 
 
 ### `ignoredProblemsFile`
 {#intellijPlatform-pluginVerification-ignoredProblemsFile}
 
-A file that contains a list of problems that will be ignored in a report.
+一个包含将在报告中忽略的问题列表的文件。
 
 {type="narrow"}
-Type
+类型
 : `RegularFileProperty`
 
-See also:
+参阅：
 - [Tasks: `verifyPlugin.ignoredProblemsFile`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-ignoredProblemsFile)
 
 
 ### `subsystemsToCheck`
 {#intellijPlatform-pluginVerification-subsystemsToCheck}
 
-Which subsystems of the IDE should be checked.
+应该检查 IDE 的哪些子系统。
 
 {type="narrow"}
-Type
+类型
 : `Property<Subsystems>`
 
-Default value
+默认值
 : [`Subsystems.ALL`](tools_intellij_platform_gradle_plugin_types.md#Subsystems)
 
-See also:
+参阅：
 - [Tasks: `verifyPlugin.subsystemsToCheck`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-subsystemsToCheck)
 
 
 ### `teamCityOutputFormat`
 {#intellijPlatform-pluginVerification-teamCityOutputFormat}
 
-A flag that controls the output format.
-If set to `true`, the [TeamCity](https://www.jetbrains.com/teamcity/) compatible output will be returned to stdout.
+控制输出格式的标志。
+如果设置为 `true`，则会将 [TeamCity](https://www.jetbrains.com/teamcity/) 兼容的输出返回到 stdout。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : `false`
 
-See also:
+参阅：
 - [Tasks: `verifyPlugin.teamCityOutputFormat`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-teamCityOutputFormat)
 
 
@@ -1696,81 +1696,81 @@ See also:
 
 <primary-label ref="gradle-plugin-2.19.0"/>
 
-Controls whether the IntelliJ Plugin Verifier resolves plugin classes against the JetBrains Runtime bundled with each verified IDE.
-When enabled, no `-runtime-dir` option is passed to the verifier.
-The task's resolved runtime, normally associated with the build's IntelliJ Platform, is exposed through `JAVA_HOME` as a fallback for IDEs without a bundled runtime.
+控制 IntelliJ 插件验证器是否使用每个已验证 IDE 内置的 JetBrains 运行时来解析插件类。
+启用时，不会向验证器传递 `-runtime-dir` 选项。
+任务所解析的运行时，通常与构建所关联的 IntelliJ 平台运行时一致，通过 `JAVA_HOME` 暴露，作为没有内置运行时的 IDE 的备用方案。
 
-When disabled, that runtime is passed with `-runtime-dir` and used for every verified IDE, restoring the behavior before `2.19.0`.
+禁用时，该运行时会通过 `-runtime-dir` 传递，并用于所有已验证的 IDE，恢复 `2.19.0` 之前的运行行为。
 
-This extension property supplies the convention for the plugin-provided [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin) task.
-An explicit assignment to the task's [`useBundledRuntime`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-useBundledRuntime) property takes precedence.
+此扩展属性为插件提供的 [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin) 任务定义了约定。
+显式设置任务的 [`useBundledRuntime`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-useBundledRuntime) 属性将优先于该约定。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : `true`
 
-See also:
+参阅：
 - [Tasks: `verifyPlugin.useBundledRuntime`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-useBundledRuntime)
 
 
 ### `verificationReportsDirectory`
 {#intellijPlatform-pluginVerification-verificationReportsDirectory}
 
-The path to the directory where verification reports will be saved.
+用于保存验证报告的目录路径。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
-Default value
+默认值
 : <path>[buildDirectory]/reports/pluginVerifier</path>
 
-See also:
+参阅：
 - [Tasks: `verifyPlugin.verificationReportsDirectory`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-verificationReportsDirectory)
 
 
 ### `verificationReportsFormats`
 {#intellijPlatform-pluginVerification-verificationReportsFormats}
 
-The output formats of the verification reports.
-When `failureLevel` includes `FailureLevel.NOT_DYNAMIC`, a Markdown report is requested additionally because it records dynamic plugin eligibility.
+验证报告的输出格式。
+当 `failureLevel` 包含 `FailureLevel.NOT_DYNAMIC` 时，会额外请求 Markdown 报告，因为它记录插件的动态资格性。
 
 {type="narrow"}
-Type
+类型
 : `ListProperty<VerificationReportsFormats>`
 
-Default value
+默认值
 : [`VerificationReportsFormats.PLAIN`](tools_intellij_platform_gradle_plugin_types.md#VerificationReportsFormats), [`VerificationReportsFormats.HTML`](tools_intellij_platform_gradle_plugin_types.md#VerificationReportsFormats)
 
-See also:
+参阅：
 - [Tasks: `verifyPlugin.verificationReportsFormats`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin-verificationReportsFormats)
 
 
-## Verify Plugin IDEs
+## 用于验证插件的 IDE {id="intellijPlatform-pluginVerification-ides"}
 {#intellijPlatform-pluginVerification-ides}
 
 <secondary-label ref="gradle-plugin-changed-2.14.0"/>
 
-The extension to define the IDEs to be used along with the IntelliJ Plugin Verifier CLI tool for the binary plugin verification.
+此扩展用于指定 IntelliJ 插件验证器命令行工具在验证插件时使用的 IDE。
 
-It provides a set of helpers which add relevant entries to the configuration, which later is used to resolve IntelliJ-based IDE binary releases.
+提供一组辅助工具，将相关条目添加到配置中，该配置随后用于解析基于 IntelliJ 的 IDE 二进制版本发布信息。
 
-When no IDEs are configured explicitly, `recommended()` is applied by default.
-Disable this fallback with the [`verifyPluginDefaultRecommendedIdes`](tools_intellij_platform_gradle_plugin_gradle_properties.md#verifyPluginDefaultRecommendedIdes) Gradle property.
-Explicit calls to `create()`, `local()`, `current()`, `latest()`, `recommended()`, or `select()` replace this automatic fallback.
-An explicit `recommended()` call still works when the fallback is disabled.
-Keep the recommended defaults for normal compatibility checks.
+当未显式配置 IDE 时，默认应用 `recommended()`。
+使用 [`verifyPluginDefaultRecommendedIdes`](tools_intellij_platform_gradle_plugin_gradle_properties.md#verifyPluginDefaultRecommendedIdes)Gradle 属性禁用此默认回退。
+显式调用 `create()`、`local()`、`current()`、`latest()`、`recommended()` 或 `select()` 将替代此自动回退。
+即使禁用了回退，显式调用 `recommended()` 仍然有效。
+保持推荐的默认值以满足常规兼容性检查需求。
 
-> `recommended()`, `latest()`, and `select()` resolve against current product release catalogs.
-> Their target IDE set can change as catalog entries are added or removed, even without changes to the build configuration or Gradle plugin version.
-> Review the resolved IDE list when investigating changes in verification coverage or results.
+> `recommended()`、`latest()` 和 `select()` 针对当前产品发布目录进行解析。
+> 它们的目标 IDE 集可能会因目录条目被添加或删除而发生变化，即使构建配置或 Gradle 插件版本未发生更改。
+> 在调查验证覆盖率或结果变化时，请检查已解析的 IDE 列表。
 >
-{title="Verifier IDE catalog drift" style="warning"}
+{title="插件验证器的 IDE 目录与实际版本不一致" style="warning"}
 
-**Example:**
+**示例：**
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -1833,31 +1833,31 @@ intellijPlatform {
 </tabs>
 
 
-See also:
+参阅：
 - [](verifying_plugin_compatibility.md)
 - [Tasks: `verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin)
 - [Types: `IntelliJPlatformType`](tools_intellij_platform_gradle_plugin_types.md#IntelliJPlatformType)
 - [Types: `ProductRelease.Channel`](tools_intellij_platform_gradle_plugin_types.md#ProductRelease-Channel)
 - [Types: `ProductReleasesFilterParameters`](tools_intellij_platform_gradle_plugin_types.md#ProductReleasesFilterParameters)
 
-| Function            | Description                                                                                                                                                                                         |
+| 函数            | 说明                                                                                                                                                                                         |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `create(configure)` | Adds an IDE using a dependency configuration block.                                                                                                                                               |
-| `create(type, version, configure)` | Adds an IDE by product type or code and version, with an optional dependency configuration block. The version can also be a `Provider<String>`; provider-based types require a provider-based version. |
-| `create(provider, configure)` | Adds IDEs from a `Provider<List<String>>` of `TYPE-VERSION` notations, optionally mapping each item in a configuration block. A `Provider<String>` requires a mapping block.                    |
-| `local(localPath)`  | Adds a local IDE. Accepts a `String`, `File`, `Directory`, or a provider of one of these types.                                                                                                       |
-| `current()`         | Adds the currently targeted IntelliJ Platform to the verification IDE list.                                                                                                                         |
-| `latest(configure)` | Resolves the latest available IDE release for each selected type.                                                                                                                                   |
-| `recommended()`     | Retrieves matching IDEs using the default configuration based on the currently used IntelliJ Platform and applies them for IntelliJ Plugin Verifier.                                                |
-| `select(configure)` | Retrieves matching IDEs using custom [`ProductReleasesFilterParameters`](tools_intellij_platform_gradle_plugin_types.md#ProductReleasesFilterParameters). |
+| `create(configure)` | 使用依赖配置块添加一个 IDE。                                                                                                                                               |
+| `create(type, version, configure)` | 按产品类型或代码和版本添加一个 IDE，可选地包含依赖配置块。版本也可以是 `Provider<String>`；基于提供者的类型需要基于提供者的版本。 |
+| `create(provider, configure)` | 使用 `Provider<List<String>>` 中的 `TYPE-VERSION` 表示法添加多个 IDE，可选地为配置块中的每一项进行映射。一个 `Provider<String>` 需要映射块。                    |
+| `local(localPath)`  | 添加一个本地 IDE。可接受一个 `String`、`File`、`Directory`，或其中一个类型的提供者。                                                                                                       |
+| `current()`         | 将当前目标的 IntelliJ 平台添加到验证 IDE 列表中。                                                                                                                         |
+| `latest(configure)` | 为每个选定类型解析最新可用的 IDE 版本。                                                                                                                                   |
+| `recommended()`     | 使用基于当前使用的 IntelliJ 平台的默认配置检索匹配的 IDE，并将其应用于 IntelliJ 插件验证器。                                                |
+| `select(configure)` | 使用自定义 [`ProductReleasesFilterParameters`](tools_intellij_platform_gradle_plugin_types.md#ProductReleasesFilterParameters) 获取匹配的 IDE。 |
 
-`latest()`, `recommended()`, and `select()` request installer distributions.
-The `create()` configuration blocks support the [dependency configuration parameters](tools_intellij_platform_gradle_plugin_dependencies_extension.md#dependency-configuration-parameters), including `useInstaller` and `useCache`.
-Groovy calls using provider lists must supply a mapping closure explicitly.
+`latest()`、`recommended()` 和 `select()` 请求安装程序分发包。
+`create()` 配置块支持 [依赖配置参数](tools_intellij_platform_gradle_plugin_dependencies_extension.md#dependency-configuration-parameters)，包括 `useInstaller` 和 `useCache`。
+在 Groovy 中使用提供者列表时，必须显式提供映射闭包。
 
-The Kotlin DSL provides `orRecommended()` for `Provider<String>` and `Provider<List<String>>` values to fall back to the recommended IDE list when the provider has no value.
-A present but empty list does not trigger this fallback.
-In Groovy, call `orRecommended(provider)` for a list provider.
+Kotlin DSL 提供 `orRecommended()` 用于 `Provider<String>` 和 `Provider<List<String>>` 值，在提供者无值时可回退到推荐的 IDE 列表。
+存在但为空的列表不会触发此回退。
+在 Groovy 中，调用 `orRecommended(provider)` 以获取列表提供者。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">

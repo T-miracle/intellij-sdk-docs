@@ -1,33 +1,33 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Modifying Project View Structure
+# 修改项目视图结构
 
-<link-summary>Modifying Project View Tutorial.</link-summary>
+<link-summary>修改项目视图教程。</link-summary>
 
-This tutorial is meant to illustrate how the project tree structure view appearance can be modified programmatically.
+本教程旨在说明如何通过编程方式修改项目树结构视图的外观。
 
-This topic describes the [treeStructureProvider](%gh-sdk-samples-master%/tree_structure_provider) sample plugin.
+本主题描述了 [treeStructureProvider](%gh-sdk-samples-master%/tree_structure_provider) 示例插件。
 
-The steps below show how to filter out and keep visible only text files and directories in the Project View Panel.
+下面的步骤展示了如何过滤并仅保留项目视图面板中的文本文件和目录。
 
-Other use cases include:
-- grouping/nesting related entries, e.g., [GUI Designer](https://www.jetbrains.com/help/idea/gui-designer-basics.html) <path>.form</path> file and related bound class ([`FormMergerTreeStructureProvider`](%gh-ic%/plugins/ui-designer/src/com/intellij/uiDesigner/projectView/FormMergerTreeStructureProvider.java)).
-- provide additional "nested" nodes, e.g., contents of custom archive file
+其他使用场景包括：
+- 对相关条目进行分组/嵌套，例如 [GUI 设计器](https://www.jetbrains.com/help/idea/gui-designer-basics.html) <path>.form</path> 文件及其相关的绑定类（[`FormMergerTreeStructureProvider`](%gh-ic%/plugins/ui-designer/src/com/intellij/uiDesigner/projectView/FormMergerTreeStructureProvider.java)）。
+- 提供额外的“嵌套”节点，例如 自定义归档文件的内容
 
-## Implement Custom `TreeStructureProvider`
+## 实现自定义 `TreeStructureProvider` {id="implement-custom-treestructureprovider"}
 
-To provide custom Structure View behaviour, implement [`TreeStructureProvider`](%gh-ic%/platform/editor-ui-api/src/com/intellij/ide/projectView/TreeStructureProvider.java) with the nodes filtering logic in `modify()` method.
-If access to indexes is not required, it can be marked [dumb aware](indexing_and_psi_stubs.md#DumbAwareAPI).
+为了提供自定义结构视图行为，需实现 [`TreeStructureProvider`](%gh-ic%/platform/editor-ui-api/src/com/intellij/ide/projectView/TreeStructureProvider.java) 并在 `modify()` 方法中加入节点过滤逻辑。
+如果不需要访问索引，可以将该方法标记为 [智能模式感知](indexing_and_psi_stubs.md#DumbAwareAPI)。
 
-The example below shows how to filter out all the Project View nodes except those which correspond to text files and directories.
+下面的例子展示了如何过滤掉项目视图中除对应文本文件和目录外的所有节点。
 
 ```java
 ```
 {src="tree_structure_provider/src/main/java/org/intellij/sdk/treeStructureProvider/TextOnlyTreeStructureProvider.java" include-symbol="TextOnlyTreeStructureProvider"}
 
-## Register Custom `TreeStructureProvider`
+## 注册自定义 `TreeStructureProvider` {id="register-custom-treestructureprovider"}
 
-Register the implementation in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.treeStructureProvider"/></include> to the [plugin.xml](%gh-sdk-samples-master%/tree_structure_provider/src/main/resources/META-INF/plugin.xml)
+将 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.treeStructureProvider"/></include> 的实现注册到 [plugin.xml](%gh-sdk-samples-master%/tree_structure_provider/src/main/resources/META-INF/plugin.xml) 中
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -35,10 +35,10 @@ Register the implementation in <include from="snippets.topic" element-id="ep"><v
 </extensions>
 ```
 
-## Compile and Run the Plugin
+## 编译并运行插件 {id="compile-and-run-the-plugin"}
 
-See [Code Samples](code_samples.md) on how to set up and run the plugin.
+请参阅 [代码示例](code_samples.md) 了解如何设置和运行插件。
 
-After going through the steps described above, the Project View shows only text files and directories belonging to a project.
+完成上述步骤后，项目视图中仅显示项目所属的文本文件和目录。
 
-![Text Files](text_only.png)
+![文本文件](text_only.png)

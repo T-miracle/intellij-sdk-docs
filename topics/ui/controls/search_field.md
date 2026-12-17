@@ -1,124 +1,124 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Search Field
+# 搜索字段
 
-<link-summary>UI guidelines on using search fields.</link-summary>
+<link-summary>使用搜索字段的用户界面指南。</link-summary>
 
 <tldr>
 
-**Implementation**: [`SearchTextField`](%gh-ic%/platform/platform-api/src/com/intellij/ui/SearchTextField.java)
+**实现**：[`SearchTextField`](%gh-ic%/platform/platform-api/src/com/intellij/ui/SearchTextField.java)
 
 </tldr>
 
-A search field is an [input field](input_field.md) that helps users locate objects, actions, or text.
+搜索字段是一个 [输入字段](input_field.md)，帮助用户定位对象、操作或文本。
 
 ![](search_field.png){width=706}
 
 [//]: # (TODO: See another article for [search results]&#40;search_results.md&#41;.)
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-Use a search field when specific objects are difficult to find at a glance:
+当特定对象在一眼望过去时难以找到时，使用搜索字段：
 
-* There are many objects, as in the VCS Log table or in the Editor with a large file opened.
-* Objects aren't in a single location, for example, controls are located on different setting pages.
+* 存在大量对象，例如在 VCS 日志表或打开大文件的编辑器中。
+* 对象不在单一位置，例如控件分布在不同的设置页面中。
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-### Label
+### 标签 {id="label"}
 
-Don't add a label <control>Search</control> to the search field.
-The magnifying glass icon is self-explanatory.
+不要在搜索字段中添加标签 <control>Search</control>。
+放大镜图标具有自解释性。
 
 <table style="none" border="false">
     <tr>
-        <td><format style="bold" color="Green">Correct</format><img src="search_field_label_correct.png" width="378"/></td>
-        <td><format style="bold" color="Red">Incorrect</format><img src="search_field_label_incorrect.png" width="378"/></td>
+        <td><format style="bold" color="Green">修正 </format><img src="search_field_label_correct.png" width="378"/></td>
+        <td><format style="bold" color="Red">错误 </format><img src="search_field_label_incorrect.png" width="378"/></td>
     </tr>
 </table>
 
-### Placeholder
+### 占位符 {id="placeholder"}
 
-Provide hints such as search scope as placeholder text.
+提供提示，例如搜索范围，作为占位符文本。
 
 ![](search_field_hints.png){width=706}
 
-### Search and Replace fields
+### 搜索和替换字段 {id="search-and-replace-fields"}
 
-Mark the Search and Replace fields with placeholders when shown together to distinguish between them:
+当搜索和替换字段同时显示时，用占位符标记以区分它们：
 
 ![](search_field_search_replace.png){width=706}
 
-### Search options
+### 搜索选项 {id="search-options"}
 
-Use [icon buttons](icon_button.md) inside the search field to save space and not to overload the UI.
+在搜索字段内使用 [图标按钮](icon_button.md) 以节省空间，避免过度填充界面。
 
 ![](search_field_search_options.png){width="706"}
 
-Icon buttons should change background color when enabled so that it is clear which options are currently enabled.
+图标按钮在启用时应改变背景颜色，以便清楚地显示哪些选项当前已启用。
 
 ![](search_field_enabled_icons.png){width=706}
 
-### Tab navigation
+### 选项卡导航 {id="tab-navigation"}
 
-Make icon buttons easily accessible with <control>Tab</control>.
-Focused button should have a colored border.
+使用 <control>Tab</control> 使图标按钮易于访问。
+聚焦的按钮应具有彩色边框。
 
 ![](search_field_tab_focus.png){width=706}
 
-### Clear a search string
+### 清除搜索字符串 {id="clear-a-search-string"}
 
-Show the <control>Clear</control> button <icon src="../../../images/ui/search_field/search_field_close_icon.png" width="20"/> when the search field has been filled.
-When the button is clicked, clear the search field and restore the content to its default state.
+当搜索字段已填写时，显示 <control>Clear</control> 按钮 <icon src="../../../images/ui/search_field/search_field_close_icon.png" width="20"/>。
+当按钮被点击时，清除搜索字段并恢复为默认内容。
 
 ![](search_field_clear_search.png){width=706}
 
-When search can be configured with options, show the clear button on the left of the option buttons.
-This way, option buttons won't jump when the clear button appears.
+当搜索可配置选项时，在选项按钮左侧显示清除按钮。
+这样，选项按钮在清除按钮出现时不会跳动。
 
 ![](search_field.png){width=706}
 
-### Multiline search strings
+### 多行搜索字符串 {id="multiline-search-strings"}
 
-If multiline search is needed, use the New Line <icon src="../../../images/ui/search_field/search_field_new_line_icon.png" width="16"/> action button.
-It should be placed on the left of the rest of the search options.
+如果需要多行搜索，请使用“换行”<icon src="../../../images/ui/search_field/search_field_new_line_icon.png" width="16"/> 操作按钮。
+该按钮应放置在其他搜索选项的左侧。
 
 ![](search_field_multiline.png){width=706}
 
-The default shortcut for the New Line action: <shortcut>⇧⌘⏎</shortcut> for macOS and <shortcut>Ctrl + Shift + Enter</shortcut> for Windows/Linux.
+新行操作的默认快捷键：<shortcut>⇧⌘⏎</shortcut> 用于 macOS，<shortcut>Ctrl + Shift + Enter</shortcut> 用于 Windows/Linux。
 
-### Filters
+### 过滤器 {id="filters"}
 
-Provide filters for complex searches.
-Don't use filter attributes in the search query.
+为复杂搜索提供过滤功能。
+不要在搜索查询中使用过滤属性。
 
 <table style="none" border="false">
     <tr>
-        <td><format style="bold" color="Green">Correct</format><img src="search_field_attributes_correct.png" width="378"/></td>
-        <td><format style="bold" color="Red">Incorrect</format><img src="search_field_attributes_incorrect.png" width="378"/></td>
+        <td><format style="bold" color="Green">修正 </format><img src="search_field_attributes_correct.png" width="378"/></td>
+        <td><format style="bold" color="Red">错误 </format><img src="search_field_attributes_incorrect.png" width="378"/></td>
     </tr>
 </table>
 
-### Search history
+### 搜索历史 {id="search-history"}
 
-Use the magnifying glass icon with an arrow when search history is available.
-Show search history in a popup when clicking on the magnifying glass icon.
+当搜索历史可用时，使用带有箭头的放大镜图标。
+点击放大镜图标时，在弹出窗口中显示搜索历史。
 
 ![](search_field_history.png){width=706}
 
-The keyboard shortcut for the History action is <shortcut>Alt + Down</shortcut> on all systems.
+历史操作的键盘快捷键在所有系统中均为 <shortcut>Alt + Down</shortcut>。
 
-Add a search string to history:
+将搜索字符串添加到历史记录中：
 
-* On <shortcut>Enter</shortcut> for searches that are executed.
-* When the search field loses focus for searches that are executed on any keystroke.
+* 在 <shortcut>Enter</shortcut> 时，针对已执行的搜索。
+* 当搜索字段失去焦点时，针对任何按键触发的搜索。
 
-## Sizes and placement
+## 尺寸和位置 {id="sizes-and-placement"}
 
-### Placement
+### 位置 {id="placement"}
 
-Put the search field on top of the content that is being searched and align them vertically.
-For example, the search field in <control>Settings</control> dialog is aligned with the filtered settings tree.
+将搜索字段置于被搜索内容之上，并垂直对齐。
+例如，<control>Settings</control> 对话框中的搜索字段与过滤设置树垂直对齐。
 
 ![](search_field_placement.png){width=706}
 
@@ -134,23 +134,23 @@ This way the overall form looks less complex.
     </tr>
 </table> -->
 
-#### Speed Search
+#### 快速搜索 {id="speed-search"}
 
-Show the search field on demand when search is supplementary to other functionality or if space is limited.
-The search field should be accessible with <shortcut>⌘+F</shortcut> on macOS and <shortcut>Ctrl + F</shortcut> on Windows/Linux.
-For example, space in the Project view is limited and too loaded to always show the Search bar:
+当搜索功能作为其他功能的补充，或空间受限时，按需显示搜索字段。
+搜索字段应可通过 <shortcut>⌘+F</shortcut> 在 macOS 上，以及 <shortcut>Ctrl + F</shortcut> 在 Windows/Linux 上访问。
+例如，项目视图中的空间有限且内容过载，无法始终显示搜索栏：
 
 ![](search_field_project.png){width=706}
 
-### Sizes
+### 尺寸 {id="sizes"}
 
-#### Grouped with other controls {#grouped-search-size}
+#### 与其他控件组合使用 {#grouped-search-size}
 
-For a search field which is displayed as an input field in a group of controls, for example, in a tool window toolbar, follow the [input sizes guideline](input_field.md#sizes-and-placement).
+当搜索字段作为输入框显示在一组控件中（例如工具窗口的工具栏）时，请遵循 [输入尺寸指南](input_field.md#sizes-and-placement)。
 
-#### Above lists and trees {#list-trees-search-size}
+#### 位于列表和树形视图上方 {#list-trees-search-size}
 
-When placed above lists or trees, expand the field to the width of the list or tree.
+当放置在列表或树视图上方时，将字段扩展至列表或树的宽度。
 
 <!-- #### In a toolbar {#toolbar-search-size}
 

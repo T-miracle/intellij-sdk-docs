@@ -1,28 +1,28 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Input Field
+# 输入字段
 
-<link-summary>UI guidelines on using input fields.</link-summary>
+<link-summary>关于使用输入字段的UI指南。</link-summary>
 
 <tldr>
 
-**Implementation**: [`JBTextField`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBTextField.java)
+**实现**：[`JBTextField`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBTextField.java)
 
 </tldr>
 
-An input field allows users to enter or edit a text line using the keyboard.
+输入框允许用户使用键盘输入或编辑一行文本。
 
 ![](input.png){width=706}
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-Use an input field if it’s not possible to enumerate the most likely values.
-Otherwise, use a [combo box](combo_box.md) or a [drop-down list](drop_down.md).
+如果无法枚举最可能的值时，请使用输入字段。
+否则，请使用一个 [组合框](combo_box.md) 或一个 [下拉列表](drop_down.md)。
 
 <table border="false" style="none">
     <tr>
-        <td width="50%"><format color="Green" style="bold">Correct</format></td>
-        <td width="50%"><format color="Red" style="bold">Incorrect</format></td>
+        <td width="50%"><format color="Green" style="bold">正确</format></td>
+        <td width="50%"><format color="Red" style="bold">错误</format></td>
     </tr>
     <tr>
         <td><img src="input_when_to_correct.png" alt=""/></td>
@@ -30,48 +30,48 @@ Otherwise, use a [combo box](combo_box.md) or a [drop-down list](drop_down.md).
     </tr>
 </table>
 
-## When not to use
+## 不适用的情况 {id="when-not-to-use"}
 
-### Previous input is saved
+### 前一次输入会被保存 {id="previous-input-is-saved"}
 
-If the previous user input must be preserved, use a [combo box](combo_box.md).
+如果必须保留前一次用户输入，请使用一个 [组合框](combo_box.md)。
 
 ![](combobox_when_to_use_1.png){width=706}
 
-### Large input
+### 大量输入 {id="large-input"}
 
-Use a [text area](text_area.md) for long or multi-line input.
+对于长输入或多行输入，请使用一个 [文本区域](text_area.md)。
 
 ![](input_text_area.png){width=706}
 
-### Space is limited
+### 空间有限 {id="space-is-limited"}
 
-If the place is constrained, use an expandable input field [`ExpandableTextField`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/fields/ExpandableTextField.java).
-For more details, see [Expand button](built_in_button.md#expand-a-field).
+如果空间受限，请使用可扩展的输入字段 [`ExpandableTextField`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/fields/ExpandableTextField.java)。
+详情请参阅 [展开按钮](built_in_button.md#expand-a-field)。
 
 ![](input_text_input_expand.png){width=706}
 
-### Many predefined values
+### 许多预定义值 {id="many-predefined-values"}
 
-If there are many predefined values (for example, code snippets, commit author), add completion to the input field [`TextFieldWithCompletion`](%gh-ic%/platform/platform-impl/src/com/intellij/util/textCompletion/TextFieldWithCompletion.java).
-Show the completion popup when the user starts typing.
+如果有大量预定义值（例如代码片段、提交作者），请为输入字段添加补全功能 [`TextFieldWithCompletion`](%gh-ic%/platform/platform-impl/src/com/intellij/util/textCompletion/TextFieldWithCompletion.java)。
+当用户开始输入时，显示补全弹出窗口。
 
 ![](input_completion.png){width=706}
 
-### Built-in buttons
+### 内置按钮 {id="built-in-buttons"}
 
-Use [built-in buttons](built_in_button.md) to help the user enter data.
-For example, to browse the disk.
+使用 [内置按钮](built_in_button.md) 帮助用户输入数据。
+例如，用于浏览磁盘。
 
-### Search
+### 搜索 {id="search"}
 
-Use a [search field](search_field.md) to input a search query.
+使用 [搜索字段](search_field.md) 输入搜索查询。
 
 ![](input_search.png){width="706"}
 
-### Password
+### 密码 {id="password"}
 
-If input data is secured, replace it with dots via [`JBPasswordField`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBPasswordField.java).
+如果输入数据需要保密，请通过 [`JBPasswordField`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBPasswordField.java) 将其替换为点号。
 
 ![](input_password.png){width=706}
 
@@ -82,183 +82,183 @@ Use calendar to set a date.
 
 ![](input_date_picker.png){width="706"} -->
 
-### Choosing a color
+### 选择颜色 {id="choosing-a-color"}
 
-Use a color box to choose a color.
+使用颜色框来选择颜色。
 
 ![](input_colour_box.png){width="706"}
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-### Label
+### 标签 {id="label"}
 
-A label accompanies each input field and indicates the information type.
+每个输入字段旁边都有一个标签，用于指示信息类型。
 
-#### General rules
+#### 通用规则 {id="general-rules"}
 
-* Labels should be [short and descriptive](writing_short.md).
-* Write the label as a noun and end it with a colon.
-* Don't use labels to tell users what to do.
-* Use [sentence-style capitalization](capitalization.md#sentence).
-
-<table style="none" border="false">
-    <tr>
-        <td width="50%"><format color="Green" style="bold">Correct</format><img src="input_label_1_correct.png" alt="" width="378"/></td>
-        <td width="50%"><format color="Red" style="bold">Incorrect</format><img src="input_label_1_incorrect.png" alt="" width="378"/></td>
-    </tr>
-</table>
-
-#### Label as a phrase
-
-When writing a label as a phrase, don't use colon and ending punctuation.
+* 标签应为 [简短且描述性](writing_short.md)。
+* 标签应以名词形式书写，并以冒号结尾。
+* 不要用标签来告诉用户该做什么。
+* 使用 [句式大写风格](capitalization.md#sentence)。
 
 <table style="none" border="false">
     <tr>
-        <td width="50%"><format color="Green" style="bold">Correct</format><img src="input_label_2_correct.png" alt="" width="378"/></td>
-        <td width="50%"><format color="Red" style="bold">Incorrect</format><img src="input_label_2_incorrect.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Green" style="bold">修正 </format><img src="input_label_1_correct.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Red" style="bold">错误 </format><img src="input_label_1_incorrect.png" alt="" width="378"/></td>
     </tr>
 </table>
 
-#### Grouped input fields
+#### 标签作为短语 {id="label-as-a-phrase"}
 
-If there are several input fields in a form, make labels approximately the same length to avoid gaps between labels and fields.
+当以短语形式书写标签时，不要使用冒号和结尾标点。
 
 <table style="none" border="false">
     <tr>
-        <td width="50%"><format color="Green" style="bold">Correct</format><img src="input_label_3_correct.png" alt="" width="378"/></td>
-        <td width="50%"><format color="Red" style="bold">Incorrect</format><img src="input_label_3_incorrect.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Green" style="bold">修正 </format><img src="input_label_2_correct.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Red" style="bold">错误 </format><img src="input_label_2_incorrect.png" alt="" width="378"/></td>
     </tr>
 </table>
 
-#### Disabled state
+#### 分组输入字段 {id="grouped-input-fields"}
 
-If an input field is disabled, disable the label too.
+如果表单中包含多个输入字段，应使标签长度大致相等，以避免标签与字段之间出现空隙。
+
+<table style="none" border="false">
+    <tr>
+        <td width="50%"><format color="Green" style="bold">修正 </format><img src="input_label_3_correct.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Red" style="bold">错误 </format><img src="input_label_3_incorrect.png" alt="" width="378"/></td>
+    </tr>
+</table>
+
+#### 禁用状态 {id="disabled-state"}
+
+如果输入字段处于禁用状态，也应禁用对应的标签。
 
 ![](input_disabled.png){width=706}
 
-#### Selectable label
+#### 可选择的标签 {id="selectable-label"}
 
-Make the label text selectable.
-The user may want to search for this option on the Internet or to send a question to support.
+使标签文本可选中。
+用户可能希望在互联网上搜索此选项，或向支持团队发送问题。
 
 ![](input_label_selected.png){width=706}
 
-#### Positioning a label
+#### 标签的定位 {id="positioning-a-label"}
 
-Place the label on the left or above the input field.
-For more details, see the [Layout](layout.md) topic.
+将标签放置在输入字段的左侧或上方。
+有关更多详情，请参阅 [布局](layout.md) 主题。
 
 <table style="none" border="false">
     <tr>
-        <td width="50%"><format color="Green" style="bold">Correct</format><img src="input_positioning_label_1.png" alt="" width="378"/></td>
-        <td width="50%"><format color="Green" style="bold">Correct</format><img src="input_positioning_label_2.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Green" style="bold">修正 </format><img src="input_positioning_label_1.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Green" style="bold">修正 </format><img src="input_positioning_label_2.png" alt="" width="378"/></td>
     </tr>
 </table>
 
-### Placeholder
+### 占位符 {id="placeholder"}
 
-Placeholder is gray text placed inside an input field.
-To show placeholder text, use `JBTextField.getEmptyText().setText(...)`.
+占位符是放置在输入字段内的灰色文本。
+要显示占位符文本，请使用 `JBTextField.getEmptyText().setText(...)`。
 
-#### General rules {id="placeholder-general-rules"}
-* Use sentence-style capitalization.
-* Don't use ending punctuation or ellipsis.
-* Hide the placeholder when the user starts typing, not when the input field gets the focus.
+#### 通用规则 {id="placeholder-general-rules"}
+* 使用句子式大写格式。
+* 不要使用句末标点或省略号。
+* 当用户开始输入时隐藏占位符，而不是当输入字段获得焦点时。
 
-#### Optional input field
+#### 可选输入字段 {id="optional-input-field"}
 
-Use the placeholder to indicate that an input field is optional.
+使用占位符来表明输入字段是可选的。
 
 ![](input_placeholder_optional.png){width=706}
 
-#### Default values
+#### 默认值 {id="default-values"}
 
-Use the placeholder to show the default value.
+使用占位符来显示默认值。
 
 ![](input_placeholder_default.png){width=706}
 
-If the user overwrites the value, it can be restored by removing the new value from the input field or by clicking the <control>Reset to default</control> link on the right.
+如果用户覆盖了该值，可以通过从输入字段中删除新值或点击右侧的 <control>Reset to default</control> 链接来恢复。
 
 ![](input_placeholder_default_reset.png){width=706}
 
-#### Showing examples
+#### 显示示例 {id="showing-examples"}
 
-Don't use the placeholder to show examples because the user can get the impression that the field is already filled.
-Provide examples or explanation under the input field (see [Context help](context_help.md)):
-
-<table style="none" border="false">
-    <tr>
-        <td width="50%"><format color="Green" style="bold">Correct</format><img src="input_placeholder_example_correct.png" alt="" width="378"/></td>
-        <td width="50%"><format color="Red" style="bold">Incorrect</format><img src="input_placeholder_example_incorrect.png" alt="" width="378"/></td>
-    </tr>
-</table>
-
-#### Don't use placeholders as labels
-
-Don't use the placeholder as the field label.
-After the field has been filled, it is difficult to understand its purpose.
+不要使用占位符来展示示例，因为用户可能会误以为该字段已经填写。
+在输入字段下方提供示例或说明（参见 [上下文帮助](context_help.md)）：
 
 <table style="none" border="false">
     <tr>
-        <td width="50%"><format color="Green" style="bold">Correct</format><img src="input_placeholder_label_correct.png" alt="" width="378"/></td>
-        <td width="50%"><format color="Red" style="bold">Incorrect</format><img src="input_placeholder_label_incorrect.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Green" style="bold">修正 </format><img src="input_placeholder_example_correct.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Red" style="bold">错误 </format><img src="input_placeholder_example_incorrect.png" alt="" width="378"/></td>
     </tr>
 </table>
 
-### Prefilled value
+#### 不要将占位符用作标签 {id="don-t-use-placeholders-as-labels"}
 
-Pre-fill the field if it has the default or a frequently used value.
-Use the default text color for pre-filled values:
+不要将占位符作为字段标签使用。
+字段填写后，其用途难以理解。
+
+<table style="none" border="false">
+    <tr>
+        <td width="50%"><format color="Green" style="bold">修正 </format><img src="input_placeholder_label_correct.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Red" style="bold">错误 </format><img src="input_placeholder_label_incorrect.png" alt="" width="378"/></td>
+    </tr>
+</table>
+
+### 预填充值 {id="prefilled-value"}
+
+如果字段具有默认值或常用值，应预先填充该字段。
+预填充值应使用默认文本颜色：
 
 ![](input_prefilled.png){width=706}
 
-<note>When naming a default entity like <code>scope</code> or <code>notebook</code> which can have multiple entities in a group, pre-fill it using the entity name with a sequential number: <code>scope-1</code>, <code>scope-2</code>, etc.</note>
+<note>当命名一个默认实体（如 <code>scope</code> 或 <code>notebook</code>），该实体在一组中可能有多个时，应使用带序号的实体名称进行预填充：<code>scope-1</code>、<code>scope-2</code> 等。</note>
 
-Don't use <control>Unnamed</control> as a prefilled value.
-It takes time to read it and does not help the user to fill the form.
+不要使用 <control>Unnamed</control> 作为预填充值。
+阅读起来耗时，且无法帮助用户填写表单。
 
 <table style="none" border="false">
     <tr>
-        <td width="50%"><format color="Green" style="bold">Correct</format><img src="input_prefilled_unnamed_correct.png" alt="" width="378"/></td>
-        <td width="50%"><format color="Red" style="bold">Incorrect</format><img src="input_prefilled_unnamed_incorrect.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Green" style="bold">修正 </format><img src="input_prefilled_unnamed_correct.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Red" style="bold">错误 </format><img src="input_prefilled_unnamed_incorrect.png" alt="" width="378"/></td>
     </tr>
 </table>
 
-### Field focus
+### 字段获取焦点 {id="field-focus"}
 
-When an input field gets the focus, place the caret at the end of the text:
+当输入字段获得焦点时，将光标置于文本末尾：
 
 ![](input_focus.png){width=706}
 
-If users are more likely to re-enter the entire value, select the whole text when the field gets the focus:
+如果用户更可能重新输入整个值，则在字段获得焦点时选择整个文本：
 
 ![](input_focus_selection.png){width=706}
 
-### Validation
+### 验证 {id="validation"}
 
-If the user enters an invalid value, highlight the field with red and show an error message in a tooltip.
-For more details, see [Validation errors](validation_errors.md).
+如果用户输入了无效值，用红色高亮字段，并在工具提示中显示错误消息。
+详情请参阅 [验证错误](validation_errors.md)。
 
 ![](input_validation.png){width=706}
 
-## Sizes and placement
+## 尺寸和位置 {id="sizes-and-placement"}
 
-### Width
+### 宽度 {id="width"}
 
-Choose the width appropriate for the most common values, but not less than 65px.
-The field width helps the user understand what value is expected and to make sure that they fill the field correctly.
+选择适合最常见的值的宽度，但不得小于 65px。
+字段宽度有助于用户理解预期的值，并确保他们正确填写字段。
 
 <table style="none" border="false">
     <tr>
-        <td width="50%"><format color="Green" style="bold">Correct</format><img src="input_width_1_correct.png" alt="" width="378"/></td>
-        <td width="50%"><format color="Red" style="bold">Incorrect</format><img src="input_width_1_incorrect.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Green" style="bold">修正 </format><img src="input_width_1_correct.png" alt="" width="378"/></td>
+        <td width="50%"><format color="Red" style="bold">错误 </format><img src="input_width_1_incorrect.png" alt="" width="378"/></td>
     </tr>
 </table>
 
-If the input value is longer than the field width, show the beginning of the value when the field becomes inactive.
+如果输入值超过字段宽度，在字段失去焦点时显示值的开头部分。
 
 ![](input_width_2.png){width=706}
 
-### How to layout
+### 布局方式 {id="how-to-layout"}
 
-Follow the [labeled input controls](layout.md#labeled-input-controls).
+遵循 [标记输入控件](layout.md#labeled-input-controls) 的规范。

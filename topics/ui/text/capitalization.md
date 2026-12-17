@@ -1,66 +1,66 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Capitalization
+# 大小写规范
 
-<link-summary>UI guidelines for using title and sentence capitalization in various contexts.</link-summary>
+<link-summary>在不同上下文中使用标题式大小写和句首式大小写的用户界面指南。</link-summary>
 
-## Title
+## 标题式大小写 {id="title"}
 
-> The current Windows guidelines use sentence capitalization for actions.
-> Some Microsoft products still title-capitalize actions according to the previous guidelines.
-> macOS also title-capitalizes actions.
-> Since IntelliJ IDEs are cross-platform, they use title capitalization as well.
+> 当前 Windows 指南在操作项中使用句首式大小写。
+> 部分微软产品仍根据旧指南对操作项进行标题式大小写。
+> macOS 也对操作项进行标题式大小写。
+> 由于 IntelliJ IDE 是跨平台的，它们也采用标题式大小写。
 >
 {style="note"}
 
-Use for:
+用途：
 
-* Actions in buttons, menus and tooltips
-* Headers in tables, popups, message boxes and dialogs
-* Headers of UI control groups
+* 按钮、菜单和工具提示中的操作项
+* 表格、弹出窗口、消息框和对话框中的标题
+* UI 控件组的标题
 
-Do **not** use for:
+不要用于：
 
-* Actions in links
-* Actions in the popup on <shortcut>Alt+Enter</shortcut>: quick-fixes, intention actions, and others
-* Headers in notifications
+* 链接中的操作
+* 弹出窗口中的操作 <shortcut>Alt+Enter</shortcut>：快速修复、意图操作及其他
+* 通知中的标题
 
-### Rules {id="rules_1"}
+### 规则 {id="rules_1"}
 
-Always capitalize the first and the last words.
+首词和末词必须大写。
 
-Capitalize the words in-between except:
+中间单词大写，但以下情况除外：
 
-* articles: *a, an, the*,
-* coordinating conjunctions: *and, or, but*,
-* prepositions of four and fewer letters which are not a part of a phrasal verb: *in, with*.
+* 限定词：*a, an, the*，
+* 并列连词：*and, or, but*，
+* 四个字母及以下的介词，且不属于动词短语的一部分：*in, with*。
 
-In hyphenated phrases, capitalize all nouns, adjectives and adverbs: *Auto-Indent, Command-Line Launcher*.
-Do not capitalize articles, prepositions and conjunctions: *Side-by-Side, Drag-and-Drop*.
+在连字符短语中，所有名词、形容词和副词均需大写：*Auto-Indent, Command-Line Launcher*。
+不要大写限定词、介词和连词：*Side-by-Side, Drag-and-Drop*。
 
-### Examples {id="examples_1"}
+### 示例 {id="examples_1"}
 
-- _Compare With…_ — the short preposition *with* is capitalized as the last word.
-- _Compare with Latest Repository Version_ — *with* is not capitalized when in the middle.
-- _Check Out from Version Control_ — *out* is a part of the phrasal verb *check out* and is capitalized.
+- _Compare With…_ — 短介词 *with* 作为最后一个词时大写。
+- _Compare with Latest Repository Version_ — 当 *with* 位于中间时，不进行大写。
+- _Check Out from Version Control_ — “out” 是 “check out” 这个动词短语的一部分，并且大写。
 
-## Sentence
+## 句首式大小写 {id="sentence"}
 
-Use for:
+用途：
 
-* Labels of UI controls: text boxes, checkboxes, radio buttons, combo boxes, etc.
-* Items in combo boxes, lists, trees and tables
-* Links
-* Actions in the popup on Alt+Enter
-* Header and body text in notifications
-* Body text in error messages, tooltips, status descriptions and any kind of instructions
+* UI 控件的标签：文本框、复选框、单选按钮、组合框等。
+* 组合框、列表、树形结构和表格中的项目
+* 链接
+* Alt+Enter 弹出菜单中的操作
+* 通知中的标题和正文文本
+* 错误消息、工具提示、状态说明以及各类提示的正文文本
 
-### Rules
+### 规则 {id="rules"}
 
-Capitalize the first word in a sentence, proper nouns and adjectives, and abbreviations.
+句首单词、专有名词和专有形容词的首字母大写，缩写词按惯例大写。
 
-### Examples
+### 示例 {id="examples"}
 
-- _Control+Shift+F_ — keyboard button names are considered proper nouns.
-- _Accept the terms of the License Agreement_ — License Agreement is a proper noun.
-- _Side-by-side layout_ — only the first word of a hyphenated phase is capitalized.
+- _Control+Shift+F_ — 键盘按钮名称被视为专有名词。
+- _Accept the terms of the License Agreement_ — “许可协议”是专有名词。
+- _Side-by-side layout_ — 用连字符连接的短语中，仅第一个词的首字母大写。

@@ -1,120 +1,120 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Scrollbar
+# 滚动条
 
-<link-summary>UI guidelines on using scrollbars.</link-summary>
+<link-summary>使用滚动条的用户界面指南。</link-summary>
 
 <tldr>
 
-**Implementation**: [`JBScrollBar`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBScrollBar.java)
+**实现**：[`JBScrollBar`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBScrollBar.java)
 
 </tldr>
 
-The scrollbar allows users to browse content that’s larger than the visible area, such as text or images, by scrolling it horizontally or vertically.
+滚动条允许用户浏览超出可见区域的内容，例如文本或图像，通过水平或垂直滚动实现。
 
 ![](scrollbar-small.png){width=370}
 
-## Parts of a scrollbar
+## 滚动条的组成部分 {id="parts-of-a-scrollbar"}
 
-A scroll bar consists of a track, a thumb, and a status icon if there is a known status for displayed content.
+滚动条由轨道、滑块和状态图标组成，如果显示内容有已知状态，则会显示状态图标。
 
 ![](scrollbar-detailed.png){width=157}
 
-### Track
+### 轨道 {id="track"}
 
-A track represents the overall length or width of the document.
+轨道表示文档的整体长度或宽度。
 
-The track can contain optional markers for quicker navigation between the important parts of the document, for example:
+轨道可以包含可选的标记，以实现快速导航至文档的重要部分，例如：
 
-* The occurrences of a search string.
+* 搜索字符串的出现位置。
 
-* Breakpoints and the current execution lines.
+* 断点和当前执行行。
 
-* A place where an inspection failed.
+* 检查失败的位置。
 
-* Files with errors laid out in a tree.
+* 包含错误的文件以树形结构排列。
 
-* Changed parts of a file.
+* 文件中已更改的部分。
 
-A marker can fit the track width or be placed to the left of the track.
-Use the latter when the marked region is expected to be tall.
+标记可以占据轨道的宽度，也可以放置在轨道左侧。
+当标记区域预期为高时，请使用后者。
 
-Hovering over the track can also show a lens with a preview of the content at the corresponding position in the document.
-This can be useful in large documents when it is not desirable to change the viewpoint:
+将鼠标悬停在轨道上时，也可以显示一个镜头，预览文档对应位置的内容。
+在大型文档中，当不希望改变视图时，这可能非常有用：
 
 ![](lens-temp.png){width=622}
 
-### Thumb
+### 滑块 {id="thumb"}
 
-A thumb represents the visible portion of the content.
-For example, a small thumb indicates that there’s lots of content available for scrolling.
+滑块表示内容的可见部分。
+例如，一个小滑块表示有大量内容可供滚动。
 
-### Status icon (optional)
+### 状态图标（可选） {id="status-icon-optional"}
 
-A status icon shows the overall status of inspections performed on the content and allows the user to avoid scrolling over the entire view.
-If at least one inspection has failed, the overall status should be the status of that inspection.
+状态图标显示对内容执行检查的整体状态，并允许用户避免滚动浏览整个视图。
+如果至少有一个检查失败，整体状态应为该检查的状态。
 
 ![](commit.png){width=492}
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-Respect the OS settings when showing the scrollbar.
-For example, on macOS the scrollbar can be hidden until the user scrolls the content.
-Always show the scrollbar when it is important to understand which part of the content is currently shown.
-For example, the scrollbar in the Editor helps users understand the location of the current code fragment and the overall size of the currently opened file.
+在显示滚动条时，请尊重操作系统的设置。
+例如，在 macOS 处，滚动条可以在用户滚动内容之前隐藏。
+当需要明确了解当前显示内容的哪一部分时，始终显示滚动条。
+例如，编辑器中的滚动条可以帮助用户了解当前代码片段的位置以及当前打开文件的整体大小。
 
-Show the track on hover to make the clickable area clearer.
-Consider not showing the track on hover if it might have more than 5–10 stripes at a time.
+在悬停时显示轨道，以使可点击区域更清晰。
+如果悬停时轨道可能包含超过 5–10 条条纹，则考虑不显示轨道。
 
-Increase the thumb contrast against the background on hover and when scrolling to make it more prominent.
+在悬停和滚动时增加滑块与背景之间的对比度，使其更加突出。
 
-Clicking the track above/below the thumb scrolls one page up/down the viewpoint.
-This allows hiding the up/down icons on the scrollbar to lessen the visual noise and to scroll with mouse-clicks.
-Track markers serve as a mini-map of the document.
-If they are present, clicking them takes the user to the position that this marker is pointing to without having to scroll down the page.
-Change the cursor to "Hand" when hovering such scrollbars.
+在滑块上方或下方点击轨道，会将视图向上或向下滚动一页。
+这样可以隐藏滚动条上的上下图标，减少视觉干扰，并通过鼠标点击实现滚动。
+标记器充当文档的迷你地图。
+如果存在，点击这些标记会直接跳转到该标记指向的位置，无需向下滚动页面。
+当悬停在这样的滚动条上时，将光标更改为“手形”。
 
-When showing a text, wrap it instead of showing the horizontal scrollbar when possible.
-With both scrollbars, it is harder to manipulate the content.
+在显示文本时，尽可能进行换行，而不是显示水平滚动条。
+当同时存在两个滚动条时，操作内容会变得更加困难。
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](soft-wrap-incorrect.png){width=500}
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](soft-wrap-correct.png){width=500}
 
-A horizontal scroll bar can be added for code snippets or for formatted input.
-Use the context menu to enable soft-wrapping.
+可为代码片段或格式化输入添加水平滚动条。
+通过上下文菜单启用软换行。
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](soft-wrap-context.png){width=370}
 
-Show only 1 scrollbar per table which scrolls the entire table:
+每个表格仅显示一个滚动条，该滚动条滚动整个表格：
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](table-scrollbar-incorrect.png){width=562}
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](table-scrollbar-correct.png){width=562}
 
-## Placement
+## 位置 {id="placement"}
 
-Reserve the space for a vertical scrollbar if there is a column on the right side, otherwise the scrollbar always overlaps content.
+如果右侧有列，则保留垂直滚动条的空间，否则滚动条始终会覆盖内容。
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](vertical-scrollbar-incorrect.png){width=350}
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](vertical-scrollbar-correct.png){width=350}
 
-## Style
+## 样式 {id="style"}
 
 <table>
     <tr>

@@ -1,104 +1,104 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Punctuation
+# 标点符号
 
-<link-summary>Punctuation rules for labels and description texts.</link-summary>
+<link-summary>标签和描述文本中的标点规则。</link-summary>
 
-Use the following rules for labels and description texts in IntelliJ user interfaces.
-For punctuation in numbers and times, see [Data formats](data_formats.md).
+在 IntelliJ 用户界面中标签和描述文本应遵循以下规则。
+关于数字和时间的标点规则，请参阅 [数据格式](data_formats.md)。
 
-## Ellipsis
+## 尾点符号（…） {id="ellipsis"}
 
-End an action name with an ellipsis if it opens a dialog where input is required or possible.
-An ellipsis helps users understand if an action is immediate, or additional interaction is to follow.
+如果某个操作会打开需要输入或可能需要输入的对话框，则操作名称应以省略号结尾。
+省略号有助于用户判断该操作是否立即生效，或是否需要后续交互。
 
-<p>This rule applies to actions in the following controls: <a href="button.topic">button</a>, <a href="link.md">link</a>, menu item.</p>
+<p>此规则适用于以下控件中的操作：<a href="button.topic"> 按钮 </a>，<a href="link.md"> 链接 </a>，菜单项。</p>
 
-<p>Examples:</p>
+<p>示例：</p>
 <table style="none">
 <tr>
     <td>
-        <p><i>Save All</i></p>
-        <p><i>Build Project</i></p>
+        <p><i>保存全部</i></p>
+        <p><i>构建项目</i></p>
     </td>
     <td>
-        Happens immediately, no ellipsis
-    </td>
-</tr>
-<tr>
-    <td>
-        <p><i>Import Settings…</i></p>
-        <p><i>Export to HTML…</i></p>
-    </td>
-    <td>
-        Opens dialogs that require input
+        立即生效，无需省略号
     </td>
 </tr>
 <tr>
     <td>
-        <i>Project Structure…</i>
+        <p><i>导入设置…</i></p>
+        <p><i>导出为 HTML…</i></p>
     </td>
     <td>
-        Opens a complex dialog where input is not required but possible
+        打开需要输入的对话框
     </td>
 </tr>
 <tr>
     <td>
-        <p><i>Tip of the Day</i></p>
-        <p><i>About IntelliJ IDEA</i></p>
+        <i>项目结构…</i>
     </td>
     <td>
-        Opens dialogs that just show information, no input is either required or possible
+        打开一个复杂的对话框，其中不需要输入，但可能提供输入
+    </td>
+</tr>
+<tr>
+    <td>
+        <p><i>每日提示</i></p>
+        <p><i>关于 IntelliJ IDEA</i></p>
+    </td>
+    <td>
+        打开仅显示信息的对话框，既不需要输入，也不允许输入
     </td>
 </tr>
 </table>
 
-Use an ellipsis at the end of a truncated text if there is no scrollbar and this is not a table column, see [truncation in table columns](table.md#sizes-and-placement).
-Provide a way to show the full text, for example, expand the control or show a tooltip on hover.
+如果没有滚动条且不是表格列，则在截断文本末尾使用省略号，参阅 [表格列中的截断处理](table.md#sizes-and-placement)。
+提供查看完整文本的方式，例如扩展控件或在悬停时显示工具提示。
 
 ![](2_01_truncated_text.png){width=399 style=block}
-*A notification can be expanded to show the full text.*
+*通知可以展开以显示完整文本。*
 
-Use an ellipsis with verbs describing an ongoing process, for example, Searching… See more examples in [Progress text](progress_text.md).
+使用描述正在进行过程的动词与省略号结合，例如，正在搜索… 参阅 [进度文本](progress_text.md) 中的更多示例。
 
-Use the ellipsis character … (`U+2026` in Unicode).
-Do not use three separate "dot" characters.
+使用省略号字符 …（Unicode 中的 `U+2026`）。
+不要使用三个独立的“点”字符。
 
-## Period
+## 周期 {id="period"}
 
-Do **not** put a period at the end of a single sentence, even if it is a complete sentence.
+不要在单句末尾添加句号，即使该句是完整句子。
 
 ![](1_01_no_period_1.png){width=385}
 
 ![](1_01_no_period_2.png){width=396}
 
-If a text consists of several sentences, put a period after each sentence.
+如果一段文本包含多个句子，每个句子后都应添加句号。
 ![](1_02_periods_several_sentences.png){width=488}
 
-Do **not** put a period at the end of an IDE action.
+不要在 IDE 操作的末尾添加句号。
 
 ![](1_03_periods_action.png){width=385 style=block}
-*The empty text consists of two sentences, but the second one is an IDE action, so it should not have a period.*
+空文本包含两个句子，但第二个是 IDE 操作，因此不应有句号。
 
-<p>Note that links that are not IDE actions can have a period in the end.</p>
+<p>注意，非 IDE 操作的链接末尾可以添加句号。</p>
 
 ![](1_04_period_navigation_link.png){width=376}
 
-## Comma
+## 逗号 {id="comma"}
 
-Use a comma:
+使用逗号：
 
-Before a conjunction in a list of three or more items (the Oxford or serial comma).
+在三个或更多项目列表中的并列连词前（即牛津逗号或序列逗号）。
 
-*Border for a text field, combo box, or spinner*
+*文本字段、组合框或微调框的边框*
 
-Between symbols in series.
+在一系列符号之间。
 
-*Use the following characters: &, $, ., and \**
+*使用以下字符：&、$、. 和 \**
 
-## Colon
+## 冒号 {id="colon"}
 
-Use a colon after labels for inputs and radio button / checkbox groups.
+在输入标签和单选按钮/复选框组标签后使用冒号。
 
 <!-- Replace the images below later -->
 
@@ -106,64 +106,64 @@ Use a colon after labels for inputs and radio button / checkbox groups.
 
 ![](checkbox_when_to_use.png){width=706}
 
-Do **not** use a colon if a label and text inside the input element make a phrase.
+如果输入元素内的标签和文本构成一个短语，请**不要**使用冒号。
 
 ![](input_placeholder_default.png){width=706}
 
-## Contractions
+## 英文缩约形式 {id="contractions"}
 
-Generally, do not use contractions.
+通常情况下，请不要使用缩约形式。
 
 *Path <format color="#C3481B">can’t</format> be found → Path cannot be found*
 
-Use contractions only if the action name has 4 and more words, and the contracted word does not affect the meaning significantly.
+仅当操作名称包含 4 个或更多单词，且缩写词不会显著影响含义时，才使用缩约形式。
 
 *What’s New in IntelliJ IDEA*
 
-*Don’t* or *Do not*:
+*Don’t* 和 *Do not* 的用法如下。
 
-* Always contract in the phrase *Don’t [some verb] again*.
-  The phrase is common, and the meaning is easily recognized.
+* 在短语 *Don’t [动词] again* 中，应始终使用缩约形式。
+  该短语常见，含义易于识别。
   ![](3_01_dont_ask_again.png){width=399}
-* In other cases, do not contract.
-  The full form reduces chances that the relevant meaning might be missed.
+* 在其他情况下，请不要使用缩约形式。
+  完整形式能降低相关含义被遗漏的风险。
 
 *<format color="#C3481B">Don’t</format> send → Do not send*
 
-*Do not save, forget passwords after restart*
+*不要保存，重启后忘记密码*
 
-## Quotation marks
+## 引号 {id="quotation-marks"}
 
-Use single quotation marks by default.
+默认使用单引号。
 
-> Use a straight single quotation mark ' (`U+0027`).
-> Do not use opening and closing quotation marks ‘ ’ (`U+2018`/`U+2019`).
+> 使用直引号 '（`U+0027`）'。
+> 不要使用开闭引号 ‘ ’（`U+2018`/`U+2019`）。
 >
 {style="note"}
 
 
-<i>Indexing library 'KotlinJavaRuntime'<br/>
-Error parsing '.mvn/maven.config'<br/>
-Add 'root=true' to the beginning of the file<br/>
-Show 'Scratches and Consoles' in the Project view</i>
+<i>索引库 'KotlinJavaRuntime'<br/>
+解析 '.mvn/maven.config'<br/> 时出错
+在文件 <br/> 开头添加 'root=true'
+在项目视图中显示 'Scratches and Consoles'</i>
 
-Do not use quotation marks for keyboard key names.
+键盘键名不要使用引号。
 
 *Type an expression and press <format color="#cc4700" style="bold">'</format>Enter<format color="#cc4700" style="bold">'</format> → press Enter*
 
-Do not use double quotation marks.
+不要使用双引号。
 
-## Question marks
+## 问号 {id="question-marks"}
 
-Use only in alerts when asking for confirmation.
+仅在请求确认时用于提示框。
 
-*A file with this name already exists. Do you want to overwrite it?*
+*文件已存在，是否覆盖？*
 
-Avoid in other cases.
+其他情况下避免使用。
 
 *Forgot password? → Remind password*
 
-## Exclamation points
+## 不使用感叹号 {id="exclamation-points"}
 
-Do not use.
-Exclamation points can cause the sentence tone to be interpreted as aggressive, condescending, or overly informal.
+不要使用。
+感叹号可能导致句子语气被解读为攻击性、居高临下或过于随意。

@@ -1,38 +1,38 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Inspection Options
+# 检查选项
 
-<link-summary>Implementing inspection options allowing to alter inspection behavior depending on user configuration.</link-summary>
+<link-summary>实现检查选项，以根据用户配置改变检查行为。</link-summary>
 
-Some code inspections provide configuration options that affect their behavior.
-For example, <ui-path>Java | Code style issues | 'size() == 0' can be replaced with isEmpty()</ui-path>, allows ignoring classes from the defined list or expressions, which would be replaced with `!isEmpty()`.
+一些代码检查提供影响其行为的配置选项。
+例如，<ui-path>Java | Code style issues | 'size() == 0' can be replaced with isEmpty()</ui-path> 允许忽略定义列表中的类或表达式，这些表达式将被替换为 `!isEmpty()`。
 
-Currently, there are two ways of providing the inspection options:
-* [Declarative](#declarative-inspection-options)
+目前，提供检查选项有两种方式：
+* [声明式](#declarative-inspection-options)
 * [UI-based](#ui-based-inspection-options)
 
-## Declarative Inspection Options
+## 声明式检查选项 {id="declarative-inspection-options"}
 <primary-label ref="2023.1"/>
 
-Declarative API allows:
-* delegate component rendering to the platform and make all the inspection options UI consistent and compliant with the [UI guidelines](ui_guidelines_welcome.topic)
-* optimize checking whether the inspection contains any options
-* manipulate options in places other than inspection panels (e.g., in quick fixes)
-* render options in contexts other than IntelliJ Platform-based IDEs
+声明式 API 可以：
+* 将组件渲染委托给平台，并确保所有检查选项的 UI 一致且符合 [用户界面指南](ui_guidelines_welcome.topic)
+* 优化对检查项是否包含选项的判断
+* 在除检查面板之外的其他位置操作选项（例如在快速修复中）
+* 在非基于 IntelliJ 平台的 IDE 环境中渲染选项
 
-Providing the inspection options is achieved by implementing
+提供检查选项是通过实现
 [`InspectionProfileEntry.getOptionsPane()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/InspectionProfileEntry.java),
-which returns an
+返回一个
 [`OptPane`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/options/OptPane.java)
-object describing available configuration possibilities.
-Note that `InspectionProfileEntry` is a parent of inspection base classes like
+描述可用配置选项的对象。
+注意 `InspectionProfileEntry` 是像
 [`LocalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalInspectionTool.java)
-and
+以及
 [`GlobalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/GlobalInspectionTool.java).
 
-Building the inspection options is achieved by using a DSL-like facade, which contains methods for creating option controls and binding them to the fields declared in an inspection class.
+构建检查选项是通过使用类似 DSL 的封装接口，该接口包含用于创建选项控件并将其绑定到检查类中声明字段的方法。
 
-Building the options for <ui-path>Java | Code style issues | 'size() == 0' can be replaced with 'isEmpty()'</ui-path> is implemented as follows:
+构建 <ui-path>Java | Code style issues | 'size() == 0' can be replaced with 'isEmpty()'</ui-path> 的选项是通过以下方式实现的：
 
 ```java
 public OrderedSet<String> ignoredTypes = new OrderedSet<>();
@@ -52,31 +52,31 @@ public @NotNull OptPane getOptionsPane() {
 }
 ```
 
-The above example builds a form with two options (see
+上述示例构建了一个包含两个选项的表单（参阅
 [`SizeReplaceableByIsEmptyInspection`](%gh-ic%/java/java-impl-inspections/src/com/siyeh/ig/style/SizeReplaceableByIsEmptyInspection.java)
-for the full implementation context):
-* List of strings, which are validated for being Java classes.
-  The provided list is bound to the `ignoredTypes` field in the inspection class.
-* Checkbox, which value is bound to the boolean `ignoreNegations` field in the inspection class.
+获取完整实现上下文）：
+* 字符串列表，这些字符串会被验证为 Java 类。
+  提供的列表与检查类中的 `ignoredTypes` 字段绑定。
+* 一个复选框，其值与检查类中的布尔型 `ignoreNegations` 字段绑定。
 
-`OptPane` exposes methods for building fields of other types, e.g., number or dropdown fields.
+`OptPane` 提供了构建其他类型字段的方法，如 例如、数字或下拉字段。
 
-Note that the bind identifiers passed as a first string argument of methods creating form controls contain injected references that resolve to the bound fields.
-It enables resolving and other resolve-related features available, making it easy to rename fields and minimizing the risk of introducing typos resulting in bugs, as unresolved references will be highlighted as errors.
+请注意，用于创建表单控件的方法的第一个字符串参数中传递的绑定标识符包含注入的引用，这些引用会解析为绑定的字段。
+它启用了解析以及与解析相关的功能，便于重命名字段，并最小化因拼写错误导致的bug风险，未解析的引用将被高亮显示为错误。
 
-### Custom Options Binding Protocol
+### 自定义选项绑定协议 {id="custom-options-binding-protocol"}
 
-The default way of binding option form values to fields may be not enough in more advanced cases.
-It is possible to customize the way of binding options by providing a custom
+在更复杂的情况下，默认的将选项表单值绑定到字段的方式可能不够用。
+可通过提供自定义方式来定制选项的绑定方法
 [`OptionController`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/options/OptionController.java)
-from `InspectionProfileEntry.getOptionController()`.
+从 `InspectionProfileEntry.getOptionController()` 开始。
 
-Consider the <ui-path>Properties files | Inconsistent resource bundle</ui-path> global inspection, from the bundled **Properties** plugin in IntelliJ IDEA, which reports several types of inconsistencies in <path>.properties</path> files.
-The inspection allows enabling or disabling reporting specific issue types, which are reported by providers implementing a dedicated interface.
-Information about enabled providers is stored in a map where the key is a provider ID.
-The options panel and value binding are implemented in the following way (see
+考虑来自 IntelliJ IDEA 中内置 **Properties** 插件的 <ui-path>Properties files | Inconsistent resource bundle</ui-path> 全局检查，该检查会报告 <path>.properties</path> 文件中的多种不一致问题。
+该检查允许启用或禁用报告特定问题类型，这些问题类型由实现专用接口的提供者报告。
+已启用提供者的相关信息存储在一个映射中，其中键是提供者的 ID。
+选项面板和值绑定的实现方式如下（参阅
 [`InconsistentResourceBundleInspection`](%gh-ic%/plugins/java-i18n/src/com/intellij/codeInspection/i18n/inconsistentResourceBundle/InconsistentResourceBundleInspection.java)
-for the full implementation context):
+获取完整实现上下文）：
 
 ```java
 private NotNullLazyValue<InconsistentResourceBundleInspectionProvider[]> myProviders = ...;
@@ -104,54 +104,54 @@ public @NotNull OptionController getOptionController() {
 }
 ```
 
-Option controls panel is built based on providers’ IDs and presentable names.
-This implementation doesn't need to be changed regardless of removing or adding new providers in the future.
+选项控件面板基于提供者的 ID 和可显示名称构建。
+无论将来是否移除或新增提供者，该实现均无需更改。
 
-Reading and writing options in the map is achieved by registering a custom controller with getter and setter logic provided to the `OptionController.of()` method.
+通过向 `OptionController.of()` 方法注册一个自定义控制器来实现映射中的读写操作，该控制器提供获取和设置逻辑。
 
-It's possible to compose several option controllers into the hierarchy based on the `bindId` prefix.
-It may be useful when some inspections have common configuration options and store the configuration in dedicated objects.
-See
+可以基于 `bindId` 前缀将多个选项控制器组合到层次结构中。
+当某些检查具有共同的配置选项并将其存储在专用对象中时，这可能很有用。
+参阅
 [`OptComponent.prefix()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/options/OptComponent.java)
-and `OptionController.onPrefix()` methods for more details and an example implementation:
+以及 `OptionController.onPrefix()` 方法以获取更多细节和示例实现：
 [`MissingJavadocInspection`](%gh-ic%/java/java-impl/src/com/intellij/codeInspection/javaDoc/MissingJavadocInspection.java).
 
-### Non-Profile Inspection Options
+### 非配置文件检查选项 {id="non-profile-inspection-options"}
 
-Sometimes, inspections use options that are rendered in a non-standard way or are shared with other inspections or other IDE features.
-Such a shared configuration can be implemented as a [persistent component](persisting_state_of_components.md) and not have a single owner.
-It is still convenient to be able to configure these options from the inspection panel.
+有时，检查会使用以非标准方式呈现或与其他检查或其他 IDE 功能共享的选项。
+这样的共享配置可以实现为 [持久化组件](persisting_state_of_components.md)，而无需单一所有者。
+仍然方便从检查面板中配置这些选项。
 
-An example of such a case is the <ui-path>Java | Probable bugs | Nullability problems | @NotNull/@Nullable problems</ui-path> inspection, which contains the <control>Configure Annotations…</control> button that opens the <control>Nullable/NotNull Configuration</control> dialog.
+一个此类情况的例子是 <ui-path>Java | Probable bugs | Nullability problems | @NotNull/@Nullable problems</ui-path> 检查，其中包含 <control>Configure Annotations…</control> 按钮，用于打开 <control>Nullable/NotNull Configuration</control> 对话框。
 
-Custom Swing controls can be provided by implementing
+可自定义的 Swing 控件可通过实现提供
 [`CustomComponentExtensionWithSwingRenderer`](%gh-ic%/platform/lang-api/src/com/intellij/codeInspection/ui/CustomComponentExtensionWithSwingRenderer.java)
-and registering the implementation in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.inspectionCustomComponent"/></include>.
-Please note that this API is still in the experimental state and may be changed without preserving backward compatibility.
+并在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.inspectionCustomComponent"/></include> 中注册其实现。
+请注意，该 API 仍处于实验阶段，可能会在不保持向后兼容性的前提下进行变更。
 
-**Example:**
+**示例：**
 [`JavaInspectionButtons`](%gh-ic%/java/idea-ui/src/com/intellij/java/ui/inspections/JavaInspectionButtons.java)
-providing buttons for configuring options in custom dialogs
+提供按钮以在自定义对话框中配置选项
 
-## UI-Based Inspection Options
+## 基于 UI 的检查选项 {id="ui-based-inspection-options"}
 
-> If the plugin targets versions 2023.1+ only, it is highly recommended to implement [](#declarative-inspection-options).
+> 如果插件仅针对 2023.1 及更高版本，强烈建议实现 [](#declarative-inspection-options)。
 
-UI-based inspection options are provided by implementing a configuration panel using Swing components and returning it from [`InspectionProfileEntry.createOptionsPanel()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/InspectionProfileEntry.java).
-It returns the panel with option components that bind the provided values to the inspection class fields or other properties, similarly as in the [declarative](#declarative-inspection-options) approach.
-Note that since version 2023.1, this method is ignored if `InspectionProfileEntry.getOptionPane()` returns a non-empty panel.
+基于 UI 的检查选项是通过使用 Swing 组件实现配置面板，并从 [`InspectionProfileEntry.createOptionsPanel()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/InspectionProfileEntry.java) 返回该面板实现的。
+它返回包含选项组件的面板，这些组件将提供的值绑定到检查类字段或其他属性上，与 [声明式](#declarative-inspection-options) 方法中的实现方式类似。
+请注意，自 2023.1 版本起，如果 `InspectionProfileEntry.getOptionPane()` 返回非空面板，则该方法将被忽略。
 
-**Example:**
+**示例：**
 [`SizeReplaceableByIsEmptyInspection`](%gh-ic-223-master%/plugins/InspectionGadgets/src/com/siyeh/ig/style/SizeReplaceableByIsEmptyInspection.java)
-in version 2022.3, implemented using the UI-approach
+在 2022.3 版本中，是使用基于 UI 的方法实现的
 
-For simple customization requirements, see also:
-* [`SingleCheckboxOptionsPanel`](%gh-ic%/platform/lang-api/src/com/intellij/codeInspection/ui/SingleCheckboxOptionsPanel.java) for single checkbox
-* [`MultipleCheckboxOptionsPanel`](%gh-ic%/platform/lang-api/src/com/intellij/codeInspection/ui/MultipleCheckboxOptionsPanel.java) for multiple checkboxes
-* [`SingleIntegerFieldOptionsPanel`](%gh-ic%/platform/lang-api/src/com/intellij/codeInspection/ui/SingleIntegerFieldOptionsPanel.java) for a single Integer (text field)
+对于简单的自定义需求，请参阅：
+* [`SingleCheckboxOptionsPanel`](%gh-ic%/platform/lang-api/src/com/intellij/codeInspection/ui/SingleCheckboxOptionsPanel.java) 用于单个复选框
+* [`MultipleCheckboxOptionsPanel`](%gh-ic%/platform/lang-api/src/com/intellij/codeInspection/ui/MultipleCheckboxOptionsPanel.java) 用于多个复选框
+* [`SingleIntegerFieldOptionsPanel`](%gh-ic%/platform/lang-api/src/com/intellij/codeInspection/ui/SingleIntegerFieldOptionsPanel.java) 用于单个整数（文本框）
 
-> Be careful with a hierarchy of inspection classes.
-> For example, if an inspection superclass is converted to the declarative approach, any `createOptionsPanel()` methods in subclasses will be ignored.
-> If not all of them can be converted at once, temporarily add `getOptionsPane()` returning `OptPane.EMPTY` to subclasses, where `createOptionsPanel()` is still used.
+> 在检查类的层级结构中需谨慎处理。
+> 例如，如果一个检查类的父类被转换为声明式方法，那么子类中的所有 `createOptionsPanel()` 方法将被忽略。
+> 如果无法一次性全部转换，请暂时在子类中添加返回 `OptPane.EMPTY` 的 `getOptionsPane()` 方法，其中 `createOptionsPanel()` 仍被使用。
 >
 {style="warning"}

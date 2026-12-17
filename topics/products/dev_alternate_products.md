@@ -1,24 +1,24 @@
 <!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 面向 IntelliJ 平台系列 IDE 开发插件
+# 为基于 IntelliJ 平台的 IDE 开发插件
 
 <link-summary>配置插件项目，使其支持 IntelliJ IDEA 以外的 IntelliJ 平台系列 IDE。</link-summary>
 
-Plugin projects can target any (custom) IDEs, as long as the products are based on the [IntelliJ Platform](intellij_platform.md).
-Such plugins are developed much like plugin projects that target IntelliJ IDEA.
+插件项目可以针对任何（自定义）IDE，只要这些产品基于 [IntelliJ 平台](intellij_platform.md)。
+这类插件的开发方式与针对 IntelliJ IDEA 的插件项目类似。
 
-Modifications are required to the project's Gradle build script and <path>[plugin.xml](plugin_configuration_file.md)</path> files, as described below
-and on the individual product pages in _Product Specific_.
-The Gradle build script is modified to specify the target product, determining the APIs available to the plugin.
-The <path>plugin.xml</path> file is modified to declare the plugin's dependencies on plugins and modules.
+需要对项目的 Gradle 构建脚本和 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件进行修改，具体如下所述
+并在 _Product Specific_ 中的各个产品页面上进行说明。
+Gradle 构建脚本被修改以指定目标产品，从而确定插件可使用的 API。
+<path>plugin.xml</path> 文件被修改以声明插件对其他插件和模块的依赖关系。
 
 ## IntelliJ Platform Gradle Plugin (2.x)
 
-A dependency on a specific IDE is defined in the Gradle build script using the builtin extensions listed in [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-platforms).
-Then, dependencies on required bundled modules and plugins must be defined in the <path>plugin.xml</path> file.
-The necessary configuration for the corresponding product can be found under _Product Specific_ (for example, for [WebStorm](webstorm.md)).
+在 Gradle 构建脚本中通过 [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-platforms) 中列出的内置扩展定义对特定 IDE 的依赖。
+然后，必须在 <path>plugin.xml</path> 文件中定义对所需内置模块和插件的依赖。
+对应产品的必要配置可在 _产品特定配置_ 中找到（例如，针对 [WebStorm](webstorm.md)）。
 
-See also [](plugin_compatibility.md).
+参阅 [](plugin_compatibility.md)。
 
 ## Gradle IntelliJ Plugin (1.x)
 {id="gradle1"}
@@ -27,35 +27,35 @@ See also [](plugin_compatibility.md).
 
 <include from="tools_gradle_intellij_plugin.md" element-id="gradlePluginObsolete"/>
 
-To create a new Gradle plugin project, follow the tutorial on the [](creating_plugin_project.md) page.
-The tutorial produces a skeleton Gradle project suitable to use as a starting point.
+要创建一个新的 Gradle 插件项目，请参考 [](creating_plugin_project.md) 页面的教程。
+该教程生成一个适用于作为起点的骨架 Gradle 项目。
 
-The best practice is to use the [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type) property to specify the target product.
-For example, `PY` for PyCharm Professional.
-Configuration using an `intellij.type` property is explained in the [](#using-a-product-specific-attribute) section below.
+最佳实践是使用 [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type) 属性来指定目标产品。
+例如，`PY` 用于 PyCharm 专业版。
+使用 `intellij.type` 属性进行配置的说明见下文 [](#using-a-product-specific-attribute) 部分。
 
-NOTE: Not all products have an `intellij.type` property defined by the [](tools_gradle_intellij_plugin.md), for example, [Android Studio](android_studio.md) and [PhpStorm](phpstorm.md).
-Please see their respective pages for configuration and
-[](#configuring-gradle-build-script-using-the-intellij-idea-product-attribute) below.
+注意：并非所有产品都由 [](tools_gradle_intellij_plugin.md) 定义了 `intellij.type` 属性，例如 [Android Studio](android_studio.md) 和 [PhpStorm](phpstorm.md)。
+请参阅其各自页面的配置和
+[](#configuring-gradle-build-script-using-the-intellij-idea-product-attribute) 如下所示。
 
-All the Gradle configuration attributes described here are discussed in-depth on the [](configuring_plugin_project.md) and the [](tools_gradle_intellij_plugin.md).
+本文中描述的所有 Gradle 配置属性均在 [](configuring_plugin_project.md) 和 [](tools_gradle_intellij_plugin.md) 中有深入讨论。
 
-> To target multiple products (for example, IntelliJ IDEA and PyCharm) with the same plugin, see [](plugin_compatibility.md) page.
+> 若要针对多个产品（例如，IntelliJ IDEA 和 PyCharm）使用相同的插件，请参阅 [](plugin_compatibility.md) 页面。
 >
 {style="note"}
 
-### Using a Product-Specific Attribute
+### 使用产品特定属性 {id="using-a-product-specific-attribute"}
 
-If the [](tools_gradle_intellij_plugin.md) supports a target product directly, there will be an [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type) property defined.
-Specifying the target as a product-specific `intellij.type` property has two advantages:
+如果 [](tools_gradle_intellij_plugin.md) 直接支持目标产品，则会定义一个 [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type) 属性。
+将目标指定为产品特定的 `intellij.type` 属性具有两个优势：
 
-* The APIs available to the plugin will be limited to only what is defined in the target product
-  (unless additional plugin dependencies are specified).
-* The default [](ide_development_instance.md) for running the plugin will be the target product.
+* 插件可用的 API 将仅限于目标产品中定义的内容
+  （除非指定了额外的插件依赖）。
+* 插件运行时的默认 [](ide_development_instance.md) 将为目标产品。
 
-A Gradle build script snippet setting a plugin project to target [PyCharm](pycharm.md) is shown below.
-The [](tools_gradle_intellij_plugin.md) will fetch the matching build of PyCharm Professional to define the APIs available, and use that build of PyCharm (and associated JetBrains Runtime) as the Development Instance.
-No additional product-specific configuration needs to be set in the Gradle build script:
+以下是一个 Gradle 构建脚本片段，用于将插件项目设置为目标 [PyCharm](pycharm.md)。
+[](tools_gradle_intellij_plugin.md) 将获取匹配的 PyCharm 专业版构建，以定义可用的 API，并使用该 PyCharm 版本（以及相关的 JetBrains 运行时）作为开发实例。
+在 Gradle 构建脚本中无需设置额外的产品特定配置：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -80,66 +80,66 @@ intellij {
 </tab>
 </tabs>
 
-### Using the IntelliJ IDEA Product Attribute
+### 使用 IntelliJ IDEA 产品属性 {id="using-the-intellij-idea-product-attribute"}
 
-If the [](tools_gradle_intellij_plugin.md) does not directly support an IntelliJ Platform-based product, the Gradle build script can still be configured to target the desired product.
-In this case, the build script is configured to use IntelliJ IDEA as the basis for the available APIs.
-This does have the drawback that APIs not specific to the target product might accidentally be included in the plugin project.
-However, testing the plugin project in the target product itself helps to find such mistakes.
+如果 [](tools_gradle_intellij_plugin.md) 本身不直接支持基于 IntelliJ 平台的产品，Gradle 构建脚本仍可配置以针对目标产品。
+在这种情况下，构建脚本会以 IntelliJ IDEA 为基础来获取可用的 API。
+这种做法有一个缺点，插件项目可能会意外引入目标产品并不提供的 API。
+然而，在目标产品本身中测试插件项目有助于发现此类错误。
 
-Additional configuration must be done to match the version of IntelliJ IDEA to the version of the target product.
-Understanding the relationship between build numbers is critical when using this approach to project configuration:
+需要额外配置以匹配 IntelliJ IDEA 的版本与目标产品的版本。
+在使用此方法进行项目配置时，理解构建号之间的关系至关重要：
 
-* _targetIDE_ is the (version-specific) IntelliJ Platform-based IDE in which the plugin is intended to run, such as Android Studio or PhpStorm.
-* _baseIntelliJPlatformVersion_ is the (version-specific) IntelliJ Platform used in the build of the _targetIDE_.
-  The IntelliJ Platform is defined by a specific build of the IntelliJ IDEA.
-  The Gradle plugin attribute [`intellij.version`](configuring_plugin_project.md#intellij-platform-configuration) is set to be _baseIntelliJPlatformVersion_.
+* _targetIDE_ 是插件预期运行的（版本特定的）基于 IntelliJ 平台的 IDE，例如 Android Studio 或 PhpStorm。
+* _baseIntelliJPlatformVersion_ 是在 _targetIDE_ 构建中使用的（版本特定的）IntelliJ 平台。
+  IntelliJ 平台由特定版本的 IntelliJ IDEA 定义。
+  Gradle 插件属性 [`intellij.version`](configuring_plugin_project.md#intellij-platform-configuration) 被设置为 _baseIntelliJPlatformVersion_。
 
-For API compatibility, the IntelliJ Platform version used in the _targetIDE_ dictates the _baseIntelliJPlatformVersion_ used for developing a plugin.
+为保证 API 兼容性，_targetIDE_ 中使用的 IntelliJ 平台版本决定了开发插件时所使用的 _baseIntelliJPlatformVersion_。
 
-#### Matching Versions of the IntelliJ Platform with the Target IDE Version
+#### IntelliJ 平台版本与目标 IDE 版本的匹配 {id="matching-versions-of-the-intellij-platform-with-the-target-ide-version"}
 
-The _baseIntelliJPlatformVersion_ used in the _targetIDE_ may not be readily apparent, depending on the product.
-See the individual product pages in _Product Specific_ for exceptions.
+根据产品不同，_targetIDE_ 中使用的 _baseIntelliJPlatformVersion_ 可能不明显。
+请参阅 _Product Specific_ 中各产品的页面以获取例外情况。
 
-To find the version of the IntelliJ Platform used to build the _targetIDE_, use the <control>About</control> dialog screen for the _targetIDE_.
-Next to <control>Build #</control> is the *BRANCH.BUILD.FIX* version of the _targetIDE_.
-In the example shown below, the *BRANCH.BUILD.FIX* version is `192.7142.41`, and the product version is `2019.2.4`.
-The version of the IntelliJ Platform used to build this product version is *BRANCH.BUILD*, or `192.7142`
+要找到用于构建 _targetIDE_ 的 IntelliJ 平台版本，请使用 _targetIDE_ 的 <control>About</control> 对话框。
+在 <control>Build #</control> 旁边是 _targetIDE_ 的 *BRANCH.BUILD.FIX* 版本。
+在下面所示的例子中，*BRANCH.BUILD.FIX* 版本为 `192.7142.41`，产品版本为 `2019.2.4`。
+用于构建该产品版本的 IntelliJ 平台版本是 *BRANCH.BUILD*，或 `192.7142`。
 
-![Example PhpStorm Splash Screen](phpstorm_build.png){width="500"}
+![PhpStorm 启动画面示例](phpstorm_build.png){width="500"}
 
-If the product version isn't clear on the <control>About</control> screen, consult the individual product pages in _Product Specific_.
+如果在 <control>About</control> 屏幕上无法明确看到产品版本，请参阅 _Product Specific_ 中的各个产品页面。
 
-The [Other IntelliJ IDEA Versions](https://www.jetbrains.com/idea/download/other.html) page is a way to find build numbers for every product version.
-Additional ways include hovering over the version number for a product in [Toolbox App](https://www.jetbrains.com/toolbox-app/) or examining the <control>About</control> screen for IntelliJ IDEA.
-In this example, IntelliJ IDEA for `2019.2.4` is build number `192.7142.36`.
-Although the *FIX* versions are different, this is not uncommon between products, and the builds are still compatible.
-The *BRANCH* and *BUILD* numbers match, therefore, in this PhpStorm example:
+[其他 IntelliJ IDEA 版本](https://www.jetbrains.com/idea/download/other.html) 页面是查找每个产品版本构建号的一种方式。
+其他方法包括在 [Toolbox 应用](https://www.jetbrains.com/toolbox-app/) 中悬停产品版本号，或检查 <control>About</control> 屏幕中的 IntelliJ IDEA。
+在此示例中，`2019.2.4` 的 IntelliJ IDEA 构建号为 `192.7142.36`。
+尽管 *FIX* 版本不同，但在不同产品之间这并不罕见，且构建仍保持兼容性。
+*BRANCH* 和 *BUILD* 编号一致，因此在此 PhpStorm 示例中：
 
-* The _targetIDE_ is PhpStorm, build `192.7142.41`,
-* The _baseIntelliJPlatformVersion_ is build `192.7142.36`
+* _targetIDE_ 为 PhpStorm，构建号为 `192.7142.41`，
+* _baseIntelliJPlatformVersion_ 为构建 `192.7142.36`
 
-This information is used to configure the plugin project's Gradle build script and <path>plugin.xml</path> file.
+该信息用于配置插件项目的 Gradle 构建脚本和 <path>plugin.xml</path> 文件。
 
-#### Configuring Gradle Build Script Using the IntelliJ IDEA Product Attribute
+#### 使用 IntelliJ IDEA 产品属性配置 Gradle 构建脚本 {id="configuring-gradle-build-script-using-the-intellij-idea-product-attribute"}
 
-Configuring a Gradle plugin project for using _baseIntelliJPlatformVersion_ requires changing some default settings in the Gradle build script.
-Changes need to be made in two places: [`intellij`](tools_gradle_intellij_plugin.md#configuration-intellij-extension) extension and [`runIde`](tools_gradle_intellij_plugin.md#tasks-runide) task.
+配置使用 _baseIntelliJPlatformVersion_ 的 Gradle 插件项目需要修改 Gradle 构建脚本中的某些默认设置。
+需要在两个位置进行修改：[`intellij`](tools_gradle_intellij_plugin.md#configuration-intellij-extension) 扩展和 [`runIde`](tools_gradle_intellij_plugin.md#tasks-runide) 任务。
 
-The Gradle plugin attributes describing the configuration of the [IntelliJ Platform used to build the plugin project](configuring_plugin_project.md#intellij-platform-configuration) must be explicitly set in the `intellij` task.
-The [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type) is `IU` because although the IntelliJ IDEA defines the IntelliJ Platform, the PHP plugin is only compatible with IntelliJ IDEA Ultimate.
-The [`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version) is _baseIntelliJPlatformVersion_.
+描述 [用于构建插件项目的 IntelliJ 平台](configuring_plugin_project.md#intellij-platform-configuration) 配置的 Gradle 插件属性必须在 `intellij` 任务中显式设置。
+[`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type) 是 `IU`，因为尽管 IntelliJ IDEA 定义了 IntelliJ 平台，但 PHP 插件仅与 IntelliJ IDEAUltimate 版本兼容。
+[`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version) 是_baseIntelliJPlatformVersion_。
 
-Any [dependencies](configuring_plugin_project.md#plugin-dependencies) on _targetIDE_-specific plugins or modules must be declared in the [`intellij`](tools_gradle_intellij_plugin.md#configuration-intellij-extension) extension.
-Use the Gradle plugin attribute [`intellij.plugins`](tools_gradle_intellij_plugin.md#intellij-extension-plugins) to declare a dependency.
-See the specific product pages in _Product Specific_ for the _targetIDE_ plugin or module name.
+任何针对 _targetIDE_-特定插件或模块的 [依赖项](configuring_plugin_project.md#plugin-dependencies) 必须在 [`intellij`](tools_gradle_intellij_plugin.md#configuration-intellij-extension) 扩展点中声明。
+使用 Gradle 插件属性 [`intellij.plugins`](tools_gradle_intellij_plugin.md#intellij-extension-plugins) 来声明依赖关系。
+请参阅 _Product Specific_ 中针对 _targetIDE_ 插件或模块名称的具体产品页面。
 
-The best practice is to modify the [`runIde`](tools_gradle_intellij_plugin.md#tasks-runide) task to use a local installation of _targetIDE_ as the [](ide_development_instance.md).
-Set the [`runIde.ideDir`](tools_gradle_intellij_plugin.md#tasks-runide-idedir) attribute to the (user-specific) absolute path of the _targetIDE_ application.
-The exact path format varies by operating system.
+最佳实践是修改 [`runIde`](tools_gradle_intellij_plugin.md#tasks-runide) 任务，使其使用 _targetIDE_ 的本地安装作为 [](ide_development_instance.md)。
+将 [`runIde.ideDir`](tools_gradle_intellij_plugin.md#tasks-runide-idedir) 属性设置为 _targetIDE_ 应用程序的（用户特定的）绝对路径。
+精确的路径格式因操作系统而异。
 
-This snippet is an example for configuring the Setup and Running DSLs in a Gradle build script specific to developing a plugin for _targetIDE_.
+该代码片段是为在针对 _targetIDE_ 开发插件的 Gradle 构建脚本中配置 Setup 和 Running DSLs 提供的示例。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -192,18 +192,18 @@ runIde {
 </tab>
 </tabs>
 
-### Configuring plugin.xml
+### 配置 plugin.xml {id="configuring-pluginxml"}
 
-As discussed on the [](plugin_compatibility.md#declaring-plugin-dependencies) page of this guide, a plugin's dependency on [](plugin_compatibility.md#modules-specific-to-functionality) must be declared in <path>plugin.xml</path>.
-When using features (APIs) specific to the target product, a dependency on the target product module must be declared, as shown in the code snippet below.
-Otherwise, if only general IntelliJ Platform features (APIs) are used, then a dependency on `com.intellij.modules.platform` must be declared as discussed in [](plugin_compatibility.md).
+如本指南 [](plugin_compatibility.md#declaring-plugin-dependencies) 页面所述，插件对 [](plugin_compatibility.md#modules-specific-to-functionality) 的依赖必须在 <path>plugin.xml</path> 中声明。
+当使用目标产品特有的功能（API）时，必须声明对目标产品模块的依赖，如下代码片段所示。
+否则，如果仅使用通用 IntelliJ 平台功能（API），则必须如 [](plugin_compatibility.md) 所述声明对 `com.intellij.modules.platform` 的依赖。
 
-> In the particular case of a plugin project declaring dependencies only on other plugins, it must also declare a dependency on `com.intellij.modules.platform`.
-> Otherwise, the plugin project is considered to be legacy and will only load in IntelliJ IDEA.
+> 在插件项目仅声明对其他插件依赖的特定情况下，也必须声明对 `com.intellij.modules.platform` 的依赖。
+> 否则，该插件项目被视为遗留项目，仅在 IntelliJ IDEA 中加载。
 >
 {style="note"}
 
-Continuing with the example of developing a plugin for PhpStorm:
+继续以开发 PhpStorm 插件为例：
 
 ```xml
 <!-- Targeting PhpStorm, so is dependent on the PHP plugin -->

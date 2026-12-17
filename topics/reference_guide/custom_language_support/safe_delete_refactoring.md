@@ -1,34 +1,34 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Safe Delete Refactoring
+# 安全删除重构
 
-<link-summary>Implementing the Safe Delete feature allowing to adjust the code that uses a deleted element.</link-summary>
+<link-summary>实现安全删除功能，以调整使用被删除元素的代码。</link-summary>
 
 <tldr>
 
-**Product Help**: [Safe delete](https://www.jetbrains.com/help/idea/safe-delete.html)
+**产品帮助**：[安全删除](https://www.jetbrains.com/help/idea/safe-delete.html)
 
 </tldr>
 
-The _Safe Delete_ refactoring also builds on the same [](find_usages.md) framework as [](rename_refactoring.md).
+_安全删除_ 重构也基于与 [](rename_refactoring.md) 相同的 [](find_usages.md) 框架。
 
-In addition to that, to support _Safe Delete_, a plugin needs to implement two things:
+此外，为了支持 _安全删除_，插件需要实现两项内容：
 
 * The
    [`RefactoringSupportProvider`](%gh-ic%/platform/refactoring/src/com/intellij/lang/refactoring/RefactoringSupportProvider.java)
-   interface, registered in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.refactoringSupport"/></include>, and the `isSafeDeleteAvailable()` method, which checks if the _Safe Delete_ refactoring is available for a specific PSI element
+   接口，在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.refactoringSupport"/></include> 中注册，以及 `isSafeDeleteAvailable()` 方法，该方法检查特定 PSI 元素是否支持 _Safe Delete_ 重构
 
 * The
    [`PsiElement.delete()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiElement.java)
-   method for the
+   方法用于该
    [`PsiElement`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiElement.java)
-   subclasses for which _Safe Delete_ is available.
-   Deleting PSI elements is implemented by deleting the underlying AST nodes from the AST tree (which, in turn, causes the text ranges corresponding to the AST nodes to be deleted from the document).
+   _安全删除_ 可用的子类。
+   删除 PSI 元素是通过从 AST 树中删除对应的底层 AST 节点来实现的（这反过来会使得与 AST 节点对应的文本范围从文档中被删除）。
 
-**Example:**
-[`delete()`](%gh-ic%/plugins/properties/properties-common/src/com/intellij/lang/properties/psi/impl/PropertyImpl.java) implementation for a Property in  [Properties language plugin](%gh-ic%/plugins/properties)
+**示例：**
+[`delete()`](%gh-ic%/plugins/properties/properties-common/src/com/intellij/lang/properties/psi/impl/PropertyImpl.java) 在 [属性语言插件](%gh-ic%/plugins/properties) 中的实现
 
-If needed, it's possible to further customize how _Safe Delete_ is performed for a particular type of element (e.g., how references are searched) via [`SafeDeleteProcessorDelegate`](%gh-ic%/platform/lang-impl/src/com/intellij/refactoring/safeDelete/SafeDeleteProcessorDelegate.java).
+如果需要，可以通过 [`SafeDeleteProcessorDelegate`](%gh-ic%/platform/lang-impl/src/com/intellij/refactoring/safeDelete/SafeDeleteProcessorDelegate.java) 进一步自定义特定元素类型下 _Safe Delete_ 的执行方式（例如如何搜索引用）。
 
-**Example:**
-[`SafeDeleteProcessorDelegate`](%gh-ic%/plugins/properties/src/com/intellij/lang/properties/refactoring/PropertiesFilesSafeDeleteProcessor.java) implementation for [Properties language plugin](%gh-ic%/plugins/properties)
+**示例：**
+[`SafeDeleteProcessorDelegate`](%gh-ic%/plugins/properties/src/com/intellij/lang/properties/refactoring/PropertiesFilesSafeDeleteProcessor.java) 在 [属性语言插件](%gh-ic%/plugins/properties) 中的实现

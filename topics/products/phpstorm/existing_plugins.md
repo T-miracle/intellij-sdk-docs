@@ -1,49 +1,49 @@
 <!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Example PhpStorm Third-Party Plugins
+# PhpStorm 第三方插件示例
 
-<link-summary>List of noteworthy PhpStorm third-party plugins.</link-summary>
+<link-summary>了解常用的 PhpStorm 第三方插件。</link-summary>
 
-This page lists some example PhpStorm plugins created by third-party developers.
+本页列出了一些由第三方开发者创建的示例 PhpStorm 插件。
 
 ## Symfony
 
-The Symfony plugin is a free plugin for Symfony framework developers.
+Symfony 插件是为 Symfony 框架开发者提供的免费插件。
 
-There are lots of features included into this plugin, such as Symfony-specific completion and navigation for symbols, templates, service container, Doctrine, translations, routes, forms, events, and more.
+该插件包含许多功能，例如针对 Symfony 的补全和符号导航、模板、服务容器、Doctrine、翻译、路由、表单、事件等。
 
-* [Official Symfony plugin website](https://symfony2-plugin.espend.de/)
+* [Symfony 插件官方网站](https://symfony2-plugin.espend.de/)
 * [GitHub](https://github.com/Haehnchen/idea-php-symfony2-plugin)
-* [Symfony Development in PhpStorm](https://www.jetbrains.com/help/phpstorm/symfony-support.html)
-* [Symfony plugin on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/7219-symfony-support)
+* [在 PhpStorm 中进行 Symfony 开发](https://www.jetbrains.com/help/phpstorm/symfony-support.html)
+* [Symfony 插件在 JetBrains Marketplace 上的页面](https://plugins.jetbrains.com/plugin/7219-symfony-support)
 
 ## Laravel Idea
 
-The Laravel Idea plugin is a paid plugin for Laravel developers.
+Laravel Idea 插件是为 Laravel 开发者提供的付费插件。
 
-It provides a wide array of code generation and code completion features and includes hundreds of useful helpers, including configuration and translation keys, gates names completion, blade support, etc.
+它提供了丰富的代码生成和代码补全功能，包含数百个实用助手，例如配置和翻译键、门控名称补全、Blade 支持等。
 
-* [Documentation](https://laravel-idea.com/docs/overview)
-* [Issue Tracker](https://github.com/laravel-idea/plugin/issues)
-* [Laravel Idea plugin on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/13441-laravel-idea)
-* [Laravel Development in PhpStorm](https://www.jetbrains.com/help/phpstorm/laravel.html)
+* [文档](https://laravel-idea.com/docs/overview)
+* [问题跟踪器](https://github.com/laravel-idea/plugin/issues)
+* [Laravel Idea 插件在 JetBrains Marketplace 上的页面](https://plugins.jetbrains.com/plugin/13441-laravel-idea)
+* [在 PhpStorm 中进行 Laravel 开发](https://www.jetbrains.com/help/phpstorm/laravel.html)
 
 ## Nette
 
-Nette is a family of mature and stand-alone components for PHP that create a framework.
+Nette 是一组成熟且独立的 PHP 组件，用于构建框架。
 
-* [Official Nette website](https://nette.org/en/)
+* [Nette 官方网站](https://nette.org/en/)
 
-| Name                    | Description                                                                                                                                                                                                                                                                                                                                                                            | Website                                   | GitHub                                                                           | Plugin                                                                            |
+| 名称                    | 说明                                                                                                                                                                                                                                                                                                                                                                            | 网站                                   | GitHub                                                                           | 插件                                                                            |
 |-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------|----------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
-| Nette framework helpers | Nette framework helpers make application development in Nette easier. The plugin provides code completion and navigation for Nette components, annotations, and DI service methods in PHP code. It also implements PHP type by `PhpTypeProvider`.                                                                                                                                      | [Nette web](https://nette.org/en)         | [intellij-nette](https://github.com/nette-intellij/intellij-nette)               | [Nette plugin](https://plugins.jetbrains.com/plugin/7231-nette-framework-helpers) |
-| Latte                   | Nette Latte plugin supports Latte language – the safest & truly intuitive templates for PHP. The plugin implements custom language. Partially support PHP like in .php files (code completion, inspections, references to classes, methods, properties, etc.). Supports load config from XML files located in the project. It implements Stub indexes and more around custom language. | [Latte web](https://latte.nette.org/en)   | [intellij-latte](https://github.com/nette-intellij/intellij-latte)               | [Latte plugin](https://plugins.jetbrains.com/plugin/7457-latte)                   |
-| Neon                    | Nette Neon is commonly used for any structured data, such as settings, language translations, etc. It is very similar to YAML. The plugin implements custom language. Easy implementation for Go to PHP classes and completion for classes.                                                                                                                                            | [Neon web](https://ne-on.org)             | [intellij-neon](https://github.com/nette-intellij/intellij-neon)                 | [Neon plugin](https://plugins.jetbrains.com/plugin/7060-neon-support)             |
-| Nette Tester            | Nette Tester is a simple and yet convenient PHP code testing tool. The plugin implements "run configurations" and "run line markers". Supports run configurations in a remote interpreter (eg: in Docker or docker-compose).                                                                                                                                                           | [Tester web](https://tester.nette.org/en) | [intellij-nette-tester](https://github.com/nette-intellij/intellij-nette-tester) | [Tester plugin](https://plugins.jetbrains.com/plugin/8226-nette-tester)           |
+| Nette 框架助手 | Nette 框架助手使在 Nette 中进行应用开发更加简便。该插件为 PHP 代码中的 Nette 组件、注解和依赖注入服务方法提供了代码补全和导航功能。它还实现了 PHP 类型的 `PhpTypeProvider`。                                                                                                                                      | [Nette 网站](https://nette.org/en)         | [intellij-nette](https://github.com/nette-intellij/intellij-nette)               | [Nette 插件](https://plugins.jetbrains.com/plugin/7231-nette-framework-helpers) |
+| Latte                   | Nette Latte 插件支持 Latte 语言——PHP 的最安全且真正直观的模板。该插件实现了自定义语言。部分支持 PHP 文件中的 PHP 语法（如代码补全、检查、对类、方法、属性等的引用）。支持从项目中 XML 文件加载配置。实现了 Stub 索引及其他自定义语言相关功能。 | [Latte web](https://latte.nette.org/en)   | [intellij-latte](https://github.com/nette-intellij/intellij-latte)               | [Latte 插件](https://plugins.jetbrains.com/plugin/7457-latte)                   |
+| Neon                    | Nette Neon 常用于结构化数据，例如设置、语言翻译等，其与 YAML 非常相似。该插件实现了自定义语言。支持快速跳转到 PHP 类以及对类的补全。                                                                                                                                            | [Neon web](https://ne-on.org)             | [intellij-neon](https://github.com/nette-intellij/intellij-neon)                 | [Neon 插件](https://plugins.jetbrains.com/plugin/7060-neon-support)             |
+| Nette Tester            | Nette Tester 是一个简单且便捷的 PHP 代码测试工具。该插件实现了“运行配置”和“运行行标记”。支持在远程解释器中（例如 Docker 或 docker-compose）配置运行。                                                                                                                                                           | [Tester web](https://tester.nette.org/en) | [intellij-nette-tester](https://github.com/nette-intellij/intellij-nette-tester) | [Tester 插件](https://plugins.jetbrains.com/plugin/8226-nette-tester)           |
 
-## PHP Annotations
+## PHP 注解 {id="php-annotations"}
 
-The PHP Annotations plugin extends PhpStorm to support annotations in PHPDoc blocks.
+PHP 注解插件扩展了 PhpStorm 以支持 PHPDoc 块中的注解。
 
-* [PHP Annotations on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/7320-php-annotations)
+* [PHP 注解在 JetBrains 商城](https://plugins.jetbrains.com/plugin/7320-php-annotations)
 * [GitHub](https://github.com/Haehnchen/idea-php-annotation-plugin)

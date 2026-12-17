@@ -1,32 +1,32 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# PHP Type Providers
+# PHP 类型提供者
 
-<link-summary>Providing element type information for PHP type inference mechanism.</link-summary>
+<link-summary>为 PHP 类型推断机制提供元素类型信息。</link-summary>
 
-Type inference in PhpStorm is built on top of type providers,
-each of which is responsible for inferring the types of specific PSI elements.
-For example, `com.jetbrains.php.lang.psi.resolve.types.PhpArrayAccessTP` is responsible for inferring the types of expressions like `$arr[10]`.
-There are dozens of such providers, and they all work one after another to provide type information when needed.
+PhpStorm 中的类型推断建立在类型提供者之上，
+每个提供者负责推断特定 PSI 元素的类型。
+例如，`com.jetbrains.php.lang.psi.resolve.types.PhpArrayAccessTP` 负责推断像 `$arr[10]` 这样的表达式的类型。
+这样的提供者有数十个，它们会依次工作，在需要时提供类型信息。
 
-All providers inherit from `com.jetbrains.php.lang.psi.resolve.types.PhpTypeProvider4`,
-which is registered in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.jetbrains.php.typeProvider4"/></include>.
+所有提供者都继承自 `com.jetbrains.php.lang.psi.resolve.types.PhpTypeProvider4`，
+并注册在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.jetbrains.php.typeProvider4"/></include> 中。
 
-## Types in PhpStorm
+## PhpStorm 中的类型 {id="types-in-phpstorm"}
 
-The first phase of type inference takes place at the indexing stage.
-At this phase, PhpStorm calls `PhpTypeProvider4.getType()` on each type provider.
-PhpStorm only has access to local information from the current file and can't use information from other files as well as indexes because it doesn't yet build them.
-Sometimes, it can deduce the exact type from this information, but in other cases this is impossible because PhpStorm requires information from other files.
+类型推断的第一阶段发生在索引阶段。
+在此阶段，PhpStorm 会调用每个类型提供者的 `PhpTypeProvider4.getType()`。
+PhpStorm 仅能访问当前文件的本地信息，无法使用其他文件以及索引中的信息，因为此时索引尚未构建。
+有时，它能从这些信息中推导出确切的类型，但在其他情况下这是不可能的，因为 PhpStorm 需要来自其他文件的信息。
 
-Because of this, there are two kinds of types in PhpStorm:
+由于这一点，PhpStorm 中存在两种类型的类型：
 
-- Complete types
-- Incomplete types
+- 完整类型
+- 不完整类型
 
-### Complete Types
+### 完整类型 {id="complete-types"}
 
-Complete types are types that are known exactly based on **only** the local information of the current file.
+完整类型是指仅基于当前文件的本地信息即可精确确定的类型。
 
 ```php
 <?php
@@ -34,7 +34,7 @@ Complete types are types that are known exactly based on **only** the local info
 $a = 100;
 ```
 
-The type of the expression that's assigned to the `$a` variable is Complete type `int`, since PhpStorm can definitely infer that a numeric literal is of type `int`.
+赋值给 `$a` 变量的表达式的类型是完整类型 `int`，因为 PhpStorm 可以明确推断出数值字面量的类型是 `int`。
 
 ```php
 <?php
@@ -44,13 +44,13 @@ function foo(string $a): string {
 }
 ```
 
-Here, since the `$a` parameter has a `string` type hint, PhpStorm can infer the Complete type `string`.
+在这里，由于 `$a` 参数具有 `string` 类型的提示，PhpStorm 可以推断出完整类型 `string`。
 
-### Incomplete Types
+### 不完整类型 {id="incomplete-types"}
 
-Incomplete types are types that need additional information from other project files besides the containing file.
+不完整类型是指需要从项目中其他文件获取额外信息才能确定的类型。
 
-Consider two files:
+考虑两个文件：
 
 <path>foo.php</path>:
 
@@ -71,41 +71,41 @@ $a = foo();
 echo $a;
 ```
 
-In the <path>main.php</path> file, `foo()` is called, which is defined in another <path>foo.php</path> file.
-Because of this, PhpStorm won't be able to infer the type of the `$a` variable during the indexing stage, since it depends on the definition of the `foo()` from another file.
+在 <path>main.php</path> 文件中，调用了 `foo()`，该定义位于另一个 <path>foo.php</path> 文件中。
+由于这一点，PhpStorm 在索引阶段无法推断 `$a` 变量的类型，因为它依赖于另一个文件中 `foo()` 的定义。
 
-For such cases, PhpStorm will create an Incomplete type in which writes all the necessary information to resolve the type when it finishes indexing.
-In this case, it's the name of the function being called, so PhpStorm will create an Incomplete type `#F\foo`.
+在这种情况下，PhpStorm 将创建一个不完整类型，在索引完成时会写入所有必要的信息以解析该类型。
+在这种情况下，是被调用函数的名称，因此 PhpStorm 将创建一个不完整类型 `#F\foo`。
 
-#### Incomplete Types Structure
+#### 不完整类型结构 {id="incomplete-types-structure"}
 
-At the beginning there is a `#` character, which is a marker that the type is Incomplete.
+开始处有一个 `#` 字符，作为类型为不完整类型的标记。
 
-It's followed by the type provider's unique key.
-PhpStorm uses this key to decide which type provider to pass the Incomplete type to resolve.
+其后是类型提供者的唯一键。
+PhpStorm 使用该键来决定将不完整类型传递给哪个类型提供者以解析。
 
-The rest of the line is the encoded information.
-In the example above, this is the fully qualified name of the function.
+行的其余部分是编码的信息。
+在上述示例中，这是函数的全限定名称。
 
-PhpStorm will further pass the created Incomplete type after it finishes the indexing to resolve it into a Complete type.
-It will choose instance of `PhpTypeProvider4` that have `PhpTypeProvider4.getKey()` equal to the character after `#`.
-In other words, same provider is supposed to provide incomplete type starting with `#` + result of call `PhpTypeProvider4.getKey()`, this will result in that this type will be passes to the same `PhpTypeProvider4.complete()` instance during resolve.
+PhpStorm 将在索引完成后进一步将创建的不完整类型传递以解析为完整类型。
+它将选择 `PhpTypeProvider4` 实例，该实例的 `PhpTypeProvider4.getKey()` 等于 `#` 之后的字符。
+换句话说，相同的提供者应提供以 `#`+`PhpTypeProvider4.getKey()` 调用结果开头的不完整类型，这将导致该类型在解析时被传递给同一个 `PhpTypeProvider4.complete()` 实例。
 
-During indexing, PhpStorm collects information about all types of elements in this way and stores them in the index.
-When there is a need for the type of some expression, PhpStorm passes the Incomplete type obtained at the indexing stage for resolving.
+在索引过程中，PhpStorm 收集通过这种方式获得的所有元素类型信息，并将其存储在索引中。
+当需要某个表达式的类型时，PhpStorm 会将索引阶段获得的不完整类型传递用于解析。
 
-#### Incomplete Types Resolving
+#### 不完整类型的解析 {id="incomplete-types-resolving"}
 
-The second phase of type inference is the global Incomplete type resolution.
-At this phase, PhpStorm calls `PhpTypeProvider4.complete()` of each type provider.
-All Incomplete types are passed to the providers that created them.
-At this point, PhpStorm can access any information from other files to resolve the Incomplete type.
+类型推断的第二阶段是全局不完整类型解析。
+在此阶段，PhpStorm 会调用每个类型提供者的 `PhpTypeProvider4.complete()`。
+所有不完整类型都会被传递给创建它们的提供者。
+此时，PhpStorm 可以访问其他文件中的任何信息以解析不完整类型。
 
-### Union Types
+### 联合类型 {id="union-types"}
 
-Since PHP is a dynamically typed language, at the type inference stage PhpStorm can get a situation where the type can be either one or the other.
+由于 PHP 是动态类型语言，在类型推断阶段 PhpStorm 可能会遇到类型为“一或另一”的情况。
 
-For example:
+例如：
 
 ```php
 <?php
@@ -118,33 +118,33 @@ if (rand(0, 10) > 5) {
 $a; // (1)
 ```
 
-In (1), the variable `$a` will be of type `int|string` because PhpStorm can't deduce exactly which branch the execution will take.
+在 (1) 中，变量 `$a` 的类型为 `int|string`，因为 PhpStorm 无法准确推断执行将进入哪个分支。
 
-PhpStorm stores this types as separate strings inside [`PhpType`](#phptype).
-Each of the types can be either Complete or Incomplete.
-In the Incomplete type resolving process, PhpStorm will resolve each union type individually.
+PhpStorm 将这些类型作为独立字符串存储在 [`PhpType`](#phptype) 中。
+每个类型可以是完整或不完整类型。
+在不完整类型的解析过程中，PhpStorm 会单独解析每个联合类型。
 
-Since some providers may return types for the same PSI element, union types may appear for some elements.
+由于某些提供者可能为同一 PSI 元素返回类型，某些元素可能会出现联合类型。
 
 ## `PhpType`
 
-PhpStorm uses `com.jetbrains.php.lang.psi.resolve.types.PhpType` to work with types.
+PhpStorm 使用 `com.jetbrains.php.lang.psi.resolve.types.PhpType` 来处理类型。
 
-To add types to it, use `add()`, which can take either another `PhpType` or a `string`.
+要向其中添加类型，请使用 `add()`，它可以接受另一个 `PhpType` 或一个 `string`。
 
-To check that a type is Complete, use `isComplete()`.
+为了检查一个类型是否完整，请使用 `isComplete()`。
 
-To resolve the Incomplete type, use `global()`.
-This method shouldn't be used during indexing, namely inside `PhpTypeProvider4.getType()`.
+为了解决不完整的类型，请使用 `global()`。
+此方法不应在索引期间使用，即不在 `PhpTypeProvider4.getType()` 内部调用。
 
-### How to get `PhpType` from PSI?
+### 如何从 PSI 获取 `PhpType`？ {id="how-to-get-phptype-from-psi"}
 
-In PhpStorm, PSI elements with types implement `com.jetbrains.php.lang.psi.elements.PhpTypedElement`.
-To get the type of element, use the `getType()`.
+在 PhpStorm 中，具有类型的 PSI 元素实现 `com.jetbrains.php.lang.psi.elements.PhpTypedElement`。
+为了获取元素的类型，请使用 `getType()`。
 
-## `PhpTypeProvider4` Implementation
+## `PhpTypeProvider4` 的实现 {id="phptypeprovider4-implementation"}
 
-Definition of `PhpTypeProvider4`:
+`PhpTypeProvider4` 的定义：
 
 ```java
 /**
@@ -195,33 +195,33 @@ public interface PhpTypeProvider4 {
 }
 ```
 
-To implement `PhpTypeProvider4`, override 4 methods:
+为了实现 `PhpTypeProvider4`，需要重写 4 个方法：
 
-1. `getKey()` returns a character that will be unique for this type provider.
-   This can be any character, as long as it's unique, for example, PhpStorm uses hieroglyphs.
-   See also `com.jetbrains.php.lang.psi.resolve.types.PhpCharBasedTypeKey`.
+1. `getKey()` 返回一个字符，该字符将为该类型提供者是唯一的。
+   这可以是任意字符，只要它是唯一的，例如 PhpStorm 使用象形文字。
+   参阅 `com.jetbrains.php.lang.psi.resolve.types.PhpCharBasedTypeKey`。
 
-   > When choosing a provider key, keep in mind that other plugins may already be using it.
-   > In this case, there will be an error stating that the key is duplicated, which will lead to incorrect work of both plugins.
+   > 在选择提供者键时，请注意其他插件可能已经使用了该键。
+   > 在这种情况下，会出现键重复的错误，导致两个插件工作异常。
    >
    {style="note"}
 
-2. `getType()` returns the type of the expression for the given element.
-   It's called at the indexing stage, and therefore its implementation **can't access** any information from the index and **must** rely only on local information.
-   If some information is needed, then pack the required data into a string and return an Incomplete type based on this string.
+2. `getType()` 返回给定元素表达式的类型。
+   它在索引阶段被调用，因此其实现**不能访问**索引中的任何信息，**必须**仅依赖本地信息。
+   如果需要某些信息，则将所需数据打包成字符串，并返回基于该字符串的不完整类型（Incomplete type）。
 
-3. `complete()` resolves an Incomplete type into a Complete type.
-   All strings of Incomplete types are sequentially passed to this method, it should return a Complete type for them.
+3. `complete()` 将不完整类型（Incomplete type）解析为完整类型（Complete type）。
+   所有不完整类型的字符串会依次传递给此方法，它应为这些字符串返回完整类型。
 
-4. `getBySignature()` provides additional elements or references.
+4. `getBySignature()` 提供额外的元素或引用。
 
-Optionally, override the `emptyResultIsComplete()`, which indicates whether the `null` returned from the `complete()` is a valid result, which means that PhpStorm won't add the `mixed` to the resulting type.
+可选地，重写 `emptyResultIsComplete()`，以指示由 `complete()` 返回的 `null` 是否为有效结果，这意味着 PhpStorm 不会将 `mixed` 添加到最终类型中。
 
-## Example Implementation
+## 示例实现 {id="example-implementation"}
 
-The goal of this example is to provide types for field references assigned in `setUp` method if containing class is PHPUnit one.
+本示例的目标是在 `setUp` 方法中处理字段引用时，如果所包含的类是 PHPUnit 类，则提供相应的类型。
 
-### Define a `PhpUnitFiledInitializedInSetUpMethodsTP`
+### 定义一个 `PhpUnitFiledInitializedInSetUpMethodsTP` {id="define-a-phpunitfiledinitializedinsetupmethodstp"}
 
 ```java
 import com.intellij.openapi.project.Project;
@@ -295,9 +295,9 @@ public class PhpUnitFiledInitializedInSetUpMethodsTP implements PhpTypeProvider4
 }
 ```
 
-### Register the `PhpUnitFiledInitializedInSetUpMethodsTP`
+### 注册 `PhpUnitFiledInitializedInSetUpMethodsTP` {id="register-the-phpunitfiledinitializedinsetupmethodstp"}
 
-The `PhpUnitFiledInitializedInSetUpMethodsTP` implementation is registered with the IntelliJ Platform in the plugin configuration file using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.jetbrains.php.typeProvider4"/></include>.
+`PhpUnitFiledInitializedInSetUpMethodsTP` 的实现通过插件配置文件中的 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.jetbrains.php.typeProvider4"/></include> 注册到 IntelliJ 平台中。
 
 ```xml
 <extensions defaultExtensionNs="com.jetbrains">

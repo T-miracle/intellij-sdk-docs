@@ -1,16 +1,16 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Usage Examples
+# 使用示例
 
 <primary-label ref="2024.2"/>
 
-<link-summary>Workspace Model usages</link-summary>
+<link-summary>工作区模型的使用</link-summary>
 
-See also [](workspace_model_entity_mutation.md) and [](workspace_model_entity_read.md) topics.
+参阅 [](workspace_model_entity_mutation.md) 和 [](workspace_model_entity_read.md) 主题。
 
-## Module
+## 模块 {id="module"}
 
-### Search Module by Name
+### 按名称搜索模块 {id="search-module-by-name"}
 
 ```kotlin
 val moduleId = ModuleId("moduleName")
@@ -19,7 +19,7 @@ val entityStorage: ImmutableEntityStorage =
 entityStorage.resolve(moduleId)
 ```
 
-### Rename Module
+### 重命名模块 {id="rename-module"}
 
 ```kotlin
 val workspaceModel = WorkspaceModel.getInstance(project)
@@ -34,14 +34,14 @@ writeAction {
 }
 ```
 
-### `ModuleEntity` Creation
+### `ModuleEntity` 创建 {id="moduleentity-creation"}
 
-Creating a new
+创建一个新的
 [`ModuleEntity`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/module.kt),
-the legacy bridge will be created by the platform.
-An important part here is the entity source.
-To serialize an entity in project configuration files under the <path>.idea</path> folder, use
-[`JpsProjectFileEntitySource`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/jpsEntitySources.kt).
+平台将创建遗留桥接。
+此处一个重要部分是实体源。
+为了在 <path>.idea</path> 文件夹下的项目配置文件中序列化实体，请使用
+[`JpsProjectFileEntitySource`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/jpsEntitySources.kt)。
 
 <tabs>
 
@@ -98,8 +98,8 @@ WorkspaceModel.getInstance(project).update("Add new module") { builder ->
 ```
 
 <snippet id="LegacyBridgeJpsEntitySourceFactory-internal-note">
-> Note that [`LegacyBridgeJpsEntitySourceFactory`](%gh-ic%/platform/projectModel-impl/src/com/intellij/workspaceModel/ide/impl/LegacyBridgeJpsEntitySourceFactory.kt) is an internal API.
-> It is exceptionally allowed to use it in plugins.
+> 注意 [`LegacyBridgeJpsEntitySourceFactory`](%gh-ic%/platform/projectModel-impl/src/com/intellij/workspaceModel/ide/legacyBridge/LegacyBridgeJpsEntitySourceFactory.kt) 是一个内部 API。
+> 插件可以例外使用此 API。
 >
 {style="tip"}
 </snippet>
@@ -108,9 +108,9 @@ WorkspaceModel.getInstance(project).update("Add new module") { builder ->
 
 </tabs>
 
-### Add Library Dependency to Module
+### 为模块添加库依赖 {id="add-library-dependency-to-module"}
 
-A project-level library is added as a dependency to the module.
+项目级别的库被添加为模块的依赖。
 
 ```kotlin
 val workspaceModel = WorkspaceModel.getInstance(project)
@@ -129,9 +129,9 @@ workspaceModel.update("Adding new module dependency") { builder ->
 }
 ```
 
-### Searching for Module-Containing Path
+### 搜索包含模块的路径 {id="searching-for-module-containing-path"}
 
-Search for content roots and source roots with required URLs and determine the `ModuleEntity` to which they belong.
+搜索具有所需 URL 的内容根目录和源根目录，并确定它们所属的 `ModuleEntity`。
 
 ```kotlin
 val workspaceModel = WorkspaceModel.getInstance(project)
@@ -151,13 +151,13 @@ workspaceModel.currentSnapshot.getVirtualFileUrlIndex()
   }
 ```
 
-## Library
+## 库 {id="library"}
 
-### `LibraryEntity` Creation
+### `LibraryEntity` 创建 {id="libraryentity-creation"}
 
-Creating a new
+创建一个新的
 [`LibraryEntity`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/dependencies.kt),
-the legacy bridge will be created by the platform.
+平台将创建遗留桥接。
 
 
 <tabs>
@@ -226,7 +226,7 @@ WorkspaceModel.getInstance(project).update("Add new library") { builder ->
 
 </tabs>
 
-### Searching for Library by Root Type and URL
+### 根据根类型和 URL 查找库 {id="searching-for-library-by-root-type-and-url"}
 
 ```kotlin
 val workspaceModel = WorkspaceModel.getInstance(project)
@@ -243,9 +243,9 @@ workspaceModel.currentSnapshot.getVirtualFileUrlIndex()
   }
 ```
 
-## Roots
+## 根 {id="roots"}
 
-### Add Content Root and Source Root for Module
+### 为模块添加内容根目录和源根目录 {id="add-content-root-and-source-root-for-module"}
 
 ```kotlin
 val workspaceModel = WorkspaceModel.getInstance(project)
@@ -273,9 +273,9 @@ workspaceModel.update("Adding source root") { builder ->
 }
 ```
 
-### Adding Different Types of Library Roots
+### 添加不同类型的库根目录 {id="adding-different-types-of-library-roots"}
 
-Two library roots of different types are defined, and a new exclude root is added.
+定义了两种不同类型的库根目录，并添加了一个新的排除根目录。
 
 ```kotlin
 val workspaceModel = WorkspaceModel.getInstance(project)
@@ -308,26 +308,26 @@ workspaceModel.update("Adding library roots") { builder ->
 }
 ```
 
-## Miscellaneous
+## 其他事项 {id="miscellaneous"}
 
-### Migration of Caches Relying on `Library`/`Module`
+### 迁移依赖于 `Library`/`Module` 的缓存 {id="migration-of-caches-relying-on-librarymodule"}
 
-Using `Library` or `Module` as a key on maps has a number of disadvantages:
+使用 `Library` 或 `Module` 作为映射的键存在诸多缺点：
 
-- Can’t be used as a key for collections that rely on hashcode calculation, as these objects are mutable by their nature.
-- The fact that they extend `Disposable` (see [](disposers.md)) imposes additional difficulties.
+- 无法作为依赖哈希码计算的集合的键，因为这些对象本质上是可变的。
+- 它们继承自 `Disposable`（参阅 [](disposers.md)）带来了额外的困难。
 
-To eliminate these shortcomings, use
-[`EntityPointer`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntityPointer.kt).
-It represents a pointer to an entity which can be stored anywhere.
-The pointer can be obtained via
-[`WorkspaceEntity.createPointer()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/WorkspaceEntity.kt).
-An instance of this class stores an internal ID of the entity and doesn't contain the pointer to the original storage,
-so it's ok to store them in long-living data structures as it won't create a memory leak.
+为消除这些缺点，使用
+[`EntityPointer`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntityPointer.kt)。
+它表示指向一个实体的指针，该实体可以存储在任何位置。
+指针可以通过以下方式获取
+[`WorkspaceEntity.createPointer()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/WorkspaceEntity.kt)。
+该类实例存储实体的内部 ID，不包含对原始存储的指针，
+因此可以安全地存储在长期存在的数据结构中，不会造成内存泄漏。
 
-The pointer will resolve to the same entity for the same storage and will survive modifications.
-If the entity is removed or replaced by a different one via
+对于相同的存储，指针将解析到相同的实体，并在修改后仍然有效。
+如果实体通过以下方式被移除或替换为另一个实体，则
 [`MutableEntityStorage.replaceBySource()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/MutableEntityStorage.kt),
-the pointer may either resolve to `null` or to a completely different entity which reused the same internal ID.
-To be sure that the pointer resolves to the original entity, also [subscribe to changes](workspace_model_event_listening.md) in the storage.
+指针可能解析到 `null`，或解析到一个完全不同的实体，该实体复用了相同的内部 ID。
+为了确保指针解析到原始实体，也需在存储中 [订阅变更](workspace_model_event_listening.md) 该实体。
 

@@ -1,343 +1,343 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Table
+# 表格
 
-<link-summary>UI guidelines on using tables.</link-summary>
+<link-summary>使用表格的用户界面指南。</link-summary>
 
 <tldr>
 
-**Implementation**: [`JBTable`](%gh-ic%/platform/platform-api/src/com/intellij/ui/table/JBTable.java)
+**实现**：[`JBTable`](%gh-ic%/platform/platform-api/src/com/intellij/ui/table/JBTable.java)
 
 </tldr>
 
 ![](table_table.png){width=448}
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-Use tables so that users can review, enter or edit uniform sets of data or options.
-For example:
+使用表格，以便用户可以查看、输入或编辑一组统一的数据或选项。
+例如：
 
 * <ui-path>Git | Show Git Log</ui-path>
 * <ui-path>Settings | Appearance & Behavior | Path Variables</ui-path>
 * <ui-path>Settings | Appearance & Behavior | File Colors</ui-path>
 
-Use tables:
+使用表格：
 
-* To compare data in a set, for example, in the <control>File Colors</control> table, it is convenient to compare file colors with one another and make sure that they are distinguishable:
+* 用于比较一组数据，例如在 <control>File Colors</control> 表格中，可以方便地比较文件颜色，并确保它们具有可区分性：
 
 * ![](fileColors.png){width=350}
 
-* To search by all parameters in a data set, for example, in the <control>File History</control> table, it is possible to quickly filter the table by the date, author or commit message.
+* 用于通过数据集中的所有参数进行搜索，例如在 <control>File History</control> 表格中，可以快速通过日期、作者或提交信息对表格进行过滤。
 
 ![](table_history.png){width=488}
 
-Do **not** use tables:
+请勿使用表格：
 
-* For hierarchical structures.
-  Use Tree View instead.
+* 用于层级结构时。
+  请改用树形视图。
 
-* When there are more than 4 options per entry.
-  Use the Master-Detail layout instead.
+* 当每项选项超过 4 个时。
+  请改用主-详情布局。
 
-* When at least one of the options requires a multi-line control, for example, the Text Area in <ui-path>Settings | Editor | Copyright | Copyright Profiles</ui-path>.
-  Use Master-Detail layout instead:
+* 当至少一个选项需要多行控件时，例如 <ui-path>Settings | Editor | Copyright | Copyright Profiles</ui-path> 中的文本区域。
+  请改用主-详情布局：
 
   ![](master-detail.png){width=709}
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-### Label
+### 标签 {id="label"}
 
-A label is optional for tables.
+表格的标签是可选的。
 
-Add a label if the table content is not obvious from the dialog title or the table header.
-For example, in the table that lets the user configure filters for import and completion per-scope:
+如果表格内容无法从对话框标题或表格表头明显看出，则应添加标签。
+例如，在允许用户为作用域配置导入和补全过滤器的表格中：
 
 ![](table_label.png){width=448}
 
-Avoid a label if it duplicates the dialog title or the table header.
-For example, there is no need for a label in the <ui-path>JavaScript | Libraries</ui-path> table since the Settings page title and the table context make it clear what is in the table:
+如果标签内容与对话框标题或表格表头重复，则请避免添加标签。
+例如，<ui-path>JavaScript | Libraries</ui-path> 表格无需标签，因为设置页面标题和表格上下文已明确说明表格内容：
 
 ![](label-header.png){width=424}
 
-Add a label if the control above can be mistaken for a table header:
+如果上方的控件可能被误认为是表格标题，则添加一个标签：
 
 ![](bytecode-version.png){width=350}
 
-Do **not** add a label to explain the table behavior.
-Use context help instead:
+不要添加标签来解释表格的行为。
+使用上下文帮助代替：
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](label-help-header.png){width=448}
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](label-help.png){width=448}
 
-Follow the rules for the [Input field](input_field.md):
+遵循 [输入字段](input_field.md) 中的规则：
 
-* The label should be short and descriptive.
-* A label must be a noun phrase punctuated with a colon.
-* Use sentence-style capitalization.
-* If a table is disabled, disable the label.
-* Make label text selectable.
+* 标签应简短且具有描述性。
+* 标签必须是名词短语，并以冒号结尾。
+* 使用句子式大写格式。
+* 如果表格被禁用，则禁用标签。
+* 使标签文本可选择。
 
-Always put the label on top of the table.
+标签始终应放置在表格上方。
 
-Do **not** use a Group separator instead of a Table label.
-A horizontal line is redundant here:
+不要使用分组分隔符代替表格标签。
+这里水平线是多余的：
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](label-group-incorrect.png){width=448}
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](table_label.png){width=448}
 
-### Header
+### 标题 {id="header"}
 
-A table header is the row at the top of the table that helps identify the columns below each of the headers.
-Follow these rules:
+表格标题是表格顶部的一行，用于识别下方各列的列项。
+遵循以下规则：
 
-Add a header to a table if table data is non-descriptive or ambiguous.
-For example, in the Environment Variables table a header is required, since that content of each column is not clear:
+如果表格数据不明确或含糊，应为表格添加标题。
+例如，在环境变量表中需要一个表头，因为各列的内容并不明确：
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](header-needed-correct.png){width=350}
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](header-needed-incorrect.png){width=350}
 
-Do **not** use a header if all columns in a table have self-descriptive content, for example, names, dates, color previews, etc.
-For example, a header in File History is redundant:
+如果表中所有列的内容具有自描述性（例如名称、日期、颜色预览等），请**不要**使用表头。
+例如，文件历史记录中的表头是多余的：
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](table_history.png){width=488}
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](history-header-redundant.png){width=488}
 
-Labels in a header should be short and descriptive.
-Try to avoid headers which are too long for the content in the rows below.
-[How to write texts](writing_short.md).
+表头中的标签应简短且具有描述性。
+尽量避免表头过长，以至于超出下方行内容的显示空间。
+[如何编写文本](writing_short.md).
 
-Use nouns and noun phrases.
+使用名词或名词短语。
 
-Use title-case capitalization.
+使用标题大小写格式。
 
-Freeze a headers when scrolling the table.
-A header provides useful context and should not be hidden.
+当滚动表格时，应固定表头。
+表头提供了有用的上下文，不应被隐藏。
 
-Align header with the content in the column below:
+表头应与下方列中的内容对齐：
 
 ![](fileColorsAlignment.png){width=350}
 
-### Placeholder
+### 占位符 {id="placeholder"}
 
-A table placeholder is shown when there is no data yet.
-Always put meaningful text here, do **not** write "Nothing to show".
+当尚未有数据时，会显示一个表格占位符。
+这里始终应填写有意义的文本，**不要**写“没有可显示的内容”。
 
 ![](empty-incorrect.png){width=226}
 
-It is better to add a reason why a table is empty, and an action link to fill it:
+建议为表格为空的情况添加原因说明，并提供一个操作链接以填充表格内容：
 
 ![](empty-correct.png){width=226}
 
-See more on empty tables [here](empty_state.md).
+关于空表格的更多详情请参阅 [此处](empty_state.md)。
 
-### Toolbar
+### 工具栏 {id="toolbar"}
 
-Add a toolbar to provide actions which help manipulate data in the table (add, remove, import, etc.):
+添加一个工具栏，提供有助于操作表格数据的操作（如添加、删除、导入等）：
 
 ![](too-long-line.png){width=370}
 
-Use [`ToolbarDecorator`](%gh-ic%/platform/platform-api/src/com/intellij/ui/ToolbarDecorator.java) to implement such a toolbar.
-See more on toolbars [here](toolbar.md).
+使用 [`ToolbarDecorator`](%gh-ic%/platform/platform-api/src/com/intellij/ui/ToolbarDecorator.java) 来实现此类工具栏。
+关于工具栏的更多详情请参阅 [此处](toolbar.md)。
 
-### Zebra striping and inner borders
+### 交错条纹和内部边框 {id="zebra-striping-and-inner-borders"}
 
-Zebra striping is alternate highlighting of lines or rows in data tables or forms.
+交错条纹是指在数据表格或表单中交替高亮行或行。
 
-Use stripes to help users distinguish between different data sets.
-For example, the current branch is highlighted differently from other branches:
+使用条纹帮助用户区分不同的数据集。
+例如，当前分支的样式与其他分支不同：
 
 ![](history-zebra.png){width=488}
 
-Do **not** use stripes In a simple data set as guides to track content between columns.
-Alternating backgrounds create two distinct layers of focus while the type of data in different rows is the same.
+不要在简单的数据集中使用条纹作为列间内容的追踪指引。
+交替背景会形成两个独立的视觉焦点层，而不同行中的数据类型实际上是一致的。
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](table-zebra-incorrect.png){width=448}
 
-Default line height, [proper column width](table.md#sizes-and-placement) and highlighting rows on mouse hover should provide enough guidance to track content.
-For example, look at the same table without stripes, with bigger line height and adjusted column width:
+默认行高，[合适的列宽](table.md#sizes-and-placement) 以及鼠标悬停时高亮行，应能为用户追踪内容提供足够指导。
+例如，查看一个没有条纹、行高更大且列宽调整后的表格：
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](table_table.png){width=448}
 
-Bigger distance between groups of related information can also help in tracking content.
-Line height between groups should be increased by 4px for each group level.
+相关信息组之间的间距加大，也有助于内容的追踪。
+每个组层级之间的行高应增加 4px。
 
-For example, look at the File History table grouped by commit, author, and date:
+例如，查看按提交、作者和日期分组的文件历史表：
 
 ![](history-grouped.png){width=488}
 
-Do **not** add borders between rows or columns, they add unnecessary noise to the table:
+**不要**在行或列之间添加边框，它们会为表格带来不必要的干扰：
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](inner-borders-incorrect.png){width=493}
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](inner-borders.png){width=493}
 
-### Interaction
+### 交互 {id="interaction"}
 
-Highlight the hovered row to assist in tracking content across columns:
+高亮悬停的行，以帮助用户在列之间追踪内容：
 
 ![](table_hover.png){width=448}
 
-Change the background to active selection color for the selected row when the table is focused:
+当表格获得焦点时，为选中行更改背景为活动选择色：
 
 ![](selection-active.png){width=448}
 
-and to inactive selection when the focus is on another element:
+以及当焦点在另一个元素上时取消选中选择：
 
 ![](selection-inactive.png){width=448}
 
-Do **not** leave the active selection color in the table when the focus switches to some other element.
-It is otherwise confusing which element is currently active.
+请不要在焦点切换到其他元素时，保留表格中活动选择的颜色。
+否则会让人不清楚当前哪个元素处于激活状态。
 
-Columns in tables should be resizable to allow users to set a comfortable column width.
-Change the mouse cursor to "Horizontal Resize" when hovering the rectangular area between columns.
-This area is defined by table height and by 2px padding around the columns’ divider.
-This makes it clear that columns can be resized even in a table without a header:
+表格中的列应可调整大小，以允许用户设置舒适的列宽。
+当鼠标悬停在列之间的矩形区域时，应将鼠标指针更改为“水平调整”样式。
+该区域由表格高度和列分隔线周围 2px 的内边距定义。
+这样即使在没有表头的表格中，也能清楚地表明列可以被调整大小：
 
 ![](resize.png){width=448}
 
-Double click when the "Horizontal Resize" cursor is activated, should auto resize the column to fit the content.
+当“水平调整”指针被激活时，双击应自动将列调整为适应内容的宽度。
 
-If column sorting is available, display the sorting state in the column header.
-If the user clicks on a column that is already sorted, reverse the sorting order and rotate the sorting icon:
+如果支持列排序，则应在列标题中显示排序状态。
+如果用户点击已排序的列，则反转排序顺序并旋转排序图标：
 
 ![](sorting.png){width=350}
 
-Add sorting to a table if the default sorting by one column may be insufficient to scan the data set.
-For example, in the table above, it is useful to be able to sort both by path and encoding to quickly find all paths with a specific encoding,
-or to find a specific path in the sorted list.
+如果默认仅按一列排序可能不足以遍历数据集，则为表格添加排序功能。
+例如，在上述表格中，能够按路径和编码分别排序，有助于快速查找具有特定编码的所有路径，
+或在已排序的列表中查找特定路径。
 
-If columns can be reordered, change the cursor to "Hand" when hovering the table header, and allow changing their order by dragging the table header.
+如果列可以重新排序，则当鼠标悬停在表格表头时，将光标更改为“手形”，并允许通过拖动表头来调整列的顺序。
 
-In tables without a header show the drag icon on top of the column when hovering it:
+在没有表头的表格中，当鼠标悬停在列上时，在该列上显示拖动图标：
 
 ![](history-drag.png){width=488}
 
-Change the cursor to "Hand" on the icon hover:
+当悬停在图标上时，将光标更改为“手形”：
 
 ![](history-drag-cursor.png){width=488}
 
-Allow dragging a column when the cursor is placed anyplace over this column.
-This makes it clear that columns can be dragged even if there is no table header.
+允许当鼠标放置在该列的任意位置时拖动该列。
+这表明即使没有表格标题，列也可以被拖动。
 
-In disabled table greyed-out text, disable controls and any interaction:
+在禁用的表格中灰色文本，禁用控件以及任何交互：
 
 ![](table_disabled.png){width=448}
 
-### Editing values
+### 编辑值 {id="editing-values"}
 
-If data in a cell is editable or configurable:
+如果单元格中的数据是可编辑或可配置的：
 
-Allow in-place editing of content for text data.
-It should be possible to activate editing on mouse click:
+允许对文本数据进行原地编辑。
+应该能够在鼠标点击时激活编辑：
 
 ![](inline-edit.png){width=448}
 
-The line with the edited cell should be selected.
-The edited cell should have borders, and their color should be the same as the color for [Input field](input_field.md) borders.
+被编辑的单元格所在的行应被选中。
+编辑的单元格应有边框，其颜色应与 [输入字段](input_field.md) 边框的颜色相同。
 
-Allow in-place editing for paths and add the Browse button to the cell:
+允许对路径进行原地编辑，并在单元格中添加“浏览”按钮：
 
 ![](inline-edit-path.png){width=448}
 
-Show a separate dialog for non-text data, for example, a color chooser for colors.
+对于非文本数据，应显示独立的对话框，例如颜色选择器用于颜色。
 
-Do **not** show a separate dialog for editing simple data rows without a compound preview (an example of a compound preview can be found in <ui-path>Settings | Editor | Language Injections</ui-path>).
-For example, there is no need for a separate dialog in the <ui-path>Settings | Appearance & Behavior | Path Variables</ui-path> table, as all editing could be done in place.
+不应为没有复合预览的简单数据行显示独立的编辑对话框（复合预览的一个示例可在 <ui-path>Settings | Editor | Language Injections</ui-path> 中找到）。
+例如，在 <ui-path>Settings | Appearance & Behavior | Path Variables</ui-path> 表中无需单独的对话框，所有编辑操作均可在原地完成。
 
-If it’s possible to enumerate less than 15 most likely or valid variants, show a combobox-like configurable with a down-arrow icon and a popup on click:
+如果可以枚举少于15个最可能或有效的变体，显示一个类似下拉组合框的可配置控件，并带有向下箭头图标，点击时弹出下拉菜单：
 
 ![](combo.png){width=115}
 
-Show the combo icon only on hover or when the corresponding line is selected.
-A lot of arrows in one column form their own information layers and attract too much attention.
+只在悬停或对应行被选中时显示组合图标。
+一列中过多的箭头会形成独立的信息层级，并吸引过多注意力。
 
-If there are more than 15 variants, show a completion popup.
+如果变体数量超过15个，显示补全弹窗。
 
-Do **not** use a full-size combobox inside tables.
-It looks inconsistent and has too many details for a table; a simple dropdown icon with the variants popup is enough.
+不要在表格中使用全尺寸的组合框。
+这看起来不一致，且细节过多，对于表格而言过于复杂；一个简单的下拉图标配合变体弹窗就足够了。
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](combo-incorrect.png){width=115}
 
-## Sizes and placement
+## 尺寸和位置 {id="sizes-and-placement"}
 
-### Sizes
+### 尺寸 {id="sizes"}
 
-Choose a column width appropriate for the most common values, but no less than **65px**.
-Too wide columns make it hard to read data.
+选择一个适合常见值的列宽，但不得少于 **65px**。
+列过宽会使数据阅读变得困难。
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](fileColors.png){width=350}
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](fileColorsTooWide.png){width=592}
 
-The minimum table width is **350px**.
-If a table is too narrow after adjusting column widths, add space to the rightmost column.
+表格的最小宽度为 **350px**。
+如果调整列宽后表格过窄，应为最右侧列增加空间。
 
-Add space to the rightmost column if it needs to be aligned with other tables in the same window.
+如果需要与同一窗口中的其他表格对齐，应为最右侧列增加空间。
 
-If content doesn't fit a cell's width, cut the text by the right border:
+如果内容无法容纳在单元格宽度内，应通过右侧边框截断文本：
 
 ![](too-long-line.png){width=370}
 
-Do **not** put ellipsis at the end of a cropped line, as it can be confused with the content.
-Also, ellipsis can form a separate redundant column when content in the majority of cells in one column doesn't fit its width.
+请勿在截断的行末添加省略号，因为这可能与内容混淆。
+此外，当某一列中多数单元格内容无法容纳时，省略号可能形成一个独立冗余的列。
 
-Do **not** add a fade-away gradient for cropped text, as it adds too many shades to a table text, and they attract too much attention.
+请勿为截断的文本添加渐变淡出效果，因为这会为表格文本增加过多层次，且会分散用户注意力。
 
-### Placement
+### 位置 {id="placement"}
 
-Do **not** put vertical elements (for example, diagrams) in the middle of a table, as they prevent users from scanning data easily:
+请勿在表格中间放置垂直元素（例如图表），因为这会妨碍用户轻松扫描数据：
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](history-graph-incorrect.png){width=488}
 
-Place them closer to the sides instead:
+请将它们更靠近边侧：
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](table_history.png){width=488}
 
-Right-align numbers when it is useful to compare them by their length.
-Left-align all the other content.
+当需要根据长度比较数字时，将数字右对齐。
+其他内容全部左对齐。
 
 ![](rightAlignNumbers.png){width=350}
 
-For aligning in a dialog with other controls, see [Layout](layout.md).
+在对话框中与其他控件对齐，请参阅 [布局](layout.md)。
 
 <!--
 ### Sizes
@@ -419,7 +419,7 @@ For aligning in a dialog with other controls, see [Layout](layout.md).
 </table>
 -->
 
-## Style
+## 样式 {id="style"}
 
 | IntelliJ | ![](table_intellij.png){width=350} |
 |----------|------------------------------------|

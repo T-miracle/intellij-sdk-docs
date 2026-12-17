@@ -1,51 +1,51 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 6. Rename Test
+# 6. 重命名测试
 
-<link-summary>Implementing and running test for rename functionality implemented as a part of the Custom Language Support Tutorial.</link-summary>
+<link-summary>实现并运行重命名功能的测试，该功能是自定义语言支持教程的一部分。</link-summary>
 
 <tldr>
 
-**Tested Functionality**: [](reference_contributor.md)
+**测试功能**：[](reference_contributor.md)
 
 </tldr>
 
 <include from="tests_prerequisites.md" element-id="custom_language_testing_tutorial_header"></include>
 
-## Define Input Test Data
-Create the <path>RenameTestData.simple</path> properties file in the <path>testData</path> directory.
+## 定义输入测试数据 {id="define-input-test-data"}
+在 <path>testData</path> 目录中创建 <path>RenameTestData.simple</path> 属性文件。
 
 ```properties
 ```
 {src="simple_language_plugin/src/test/testData/RenameTestData.simple"}
 
-Create the file <path>RenameTestData.java</path> in the <path>testData</path> directory.
-This file contains one Simple Language reference embedded in Java, with the [caret position](test_project_and_testdata_directories.md#special-markup) placed just after a Simple Language key.
+在 <path>testData</path> 目录中创建文件 <path>RenameTestData.java</path>。
+该文件包含一个嵌入在 Java 中的 Simple 语言引用，其中 [光标位置](test_project_and_testdata_directories.md#special-markup) 位于 Simple 语言键之后。
 
 ```java
 ```
 {src="simple_language_plugin/src/test/testData/RenameTestData.java"}
 
-## Create Output Test Data
-Create the <path>RenameTestDataAfter.simple</path> file in the <path>testData</path> directory.
-This file contains the expected outcome of the test.
-Note the `website =` in <path>RenameTestData.simple</path> should be renamed to `websiteUrl =` by the test.
+## 创建输出测试数据 {id="create-output-test-data"}
+在 <path>testData</path> 目录中创建 <path>RenameTestDataAfter.simple</path> 文件。
+该文件包含测试的预期结果。
+注意 <path>RenameTestData.simple</path> 中的 `website =` 应被测试重命名为 `websiteUrl =`。
 
 ```properties
 ```
 {src="simple_language_plugin/src/test/testData/RenameTestDataAfter.simple"}
 
-## Define a Test Method
-Add the `testRename()` method to `SimpleCodeInsightTest` [previously defined](completion_test.md#define-a-test).
-* Again, this method configures the test fixture by using the test files.
-* The fixture then renames the Simple Language element at the caret in <path>RenameTestData.java</path>.
-* It then compares the input and output files, ignoring whitespace.
+## 定义测试方法 {id="define-a-test-method"}
+向 [之前定义的](completion_test.md#define-a-test) `SimpleCodeInsightTest` 类添加 `testRename()` 方法。
+* 再次，该方法通过使用测试文件来配置测试环境。
+* 测试夹具 然后将光标位置处的 Simple 语言元素重命名为 <path>RenameTestData.java</path>。
+* 然后它会比较输入和输出文件，忽略空白字符。
 
 ```java
 ```
 {src="simple_language_plugin/src/test/java/org/intellij/sdk/language/SimpleCodeInsightTest.java" include-symbol="testRename"}
 
 
-## Run the Test
+## 运行测试 {id="run-the-test"}
 
 <include from="custom_language_testing_snippets.md" element-id="runTests"/>

@@ -1,13 +1,13 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Gradle Properties
+# Gradle 属性文件
 
-<link-summary>IntelliJ Platform Gradle Plugin provides a set of Gradle properties to control its behaviors.</link-summary>
+<link-summary>IntelliJ Platform Gradle Plugin 提供一组 Gradle 属性来控制其行为。</link-summary>
 
 <include from="tools_intellij_platform_gradle_plugin.md" element-id="faq"/>
 
-The IntelliJ Platform Gradle Plugin exposes a number of Gradle properties to control some of the low-level Gradle plugin behaviors.
-To enable or disable a particular feature, add a Project property to the <path>gradle.properties</path> file with the following pattern:
+IntelliJ Platform Gradle Plugin 暴露了多个 Gradle 属性，用于控制部分低级 Gradle 插件行为。
+为了启用或禁用某个特定功能，请在 <path>gradle.properties</path> 文件中添加一个项目属性，其格式如下：
 
 ```properties
 org.jetbrains.intellij.platform.<name>=<value>
@@ -17,18 +17,18 @@ org.jetbrains.intellij.platform.<name>=<value>
 ## `downloadSources`
 {#downloadSources}
 
-Instruct the IDE that sources are needed to be downloaded when working with IntelliJ Platform Gradle Plugin.
+告诉 IDE 在使用 IntelliJ Platform Gradle Plugin 时需要下载源码。
 
-Value is passed directly to the [IDEA Gradle Plugin](https://docs.gradle.org/current/userguide/idea_plugin.html) to the `idea.module.downloadSources` property.
+值会直接传递给 [IDEA Gradle 插件](https://docs.gradle.org/current/userguide/idea_plugin.html) 的 `idea.module.downloadSources` 属性。
 
-See also:
+参阅：
 - [`IdeaModule.downloadSources`](https://docs.gradle.org/current/dsl/org.gradle.plugins.ide.idea.model.IdeaModule.html#org.gradle.plugins.ide.idea.model.IdeaModule:downloadSources)
 
 {type="narrow"}
-Default value
+默认值
 : `true`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.downloadSources=true
@@ -38,20 +38,20 @@ org.jetbrains.intellij.platform.downloadSources=true
 ## `intellijPlatformCache`
 {#intellijPlatformCache}
 
-Specifies the location of the local IntelliJ Platform cache directory for storing files related to the current project, like:
-- XML files generated for the [`localPlatformArtifacts`](tools_intellij_platform_gradle_plugin_repositories_extension.md#additional-repositories) local Ivy repository
-- self-update lock file used by the [`initializeIntelliJPlatformPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#initializeIntelliJPlatformPlugin) task
-- cached product release listings used to resolve IDE versions
+指定本地 IntelliJ 平台缓存目录的位置，用于存储与当前项目相关的文件，例如：
+- 为 [`localPlatformArtifacts`](tools_intellij_platform_gradle_plugin_repositories_extension.md#additional-repositories) 本地 Ivy 仓库生成的 XML 文件
+- [`initializeIntelliJPlatformPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#initializeIntelliJPlatformPlugin) 任务使用的自更新锁文件
+- 用于解析 IDE 版本的缓存产品发布列表
 
-> This directory should be excluded from versioning.
+> 该目录应从版本控制中排除。
 >
 {style="warning"}
 
 {type="narrow"}
-Default value
+默认值
 : <path>[rootProject]/.intellijPlatform/</path>
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.intellijPlatformCache=/path/to/intellijPlatformCache/
@@ -63,21 +63,21 @@ org.jetbrains.intellij.platform.intellijPlatformCache=/path/to/intellijPlatformC
 
 <primary-label ref="gradle-plugin-2.7.0"/>
 
-Specifies the location of the IntelliJ Platform IDEs cache directory for storing downloaded IDE distributions
-and related artifacts.
-This cache is used to avoid re-downloading the same IDE versions across different project builds and can be shared between multiple projects.
-Serialized IDE layout indices are stored in its <path>layoutIndex/</path> subdirectory.
+指定 IntelliJ 平台 IDEs 缓存目录的位置，用于存储下载的 IDE 分发版本及相关构件
+以及相关构件。
+此缓存用于避免在不同项目构建中重复下载相同的 IDE 版本，并且可以在多个项目之间共享。
+序列化的 IDE 布局索引存储在其 <path>layoutIndex/</path> 子目录中。
 
-**Note:** this directory can be shared across projects and should be excluded from versioning.
+**注意：** 此目录可以跨项目共享，并应从版本控制中排除。
 
-See also:
+参阅：
 - [Extension: `intellijPlatform.caching.ides`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-caching-ides)
 
 {type="narrow"}
-Default value
+默认值
 : <path>[intellijPlatformCache](#intellijPlatformCache)/ides/</path>
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.intellijPlatformIdesCache=/path/to/ides-cache/
@@ -88,18 +88,18 @@ org.jetbrains.intellij.platform.intellijPlatformIdesCache=/path/to/ides-cache/
 
 <primary-label ref="gradle-plugin-2.10.5"/>
 
-Indicates whether caching for IntelliJ Platform IDEs is enabled globally.
+指示 IntelliJ 平台 IDE 的缓存是否在全球范围内启用。
 
-This property can still be overridden locally with `useCache` in an IntelliJ Platform dependency configuration.
+该属性仍可使用 `useCache` 在 IntelliJ 平台依赖配置中进行本地覆盖。
 
-See also:
+参阅：
 - [Extension: `intellijPlatform.caching.ides.enabled`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-caching-ides-enabled)
 
 {type="narrow"}
-Default value
+默认值
 : `false`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.intellijPlatformIdesCacheEnabled=true
@@ -108,13 +108,13 @@ org.jetbrains.intellij.platform.intellijPlatformIdesCacheEnabled=true
 ## `localPlatformArtifacts`
 {#localPlatformArtifacts}
 
-The [`localPlatformArtifacts()`](tools_intellij_platform_gradle_plugin_repositories_extension.md#additional-repositories) entry applied to the `repositories {}` block is required to apply to the project dependencies that need extra pre-processing before they can be correctly used by the IntelliJ Platform Gradle Plugin and loaded by Gradle.
+应用于 `repositories {}` 块的 [`localPlatformArtifacts()`](tools_intellij_platform_gradle_plugin_repositories_extension.md#additional-repositories) 条目是必需的，以确保需要在正确使用由 IntelliJ Platform Gradle Plugin 和 Gradle 加载之前进行额外预处理的项目依赖项。
 
 {type="narrow"}
-Default value
+默认值
 : <path>[intellijPlatformCache](#intellijPlatformCache)/localPlatformArtifacts/</path>
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.localPlatformArtifacts=/path/to/localPlatformArtifacts/
@@ -124,13 +124,13 @@ org.jetbrains.intellij.platform.localPlatformArtifacts=/path/to/localPlatformArt
 ## `noSearchableOptionsWarning`
 {#noSearchableOptionsWarning}
 
-When the [`buildSearchableOptions` task](tools_intellij_platform_gradle_plugin_tasks.md#buildSearchableOptions) doesn't produce any results, for example, when the plugin doesn't implement any [settings](settings.md), a warning is shown to suggest disabling it for better performance with the [`buildSearchableOptions` property](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-buildSearchableOptions).
+当 [`buildSearchableOptions` task](tools_intellij_platform_gradle_plugin_tasks.md#buildSearchableOptions) 未产生任何结果时，例如插件未实现任何 [设置](settings.md)，系统会显示警告，建议禁用该功能以提升与 [`buildSearchableOptions` property](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-buildSearchableOptions) 的性能。
 
 {type="narrow"}
-Default value
+默认值
 : `true`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.noSearchableOptionsWarning=false
@@ -142,14 +142,14 @@ org.jetbrains.intellij.platform.noSearchableOptionsWarning=false
 
 <primary-label ref="gradle-plugin-2.15.0"/>
 
-Forces the [`buildSearchableOptions`](tools_intellij_platform_gradle_plugin_tasks.md#buildSearchableOptions) task to run even when descriptor analysis doesn't find any `Configurable` extension points.
-This property overrides both the automatic skip optimization and the [`intellijPlatform.buildSearchableOptions`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-buildSearchableOptions) extension property.
+强制执行 [`buildSearchableOptions`](tools_intellij_platform_gradle_plugin_tasks.md#buildSearchableOptions) 任务，即使描述符分析未发现任何 `Configurable` 扩展点。
+该属性会覆盖自动跳过优化以及 [`intellijPlatform.buildSearchableOptions`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-buildSearchableOptions) 扩展属性。
 
 {type="narrow"}
-Default value
+默认值
 : `false`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.forceBuildSearchableOptions=true
@@ -159,15 +159,15 @@ org.jetbrains.intellij.platform.forceBuildSearchableOptions=true
 ## `paidPluginSearchableOptionsWarning`
 {#paidPluginSearchableOptionsWarning}
 
-Due to IDE limitations, it is impossible to run the IDE in headless mode to collect searchable options for a paid plugin.
-As paid plugins require providing a valid license and presenting a UI dialog, it is impossible to handle such a case, and the task will fail.
-This feature flag displays the given warning when the task is run by a paid plugin.
+由于 IDE 的限制，无法以无界面模式运行 IDE 以收集付费插件的可搜索选项。
+由于付费插件需要提供有效许可证并显示 UI 对话框，无法处理此类情况，任务将失败。
+此功能标志在付费插件运行任务时显示指定警告。
 
 {type="narrow"}
-Default value
+默认值
 : `true`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.paidPluginSearchableOptionsWarning=false
@@ -179,15 +179,15 @@ org.jetbrains.intellij.platform.paidPluginSearchableOptionsWarning=false
 
 <secondary-label ref="gradle-plugin-changed-2.18.0"/>
 
-Specifies the URL from which the list of all Android Studio releases is fetched.
-The JSON listing is used to resolve Android Studio distributions and select IDEs for the [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin) task.
-Custom mirrors must provide JSON rather than XML.
+指定从何处获取所有 Android Studio 版本列表的 URL。
+JSON 列表用于解析 Android Studio 分布版本，并为 [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin) 任务选择 IDE。
+自定义镜像必须提供 JSON 而非 XML。
 
 {type="narrow"}
-Default value
+默认值
 : `https://jb.gg/android-studio-releases-list.json`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.productsReleasesAndroidStudioUrl=https://...
@@ -197,28 +197,28 @@ org.jetbrains.intellij.platform.productsReleasesAndroidStudioUrl=https://...
 ## `productsReleasesJetBrainsIdesUrl`
 {#productsReleasesJetBrainsIdesUrl}
 
-Removed in `2.18.0`.
-JetBrains IDE release listings are configured with [`productsReleasesCdnBuildsUrl`](#productsReleasesCdnBuildsUrl) instead.
+在 `2.18.0` 中已被移除。
+JetBrainsIDE 版本列表现在通过 [`productsReleasesCdnBuildsUrl`](#productsReleasesCdnBuildsUrl) 进行配置。
 
 
 ## `selfUpdateCheck`
 {#selfUpdateCheck}
 
-Checks whether the currently used IntelliJ Platform Gradle Plugin is outdated and if a new release is available.
-The update check reads Maven metadata from the [Gradle Plugin Portal](https://plugins.gradle.org/m2/).
+检查当前使用的 IntelliJ Platform Gradle Plugin 是否过时，并判断是否有新版本可用。
+更新检查从 [Gradle 插件门户](https://plugins.gradle.org/m2/) 读取 Maven 元数据。
 
-If the current version is outdated, the plugin will emit a warning with its current and the latest version.
+如果当前版本已过时，插件将发出警告，显示当前版本和最新版本信息。
 
-Feature respects the Gradle [`--offline`](https://docs.gradle.org/current/userguide/command_line_interface.html#sec:command_line_execution_options) mode.
+功能支持 Gradle [`--offline`](https://docs.gradle.org/current/userguide/command_line_interface.html#sec:command_line_execution_options) 模式。
 
-> It is strongly suggested to always use the latest available version.
-> Older plugin versions may also not fully support the latest IDE releases.
+> 强烈建议始终使用最新可用版本。
+> 更早版本的插件可能无法完全支持最新的 IDE 版本。
 
 {type="narrow"}
-Default value
+默认值
 : `true`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.selfUpdateCheck=false
@@ -230,54 +230,54 @@ org.jetbrains.intellij.platform.selfUpdateCheck=false
 
 <primary-label ref="gradle-plugin-2.19.0"/>
 
-Specifies the path to an IntelliJ IDEA subscription key file used as the default for [`intellijPlatform.subscriptionKey`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-subscriptionKey).
-The key file is copied to <path>config/idea.key</path>, and `com.intellij.modules.ultimate` is removed from <path>config/disabled_plugins.txt</path> in each prepared sandbox.
-Set [`PrepareSandboxTask.subscriptionKey`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox-subscriptionKey) to override this value for a specific sandbox task.
+指定一个 IntelliJ IDEA 订阅密钥文件的路径，该文件作为 [`intellijPlatform.subscriptionKey`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-subscriptionKey) 的默认值使用。
+密钥文件被复制到 <path>config/idea.key</path>，并在每个准备好的沙箱中从 <path>config/disabled_plugins.txt</path> 中移除 `com.intellij.modules.ultimate`。
+设置 [`PrepareSandboxTask.subscriptionKey`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox-subscriptionKey) 以覆盖特定沙箱任务的该值。
 
-> Keep the key file outside version control.
-> The property contains its path, not the subscription key itself.
+> 将密钥文件保留在版本控制之外。
+> 该属性包含路径，而非订阅密钥本身。
 >
 {style="warning"}
 
 {type="narrow"}
-Default value
-: empty (subscription activation is disabled)
+默认值
+: 空（订阅激活已禁用）
 
-Example
+示例
 :
 ```text
 org.jetbrains.intellij.platform.subscriptionKey=/path/to/idea.key
 ```
 
-To configure the key-file path globally for all projects, set the corresponding Gradle project property through the `ORG_GRADLE_PROJECT_org.jetbrains.intellij.platform.subscriptionKey` environment variable.
+为所有项目全局配置密钥文件路径，请通过 `ORG_GRADLE_PROJECT_org.jetbrains.intellij.platform.subscriptionKey` 环境变量设置相应的 Gradle 项目属性。
 
 
 ## `testIdeBundledPluginsClasspathEnabled`
 {#testIdeBundledPluginsClasspathEnabled}
 
-Removed in `2.20.0`.
-Bundled plugins declared in the IntelliJ Platform's <path>product-info.json</path> file are now always added to the classpaths used by the [`testIde`](tools_intellij_platform_gradle_plugin_tasks.md#testIde) and ordinary Gradle [`test`](tools_intellij_platform_gradle_plugin_tasks.md#test) tasks.
-Use [`testIdeBundledPluginsClasspathExcludes`](#testIdeBundledPluginsClasspathExcludes) to exclude optional bundled plugins instead.
+在 `2.20.0` 中已被移除。
+IntelliJ 平台 <path>product-info.json</path> 文件中声明的内置插件现在始终被添加到 [`testIde`](tools_intellij_platform_gradle_plugin_tasks.md#testIde) 和普通 Gradle [`test`](tools_intellij_platform_gradle_plugin_tasks.md#test) 任务使用的类路径中。
+使用 [`testIdeBundledPluginsClasspathExcludes`](#testIdeBundledPluginsClasspathExcludes) 来排除可选的内置插件。
 
 
 ## `testIdeBundledPluginsClasspathExcludes`
 {#testIdeBundledPluginsClasspathExcludes}
 
-Specifies a comma-separated list of bundled plugin IDs or module IDs excluded from the classpaths used by the [`testIde`](tools_intellij_platform_gradle_plugin_tasks.md#testIde) and ordinary Gradle [`test`](tools_intellij_platform_gradle_plugin_tasks.md#test) tasks.
-Bundled plugins that require an excluded plugin are excluded, too.
-Plugins required by the tested plugin, its plugin dependencies, or explicitly declared bundled plugins and modules are never excluded.
+指定一个由逗号分隔的内置插件 ID 或模块 ID 列表，这些插件将被排除在 [`testIde`](tools_intellij_platform_gradle_plugin_tasks.md#testIde) 和普通 Gradle [`test`](tools_intellij_platform_gradle_plugin_tasks.md#test) 任务使用的类路径之外。
+需要被排除插件的内置插件也会被一并排除。
+被测试插件所依赖的插件、其插件依赖项，或显式声明的内置插件和模块，永远不会被排除。
 
-Setting this property explicitly replaces all defaults, including the version-specific exclusions below.
-Set it to an empty value to disable the default ID exclusions.
+显式设置此属性将覆盖所有默认值，包括以下版本特定的排除项。
+设置为空值以禁用默认的 ID 排除。
 
 {type="narrow"}
-Default value
+默认值
 : `com.intellij.openRewrite,com.intellij.ja,com.intellij.ko,com.intellij.zh,org.jetbrains.plugins.vue,org.jetbrains.plugins.clion.radler`
 
-  The defaults additionally exclude `com.intellij.spring.boot` on IntelliJ Platform `2023.3` (build `233`) and `com.intellij.swagger` on `2024.1` (build `241`).
-  These IDE versions do not ship the corresponding test-service implementations.
+  默认情况下，还会在 IntelliJ 平台 `2023.3`（构建号 `233`）上排除 `com.intellij.spring.boot`，在 `2024.1`（构建号 `241`）上排除 `com.intellij.swagger`。
+  这些 IDE 版本不包含相应的测试服务实现。
 
-Example
+示例
 :
 ```text
 org.jetbrains.intellij.platform.testIdeBundledPluginsClasspathExcludes=
@@ -289,15 +289,15 @@ org.jetbrains.intellij.platform.testIdeBundledPluginsClasspathExcludes=
 
 <primary-label ref="gradle-plugin-2.14.0"/>
 
-Controls whether [`intellijPlatform.pluginVerification.ides.recommended()`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginVerification-ides) is used automatically when no IntelliJ Plugin Verifier IDEs were configured explicitly.
-Keep this enabled for normal compatibility checks.
-The selection follows current release catalogs, so the target IDE set can change without changes to the build configuration.
+控制是否在未显式配置 IntelliJ 插件验证器 IDE 时，自动使用 [`intellijPlatform.pluginVerification.ides.recommended()`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginVerification-ides)。
+请保持此选项开启，以进行正常的兼容性检查。
+选择项遵循当前发布目录，因此目标 IDE 集可以在不修改构建配置的情况下发生变化。
 
 {type="narrow"}
-Default value
+默认值
 : `true`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.verifyPluginDefaultRecommendedIdes=false
@@ -307,15 +307,15 @@ org.jetbrains.intellij.platform.verifyPluginDefaultRecommendedIdes=false
 ## `shimServerPort`
 {#shimServerPort}
 
-Specifies the starting port for the local Shim server.
-The Shim server is used to proxy requests to the authorized custom plugin repositories registered with [`customPluginRepository()`](tools_intellij_platform_gradle_plugin_repositories_extension.md#plugin-repositories).
-If the port is occupied, the server tries subsequent ports until one is available.
+指定本地 Shim 服务器的起始端口。
+Shim 服务器用于将请求代理到已注册的 [`customPluginRepository()`](tools_intellij_platform_gradle_plugin_repositories_extension.md#plugin-repositories) 授权的自定义插件仓库。
+如果端口被占用，服务器会尝试后续端口，直到找到一个可用端口。
 
 {type="narrow"}
-Default value
+默认值
 : `7348`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.shimServerPort=7348
@@ -325,16 +325,16 @@ org.jetbrains.intellij.platform.shimServerPort=7348
 ## `useCacheRedirector`
 {#useCacheRedirector}
 
-Controls whether Maven repositories added by the IntelliJ Platform Gradle Plugin use JetBrains Cache Redirector or their direct URLs.
-Set this property to `false` to use direct URLs where an alternative is available.
-Repositories without a direct alternative, such as the JetBrains Runtime repository, retain their configured URLs.
-For isolated networks, see [](tools_intellij_platform_gradle_plugin_repositories_extension.md#mirrored-repositories).
+控制由 IntelliJ Platform Gradle Plugin 添加的 Maven 仓库是使用 JetBrains 缓存重定向器还是直接 URL。
+将此属性设置为 `false`，以在存在替代方案时使用直接 URL。
+没有直接替代方案的仓库（如 JetBrains 运行时仓库）保留其配置的 URL。
+对于隔离网络，请参阅 [](tools_intellij_platform_gradle_plugin_repositories_extension.md#mirrored-repositories)。
 
 {type="narrow"}
-Default value
+默认值
 : `true`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.useCacheRedirector=false
@@ -346,15 +346,15 @@ org.jetbrains.intellij.platform.useCacheRedirector=false
 
 <primary-label ref="gradle-plugin-2.19.0"/>
 
-Controls whether Kotlin standard library and Kotlin Coroutines dependencies provided by the IntelliJ Platform are excluded from sandbox runtime classpaths by default.
-The exclusions apply to sandboxes prepared for running the IDE and tests, including the [`prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox) and [`prepareTestSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTestSandbox) tasks.
-Set this property to `false` to opt out of the default exclusions.
+控制 IntelliJ 平台提供的 Kotlin 标准库和 Kotlin 协程依赖是否默认从沙箱运行时类路径中排除。
+排除规则适用于为运行 IDE 和测试准备的沙箱，包括 [`prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox) 和 [`prepareTestSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTestSandbox) 任务。
+将此属性设置为 `false` 可以退出默认的排除规则。
 
 {type="narrow"}
-Default value
+默认值
 : `true`
 
-Example
+示例
 :
 ```text
 org.jetbrains.intellij.platform.useDefaultSandboxExclusions=false
@@ -364,13 +364,13 @@ org.jetbrains.intellij.platform.useDefaultSandboxExclusions=false
 ## `addDefaultIntelliJPlatformDependencies`
 {#addDefaultIntelliJPlatformDependencies}
 
-Controls whether default IntelliJ Platform dependencies (like `com.intellij` and `intellij.rider`) should be added automatically when creating a dependency on the IntelliJ Platform.
+控制在创建 IntelliJ 平台依赖时是否应自动添加默认的 IntelliJ 平台依赖（如 `com.intellij` 和 `intellij.rider`）。
 
 {type="narrow"}
-Default value
+默认值
 : `true`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.addDefaultIntelliJPlatformDependencies=false
@@ -381,15 +381,15 @@ org.jetbrains.intellij.platform.addDefaultIntelliJPlatformDependencies=false
 ## `productsReleasesCdnBuildsUrl`
 {#productsReleasesCdnBuildsUrl}
 
-Specifies the URL from which JetBrains IDE release listings are fetched.
-The `{type}` placeholder is replaced with the product code.
-The JSON listing supplies versions, build numbers, release channels, and download links for IDE resolution, JetBrains Client, and IntelliJ Plugin Verifier targets.
+指定从何处获取 JetBrains IDE 版本列表的 URL。
+`{type}` 占位符会被替换为产品代码。
+JSON 列表提供了 IDE 解析、JetBrains 客户端以及 IntelliJ 插件验证器目标的版本、构建号、发布渠道和下载链接。
 
 {type="narrow"}
-Default value
+默认值
 : `https://data.services.jetbrains.com/products?code={type}&fields=code,releases.type,releases.version,releases.build,releases.downloads`
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.productsReleasesCdnBuildsUrl=https://...
@@ -399,15 +399,15 @@ org.jetbrains.intellij.platform.productsReleasesCdnBuildsUrl=https://...
 ## `verifyPluginProjectConfigurationMutedMessages`
 {#verifyPluginProjectConfigurationMutedMessages}
 
-Allows muting specific messages reported by the [`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration) task.
-The property accepts a comma-separated list of message patterns.
-Each pattern is matched against the message text using a case-sensitive substring search.
+允许静默特定由 [`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration) 任务报告的消息。
+该属性接受由逗号分隔的消息模式列表。
+每个模式均使用大小写敏感的子字符串搜索匹配消息文本。
 
 {type="narrow"}
-Default value
-: empty (no messages are muted)
+默认值
+: empty（没有消息被静音）
 
-Example
+示例
 :
 ```properties
 org.jetbrains.intellij.platform.verifyPluginProjectConfigurationMutedMessages=Kotlin Standard Library,Java Runtime is not JetBrains Runtime

@@ -1,56 +1,56 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license found in the LICENSE file. -->
 
-# Kotlin Notebook Integration
+# Kotlin Notebook 集成
 
-<link-summary>Interactive IntelliJ Platform development using Kotlin Notebook.</link-summary>
+<link-summary>使用 Kotlin Notebook 进行交互式 IntelliJ 平台开发。</link-summary>
 <primary-label ref="2025.2"/>
 
 <tldr id="tldr">
 
-**GitHub**: [Kotlin Notebook IntelliJ Platform](https://github.com/Kotlin/kotlin-notebook-intellij-platform)
+**GitHub**: [Kotlin Notebook IntelliJ 平台](https://github.com/Kotlin/kotlin-notebook-intellij-platform)
 
-**Examples**: [Kotlin Notebook IntelliJ Platform examples](https://github.com/Kotlin/kotlin-notebook-intellij-platform/tree/master/examples)
+**示例**：[Kotlin Notebook IntelliJ 平台示例](https://github.com/Kotlin/kotlin-notebook-intellij-platform/tree/master/examples)
 
-**JetBrains Platform Forum**: [Kotlin Notebook](https://platform.jetbrains.com/c/intellij-platform/kotlin-notebook/25) category
+**JetBrains 平台论坛**：[Kotlin Notebook](https://platform.jetbrains.com/c/intellij-platform/kotlin-notebook/25) 分类
 
 </tldr>
 
 <snippet id="kotlinNotebookSunset">
 
-> Kotlin Notebook is being sunset starting from IntelliJ IDEA 2026.2.
-> See the [blog post](https://blog.jetbrains.com/idea/2026/06/kotlin-notebook-sunset/) for more details.
+> Kotlin Notebook 从 IntelliJ IDEA 2026.2 版本开始将被逐步淘汰。
+> 详情请参阅 [博客文章](https://blog.jetbrains.com/idea/2026/06/kotlin-notebook-sunset/)。
 >
 {style="warning"}
 
 </snippet>
 
-The Kotlin Notebook IntelliJ Platform integration enables interactive development and experimentation with IntelliJ Platform APIs directly within a notebook environment.
-This integration allows developers to run IntelliJ Platform code within the active IDE runtime, removing traditional barriers associated with plugin project setup, compilation, and deployment.
+Kotlin Notebook 对 IntelliJ 平台的集成使得开发者可以在笔记本环境中直接进行 IntelliJ 平台 API 的交互式开发和实验。
+该集成允许开发者在当前 IDE 运行时中执行 IntelliJ 平台代码，消除了传统插件项目设置、编译和部署相关的障碍。
 
-Like Jupyter Notebooks, Kotlin Notebook provides an interactive platform for prototyping, testing, and exploring IntelliJ Platform functionality through executable code cells.
+与 Jupyter Notebooks 类似，Kotlin Notebook 提供了一个可执行代码单元的交互式平台，用于原型设计、测试和探索 IntelliJ 平台功能。
 
-## Getting Started
+## 入门 {id="getting-started"}
 
-To begin using the IntelliJ Platform integration:
+开始使用 IntelliJ 平台集成的方法如下：
 
 <procedure>
 
-1. Create a new Kotlin Notebook file (`.ipynb`) in the project or as a scratch file using <shortcut>⌘⇧N</shortcut> on macOS or <shortcut>Ctrl+Shift+N</shortcut> on Windows/Linux.
-2. **Important**: Switch to **Run in IDE Process** mode in the notebook toolbar.
-3. In the first code cell, declare:
+1. 在项目中创建一个新的 Kotlin 笔记本文件（`.ipynb`），或使用 <shortcut>⌘⇧N</shortcut> 在 macOS 上，或在 Windows/Linux 上使用 <shortcut>Ctrl+Shift+N</shortcut>。
+2. **重要**：在笔记本工具栏中切换到 **在 IDE 进程中运行** 模式。
+3. 在第一个代码单元格中声明：
     ```kotlin
     %use intellij-platform
     ```
 </procedure>
 
-Once executed, the necessary IntelliJ Platform libraries are loaded into the Kotlin Notebook classpath, making them available for import in subsequent cells.
+执行后，必要的 IntelliJ 平台库会被加载到 Kotlin 笔记本的类路径中，从而可在后续单元格中导入使用。
 
-## Core Features
+## 核心功能 {id="core-features"}
 
-### UI Rendering
+### UI 渲染 {id="ui-rendering"}
 
-The integration enables direct rendering of UI components within notebook cells.
-When working with [Kotlin UI DSL](kotlin_ui_dsl.md) or standard Swing components, returning them as a response causes immediate rendering with full interactivity.
+该集成允许在笔记本单元格中直接渲染 UI 组件。
+在使用 [Kotlin UI DSL](kotlin_ui_dsl.md) 或标准 Swing 组件时，将其作为响应返回将立即触发渲染，并具备完整交互性。
 
 ```kotlin
 import com.intellij.ui.dsl.builder.panel
@@ -65,7 +65,7 @@ panel {
 }
 ```
 
-Use the `runInEdt` helper to ensure code execution on the [Event Dispatch Thread (EDT)](threading_model.md) and handle exceptions gracefully:
+使用 `runInEdt` 辅助函数确保代码在 [事件分派线程（EDT）](threading_model.md) 上执行，并优雅地处理异常：
 
 ```kotlin
 runInEdt {
@@ -73,10 +73,10 @@ runInEdt {
 }
 ```
 
-### Resource Management
+### 资源管理 {id="resource-management"}
 
-The integration provides automatic resource management through the IntelliJ Platform's [Disposer](disposers.md) mechanism.
-A dedicated `notebookDisposable` variable allows registration of elements that need cleanup:
+集成通过 IntelliJ 平台的 [Disposer](disposers.md) 机制提供自动资源管理。
+一个专用的 `notebookDisposable` 变量允许注册需要清理的元素：
 
 ```kotlin
 Disposer.register(notebookDisposable, myDisposable)
@@ -86,65 +86,65 @@ Disposer.register(notebookDisposable) {
 }
 ```
 
-### Plugin Loading
+### 插件加载 {id="plugin-loading"}
 
-By default, only the core IntelliJ Platform is loaded into the classpath.
-To use other plugins (bundled or installed), explicitly load them using:
+默认情况下，仅将 IntelliJ 平台核心部分加载到类路径中。
+要使用其他插件（内置或已安装），需显式加载它们使用：
 
 ```kotlin
 loadPlugins("Git4Idea", "com.intellij.java")
 ```
 
-### Extension Registration
+### 扩展注册 {id="extension-registration"}
 
-Unlike traditional plugin development with <path>plugin.xml</path>, the integration provides programmatic extension registration:
+与传统插件开发中的 <path>plugin.xml</path> 不同，该集成提供了程序化扩展注册：
 
 ```kotlin
 registerExtension(extensionPointName, instance)
 ```
 
-## Global Variables
+## 全局变量
 {id="variables"}
 
-When the IntelliJ Platform integration is loaded, the following variables are automatically available in the Kotlin Notebook environment.
-These variables provide access to essential IDE components, configuration information, and management interfaces.
+当 IntelliJ 平台集成加载时，以下变量会自动在 Kotlin Notebook 环境中可用。
+这些变量提供了访问关键 IDE 组件、配置信息和管理接口的途径。
 
-| Variable                   | Type                                                                                                                                                 | Description                                                                                                                          |
+| 变量                   | 类型                                                                                                                                                 | 说明                                                                                                                          |
 |----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| `idePath`                  | `Path`                                                                                                                                               | Represents the resolved file system path to the IntelliJ Platform installation directory.                                            |
-| `ide`                      | [`ProductInfoBasedIde`](%gh-pv%/intellij-plugin-structure/structure-ide/src/main/java/com/jetbrains/plugin/structure/ide/ProductInfoBasedIde.kt)     | Represents an IDE instance, which allows interacting with plugins and resolving their dependencies based on the IDE's configuration. |
-| `notebookDisposable`       | [`Disposable`](%gh-ic%/platform/util/src/com/intellij/openapi/Disposable.java)                                                                       | Represents a disposable used for managing the IntelliJ Platform lifetime of the current notebook.                                    |
-| `notebookPluginDescriptor` | [`PluginMainDescriptor`](%gh-ic%/platform/core-impl/src/com/intellij/ide/plugins/IdeaPluginDescriptorImpl.kt)                                        | Represents a plugin descriptor for the plugin created with Kotlin Notebook IntelliJ Platform integration.                            |
-| `pluginManager`            | [`PluginManager`](%gh-ic%/platform/core-impl/src/com/intellij/ide/plugins/PluginManager.java)                                                        | Instance of the `PluginManager`, which allows accessing information about plugins and their states in the current IDE environment.   |
-| `pluginRepository`         | [`PluginRepository`](%gh-pv%/intellij-plugin-verifier/verifier-repository/src/main/java/com/jetbrains/pluginverifier/repository/PluginRepository.kt) | Instance of `PluginRepository`, responsible for managing plugins via the JetBrains Marketplace plugin repository.                    |
-| `productInfo`              | [`ProductInfo`](%gh-pv%/intellij-plugin-structure/structure-intellij/src/main/java/com/jetbrains/plugin/structure/intellij/platform/ProductInfo.kt)  | Lazily initialized property containing current IntelliJ Platform product information.                                                |
+| `idePath`                  | `Path`                                                                                                                                               | 表示解析后的文件系统路径，指向 IntelliJ 平台安装目录。                                            |
+| `ide`                      | [`ProductInfoBasedIde`](%gh-pv%/intellij-plugin-structure/structure-ide/src/main/java/com/jetbrains/plugin/structure/ide/ProductInfoBasedIde.kt)     | 表示一个 IDE 实例，允许与插件交互，并基于 IDE 配置解析其依赖关系。 |
+| `notebookDisposable`       | [`Disposable`](%gh-ic%/platform/util/src/com/intellij/openapi/Disposable.java)                                                                       | 表示用于管理当前笔记本 IntelliJ 平台生命周期的可释放对象。                                    |
+| `notebookPluginDescriptor` | [`PluginMainDescriptor`](%gh-ic%/platform/core-impl/src/com/intellij/ide/plugins/IdeaPluginDescriptorImpl.kt)                                        | 表示使用 Kotlin Notebook IntelliJ 平台集成创建的插件描述文件。                            |
+| `pluginManager`            | [`PluginManager`](%gh-ic%/platform/core-impl/src/com/intellij/ide/plugins/PluginManager.java)                                                        | `PluginManager` 的实例，允许访问当前 IDE 环境中插件及其状态的信息。   |
+| `pluginRepository`         | [`PluginRepository`](%gh-pv%/intellij-plugin-verifier/verifier-repository/src/main/java/com/jetbrains/pluginverifier/repository/PluginRepository.kt) | `PluginRepository` 的实例，负责通过 JetBrains Marketplace 插件仓库管理插件。                    |
+| `productInfo`              | [`ProductInfo`](%gh-pv%/intellij-plugin-structure/structure-intellij/src/main/java/com/jetbrains/plugin/structure/intellij/platform/ProductInfo.kt)  | 延迟初始化的属性，包含当前 IntelliJ 平台产品信息。                                                |
 
-## Notebook Helpers
+## 笔记本辅助工具
 {id="notebook-helpers"}
 
-| Function                                | Description                                                                                                                                                                  |
+| 函数                                | 说明                                                                                                                                                                  |
 |-----------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `error(message: String)`                | Throws an exception with the specified message, which will be printed as the cell's output.                                                                                  |
-| `loadPlugins(vararg pluginIds: String)` | Loads plugins installed in the current IDE into the script context based on their plugin IDs. This method also supports optionally loading plugin classes and class loaders. |
-| `runInEdt(block: () -> Unit)`           | Runs the given block in the [Event Dispatch Thread (EDT)](threading_model.md). If an exception is thrown, it is displayed in the cell's output.                              |
+| `error(message: String)`                | 使用指定消息抛出异常，该消息将作为单元格的输出显示。                                                                                  |
+| `loadPlugins(vararg pluginIds: String)` | 根据插件 ID 加载当前 IDE 中安装的插件到脚本上下文中。该方法还支持可选地加载插件类和类加载器。 |
+| `runInEdt(block: () -> Unit)`           | 在 [事件分派线程（EDT）](threading_model.md) 中运行给定的代码块。如果抛出异常，该异常将显示在单元格的输出中。                              |
 
-## IntelliJ Platform Helpers
+## IntelliJ 平台辅助工具
 {id="intellij-platform-helpers"}
 
-| Function                                                                    | Description                                                                                                                                                   |
+| 函数                                                                    | 说明                                                                                                                                                   |
 |-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `currentProject()`                                                          | Returns the current open [`Project`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java) instance.                                       |
-| `currentEditor()`                                                           | Returns the current [`FileEditor`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/fileEditor/FileEditor.java) instance or null if no editor is open. |
-| `registerExtension(extensionPointName: ExtensionPointName<T>, instance: T)` | Registers an extension programmatically for the given extension point.                                                                                        |
-| `registerExtension(extensionPointName: String, instance: T)`                | Registers an extension programmatically for the given extension point.                                                                                        |
+| `currentProject()`                                                          | 返回当前打开的 [`Project`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java) 实例。                                       |
+| `currentEditor()`                                                           | 返回当前的 [`FileEditor`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/fileEditor/FileEditor.java) 实例，如果未打开编辑器则返回 null。 |
+| `registerExtension(extensionPointName: ExtensionPointName<T>, instance: T)` | 为给定的扩展点程序化注册扩展。                                                                                        |
+| `registerExtension(extensionPointName: String, instance: T)`                | 为给定的扩展点程序化注册扩展。                                                                                        |
 
-## Examples {id="examples"}
+## 示例 {id="examples"}
 
-> See [Kotlin Notebook IntelliJ Platform](https://github.com/Kotlin/kotlin-notebook-intellij-platform/tree/master/examples) project repository for more examples.
+> 请参阅 [Kotlin Notebook IntelliJ 平台](https://github.com/Kotlin/kotlin-notebook-intellij-platform/tree/master/examples) 项目仓库获取更多示例。
 >
 {style="note"}
 
-### Accessing IDE Information
+### 访问 IDE 信息 {id="accessing-ide-information"}
 
 ```kotlin
 println("IDE: ${productInfo.name}")
@@ -152,7 +152,7 @@ println("Version: ${productInfo.version}")
 println("Build: ${productInfo.buildNumber}")
 ```
 
-### Loading and Using Plugins
+### 加载和使用插件 {id="loading-and-using-plugins"}
 
 ```kotlin
 loadPlugins("com.intellij.gradle")
@@ -164,7 +164,7 @@ import com.intellij.gradle.toolingExtension.util.GradleVersionUtil
 GradleVersionUtil.isCurrentGradleAtLeast("8.13.0")
 ```
 
-### Registering Extension
+### 注册扩展 {id="registering-extension"}
 
 ```kotlin
 import com.intellij.codeInsight.editorActions.CopyPastePreProcessor
@@ -193,7 +193,7 @@ class MyCopyPastePreProcessor : CopyPastePreProcessor {
 registerExtension(CopyPastePreProcessor.EP_NAME, MyCopyPastePreProcessor())
 ```
 
-### Rendering Kotlin UI DSL Components
+### 渲染 Kotlin UI DSL 组件 {id="rendering-kotlin-ui-dsl-components"}
 
 ```kotlin
 import com.intellij.ui.dsl.builder.panel
@@ -209,7 +209,7 @@ panel {
 }
 ```
 
-### Rendering Dialog
+### 渲染对话框 {id="rendering-dialog"}
 
 ```kotlin
 import com.intellij.openapi.ui.Messages
@@ -224,7 +224,7 @@ runInEdt {
 }
 ```
 
-### Creating Disposable Tool Window
+### 创建可释放的工具窗口 {id="creating-disposable-tool-window"}
 
 ```kotlin
 import com.intellij.icons.AllIcons

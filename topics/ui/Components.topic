@@ -3,41 +3,41 @@
 <!DOCTYPE topic SYSTEM "https://resources.jetbrains.com/writerside/1.0/xhtml-entities.dtd">
 <topic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
-       id="Components" title="Components">
+       id="Components" title="组件">
 
     <title>
-        Components
+        组件
     </title>
-    <link-summary>Overview of standard UI components available in IntelliJ Platform-based IDEs and when to use them.</link-summary>
+    <link-summary>介绍基于 IntelliJ 平台的 IDE 中可用的标准 UI 组件及其使用场景。</link-summary>
     <table>
         <tr>
-            <td>Component</td>
-            <td>Description</td>
+            <td>组件</td>
+            <td>说明</td>
         </tr>
         <tr>
             <td><a href="button.topic"></a></td>
-            <td>Use a button to invoke an immediate action.
+            <td>使用按钮来调用一个立即执行的操作。
             </td>
         </tr>
         <tr>
             <td><a href="built_in_button.md"></a></td>
-            <td>An icon placed inside an input control.</td>
+            <td>一个图标放置在输入控件内部。</td>
         </tr>
         <tr>
             <td><a href="checkbox.topic"></a></td>
-            <td>Use checkboxes for yes/no choices or for selecting several items in a group.
+            <td>使用复选框用于是/否选择，或在一组项目中选择多个项目。
             </td>
         </tr>
         <tr>
             <td><a href="combo_box.md"></a></td>
-            <td><p>A combo box combines a <a href="drop_down.md">drop-down list</a> and an <a href="input_field.md">input
-                field</a>, allowing the user to select a value from the list or enter a custom value.</p>
+            <td><p>一个组合框结合了一个 <a href="drop_down.md"> 下拉列表 </a> 和一个 <a href="input_field.md"> 输入框
+                字段 </a>，允许用户从列表中选择一个值或输入自定义值。</p>
             </td>
         </tr>
         <tr>
             <td><a href="context_help.md"></a></td>
-            <td><p>Use context help to briefly explain how a functionality works if it is not clear from the UI and the
-                application behavior:
+            <td><p>使用上下文帮助来简要说明功能的使用方法，如果其在用户界面中不明确的话，并且
+                应用行为：
             </p>
                 <list>
                     <li><a href="empty_state.md"></a></li>
@@ -48,45 +48,45 @@
         </tr>
         <tr>
             <td><a href="description_text.md"></a></td>
-            <td><p>Description text provides explanatory information about a set of settings or a single item in a list
-                or tree.</p>
+            <td><p>描述文本为一组设置或列表中的单个项目提供解释性信息
+                或树。</p>
             </td>
         </tr>
         <tr>
             <td><p><a href="drop_down.md"></a></p></td>
-            <td><p>A drop-down list is a type of button that appears in dialogs. It shows a list of choices on clicking
-                it and allows selecting one option.</p>
+            <td><p>下拉列表是一种在对话框中出现的按钮类型。点击它时会显示一组选项，并允许用户选择其中一个。
+                它在点击时显示选项列表，并允许选择一个选项。</p>
             </td>
         </tr>
         <tr>
             <td><a href="got_it_tooltip.md"></a></td>
-            <td><p>A Got It tooltip informs users about a new or changed feature and gives basic information about
-                it.</p>
+            <td><p>“知道了”提示信息会向用户告知新功能或已变更的功能，并提供关于它的基本信息。
+                它。</p>
             </td>
         </tr>
         <tr>
             <td><a href="group_header.md"></a></td>
-            <td><p>A group header clearly labels a group of UI controls.</p>
+            <td><p>一个组标题明确标识一组 UI 控件。</p>
             </td>
         </tr>
         <tr>
             <td><a href="icon_button.md"></a></td>
-            <td><p>A toolbar icon button is an icon that appears on a toolbar.</p>
+            <td><p>一个工具栏图标按钮是出现在工具栏上的图标。</p>
             </td>
         </tr>
         <tr>
             <td><a href="input_field.md"/></td>
-            <td><p>An input field allows users to enter or edit a text line using the keyboard.</p>
+            <td><p>输入框允许用户使用键盘输入或编辑一行文本。</p>
             </td>
         </tr>
         <tr>
             <td><a href="link.md"></a></td>
-            <td><p>Use a regular link for navigation between pages of the same window.</p>
+            <td><p>使用常规链接在同一个窗口的页面之间进行导航。</p>
             </td>
         </tr>
         <tr>
             <td><a href="notification_types.md"/></td>
-            <td><p>Notifications inform users about the status of user or system initiated operations:</p>
+            <td><p>通知向用户告知用户或系统启动操作的状态：</p>
                 <list>
                     <li><a href="balloon.md"></a></li>
                     <li><a href="banner.md"></a></li>
@@ -95,80 +95,80 @@
         </tr>
         <tr>
             <td><a href="progress_indicators.md"></a></td>
-            <td><p>Progress indicators inform users about an ongoing operation:</p>
+            <td><p>进度指示器向用户告知正在进行的操作：</p>
                 <list>
-                    <li><a href="loader.md">Loader</a></li>
-                    <li><a href="progress_bar.md">Progress bar</a></li>
-                    <li><a href="progress_text.md">Progress text</a></li>
+                    <li><a href="loader.md"> 加载器</a></li>
+                    <li><a href="progress_bar.md"> 进度条</a></li>
+                    <li><a href="progress_text.md"> 进度文本</a></li>
                 </list>
             </td>
         </tr>
         <tr>
             <td><a href="radio_button.md"></a></td>
-            <td><p>Use a radio button group to choose one option from 2 to 4 mutually exclusive options.</p>
+            <td><p>使用单选按钮组从 2 到 4 个互斥选项中选择一个选项。</p>
             </td>
         </tr>
         <tr>
             <td><a href="scrollbar.md"></a></td>
-            <td><p>The scrollbar allows users to browse content that’s larger than the visible area, such as text or
-                images, by scrolling it horizontally or vertically.</p>
+            <td><p>滚动条允许用户通过水平或垂直滚动浏览超出可见区域的内容，例如文本或
+                图片，通过水平或垂直滚动来查看。</p>
             </td>
         </tr>
         <tr>
             <td><a href="search_field.md"></a></td>
-            <td><p>A search field is an input field that helps users locate objects, actions or text in an
-                application.</p>
+            <td><p>搜索框是一个输入框，帮助用户查找对象、操作或文本在
+                应用程序。</p>
             </td>
         </tr>
         <tr>
             <td><a href="split_button.md"></a></td>
-            <td>A button with two parts — the main action on the left and a dropdown button with secondary actions on the right.</td>
+            <td>一个按钮，包含两个部分 — 左侧为主操作，右侧为下拉按钮，用于显示次要操作。</td>
         </tr>
         <tr>
             <td><a href="split_icon_button.md"></a></td>
-            <td><p>A split icon button appears on a horizontal toolbar and consists of two parts: the main icon and a
-                triangle icon for the action list.</p>
+            <td><p>在水平工具栏上显示一个分隔图标按钮，由两部分组成：主图标和一个
+                三角图标，用于显示操作列表。</p>
             </td>
         </tr>
         <tr>
             <td><a href="table.md"></a></td>
-            <td><p>Use tables so that users can review, enter or edit uniform sets of data or options. For example:</p>
+            <td><p>使用表格，使用户可以查看、输入或编辑一组统一的数据或选项。例如：</p>
             </td>
         </tr>
         <tr>
             <td><a href="tabs.md"></a></td>
-            <td><p>Tabs organize content in dialogs by grouping similar UI controls.</p>
+            <td><p>选项卡通过将相似的 UI 控件分组来组织对话框中的内容。</p>
             </td>
         </tr>
         <tr>
             <td><a href="text_area.md"></a></td>
-            <td><p>A text area allows users to enter or edit multi-line text.</p>
+            <td><p>文本区域允许用户输入或编辑多行文本。</p>
             </td>
         </tr>
         <tr>
             <td><a href="toggle_button.md"></a></td>
-            <td><p>The toggle button is used to switch between On and Off states.</p>
+            <td><p>切换按钮用于在“开启”和“关闭”状态之间切换。</p>
             </td>
         </tr>
         <tr>
             <td><a href="toolbar.md"></a></td>
-            <td><p>A toolbar provides quick access to frequently used actions and filters. It appears in dialogs,
-                pop-ups, tool windows, lists, trees, and tables.</p>
+            <td><p>工具栏提供对常用操作和筛选器的快速访问。它出现在对话框、
+                弹出窗口、工具窗口、列表、树形结构和表格中。</p>
             </td>
         </tr>
 
 
         <tr>
             <td><a href="toolbar_drop_down.md"></a></td>
-            <td><p>A toolbar drop-down list is a type of button that appears on a horizontal toolbar and shows a list of
-                choices on clicking it.</p>
+            <td><p>工具栏下拉列表是一种在水平工具栏上显示的按钮类型，会显示一个操作列表。
+                点击时的选项。</p>
             </td>
         </tr>
         <tr>
             <td><a href="tool_window.md"></a></td>
-            <td><p>A tool window is a pane inside the main IDE window. For information about tool windows, see <a
-                    href="https://www.jetbrains.com/help/idea/tool-windows.html">IntelliJ IDEA Web Help</a>. For
-                information about implementing tool windows, see <a href="tool_windows.md"></a>.</p>
+            <td><p>工具窗口是主 IDE 窗口内的一个面板。有关工具窗口的详细信息，请参阅 <a
+                    href="https://www.jetbrains.com/help/idea/tool-windows.html">IntelliJ IDEA Web 帮助 </a>。
+                有关实现工具窗口的信息，请参阅 <a href="tool_windows.md"></a>。</p>
             </td>
         </tr>
     </table>

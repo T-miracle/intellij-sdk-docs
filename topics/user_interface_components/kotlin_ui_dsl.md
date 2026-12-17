@@ -3,55 +3,55 @@
 # Kotlin UI DSL
 <primary-label ref="2021.3"/>
 
-<link-summary>Kotlin DSL for creating UI forms with input components bound to a state object.</link-summary>
+<link-summary>使用 Kotlin DSL 创建带有输入组件绑定到状态对象的 UI 表单。</link-summary>
 
 <tldr>
 
-**UI Guidelines**: [](layout.md)
+**UI 规范**：[](layout.md)
 
 </tldr>
 
-Kotlin UI DSL allows creating UI forms with input components bound to state objects.
-The forms are built by using a declarative Kotlin syntax and follow the official IntelliJ Platform UI conventions described in the [](ui_guidelines_welcome.topic).
-The library is written in [Kotlin](using_kotlin.md) and makes it easy to develop user interfaces like [dialogs](dialog_wrapper.md) and [settings pages](settings.md).
+Kotlin UI DSL 允许创建带有输入组件绑定到状态对象的 UI 表单。
+表单使用声明式 Kotlin 语法构建，并遵循 IntelliJ 平台 UI 说明文档中描述的 [](ui_guidelines_welcome.topic)。
+该库使用 [Kotlin](using_kotlin.md) 编写，便于开发类似 [对话框](dialog_wrapper.md) 和 [设置页面](settings.md) 的用户界面。
 
-The Kotlin UI DSL is not intended to build general UIs, like [tool windows](tool_window.md) controls that trigger some actions and do not contain any input components bound to state objects.
-For this purpose, use [custom Swing components](user_interface_components.md) from the IntelliJ Platform or the standard ones.
+Kotlin UI DSL 并不旨在构建通用 UI，例如 [工具窗口](tool_window.md) 控件，这些控件触发某些操作但不包含与状态对象绑定的输入组件。
+为此，请使用 IntelliJ 平台提供的 [自定义 Swing 组件](user_interface_components.md) 或标准控件。
 
-The _Kotlin UI DSL_ functions are located in the [`com.intellij.ui.dsl.builder`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder) package.
+_Kotlin UI DSL_ 函数位于 [`com.intellij.ui.dsl.builder`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder) 包中。
 
-> To migrate code from the old version located in the `com.intellij.ui.layout` package, see the [migration guide](kotlin_ui_dsl_old_version.md#migration).
+> 从位于 `com.intellij.ui.layout` 包中的旧版本迁移到新版本，请参阅 [迁移指南](kotlin_ui_dsl_old_version.md#migration)。
 >
 
-## UI DSL Examples
+## UI DSL 示例 {id="ui-dsl-examples"}
 
-It is highly recommended to take a look at the UI DSL demo available via <ui-path>Tools | Internal Actions | UI | Kotlin UI DSL | UI DSL Showcase</ui-path>.
+高度建议查看通过 <ui-path>Tools | Internal Actions | UI | Kotlin UI DSL | UI DSL Showcase</ui-path> 提供的 UI DSL 示例演示。
 
-> Since 2026.2, this action requires the Plugin DevKit plugin to be installed.
-> In earlier versions, [enabling the internal mode](enabling_internal.md) is required.
+> 自 2026.2 版本起，此操作需要安装 Plugin DevKit 插件。
+> 在早期版本中，需要 [启用内部模式](enabling_internal.md)。
 >
 {style="note"}
 
-It describes some UI DSL basics and contains explanations, tips, a list of all available components, and many examples with links to the source code.
+它介绍了 UI DSL 的一些基本概念，并包含解释、提示、所有可用组件的列表，以及许多带源代码链接的示例。
 
-> All sections below refer to the relevant tab available in this demo:
+> 下面所有部分均指本演示中相关标签页：
 >
-> **UI DSL Showcase Tab**: _Tab Name_ (Link to sources of demonstration tab)
+> **UI DSL 展示标签页**：_标签名称_（演示标签页源代码链接）
 >
 
 <snippet id="ui_inspector_added_at">
 
-> To understand how a component visible in the IDE is created in code, see the component's [`added-at` property in the UI Inspector](internal_ui_inspector.md#added-at-property).
-> Note that it is not limited only to components created with Kotlin UI DSL, but helps to understand the creation of any visible Swing component.
+> 要了解 IDE 中可见组件是如何通过代码创建的，请参阅该组件的 [UI 检查器中的 `added-at` 属性](internal_ui_inspector.md#added-at-property)。
+> 需要注意的是，这不仅限于使用 Kotlin UI DSL 创建的组件，也帮助理解任何可见 Swing 组件的创建过程。
 >
 
 </snippet>
 
-## UI DSL Basics
+## UI DSL 基础知识 {id="ui-dsl-basics"}
 
-**UI DSL Showcase Tab**: Basics (Sources: [`DemoBasics`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoBasics.kt))
+**UI DSL 展示标签页**：基础（源码：[`DemoBasics`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoBasics.kt)）
 
-See the following simple example of UI DSL:
+以下是一个简单的 UI DSL 示例：
 
 ```kotlin
 panel {
@@ -61,29 +61,29 @@ panel {
 }
 ```
 
-Building content of any form starts from `panel {` which returns [`DialogPanel`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/DialogPanel.kt) filled with components described inside the panel block.
-A panel consists of any number of rows marked with `row` tag created vertically from top to bottom.
+任何表单内容的构建都从 `panel {` 开始，它返回 [`DialogPanel`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/DialogPanel.kt)，其中包含面板块内描述的组件。
+一个面板由任意数量的从上到下垂直排列的带有 `row` 标签的行组成。
 
-Every row consists of cells where the last cell in a row occupies the remaining width.
-Inside one row, cells are added from left to right in the same order calls to factory methods or `cell()` appear in each row.
-Cells can contain one component or a sub-panel.
+每行由单元格组成，其中一行中的最后一个单元格占据剩余的宽度。
+在同一行内，单元格从左到右添加，顺序与工厂方法调用或每行中出现的 `cell()` 一致。
+单元格可以包含一个组件或一个子面板。
 
-If there are unoccupied cells at the end of a row, they are merged into one cell with the last non-empty cell.
+如果一行末尾存在未占用的单元格，它们将与最后一个非空单元格合并为一个单元格。
 
 ## `Panel`
 
-[`Panel`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Panel.kt) is the start interface for building content.
-It can consist of several rows and different UI groups.
+[`Panel`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Panel.kt) 是构建内容的起始接口。
+它可以包含多个行和不同的UI组。
 
 ### `Panel.row`
 
-Adds row with the label if present.
+如果存在标签，则添加带有标签的行。
 
 ### `Panel.indent`
 
-**UI DSL Showcase Tab**: Gaps (Sources: [`DemoGaps`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGaps.kt))
+**UI DSL 示例标签页**：间隔（来源：[`DemoGaps`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGaps.kt)）
 
-Adds standard left indent:
+添加标准的左缩进：
 
 ```kotlin
 row {
@@ -98,24 +98,24 @@ indent {
 
 ### `Panel.separator`
 
-**UI DSL Showcase Tab**: Groups (Sources: [`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt))
+**UI DSL 示例标签页**：组（来源：[`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt)）
 
-Adds horizontal line separator with an optional title.
+添加带有可选标题的水平分隔线。
 
 ### `Panel.panel`
 
-Creates a sub-panel that occupies the whole width and uses its own grid inside.
+创建一个占据整个宽度的子面板，并在其内部使用自己的网格布局。
 
 ### `Panel.rowsRange`
 
-Creates a grouped rows range to perform operations on them like `enabled`, `enabledIf` etc.
-All rows use the parent grid.
+创建一个分组行范围，以便对这些行执行类似 `enabled`、`enabledIf` 等的操作。
+所有行均使用父网格。
 
 ### `Panel.group`
 
-**UI DSL Showcase Tab**: Groups (Sources: [`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt))
+**UI DSL 示例标签页**：组（来源：[`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt)）
 
-Adds a panel with an independent grid, optional title, and some vertical space above and below the group.
+添加一个带有独立网格、可选标题以及组上下方一些垂直空间的面板。
 
 ```kotlin
 group("Title") {
@@ -127,13 +127,13 @@ group("Title") {
 
 ### `Panel.groupRowsRange`
 
-Similar to `Panel.group()` method but uses the same grid as the parent.
+与 `Panel.group()` 方法类似，但使用与父级相同的网格。
 
 ### `Panel.collapsibleGroup`
 
-**UI DSL Showcase Tab**: Groups (Sources: [`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt))
+**UI DSL 示例标签页**：组（来源：[`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt)）
 
-Adds a collapsible panel with independent grid, title, and some vertical space above and below the group.
+添加一个可折叠面板，带有独立网格、标题以及组上下方的一些垂直空间。
 
 ```kotlin
 collapsibleGroup("Title") {
@@ -145,10 +145,10 @@ collapsibleGroup("Title") {
 
 ### `Panel.buttonsGroup`
 
-**UI DSL Showcase Tab**: Groups (Sources: [`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt))
+**UI DSL 示例标签页**：组（来源：[`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt)）
 
-Unions `Row.radioButton` in one group.
-Must also be used for `Row.checkBox` if these are grouped with a title.
+将 `Row.radioButton` 合并为一个组。
+如果这些行以标题分组，则也必须用于 `Row.checkBox`。
 
 ```kotlin
 var value = true
@@ -164,24 +164,24 @@ buttonsGroup("Panel.buttonsGroup:") {
 
 ### `Panel.onApply`/`onReset`/`onIsModified`
 
-Registers callbacks that will be called from `DialogPanel.apply()`/`reset()`/`isModified()` methods.
+注册将在 `DialogPanel.apply()`/`reset()`/`isModified()` 方法中被调用的回调函数。
 
 ## `Row`
 
-Every row is represented by [`Row`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Row.kt).
-It contains all available factory methods for creating components (like `button()`, `label()`, `textField()`, etc.) and methods for row configuration.
+每行由 [`Row`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Row.kt) 表示。
+它包含所有用于创建组件的工厂方法（如 `button()`、`label()`、`textField()` 等）以及行配置方法。
 
 ### `Row.layout`
 
-**UI DSL Showcase Tab**: Row Layout (Sources: [`DemoRowLayout`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoRowLayout.kt))
+**UI DSL 示例标签页**：行布局（来源：[`DemoRowLayout`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoRowLayout.kt)）
 
-There are three possible layouts:
-- `INDEPENDENT`: all cells of the row (including label if present) independent of the parent grid.
-  That means this row has its own grid.
-- `LABEL_ALIGNED`: label is aligned with the parent grid, other components independent of the parent grid.
-- `PARENT_GRID`: all components, including label (if present), are in the parent grid.
+有三种可能的布局：
+- `INDEPENDENT`：行中所有单元格（包括标签，如果存在）独立于父网格。
+  这意味着该行拥有自己的网格。
+- `LABEL_ALIGNED`：标签与父网格对齐，其他组件独立于父网格。
+- `PARENT_GRID`：所有组件，包括标签（如果存在），均位于父网格中。
 
-The default value is `LABEL_ALIGNED` when a label is provided for the row, `INDEPENDENT` otherwise.
+当行提供标签时，默认值为 `LABEL_ALIGNED`，否则为 `INDEPENDENT`。
 
 ```kotlin
 row("Label:") {
@@ -192,8 +192,8 @@ row("Long label:") {
 }
 ```
 
-Here both labels are aligned together because rows have `LABEL_ALIGNED` by default.
-If an independent layout is needed, then `INDEPENDENT` layout should be used:
+这里两个标签对齐在一起，因为行默认采用 `LABEL_ALIGNED` 布局。
+如果需要独立布局，则应使用 `INDEPENDENT` 布局：
 
 ```kotlin
 row("Long label:") {
@@ -203,22 +203,22 @@ row("Long label:") {
 
 ### `Row.resizableRow`
 
-The row becomes resizable and occupies all vertical free space.
-For several resizable rows, extra free space is divided between rows equally.
+该行变为可调整大小，并占用所有垂直可用空间。
+对于多个可调整大小的行，额外的可用空间将等分分配给各行。
 
 ### `Row.rowComment`
 
-**UI DSL Showcase Tab**: Comments (Sources: [`DemoComments`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoComments.kt))
+**UI DSL 示例标签页**：注释（来源：[`DemoComments`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoComments.kt)）
 
-Adds comment after the row with an appropriate color and font.
-Visibility and enabled state of the row affects row comment as well.
+在行后添加带有适当颜色和字体的注释。
+行的可见性和启用状态也会影响行注释。
 
 ### `Row.cell`
 
-Adds `component`.
-Use it only for custom specific components, all standard components like `label()`, `button()`, `checkbox()` etc. are covered by dedicated [`Row`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Row.kt) factory methods.
+添加 `component`。
+仅用于自定义特定组件，所有标准组件如 `label()`、`button()`、`checkbox()` 等都由专门的 [`Row`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Row.kt) 工厂方法覆盖。
 
-For example, there is no method for password field so that the following code can be used:
+例如，密码字段没有对应方法，因此可以使用以下代码：
 
 ```kotlin
 val passwordField = JPasswordField()
@@ -229,29 +229,29 @@ row {
 
 ### `Row.scrollCell(component)`
 
-Adds `component` wrapped with [`JBScrollPane`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBScrollPane.java).
+添加 `component` 并用 [`JBScrollPane`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBScrollPane.java) 包裹。
 
 ### `Row.topGap`/`bottomGap`
 
-Adds a gap above/below the current row.
-It is visible together with the row.
-By default, `NONE` is used.
-Between unrelated settings, `SMALL` can be used.
-`MEDIUM` is used between groups and usually set automatically by `group()` method and similar ones.
+在当前行上方/下方添加间距。
+它与行一起可见。
+默认情况下使用 `NONE`。
+在不相关的设置之间可以使用 `SMALL`。
+`MEDIUM` 通常用于组之间，且由 `group()` 方法及类似方法自动设置。
 
 ### `Row.visible`/`enabled`
 
-**UI DSL Showcase Tab**: Enabled/Visible (Sources: [`DemoAvailability`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoAvailability.kt))
+**UI DSL 示例标签**：启用/可见（来源：[`DemoAvailability`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoAvailability.kt)）
 
-Sets visibility/enabled state of the row, including row comment (see `Row.rowComment`) and all children recursively.
-The row is invisible/disabled if there is an invisible/disabled parent.
+设置行的可见/启用状态，包括行注释（参见 `Row.rowComment`）及其所有子元素的递归状态。
+如果存在一个不可见/禁用的父元素，该行将不可见/禁用。
 
 ### `Row.visibleIf`/`enabledIf`
 
-**UI DSL Showcase Tab**: Enabled/Visible (Sources: [`DemoAvailability`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoAvailability.kt))
+**UI DSL 示例标签**：启用/可见（来源：[`DemoAvailability`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoAvailability.kt)）
 
-Binds row visibility/enabled state to the provided predicate.
-Below is an example of a checkbox whose enabled state depends on another checkbox:
+将行的可见/启用状态绑定到提供的谓词。
+以下是一个复选框的示例，其启用状态依赖于另一个复选框：
 
 ```kotlin
 lateinit var checkBox: Cell<JBCheckBox>
@@ -265,27 +265,27 @@ row {
 
 ### `Row.panel`
 
-**UI DSL Showcase Tab**: Groups (Sources: [`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt))
+**UI DSL 示例标签页**：组（来源：[`DemoGroups`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGroups.kt)）
 
-Creates a sub-panel inside the cell of the row.
-The panel contains its own set of rows and cells.
-For example, it is possible to create several columns by creating a row with several panels inside.
+在行的单元格内创建一个子面板。
+该面板包含其自身的行和单元格集合。
+例如，可以通过在行内创建多个面板来实现多个列。
 
 ## `Cell`
 
-Every component in the UI DSL builder is wrapped into [`Cell`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Cell.kt).
-Standard components should not be created directly but with factory methods from [`Row`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Row.kt) like `checkBox()`, `button()` and others because of additional functionality, e.g., `textField()` is configured with the column's width, radio buttons are placed into radio buttons groups.
+UI DSL 构建器中的每个组件都会被包装在 [`Cell`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Cell.kt) 中。
+标准组件不应直接创建，而应通过来自 [`Row`](%gh-ic%/platform/platform-api/src/com/intellij/ui/dsl/builder/Row.kt) 的工厂方法（如 `checkBox()`、`button()` 等）创建，因为这些方法提供了额外功能，例如 `textField()` 用于配置列的宽度，单选按钮被放置在单选按钮组中。
 
 ### `Cell.component`
 
-`JComponent` that occupies the cell.
+`JComponent` 占据单元格。
 
 ### `Cell.horizontalAlign`/`verticalAlign`
 {#cell-horizontalVerticalAlign}
 
-> Deprecated in 2022.3, use [](#cell-align) instead.
+> 2022.3 版本中已弃用，请使用 [](#cell-align) 代替。
 
-Sets horizontal/vertical alignment of content inside the cell.
+设置单元格内内容的水平/垂直对齐方式。
 
 ```kotlin
 row("Row:") {
@@ -299,11 +299,11 @@ row("Row:") {
 
 <primary-label ref="2022.3"/>
 
-Updates horizontal and/or vertical alignment of the component inside the cell.
-Default alignment is `AlignX.LEFT` and `AlignY.CENTER`.
+更新单元格内组件的水平和/或垂直对齐方式。
+默认对齐方式为 `AlignX.LEFT` 和 `AlignY.CENTER`。
 
-To stretch the content on whole cell, use `AlignX.FILL`/`AlignY.FILL`/`Align.FILL`.
-For setting both horizontal and vertical alignment, use `Align` constants or overloaded plug operator like `align(AlignX.LEFT + AlignY.TOP)`.
+要使内容拉伸以填满整个单元格，请使用 `AlignX.FILL`/`AlignY.FILL`/`Align.FILL`。
+若要设置水平和垂直对齐方式，请使用 `Align` 常量或重载的插件操作符（如 `align(AlignX.LEFT + AlignY.TOP)`）。
 
 ```kotlin
 row("Row:") {
@@ -314,12 +314,12 @@ row("Row:") {
 
 ### `Cell.resizableColumn`
 
-**UI DSL Showcase Tab**: Tips (Sources: [`DemoExamples`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoExamples.kt))
+**UI DSL 示例标签页**：提示（来源：[`DemoExamples`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoExamples.kt)）
 
-Marks a column of the cell as resizable: the column occupies all extra horizontal space in the panel and changes size together with the panel.
-It's possible to have several resizable columns, which means extra space is shared between them.
-There is no need to set resizable for cells in different rows, but in the same column: it has no additional effect.
-Note that the size and placement of components in columns are managed by [](#cell-align) ([](#cell-horizontalVerticalAlign) for pre-2022.3).
+标记单元格的某一列可调整大小：该列会占用面板中所有额外的水平空间，并随面板一起改变大小。
+可以有多个可调整大小的列，这意味着额外空间会在它们之间共享。
+无需为不同行中的单元格设置可调整大小，但在同一列中：这不会产生额外效果。
+注意，列中组件的大小和位置由 [](#cell-align)（[](#cell-horizontalVerticalAlign) 用于 2022.3 之前版本）管理。
 
 ```kotlin
 row("Row") {
@@ -331,12 +331,12 @@ row("Row") {
 
 ### `Cell.gap`
 
-**UI DSL Showcase Tab**: Gaps (Sources: [`DemoGaps`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGaps.kt))
+**UI DSL 示例标签页**：间隔（来源：[`DemoGaps`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoGaps.kt)）
 
-Separates the next cell in the current row with `rightGap`.
-`RightGap.SMALL` gap is set after row label automatically by `Panel.row()` methods.
+在当前行中将下一个单元格与 `rightGap` 分隔开。
+`RightGap.SMALL` 的间距会在行标签之后由 `Panel.row()` 方法自动设置。
 
-Below are some cases where `RightGap.SMALL` should be used:
+以下是一些应使用 `RightGap.SMALL` 的情况：
 
 ```kotlin
 row {
@@ -353,16 +353,16 @@ row("Width:") {
 
 ### `Cell.visible`/`enabled`
 
-**UI DSL Showcase Tab**: Enabled/Visible (Sources: [`DemoAvailability`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoAvailability.kt))
+**UI DSL 示例标签**：启用/可见（来源：[`DemoAvailability`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoAvailability.kt)）
 
-Sets visibility/enabled state of the cell and all children recursively.
-The cell is invisible/disabled if there is an invisible/disabled parent.
+设置单元格及其所有子元素的可见性/启用状态。
+如果父元素不可见或禁用，则该单元格也处于不可见或禁用状态。
 
 ### `Cell.visibleIf`/`enabledIf`
 
-**UI DSL Showcase Tab**: Enabled/Visible (Sources: [`DemoAvailability`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoAvailability.kt))
+**UI DSL 示例标签**：启用/可见（来源：[`DemoAvailability`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoAvailability.kt)）
 
-Binds cell visibility/enabled state to the provided predicate.
+将单元格的可见性/启用状态绑定到提供的谓词。
 
 ```kotlin
 row {
@@ -375,12 +375,12 @@ row {
 
 ### `Cell.comment`
 
-**UI DSL Showcase Tab**: Comments (Sources: [`DemoComments`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoComments.kt))
+**UI DSL 示例标签页**：注释（来源：[`DemoComments`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoComments.kt)）
 
-Adds comment under the cell aligned by left edge with an appropriate color and font size (macOS uses smaller font).
-Comment can contain HTML tags except `<html>`, which is added automatically.
-The comment occupies the available width before the following comment (if present) or the whole remaining width.
-Visibility and enabled state of the cell affect comment as well.
+在单元格左侧对齐处添加注释，使用适当的颜色和字体大小（macOS 使用较小的字体）。
+注释可包含 HTML 标签，除了 `<html>`，该标签会自动添加。
+注释占据可用宽度，直到下一个注释（如果存在）或剩余全部宽度。
+单元格的可见性和启用状态也会影响注释。
 
 ```kotlin
 row("Label:") {
@@ -391,11 +391,11 @@ row("Label:") {
 
 ### `Cell.label`
 
-**UI DSL Showcase Tab**: Components Labels (Sources: [`DemoComponentLabels`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoComponentLabels.kt))
+**UI DSL 展示标签页**：组件标签（来源：[`DemoComponentLabels`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoComponentLabels.kt)）
 
-Adds label at the specified position.
-`LabelPosition.TOP` labels occupy available width before the next top label (if present) or the whole remaining width.
-Visibility and enabled state of the cell affect the label as well.
+在指定位置添加标签。
+`LabelPosition.TOP` 标签占据可用宽度，直到下一个上层标签（如果存在）或剩余全部宽度。
+单元格的可见性和启用状态也会影响标签。
 
 ```kotlin
 row {
@@ -406,36 +406,36 @@ row {
 
 ### `Cell.onApply`/`onReset`/`onIsModified`
 
-Registers callbacks that will be called for the component from `DialogPanel.apply()`/`reset()`/`isModified()` methods.
+注册从 `DialogPanel.apply()`/`reset()`/`isModified()` 方法中调用的回调。
 
-## Placeholder
+## 占位符 {id="placeholder"}
 
-Used as a reserved cell in the layout.
-It can be created by `Row.placeholder()` method and populated by content later via component property or reset to `null`.
+作为布局中的预留单元使用。
+可通过 `Row.placeholder()` 方法创建，并通过组件属性后续填充内容，或通过重置为 `null`。
 
-## Bindings
+## 绑定 {id="bindings"}
 
-It is possible to bind component values to properties with the following methods.
+可使用以下方法将组件值绑定到属性。
 
 ### `Cell.validationRequestor`
 
-Binds `component` value changing to property.
-The property is updated when the value is changed and is not related to `DialogPanel.apply()`.
-The method is rarely used directly.
-There are many extensions for specific components described in [](#cellbind).
+将 `component` 值的变化绑定到属性。
+当值改变时属性会更新，且与 `DialogPanel.apply()` 无关。
+该方法很少直接使用。
+在 [](#cellbind) 中描述了针对特定组件的许多扩展。
 
-> In versions before 2023.3, use `Cell.graphProperty`.
+> 在 2023.3 版本之前，请使用 `Cell.graphProperty`。
 
 ### `Cell.bind`
 
-**UI DSL Showcase Tab**: Binding (Sources: [`DemoBinding`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoBinding.kt))
+**UI DSL 示例标签：绑定（来源：[`DemoBinding`](%gh-ic%/plugins/devkit/intellij.devkit.uiDsl/src/showcase/DemoBinding.kt)）**
 
-Binds `component` value provided by `componentGet` and `componentSet` methods to the specified binding property.
-The property is applied only when `DialogPanel.apply()` is invoked.
-Methods `DialogPanel.isModified()` and `DialogPanel.reset()` are also supported automatically for bound properties.
+将由 `componentGet` 和 `componentSet` 方法提供的 `component` 值绑定到指定的绑定属性。
+该属性仅在 `DialogPanel.apply()` 被调用时应用。
+对于绑定属性，方法 `DialogPanel.isModified()` 和 `DialogPanel.reset()` 也自动支持。
 
-The `bind()` method is rarely used directly.
-There are many extensions for specific components, see the following example:
+`bind()` 方法很少直接使用。
+有许多针对特定组件的扩展，见以下示例：
 
 ```kotlin
 row {

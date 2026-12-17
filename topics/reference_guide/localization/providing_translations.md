@@ -1,31 +1,31 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Providing Translations
+# 提供翻译
 
-<link-summary>Translating IDE and plugin texts used in UI, inspections, file templates, and other elements</link-summary>
+<link-summary>翻译 IDE 和插件在 UI、检查、文件模板及其他元素中使用的文本</link-summary>
 
-Translations for IntelliJ Platform products and plugins can be provided in two ways:
+IntelliJ 平台产品和插件的翻译可以通过两种方式提供：
 - [](#language-packs)
 - [](#bundled-translations)
 
 <video src="https://www.youtube.com/watch?v=36BPMPBFCG4"/>
 
-_This talk covers how to implement localization in JetBrains plugins.
-While JetBrains IDEs are available in Simplified Chinese, Japanese, and Korean, most plugins remain English-only.
-Joachim demonstrates how to easily localize different plugin elements like messages, settings, inspections, and file templates.
-The session also provides tips on localizing plugin descriptions for Marketplace, websites, or handbooks._
+本演讲介绍如何在 JetBrains 插件中实现本地化。
+虽然 JetBrains IDE 支持简体中文、日语和韩语，但大多数插件仍仅提供英文。
+Joachim 展示了如何轻松本地化插件中的各种元素，如消息、设置、检查和文件模板。
+会议还提供了关于如何本地化插件描述以用于 Marketplace、网站或手册的建议。
 
-## Language Packs
+## 语言包 {id="language-packs"}
 
-Localizing IDEs is achieved by providing language packs (see [language packs](https://plugins.jetbrains.com/search?tags=Language%20Pack) provided by JetBrains).
-Language packs are IntelliJ Platform plugins containing translations of UI texts.
-Official language packs contain translations of all the UI texts used in the IDE and in plugins developed by JetBrains.
+IDE 的本地化是通过提供语言包（参阅 [语言包](https://plugins.jetbrains.com/search?tags=Language%20Pack) 由 JetBrains 提供）实现的。
+语言包是包含 UI 文本翻译的 IntelliJ 平台插件。
+官方语言包包含 IDE 以及由 JetBrains 开发的插件中使用的所有 UI 文本翻译。
 
-Note that language packs aim for full IDE localization.
-If it is required to translate a plugin, see the [](#bundled-translations) section.
+请注意，语言包旨在实现 IDE 的完整本地化。
+如果需要翻译某个插件，请参阅 [](#bundled-translations) 部分。
 
-Language packs must define their language.
-The language definition is provided in the [`plugin.xml`](plugin_configuration_file.md) file with <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.languageBundle"/></include>, for example:
+语言包必须定义其语言。
+语言定义在 [`plugin.xml`](plugin_configuration_file.md) 文件中以 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.languageBundle"/></include> 提供，例如：
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -33,140 +33,140 @@ The language definition is provided in the [`plugin.xml`](plugin_configuration_f
 </extensions>
 ```
 
-The `locale` attribute defines the translation language on two possible levels:
-- region level, for example: `zh-CN` – Chinese (Simplified), `zh-TW` – Chinese (Taiwan)
-- language level, for example, `ja` – Japanese
+`locale` 属性在两个层级上定义翻译语言：
+- 区域层级，例如：`zh-CN` – 简体中文，`zh-TW` – 台湾中文
+- 语言层级，例如：`ja` – 日语
 
-> Note that <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.languageBundle"/></include> is internal and must be used by JetBrains only.
+> 请注意 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.languageBundle"/></include> 为内部使用，仅由 JetBrains 使用。
 >
 {style="warning"}
 
-### Language Selection
+### 语言选择 {id="language-selection"}
 
 <tabs>
 <tab title="2024.2+">
 
-In versions 2024.2 and newer language packs are bundled in IDE distributions.
-To select the IDE language, follow the instruction from the [IntelliJ IDEA Web Help](https://www.jetbrains.com/help/idea/language-and-region.html#language).
+在 2024.2 及更高版本中，语言包已集成到 IDE 分发包中。
+选择 IDE 语言，请参阅 [IntelliJ IDEA Web 帮助](https://www.jetbrains.com/help/idea/language-and-region.html#language)。
 
 </tab>
-<tab title="Pre-2024.2">
+<tab title="2024.2 之前版本">
 
-In versions 2024.1 and older, there is no language selector in the IDE, and language packs serve as the IDE "language switcher."
-Installing a language pack changes the IDE language to the one defined by the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.languageBundle"/></include>.
-Only a single language pack can be installed at the same time, and restart is required for the translations to take effect.
+在 2024.1 及更早版本中，IDE 中没有语言选择器，语言包作为 IDE 的“语言切换器”使用。
+安装语言包会将 IDE 语言更改为由 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.languageBundle"/></include> 定义的语言。
+同时只能安装一个语言包，且需要重启才能使翻译生效。
 
 </tab>
 </tabs>
 
-### Getting the Current Locale Programmatically
+### 程序中获取当前区域设置 {id="getting-the-current-locale-programmatically"}
 
-To get a current UI language set in the IDE, use [`DynamicBundle.getLocale()`](%gh-ic%/platform/core-api/src/com/intellij/DynamicBundle.java).
+为了获取 IDE 中当前设置的 UI 语言，请使用 [`DynamicBundle.getLocale()`](%gh-ic%/platform/core-api/src/com/intellij/DynamicBundle.java)。
 
-### Language Pack Translations Structure
+### 语言包翻译结构 {id="language-pack-translations-structure"}
 
-See the [translated elements](#translated-elements) list for the elements possible to translate.
-All the elements should be located in exactly the same paths as in original locations in their JAR files.
+请参阅 [已翻译元素](#translated-elements) 列表，了解可翻译的元素。
+所有元素必须位于其 JAR 文件原始位置完全相同的路径中。
 
-For example, if the original location of a message bundle is <path>\$PLUGIN_JAR\$/messages/AbcBundle.properties</path>, it must be located in <path>\$LANGUAGE_PACK_JAR\$/messages/AbcBundle.properties</path>.
+例如，如果消息包的原始位置是 <path>\$PLUGIN_JAR\$/messages/AbcBundle.properties</path>，则必须位于 <path>\$LANGUAGE_PACK_JAR\$/messages/AbcBundle.properties</path>。
 
-In case of doubts, it is recommended to inspect the contents of existing language packs.
+若有疑问，建议检查现有语言包的内容。
 
-## Bundled Translations
+## 内置翻译 {id="bundled-translations"}
 
 <primary-label ref="2024.1"/>
 
-The IntelliJ Platform partially supports providing translations directly bundled in the IDE or plugins.
-See the [translated elements](#translated-elements) list for the elements possible to translate.
+IntelliJ 平台部分支持将翻译直接内置在 IDE 或插件中。
+请参阅 [已翻译元素](#translated-elements) 列表，了解可翻译的元素。
 
-An IDE module or a plugin can provide multiple language translations in a single distribution, for example, `zh-CN` and `ja`.
-Proper localization files will be used at runtime depending on the [IDE language](#language-selection).
+一个 IDE 模块或插件可以在单个分发中提供多种语言翻译，例如 `zh-CN` 和 `ja`。
+运行时将根据 [IDE 语言](#language-selection) 使用适当的本地化文件。
 
-### Bundled Translations Structure
+### 内置翻译结构 {id="bundled-translations-structure"}
 
-Translations for a specific language can be organized in two ways as shown below.
-The proper directory layout/filename suffixes is the only thing needed for the translations to work.
-No additional actions like registering EPs are needed.
+某种语言的翻译可以按以下两种方式组织。
+正确的目录结构/文件名后缀是翻译能够正常工作的唯一要求。
+无需执行额外操作，如注册扩展点。
 
-#### Language Directory
+#### 语言目录 {id="language-directory"}
 
-Translated resources are stored in a dedicated directory structure.
+翻译资源存储在专用的目录结构中。
 
-<path>/localization/\$LANGUAGE_CODE\$/\$REGION_CODE\$</path> (`$REGION_CODE$` level is optional).
+<path>/localization/\$LANGUAGE_CODE\$/\$REGION_CODE\$</path>（`$REGION_CODE$` 级为可选）。
 
-Example:
-  - Original template description:
+示例：
+  - 原始模板描述：
 
     <path>/fileTemplates/code/JavaDoc Class.java.html</path>
-  - Translated template description: <path></path>
+  - 翻译后的模板描述：<path></path>
 
     <path>/localization/zh/CN/fileTemplates/code/JavaDoc Class.java.html</path>
 
-#### Localization Suffix in Filename
+#### 文件名中的本地化后缀 {id="localization-suffix-in-filename"}
 
-Translated resources are stored in files with dedicated filename.
+翻译资源存储在具有专用文件名的文件中。
 
 <path>/intentionDescriptions/QuickEditAction/description_\$LANGUAGE_CODE\$_\$REGION_CODE\$.html</path>
 
-Example:
-  - Original template description:
+示例：
+  - 原始模板描述：
 
     <path>/intentionDescriptions/QuickEditAction/description.html</path>
-  - Translated template description: <path></path>
+  - 翻译后的模板描述：<path></path>
 
     <path>/intentionDescriptions/QuickEditAction/description_zh_CN.html</path>
 
-## Translated Elements
+## 翻译元素 {id="translated-elements"}
 
-The following table contains the possible translated elements and information about their support in language packs and IDE/plugins.
+下表列出了可能的翻译元素及其在语言包和 IDE/插件中的支持情况。
 
-| Element                                                                                                                                                                     | Language Pack | Bundled Translations                                                                     |
+| 元素                                                                                                                                                                     | 语言包 | 内置翻译                                                                     |
 |-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------|
-| [Message bundles](internationalization.md#message-bundles)<p>(<path>*.properties</path> files)</p>                                                                          | Yes           | Since 2024.1<p>_Use [`DynamicBundle`](internationalization.md#message-bundle-class)_</p> |
-| [Inspection descriptions](code_inspections.md#inspection-description)<p>(<path>*.html</path> files in <path>/inspectionDescriptions</path> directory)</p>                   | Yes           | Since 2024.1                                                                             |
-| [Intention descriptions](code_intentions.md#about-intention-actions)<p>(<path>*.html</path> files in <path>/intentionDescriptions</path> directory)</p>                     | Yes           | Since 2024.1                                                                             |
-| [File template descriptions](providing_file_templates.md#creating-file-template-description)<p>(<path>*.html</path> files in the <path>/fileTemplates</path> directory)</p> | Yes           | Since 2024.2                                                                             |
-| [Postfix template descriptions](postfix_templates.md#postfix-template-description)<p>(<path>*.xml</path> file in <path>/postfixTemplates</path> directory)</p>              | Yes           | Since 2024.2                                                                             |
-| Tips of the day<p>(<path>*.html</path> files in <path>tips</path> directory)</p>                                                                                            | Yes           | Since 2024.2                                                                             |
+| [消息包](internationalization.md#message-bundles)<p>（<path>*.properties</path> 文件）</p>                                                                          | 是           | 自 2024.1<p>_使用 [`DynamicBundle`](internationalization.md#message-bundle-class)_</p> |
+| [检查描述](code_inspections.md#inspection-description)<p>（<path>*.html</path> 文件在 <path>/inspectionDescriptions</path> 目录中）</p>                   | 是           | 自 2024.1                                                                             |
+| [意图操作描述](code_intentions.md#about-intention-actions)<p>（<path>*.html</path> 文件在 <path>/intentionDescriptions</path> 目录中）</p>                     | 是           | 自 2024.1                                                                             |
+| [文件模板描述](providing_file_templates.md#creating-file-template-description)<p>（<path>*.html</path> 文件在 <path>/fileTemplates</path> 目录中）</p> | 是           | 自 2024.2                                                                             |
+| [后缀模板描述](postfix_templates.md#postfix-template-description)<p>（<path>*.xml</path> 文件在 <path>/postfixTemplates</path> 目录中）</p>              | 是           | 自 2024.2                                                                             |
+| 今日提示 <p>（<path>*.html</path> 个文件在 <path>tips</path> 目录中）</p>                                                                                            | 是           | 自 2024.2                                                                             |
 
-See the [IntelliJ Platform UI Guidelines | Text](capitalization.md) sections for good practices about writing UI texts.
+请参阅 [IntelliJ 平台 UI 设计指南 | 文本](capitalization.md) 部分，了解编写 UI 文本的良好实践。
 
-## Translation Lookup Order
+## 翻译查找顺序 {id="translation-lookup-order"}
 
-Translations can be provided on three different levels:
-- region-specific translation
-- language-specific translation
-- default translation (English)
+翻译可以在三个不同层级上提供：
+- 区域特定翻译
+- 语言特定翻译
+- 默认翻译（英文）
 
-In addition, translations can be [organized in directories or with file suffixes](#bundled-translations-structure), and the same translation can be provided by a [language pack](#language-packs) or [IDE/plugin](#bundled-translations).
+此外，翻译可以被 [按目录组织或使用文件后缀命名](#bundled-translations-structure)，且同一翻译可由 [语言包](#language-packs) 或 [IDE/插件](#bundled-translations) 提供。
 
-All these conditions determine how a single translation is resolved at runtime.
-The lookup order is as follows:
+所有这些条件共同决定了运行时单个翻译如何被解析。
+查找顺序如下：
 
-1. Translation file from the language pack.
-2. Region level (for example, `zh_CN`, `zh_TW`) localization file:
-    1. located within the <path>localization</path> directory of the IDE or plugin
-    2. via suffix within the IDE or plugin
+1. 来自语言包的翻译文件。
+2. 区域级别（例如，`zh_CN`，`zh_TW`）本地化文件：
+    1. 位于 IDE 或插件的 <path>localization</path> 目录中
+    2. 通过文件后缀在 IDE 或插件中提供
 
     {type="alpha-lower"}
-3. Language level (for example, `zh`) localization file:
-    1. located within the <path>localization</path> directory of the IDE or plugin
-    2. via suffix within the IDE or plugin
+3. 语言级别（例如，`zh`）本地化文件：
+    1. 位于 IDE 或插件的 <path>localization</path> 目录中
+    2. 通过文件后缀在 IDE 或插件中提供
 
    {type="alpha-lower"}
-4. Default file (no suffix) within the IDE or plugin (original English message).
+4. 默认文件（无后缀）在 IDE 或插件中（原始英文消息）。
 
    {type="alpha-lower"}
 
-### Example
+### 示例 {id="example"}
 
-Assume that the current IDE language is set to Simplified Chinese (`zh_CN`).
-To find an example <path>messages/MyBundle.properties</path> message bundle for this language, the locations will be searched in the following order:
-1. <path>messages/MyBundle.properties</path> (in the selected language pack plugin)
-2. <path>localization/zh/CN/messages/MyBundle.properties</path> (region level)
-3. <path>messages/MyBundle_zh_CN.properties</path> (region level)
-4. <path>localization/zh/messages/MyBundle.properties</path> (language level)
-5. <path>messages/MyBundle_zh.properties</path> (language level)
-6. <path>messages/MyBundle.properties</path> (default)
+假设当前 IDE 的语言设置为简体中文（`zh_CN`）。
+为了找到该语言的示例 <path>messages/MyBundle.properties</path> 消息包，将按以下顺序搜索位置：
+1. <path>messages/MyBundle.properties</path>（在所选语言包插件中）
+2. <path>localization/zh/CN/messages/MyBundle.properties</path>（区域级别）
+3. <path>messages/MyBundle_zh_CN.properties</path>（区域级别）
+4. <path>localization/zh/messages/MyBundle.properties</path>（语言级别）
+5. <path>messages/MyBundle_zh.properties</path>（语言级别）
+6. <path>messages/MyBundle.properties</path>（默认）
 
 <include from="snippets.topic" element-id="missingContent"/>

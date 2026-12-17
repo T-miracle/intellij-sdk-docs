@@ -1,111 +1,111 @@
 <!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Verifying Plugin Compatibility
+# 验证插件兼容性
 
 <web-summary>
-Verifying plugin binary compatibility using Plugin Verifier and inspections to ensure the plugin works correctly with the latest IDE versions.
+使用插件验证器和检查功能验证插件二进制兼容性，以确保插件与最新 IDE 版本正确工作。
 </web-summary>
 
-<link-summary>Tooling for ensuring compatibility.</link-summary>
+<link-summary>保证兼容性的工具。</link-summary>
 
-See [](api_changes_list.md) for known breaking changes.
+请参阅 [](api_changes_list.md) 了解已知的不兼容变更。
 
-For API annotated with [`@ApiStatus.Internal`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/ApiStatus.java), see [](api_internal.md) for more details and replacements.
+对于标注了 [`@ApiStatus.Internal`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/ApiStatus.java) 的 API，详情及替代方案请参阅 [](api_internal.md)。
 
-See also [](build_number_ranges.md#multipleIDEVersions).
+参阅 [](build_number_ranges.md#multipleIDEVersions)。
 
-## Plugin Verifier
+## 插件验证器 {id="plugin-verifier"}
 
 <tldr id="tldr">
 
-**Current Release**: %plugin-verifier-version%
+**当前版本**：%plugin-verifier-version%
 
-**GitHub**: [Releases & Changelog](https://github.com/JetBrains/intellij-plugin-verifier/releases), [Issue Tracker](https://youtrack.jetbrains.com/issues/MP?q=%23%7BPlugin%20Verifier%7D%20)
+**GitHub**: [发布版本与变更日志](https://github.com/JetBrains/intellij-plugin-verifier/releases), [问题跟踪器](https://youtrack.jetbrains.com/issues/MP?q=%23%7BPlugin%20Verifier%7D%20)
 
-**JetBrains Platform Forum**: [Plugin Verifier](https://platform.jetbrains.com/c/intellij-platform/plugin-verifier/7) category
+**JetBrains 平台论坛**：[插件验证器](https://platform.jetbrains.com/c/intellij-platform/plugin-verifier/7) 分类
 
 </tldr>
 
-Plugin Verifier checks the binary compatibility between IntelliJ-based IDE builds and IntelliJ Platform plugins.
+插件验证器检查基于 IntelliJ 的 IDE 构建与 IntelliJ 平台插件之间的二进制兼容性。
 
-### Using with Gradle
+### 与 Gradle 集成 {id="using-with-gradle"}
 
-Integration in [Gradle build](creating_plugin_project.md) is available out-of-the box via a dedicated Gradle task.
+[Gradle 构建](creating_plugin_project.md) 中的集成可直接通过专用的 Gradle 任务提供。
 
 <tabs>
-<tab title="IntelliJ Platform Gradle Plugin (2.x)">
+<tab title="IntelliJ Platform Gradle Plugin（2.x）">
 
-Use [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin) task.
+使用 [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin) 任务。
 
 </tab>
-<tab title="Gradle IntelliJ Plugin (1.x)">
+<tab title="Gradle IntelliJ Plugin（1.x）">
 
-Use [`runPluginVerifier`](tools_gradle_intellij_plugin.md#tasks-runpluginverifier) task.
+使用 [`runPluginVerifier`](tools_gradle_intellij_plugin.md#tasks-runpluginverifier) 任务。
 
 </tab>
 </tabs>
 
-Integration with Continuous Integration (CI) environments is as simple as running the corresponding Gradle task as another quality check step.
-See the IntelliJ Platform Plugin Template [GitHub workflow configuration file](https://github.com/JetBrains/intellij-platform-plugin-template/blob/main/.github/workflows/build.yml) as a reference.
+与持续集成（CI）环境的集成，只需将相应的 Gradle 任务作为另一个质量检查步骤运行即可。
+参阅 IntelliJ 平台插件模板 [GitHub 工作流配置文件](https://github.com/JetBrains/intellij-platform-plugin-template/blob/main/.github/workflows/build.yml) 作为参考。
 
-#### Navigation in the IDE
+#### 在 IDE 中的导航 {id="navigation-in-the-ide"}
 <primary-label ref="2023.3"/>
 
-Reported places are highlighted and linked to the plugin's source code in the <control>Gradle</control> tool window output.
+报告的位置会被高亮，并在 <control>Gradle</control> 工具窗口输出中链接到插件的源代码。
 
 ### JetBrains Marketplace
 
-Compatibility with newer IDEs can easily be verified for plugins hosted on the [JetBrains Marketplace](https://plugins.jetbrains.com) using the built-in [Plugin Verifier](https://blog.jetbrains.com/platform/2018/07/plugins-repository-now-integrates-with-the-plugin-verification-tool/).
+对于托管在 [JetBrains Marketplace](https://plugins.jetbrains.com) 上的插件，其与新版本 IDE 的兼容性可轻松通过内置的 [插件验证器](https://blog.jetbrains.com/platform/2018/07/plugins-repository-now-integrates-with-the-plugin-verification-tool/) 验证。
 
-### Other Usages
+### 其他用法 {id="other-usages"}
 
-If a plugin is hosted on GitHub and the project is _not_ using Gradle, consider using third-party GitHub Actions [IntelliJ Platform Plugin Verifier](https://github.com/marketplace/actions/intellij-platform-plugin-verifier) or [IntelliJ Plugin Verifier](https://github.com/marketplace/actions/intellij-plugin-verifier).
+如果插件托管在 GitHub 上，且项目未使用 Gradle，则可考虑使用第三方 GitHub 操作 [IntelliJ 平台插件验证器](https://github.com/marketplace/actions/intellij-platform-plugin-verifier) 或 [IntelliJ 插件验证器](https://github.com/marketplace/actions/intellij-plugin-verifier)。
 
-In all other cases, [intellij-plugin-verifier](https://github.com/JetBrains/intellij-plugin-verifier) can be used standalone as well.
+在所有其他情况下，[intellij-plugin-verifier](https://github.com/JetBrains/intellij-plugin-verifier) 也可独立使用。
 
-## IDE Support
+## IDE 支持 {id="ide-support"}
 
-The status of an API is marked using various annotations defined in [`ApiStatus`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/ApiStatus.java), please see their doc for more details.
-Use highlighting available via dedicated [IDE inspections](https://www.jetbrains.com/help/idea/code-inspection.html) as noted below to prevent problems as early as possible.
+API 的状态通过在 [`ApiStatus`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/ApiStatus.java) 中定义的各种注解进行标记，请参阅其文档以获取更多详情。
+请使用下方说明的专用 [IDE 检查](https://www.jetbrains.com/help/idea/code-inspection.html) 高亮功能，尽早发现并避免问题。
 
-### Unstable API
+### 不稳定 API {id="unstable-api"}
 
-- `@ApiStatus.Experimental` is considered unstable and may break or be removed.
-- `@ApiStatus.Internal` must not be used by plugins, see [](api_internal.md) for more details and replacements.
-- `@ApiStatus.ScheduledForRemoval` denotes an API that will be removed in a future version.
+- `@ApiStatus.Experimental` 被视为不稳定，可能会被破坏或移除。
+- `@ApiStatus.Internal` 不得在插件中使用，请参阅 [](api_internal.md) 以获取更多详情及替代方案。
+- `@ApiStatus.ScheduledForRemoval` 表示该 API 将在未来的版本中被移除。
 
-Inspection: <control>JVM languages | Unstable API Usage</control> and <control>JVM languages | Unstable type is used in signature</control>
+检查：<control>JVM languages | Unstable API Usage</control> 和 <control>JVM languages | Unstable type is used in signature</control>
 
-### Obsolete API
+### 过时 API {id="obsolete-api"}
 <primary-label ref="2023.1"/>
 
-API annotated with `@ApiStatus.Obsolete` has been replaced with a better alternative and must not be used for new code.
+被 `@ApiStatus.Obsolete` 注解的 API 已被更好的替代方案取代，新代码中不得使用。
 
-Inspection: <control>Plugin DevKit | Code | Usages of ApiStatus.@Obsolete</control>
+检查：<control>Plugin DevKit | Code | Usages of ApiStatus.@Obsolete</control>
 
-### Non-Extendable API
+### 无法扩展的 API {id="non-extendable-api"}
 
-API annotated with `@ApiStatus.NonExtendable` must not be extended, implemented, or overridden.
+被 `@ApiStatus.NonExtendable` 注解的 API 不得被扩展、实现或重写。
 
-Inspection: <control>JVM languages | Class, interface, or method should not be extended</control>
+检查：<control>JVM languages | Class, interface, or method should not be extended</control>
 
-### Override-Only API
+### 仅允许重写的 API {id="override-only-api"}
 
-API annotated with `@ApiStatus.OverrideOnly` must not be called directly by the client.
+被 `@ApiStatus.OverrideOnly` 注解的 API 不得由客户端直接调用。
 
-Inspection: <control>JVM languages | Method can only be overridden</control>
+检查：<control>JVM languages | Method can only be overridden</control>
 
 ### plugin.xml
 
-Usage of [Extension Points](plugin_extensions.md) which are deprecated or annotated with `@ApiStatus.Experimental` or `@ApiStatus.Internal` is also highlighted in <path>[plugin.xml](plugin_configuration_file.md)</path> files.
+使用被弃用或被 `@ApiStatus.Experimental` 或 `@ApiStatus.Internal` 注解的 [扩展点](plugin_extensions.md)，也会在 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件中被高亮显示。
 
-Inspection: <control>Plugin DevKit | Plugin descriptor | Plugin.xml validity</control>
+检查：<control>Plugin DevKit | Plugin descriptor | Plugin.xml validity</control>
 
-### API Compatibility
+### API 兼容性 {id="api-compatibility"}
 
-A plugin might specify a [compatibility range](build_number_ranges.md) including releases where some API is not available.
-Under the hood, it uses an artifact containing generated data via `@ApiStatus.AvailableSince`, which is automatically attached to the project.
+一个插件可能会指定一个 [兼容性范围](build_number_ranges.md)，其中包括某些 API 在特定版本中不可用的发布版本。
+在底层，它使用一个通过 `@ApiStatus.AvailableSince` 生成的数据构件，该构件会自动附加到项目中。
 
-Inspection: <control>Plugin DevKit | Code | Usage of IntelliJ API not available in older IDEs</control>
+检查：<control>Plugin DevKit | Code | Usage of IntelliJ API not available in older IDEs</control>
 
-> If values are not specified directly in [<path>plugin.xml</path>](plugin_configuration_file.md) (e.g., when providing values via `patchPluginXml` Gradle task (Reference: [2.x](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml), [1.x](tools_gradle_intellij_plugin.md#tasks-patchpluginxml))), they must be set explicitly in the inspection's settings.
+> 如果值未直接在 [<path>plugin.xml</path>](plugin_configuration_file.md) 中指定（例如当通过 `patchPluginXml` Gradle 任务提供值时（参考：[2.x](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml), [1.x](tools_gradle_intellij_plugin.md#tasks-patchpluginxml)）），则必须在检查设置中显式设置。

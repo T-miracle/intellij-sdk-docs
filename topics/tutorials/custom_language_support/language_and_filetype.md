@@ -1,14 +1,14 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 2. Language and File Type
+# 2. 语言和文件类型
 
-<link-summary>Sample implementation of Simple language and file type definitions.</link-summary>
+<link-summary>Simple 语言和文件类型的示例实现。</link-summary>
 
 <tldr>
 
-**Reference**: [](registering_file_type.md)
+**引用**: [](registering_file_type.md)
 
-**Code**: [`SimpleLanguage`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleLanguage.java),
+**代码**：[`SimpleLanguage`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleLanguage.java)，
 [`SimpleIcons`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleIcons.java),
 [`SimpleFileType`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleFileType.java)
 
@@ -16,45 +16,45 @@
 
 <snippet id="custom_language_tutorial_header">
 
-> This page is part of multi-step [](custom_language_support_tutorial.md).
-> All previous steps must be executed in sequence for the code to work.
+> 本页面是多步 [](custom_language_support_tutorial.md) 的一部分。
+> 所有先前步骤必须按顺序执行，代码才能正常工作。
 
 </snippet>
 
-The IntelliJ Platform determines file type by examining the name of a file.
-Each language has [Language](%gh-ic%/platform/core-api/src/com/intellij/lang/Language.java) and [LanguageFileType](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileTypes/LanguageFileType.java) objects defining the language.
-Register the `LanguageFileType` with the IntelliJ Platform in the plugin configuration file.
+IntelliJ 平台通过检查文件的名称来确定文件类型。
+每种语言都有 [语言](%gh-ic%/platform/core-api/src/com/intellij/lang/Language.java) 和 [LanguageFileType](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileTypes/LanguageFileType.java) 对象来定义该语言。
+在插件配置文件中注册 `LanguageFileType` 至 IntelliJ 平台。
 
-## Define the Language
+## 定义语言 {id="define-the-language"}
 
-The language implemented in this tutorial is named "Simple" - note the case of the name.
-[`SimpleLanguage`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleLanguage.java) is defined in the `org.intellij.sdk.language` package of the `simple_language_plugin` code sample:
+本教程中实现的语言名为 "Simple" —— 注意名称的大小写。
+[`SimpleLanguage`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleLanguage.java) 在 `org.intellij.sdk.language` 包的 `simple_language_plugin` 代码示例中被定义：
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleLanguage.java" include-symbol="SimpleLanguage"}
 
-## Define an Icon
+## 定义一个图标 {id="define-an-icon"}
 
-The [icon](%gh-sdk-samples-master%/simple_language_plugin/src/main/resources/icons/jar-gray.png) for the Simple Language is defined by
+Simple 语言的 [图标](%gh-sdk-samples-master%/simple_language_plugin/src/main/resources/icons/jar-gray.png) 由以下方式定义
 [`SimpleIcons`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleIcons.java).
-Please see [](icons.md) for details on how to define and use icons.
+请参阅 [](icons.md) 以了解如何定义和使用图标。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleIcons.java" include-symbol="SimpleIcons"}
 
-## Define a File Type
+## 定义一个文件类型 {id="define-a-file-type"}
 
-The [`SimpleFileType`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleFileType.java) is defined by subclassing [`LanguageFileType`](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileTypes/LanguageFileType.java):
+[`SimpleFileType`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleFileType.java) 通过继承 [`LanguageFileType`](%gh-ic%/platform/core-api/src/com/intellij/openapi/fileTypes/LanguageFileType.java) 来定义：
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleFileType.java" include-symbol="SimpleFileType"}
 
-## Register the File Type
+## 注册文件类型 {id="register-the-file-type"}
 
-The Simple Language file type is registered via the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileType"/></include> in <path>[plugin.xml](plugin_configuration_file.md)</path> and registered with <path>*.simple</path> extension:
+Simple 语言的文件类型通过 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileType"/></include> 在 <path>[plugin.xml](plugin_configuration_file.md)</path> 中注册，并使用 <path>*.simple</path> 扩展点进行注册：
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -67,11 +67,11 @@ The Simple Language file type is registered via the <include from="snippets.topi
 </extensions>
 ```
 
-## Run the Project
+## 运行项目 {id="run-the-project"}
 
-[Run](creating_plugin_project.md#running-the-plugin) the plugin.
+安装插件 [运行](creating_plugin_project.md#running-the-plugin)。
 
-Create an empty file with the extension <path>.simple</path>, and IntelliJ IDEA automatically associates it with the Simple language.
-Note the appearance of the Simple Language file icon next to the <path>test.simple</path> file in the <control>Project</control> Tool Window, and the editor tab for the file.
+创建一个扩展名为 <path>.simple</path> 的空文件，IntelliJ IDEA 会自动将其与 Simple 语言关联。
+注意在 <control>Project</control> 工具窗口中 <path>test.simple</path> 文件旁边出现的 Simple 语言文件图标，以及文件编辑器标签页。
 
-![File Type Factory](file_type_factory.png){width="800"}
+![文件类型工厂](file_type_factory.png){width="800"}

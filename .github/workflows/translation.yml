@@ -56,6 +56,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/sdk-source" "$RUNNER_TEMP/sdk-output"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/sdk-source"
+          python3 translation/localize.py "$RUNNER_TEMP/sdk-source"
           # Writerside Builder 2026.11.0531
           docker run --rm \
             -v "$RUNNER_TEMP/sdk-source:/project" -v "$RUNNER_TEMP/sdk-output:/out" \

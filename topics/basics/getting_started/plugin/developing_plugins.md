@@ -1,6 +1,6 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 插件开发入门
+# 开始开发插件
 
 <link-summary>使用 IntelliJ IDEA 和 IntelliJ Platform Gradle Plugin 开发插件。</link-summary>
 

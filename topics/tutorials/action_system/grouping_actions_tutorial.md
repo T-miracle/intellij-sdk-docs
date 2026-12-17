@@ -1,31 +1,31 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Grouping Actions
+# 操作分组
 
-<link-summary>Organizing actions in custom groups and attaching them to the existing ones.</link-summary>
+<link-summary>将操作组织到自定义组中，并将其附加到现有组上。</link-summary>
 
-If an implementation requires several actions, or there are simply too many actions that overload the menu, the actions can be placed into groups.
-This tutorial demonstrates adding an action to an existing group, creating a new action group, and action groups with a variable number of actions.
-The sample code discussed in this tutorial is from the code sample [`action_basics`](%gh-sdk-samples-master%/action_basics).
+如果实现需要多个操作，或者菜单中操作过多导致过载，这些操作可以被放入组中。
+本教程演示了向现有组中添加操作、创建新的操作组，以及包含可变数量操作的操作组。
+本教程中讨论的示例代码来自示例代码 [`action_basics`](%gh-sdk-samples-master%/action_basics)。
 
-Some content in this tutorial assumes the reader is familiar with the [](creating_actions_tutorial.md) tutorial.
+本教程中部分内容假定读者已熟悉 [](creating_actions_tutorial.md) 教程。
 
-## Simple Action Groups
+## 简单的操作组 {id="simple-action-groups"}
 
-In this first example, the action group will be available as a top-level menu item, and actions are represented as drop-down menu items.
-The group is based on a default IntelliJ Platform implementation.
+在这个第一个示例中，操作组将作为顶级菜单项可用，操作以下拉菜单项的形式表示。
+该组基于 IntelliJ 平台的默认实现。
 
-### Creating Simple Groups
+### 创建简单组 {id="creating-simple-groups"}
 
-Grouping can be registered by adding a [`<group>`](plugin_configuration_file.md#idea-plugin__actions__group) element to the [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) section of a plugin's <path>[plugin.xml](plugin_configuration_file.md)</path> file.
-This example has no `class` attribute in the `<group>` element because the IntelliJ Platform framework will supply a default implementation class for the group.
-This default implementation is used if a set of actions belonging to the group is static, i.e., does not change at runtime, which is the majority of cases.
-The `id` attribute must be unique, so incorporating the plugin ID or package name is the best practice.
+可通过在插件的 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件的 [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) 部分添加一个 [`<group>`](plugin_configuration_file.md#idea-plugin__actions__group) 元素来注册分组。
+本示例的 `<group>` 元素中没有 `class` 属性，因为 IntelliJ 平台框架将为该组提供默认实现类。
+如果一组属于该组的操作是静态的，即在运行时不会发生变化，那么将使用此默认实现，这种情况在大多数情况下都成立。
+`id` 属性必须是唯一的，因此最好使用插件 ID 或包名。
 
-The `popup` attribute determines whether actions in the group are placed in a submenu.
-The `icon` attribute specifies the FQN of an [`Icon`](icons.md) object to be displayed.
-No `compact` attribute is specified, which means this group will support submenus.
-See [](action_system.md#registering-actions-in-pluginxml) for more information about these attributes.
+`popup` 属性决定了该组中的操作是否会被放置在子菜单中。
+`icon` 属性指定了要显示的 [`Icon`](icons.md) 对象的全限定名称（FQN）。
+未指定 `compact` 属性，这意味着该组将支持子菜单。
+请参阅 [](action_system.md#registering-actions-in-pluginxml) 以获取关于这些属性的更多信息。
 
 ```xml
 <group
@@ -35,12 +35,12 @@ See [](action_system.md#registering-actions-in-pluginxml) for more information a
     icon="SdkIcons.Sdk_default_icon"/>
 ```
 
-### Binding Action Groups to UI Components
+### 将操作组绑定到 UI 组件 {id="binding-action-groups-to-ui-components"}
 
-The following sample shows how to use an [`<add-to-group>`](plugin_configuration_file.md#idea-plugin__actions__action__add-to-group) element to place a custom action group relative to an entry in the <ui-path>Tools</ui-path> menu.
-The attribute `relative-to-action` references the action `id` for `PopupDialogAction`, not a native IntelliJ menu entry.
-Rather `PopupDialogAction` is defined in the same [`plugin.xml`](%gh-sdk-samples-master%/action_basics/src/main/resources/META-INF/plugin.xml) file.
-This group is placed after the single entry for the action `PopupDialogAction`, as defined in the [Creating Actions](creating_actions_tutorial.md#registering-an-action-with-the-new-action-form) tutorial.
+以下示例展示了如何使用 [`<add-to-group>`](plugin_configuration_file.md#idea-plugin__actions__action__add-to-group) 元素，将自定义操作组相对于 <ui-path>Tools</ui-path> 菜单中的某个条目进行定位。
+属性 `relative-to-action` 引用了 `PopupDialogAction` 中操作 `id`，而不是原生 IntelliJ 菜单条目。
+而 `PopupDialogAction` 在同一个 [`plugin.xml`](%gh-sdk-samples-master%/action_basics/src/main/resources/META-INF/plugin.xml) 文件中定义。
+该组位于操作 `PopupDialogAction` 的单个条目之后，如 [创建操作](creating_actions_tutorial.md#registering-an-action-with-the-new-action-form) 教程中所述。
 
 ```xml
 <group
@@ -55,13 +55,13 @@ This group is placed after the single entry for the action `PopupDialogAction`, 
 </group>
 ```
 
-### Adding a New Action to the Static Grouped Actions
+### 向静态分组操作中添加一个新操作 {id="adding-a-new-action-to-the-static-grouped-actions"}
 
-The `PopupDialogAction` implementation will be reused and registered in the newly created static group.
-The `id` attribute for the reused `PopupDialogAction` implementation is set to a unique value, `org.intellij.sdk.action.GroupPopDialogAction`.
-This value differentiates this new [`<action>`](plugin_configuration_file.md#idea-plugin__actions__action) entry from the `id` previously used to register this action implementation in the [Creating Actions](creating_actions_tutorial.md#registering-an-action-with-the-new-action-form) tutorial.
-A unique `id` supports reuse of action classes in more than one menu or group.
-The action in this group will be displayed in the menu as "A Group Action".
+`PopupDialogAction` 的实现将被重用，并在新创建的静态组中注册。
+重用的 `PopupDialogAction` 实现的 `id` 属性被设置为一个唯一值 `org.intellij.sdk.action.GroupPopDialogAction`。
+此值使该新的 [`<action>`](plugin_configuration_file.md#idea-plugin__actions__action) 条目与之前在 [创建操作](creating_actions_tutorial.md#registering-an-action-with-the-new-action-form) 教程中用于注册此操作实现的 `id` 区分开来。
+唯一的 `id` 支持在一个菜单或分组中多次复用操作类。
+该组中的操作将在菜单中显示为“一个分组操作”。
 
 ```xml
 <group
@@ -83,29 +83,29 @@ The action in this group will be displayed in the menu as "A Group Action".
 </group>
 ```
 
-After performing the steps described above, the action group and its content will be available in the <ui-path>Tools</ui-path> menu.
-The underlying `PopupDialogAction` implementation is reused for two entries in the <ui-path>Tools</ui-path> menu:
-* Once for the top menu entry <ui-path>Tools | Pop Dialog Action</ui-path> with the action `id` equal to `org.intellij.sdk.action.PopupDialogAction` as set in the [Creating Actions](creating_actions_tutorial.md#registering-an-action-with-the-new-action-form) tutorial.
-* A second time for the menu entry <ui-path>Tools | Static Grouped Actions | A Group Action</ui-path> with the action `id` equal to `org.intellij.sdk.action.GroupPopDialogAction`.
+在执行上述步骤后，该操作组及其内容将在 <ui-path>Tools</ui-path> 菜单中可用。
+基础的 `PopupDialogAction` 实现被复用到 <ui-path>Tools</ui-path> 菜单中的两个条目中：
+* 一次用于顶部菜单条目 <ui-path>Tools | Pop Dialog Action</ui-path>，其操作 `id` 等于 `org.intellij.sdk.action.PopupDialogAction`，如 [创建操作](creating_actions_tutorial.md#registering-an-action-with-the-new-action-form) 教程中所设置。
+* 第二次用于菜单条目 <ui-path>Tools | Static Grouped Actions | A Group Action</ui-path>，其操作 `id` 等于 `org.intellij.sdk.action.GroupPopDialogAction`。
 
-![Simple Action Group](grouped_action.png){width="550"}
+![简单操作组](grouped_action.png){width="550"}
 
-## Implementing Custom Action Group Classes
+## 实现自定义操作组类 {id="implementing-custom-action-group-classes"}
 
-In some cases, the specific behavior of an action group needs to depend on the context.
-The solution is analogous to making a [single action entry dependent on context](creating_actions_tutorial.md#extending-the-update-method).
+在某些情况下，操作组的具体行为需要依赖上下文。
+解决方案类似于创建一个 [依赖于上下文的单个操作入口](creating_actions_tutorial.md#extending-the-update-method)。
 
-The steps below show how to make a group of actions available and visible if certain conditions are met.
-In this case, the condition is having an instance of available editor.
-This condition is needed because the custom action group is added to an IntelliJ menu that is only enabled for editing.
+下面的步骤展示了如何在满足特定条件时使一组操作可用且可见。
+在这种情况下，条件是存在一个可用的编辑器实例。
+需要此条件，因为自定义操作组被添加到一个仅在编辑时启用的 IntelliJ 菜单中。
 
-### Extending `DefaultActionGroup`
+### 扩展 `DefaultActionGroup` {id="extending-defaultactiongroup"}
 
-The [`DefaultActionGroup`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/DefaultActionGroup.java) is an implementation of [`ActionGroup`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionGroup.java).
-`DefaultActionGroup` is used to add child actions and separators between them to a group.
-This class is used if a set of actions belonging to the group does not change at runtime.
+[`DefaultActionGroup`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/DefaultActionGroup.java) 是 [`ActionGroup`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionGroup.java) 的一个实现。
+`DefaultActionGroup` 用于向组中添加子操作及其之间的分隔线。
+如果一组属于该组的操作在运行时不会发生变化，则使用此类。
 
-As an example, extend `DefaultActionGroup` to create `CustomDefaultActionGroup` in the `action_basics` code sample:
+例如，扩展 `DefaultActionGroup` 以在 `action_basics` 代码示例中创建 `CustomDefaultActionGroup`：
 
 ```java
 public class CustomDefaultActionGroup extends DefaultActionGroup {
@@ -116,18 +116,18 @@ public class CustomDefaultActionGroup extends DefaultActionGroup {
 }
 ```
 
-### Registering the Custom Action Group
+### 注册自定义操作组 {id="registering-the-custom-action-group"}
 
-As in the case with the static action group, the action [`<group>`](plugin_configuration_file.md#idea-plugin__actions__group) should be declared in the [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) section of the <path>plugin.xml</path> file, for example, the [action_basics](%gh-sdk-samples-master%/action_basics/src/main/resources/META-INF/plugin.xml) plugin.
-For demonstration purposes, this implementation will use localization.
+与静态操作组的情况类似，操作 [`<group>`](plugin_configuration_file.md#idea-plugin__actions__group) 应声明在 <path>plugin.xml</path> 文件的 [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) 部分中，例如 [action_basics](%gh-sdk-samples-master%/action_basics/src/main/resources/META-INF/plugin.xml) 插件。
+为了演示目的，此实现将使用本地化。
 
-The `<group>` element declaration below shows:
-* An optional resource bundle declaration outside the `<actions>` section for localizing actions.
-* The presence of the `class` attribute in the `<group>` element tells the IntelliJ Platform framework to use `CustomDefaultActionGroup` rather than the default implementation.
-* Setting the group's `popup` attribute to allow submenus.
-* The `text` and `description` attributes are omitted in the `<group>` declaration in favor of using the localization resource bundle to define them.
-* There is no `icon` attribute for the group; the `CustomDefaultActionGroup` implementation will [add an icon for the group](#providing-specific-behavior-for-the-custom-group).
-* The [`<add-to-group>`](plugin_configuration_file.md#idea-plugin__actions__action__add-to-group) element specifies adding the group in the first position of the existing `EditorPopupMenu`.
+下面的 `<group>` 元素声明显示了：
+* 一个可选的资源包声明，位于 `<actions>` 部分之外，用于本地化操作。
+* `<group>` 元素中 `class` 属性的存在告知 IntelliJ 平台框架使用 `CustomDefaultActionGroup` 而非默认实现。
+* 将组的 `popup` 属性设置为允许子菜单。
+* `text` 和 `description` 属性在 `<group>` 声明中被省略，改由本地化资源包来定义它们。
+* 组中没有 `icon` 属性；`CustomDefaultActionGroup` 的实现将 [为组添加图标](#providing-specific-behavior-for-the-custom-group)。
+* [`<add-to-group>`](plugin_configuration_file.md#idea-plugin__actions__action__add-to-group) 元素指定了将组添加到现有 `EditorPopupMenu` 的首个位置。
 
 ```xml
 <resource-bundle>messages.BasicActionsBundle</resource-bundle>
@@ -142,14 +142,14 @@ The `<group>` element declaration below shows:
 </actions>
 ```
 
-### Adding Actions to the Custom Group
+### 向自定义组中添加操作 {id="adding-actions-to-the-custom-group"}
 
-As in [Static Grouped Actions](#adding-a-new-action-to-the-static-grouped-actions), the `PopupDialogAction` action is added as an [`<action>`](plugin_configuration_file.md#idea-plugin__actions__action) element in the [`<group>`](plugin_configuration_file.md#idea-plugin__actions__group) element.
-In the `<action>` element declaration below:
-* The `class` attribute in the `<action>` element has the same FQN to reuse this action implementation.
-* The `id` attribute is unique to distinguish it from other uses of the implementation in the Action System.
-* The `text` and `description` attributes are omitted in the `<action>` declaration; they are instead defined using the localization resource bundle.
-* The SDK icon is declared for use with this action.
+与 [静态分组操作](#adding-a-new-action-to-the-static-grouped-actions) 相同，`PopupDialogAction` 操作作为 [`<action>`](plugin_configuration_file.md#idea-plugin__actions__action) 元素被添加到 [`<group>`](plugin_configuration_file.md#idea-plugin__actions__group) 元素中。
+在下面的 `<action>` 元素声明中：
+* `<action>` 元素中的 `class` 属性具有相同的全限定名（FQN），以复用该操作实现。
+* `id` 属性是唯一的，用于与其他在操作机制（Action System）中使用该实现的情况区分开来。
+* `text` 和 `description` 属性在 `<action>` 声明中被省略；它们改由本地化资源包来定义。
+* 该 SDK 图标已声明用于此操作。
 
 ```xml
 <group
@@ -165,9 +165,9 @@ In the `<action>` element declaration below:
 </group>
 ```
 
-Now the translations for the `text` and `description` attributes must be provided in the resource bundle [`BasicActionsBundle.properties`](%gh-sdk-samples-master%/action_basics/src/main/resources/messages/BasicActionsBundle.properties) file according to [](action_system.md#localizing-actions-and-groups).
-Note there are two sets of `text` and `description` translations, one for the action and one for the group.
-Conceivably, there could be another set of translations for the action if it used the [`<override-text>`](plugin_configuration_file.md#idea-plugin__actions__action__override-text) attribute.
+现在必须根据 [](action_system.md#localizing-actions-and-groups) 在资源包 [`BasicActionsBundle.properties`](%gh-sdk-samples-master%/action_basics/src/main/resources/messages/BasicActionsBundle.properties) 文件中提供 `text` 和 `description` 属性的翻译。
+注意存在两组 `text` 和 `description` 的翻译，一组用于操作，另一组用于组。
+可能还存在另一组操作的翻译，如果该操作使用了 [`<override-text>`](plugin_configuration_file.md#idea-plugin__actions__action__override-text) 属性。
 
 ```properties
 action.org.intellij.sdk.action.CustomGroupedAction.text=A Popup Action [EN]
@@ -176,10 +176,10 @@ group.org.intellij.sdk.action.CustomDefaultActionGroup.text=Popup Grouped Action
 group.org.intellij.sdk.action.CustomDefaultActionGroup.description=Custom defaultActionGroup demo [EN]
 ```
 
-### Providing Specific Behavior for the Custom Group
+### 为自定义组提供特定行为 {id="providing-specific-behavior-for-the-custom-group"}
 
-Override the `CustomDefaultActionGroup.update()` method to make the group visible only if there's an instance of the editor available.
-Also, a custom icon is added to demonstrate that group icons can be changed depending on the action context:
+重写 `CustomDefaultActionGroup.update()` 方法，使组仅在存在编辑器实例时才可见。
+此外，添加了一个自定义图标，以演示组图标可以根据操作上下文进行更改：
 
 ```java
 public class CustomDefaultActionGroup extends DefaultActionGroup {
@@ -194,31 +194,31 @@ public class CustomDefaultActionGroup extends DefaultActionGroup {
 }
 ```
 
-After compiling and running the code sample above and opening a file in the editor and right-clicking, the Editor context menu will pop up containing a new group of actions in the first position.
-Note that the group and actions come from the resource file as all contain the suffix " [EN]".
-The new group will also have an icon:
+编译并运行上述代码示例后，打开文件并在编辑器中右键点击，编辑器上下文菜单将弹出，其中第一个位置包含一组新的操作。
+请注意，组和操作来自资源文件，所有内容都包含后缀 " [EN]"。
+新的组也将有一个图标：
 
-![Custom Action Group](editor_popup_menu.png)
+![自定义操作组](editor_popup_menu.png)
 
-## Action Groups with Dynamic Actions Sets
+## 包含动态操作集的操作组 {id="action-groups-with-dynamic-actions-sets"}
 
-If a set of actions belonging to a custom group varies depending on the context, the group must extend [`ActionGroup`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionGroup.java).
-The set of actions in the `ActionGroup` is dynamically defined.
+如果属于自定义组的一组操作根据上下文而变化，则该组必须扩展 [`ActionGroup`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/ActionGroup.java)。
+`ActionGroup` 中的操作集是动态定义的。
 
-### Creating Variable Action Group
+### 创建可变操作组 {id="creating-variable-action-group"}
 
-To create a group of actions with a variable number of actions, extend `ActionGroup`.
-For example, as in [`DynamicActionGroup`](%gh-sdk-samples-master%/action_basics/src/main/java/org/intellij/sdk/action/DynamicActionGroup.java) from the `action_basics` code sample:
+为了创建包含可变数量操作的操作组，需扩展 `ActionGroup`。
+例如，如 [`DynamicActionGroup`](%gh-sdk-samples-master%/action_basics/src/main/java/org/intellij/sdk/action/DynamicActionGroup.java) 所示，来自 `action_basics` 代码示例：
 
 ```java
 public class DynamicActionGroup extends ActionGroup {
 }
 ```
 
-### Registering a Variable Action Group
+### 注册可变操作组 {id="registering-a-variable-action-group"}
 
-To register the dynamic menu group, a [`<group>`](plugin_configuration_file.md#idea-plugin__actions__group) attribute needs to be placed in the [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) section of [`plugin`.xml](%gh-sdk-samples-master%/action_basics/src/main/resources/META-INF/plugin.xml).
-When enabled, this group appears just below the [Static Grouped Actions](#binding-action-groups-to-ui-components) in the <ui-path>Tools</ui-path> menu:
+为了注册动态菜单组，需要在 [`plugin`.xml](%gh-sdk-samples-master%/action_basics/src/main/resources/META-INF/plugin.xml) 的 [`<actions>`](plugin_configuration_file.md#idea-plugin__actions) 部分中添加 [`<group>`](plugin_configuration_file.md#idea-plugin__actions__group) 属性。
+启用时，该组会出现在 <ui-path>Tools</ui-path> 菜单中位于 [静态分组操作](#binding-action-groups-to-ui-components) 下方：
 
 ```xml
 <group
@@ -235,16 +235,16 @@ When enabled, this group appears just below the [Static Grouped Actions](#bindin
 </group>
 ```
 
-> If a`<group>` element's `class` attribute names a class derived from `ActionGroup`, then any static `<action>` declarations in that group throw an exception.
-> For a statically defined group, use `DefaultActionGroup`.
+> 如果一个 `<group>` 元素的 `class` 属性指向一个继承自 `ActionGroup` 的类，则该组中的任何静态 `<action>` 声明都会抛出异常。
+> 对于静态定义的组，使用 `DefaultActionGroup`。
 >
 {style="warning"}
 
-### Adding Child Actions to the Dynamic Group
+### 向动态组添加子操作 {id="adding-child-actions-to-the-dynamic-group"}
 
-To add actions to the `DynamicActionGroup`, a non-empty array of `AnAction` instances should be returned from the `DynamicActionGroup.getChildren()` method.
-Here again, reuse the `PopupDialogAction` implementation.
-This use case is why `PopupDialogAction` overrides a constructor:
+要向 `DynamicActionGroup` 添加操作，应在 `DynamicActionGroup.getChildren()` 方法中返回一个非空的 `AnAction` 实例数组。
+此处再次复用 `PopupDialogAction` 的实现。
+正是这个用例促使 `PopupDialogAction` 重写了构造函数：
 
 ```java
 public class DynamicActionGroup extends ActionGroup {
@@ -261,6 +261,6 @@ public class DynamicActionGroup extends ActionGroup {
 }
 ```
 
-After providing the implementation of `DynamicActionGroup` and making it return a non-empty array of actions, the third position in the <ui-path>Tools</ui-path> menu will contain a new group of actions:
+在实现了 `DynamicActionGroup` 并使其返回非空操作数组之后，<ui-path>Tools</ui-path> 菜单的第三个位置将包含一组新的操作：
 
-![Dynamic Action Group](dynamic_action_group.png){width="600"}
+![动态操作组](dynamic_action_group.png){width="600"}

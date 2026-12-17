@@ -2,56 +2,56 @@
 
 # IntelliJ Platform Gradle Plugin (2.x)
 
-<link-summary>IntelliJ Platform Gradle Plugin user and migration guide.</link-summary>
+<link-summary>IntelliJ Platform Gradle Plugin 用户与迁移指南。</link-summary>
 
 <tldr id="tldr">
 
-**Current Release**: %intellij-platform-gradle-plugin-version%
+**当前版本**：%intellij-platform-gradle-plugin-version%
 
-**GitHub**: [Releases & Changelog](https://github.com/JetBrains/intellij-platform-gradle-plugin/releases), [Issue Tracker](https://github.com/JetBrains/intellij-platform-gradle-plugin/issues)
+**GitHub**: [发布版本与变更日志](https://github.com/JetBrains/intellij-platform-gradle-plugin/releases), [问题跟踪器](https://github.com/JetBrains/intellij-platform-gradle-plugin/issues)
 
-**JetBrains Platform Forum**: [Gradle Build Scripts](https://platform.jetbrains.com/c/intellij-platform/gradle-build-scripts/6) category
+**JetBrains 平台论坛**：[Gradle 构建脚本](https://platform.jetbrains.com/c/intellij-platform/gradle-build-scripts/6) 分类
 
 </tldr>
 
-The _IntelliJ Platform Gradle Plugin 2.x_ is a [Gradle](https://docs.gradle.org/current/userguide/userguide.html) plugin for building, testing, verifying, configuring environments, and publishing plugins for IntelliJ-based IDEs.
-It is the successor of _[](tools_gradle_intellij_plugin.md)_ which is no longer under active development.
+_IntelliJ 平台 Gradle 插件 2.x_ 是一个 [Gradle](https://docs.gradle.org/current/userguide/userguide.html) 插件，用于构建、测试、验证、配置环境以及发布基于 IntelliJ 的 IDE 插件。
+它是 _[](tools_gradle_intellij_plugin.md)_ 的继任者，后者已不再进行主动开发。
 
-Learn more about it in the [Release Announcement](https://blog.jetbrains.com/platform/2024/07/intellij-platform-gradle-plugin-2-0/).
+了解更多详情，请参阅 [发布公告](https://blog.jetbrains.com/platform/2024/07/intellij-platform-gradle-plugin-2-0/)。
 
 <snippet id="faq">
 
-> See [](tools_intellij_platform_gradle_plugin_faq.md) and [](tools_intellij_platform_gradle_plugin_migration.md).
+> 参阅 [](tools_intellij_platform_gradle_plugin_faq.md) 和 [](tools_intellij_platform_gradle_plugin_migration.md)。
 >
-{title="FAQ"}
+{title="常见问题"}
 
 </snippet>
 
 ## Requirements
 
-The current IntelliJ Platform Gradle Plugin 2.x release requires the following *minimal* versions:
+当前 IntelliJ Platform Gradle Plugin 2.x 版本需要以下 *最小* 版本：
 
-- IntelliJ Platform: **2023.3**
-- Gradle: **9.0.0**
+- IntelliJ 平台：**2023.3**
+- Gradle：**9.0.0**
 
-  See [the Gradle Installation guide](https://gradle.org/install/) on how to upgrade.
-- Java Runtime: **17**
+  请参阅 [Gradle 安装指南](https://gradle.org/install/) 了解如何升级。
+- Java 运行时：**17**
 
-  See <control>Gradle JVM</control> in <ui-path>Settings | Build, Execution, Deployment | Build Tools | Gradle</ui-path>.
+  请参阅 <control>Gradle JVM</control> 在 <ui-path>Settings | Build, Execution, Deployment | Build Tools | Gradle</ui-path> 中。
 
-These are the requirements for running the Gradle plugin.
-The target IDE can require a newer Java runtime; the plugin configures the Java toolchain language version from the target IntelliJ Platform by default.
-See [](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md) and [Platform Versions](build_number_ranges.md#platformVersions).
+这些是运行 Gradle 插件所需的最低要求。
+目标 IDE 可能需要更新的 Java 运行时；插件默认会从目标 IntelliJ 平台配置 Java 工具链的语言版本。
+参阅 [](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md) 和 [平台版本](build_number_ranges.md#platformVersions)。
 
-When upgrading an older 2.x build, see [](tools_intellij_platform_gradle_plugin_migration.md#upgrading-2-x).
+在升级较旧的 2.x 构建时，请参阅 [](tools_intellij_platform_gradle_plugin_migration.md#upgrading-2-x)。
 
-## Setup
+## 配置 {id="setup"}
 
-> Note that the plugin has a new ID `org.jetbrains.intellij.platform`.
+> 注意，该插件具有新的 ID `org.jetbrains.intellij.platform`。
 >
 {style="note"}
 
-To apply the IntelliJ Platform Gradle Plugin to a project, add the following entry to the `plugins` block in the Gradle build file:
+为了将 IntelliJ Platform Gradle Plugin 应用于项目，请在 Gradle 构建文件中的 `plugins` 块中添加以下条目：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -74,10 +74,10 @@ plugins {
 </tab>
 </tabs>
 
-### Using Snapshot Release
+### 使用快照版本 {id="using-snapshot-release"}
 {collapsible="true" default-state="collapsed"}
 
-To use the latest snapshot version of this plugin, add the following to the Gradle Settings file:
+要使用该插件的最新快照版本，请在 Gradle 设置文件中添加以下内容：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -111,77 +111,77 @@ pluginManagement {
 </tabs>
 
 
-> The current IntelliJ Platform Gradle Plugin Snapshot version is ![Maven Snapshots](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fcentral.sonatype.com%2Frepository%2Fmaven-snapshots%2Forg%2Fjetbrains%2Fintellij%2Fplatform%2Fintellij-platform-gradle-plugin%2Fmaven-metadata.xml&label=)
+> 当前 IntelliJ Platform Gradle Plugin 快照版本是 ![Maven 快照](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fcentral.sonatype.com%2Frepository%2Fmaven-snapshots%2Forg%2Fjetbrains%2Fintellij%2Fplatform%2Fintellij-platform-gradle-plugin%2Fmaven-metadata.xml&label=)
 >
-> The snapshot release is published with a fixed version, so Gradle can resort to the cached version of the plugin.
+> 快照版本发布时具有固定版本号，因此 Gradle 可以使用插件的缓存版本。
 >
-> To update all dependencies in the dependency cache, use the `--refresh-dependencies` command line option.
+> 要更新依赖缓存中的所有依赖项，请使用 `--refresh-dependencies` 命令行选项。
 
-### Plugins
+### 插件 {id="plugins"}
 
-The IntelliJ Platform Gradle Plugin consists of [plugins](tools_intellij_platform_gradle_plugin_plugins.md) which can be applied depending on the purpose.
-By default, the [](tools_intellij_platform_gradle_plugin_plugins.md#platform) plugin (`org.jetbrains.intellij.platform`) should be applied to the main plugin project module.
+IntelliJ Platform Gradle Plugin 由 [插件](tools_intellij_platform_gradle_plugin_plugins.md) 组成，可根据具体用途应用。
+默认情况下，[](tools_intellij_platform_gradle_plugin_plugins.md#platform) 插件（`org.jetbrains.intellij.platform`）应应用于主插件项目模块。
 
-When working in a [multi-module project](#multi-module-project-structure), it is required to use the [Module plugin](tools_intellij_platform_gradle_plugin_plugins.md#module) (`org.jetbrains.intellij.platform.module`) instead of creating tasks and configurations specific to the main module only.
+在 [多模块项目](#multi-module-project-structure) 中工作时，必须使用 [模块插件](tools_intellij_platform_gradle_plugin_plugins.md#module)（`org.jetbrains.intellij.platform.module`）而不是仅创建针对主模块的特定任务和配置。
 
-The [](tools_intellij_platform_gradle_plugin_plugins.md#settings) plugin (`org.jetbrains.intellij.platform.settings`) allows for adding plugin development related repositories right in the <path>settings.gradle.kts</path> file if project configuration involves [](#configuration.dependencyResolutionManagement).
+[](tools_intellij_platform_gradle_plugin_plugins.md#settings) 插件（`org.jetbrains.intellij.platform.settings`）允许在 <path>settings.gradle.kts</path> 文件中直接添加与插件开发相关的仓库，如果项目配置涉及 [](#configuration.dependencyResolutionManagement)。
 
-### Attaching Sources in the IDE
+### 在 IDE 中附加源码 {id="attaching-sources-in-the-ide"}
 
-To attach IntelliJ Platform sources in the IDE, the <control>Download sources</control> setting has to be enabled in IDE versions 2023.2 and later.
-This option respects the plugin's [](tools_intellij_platform_gradle_plugin_gradle_properties.md#downloadSources) property, which is enabled by default.
+为了在 IDE 中附加 IntelliJ 平台源码，IDE 版本 2023.2 及以上版本必须启用 <control>Download sources</control> 设置。
+此选项尊重插件的 [](tools_intellij_platform_gradle_plugin_gradle_properties.md#downloadSources) 属性，该属性默认启用。
 
 <tabs>
 
 <tab title="2023.3+">
 
-In <ui-path>Settings | Advanced Settings</ui-path> enable option <control>Download sources</control> in section <ui-path>Build Tools. Gradle</ui-path>.
-Then invoke <control>Reload All Gradle Projects</control> action from the <control>Gradle</control> tool window.
+在 <ui-path>Settings | Advanced Settings</ui-path> 中，于 <ui-path>Build Tools. Gradle</ui-path> 部分启用选项 <control>Download sources</control>。
+然后从 <control>Gradle</control> 工具窗口调用 <control>Reload All Gradle Projects</control> 操作。
 
 </tab>
 
 <tab title="2023.2">
 
-In <ui-path>Settings | Build, Execution, Deployment | Build Tools | Gradle</ui-path> enable <control>Download sources for dependencies</control>.
-Then invoke the <control>Reload All Gradle Projects</control> action from the <control>Gradle</control> tool window.
+在 <ui-path>Settings | Build, Execution, Deployment | Build Tools | Gradle</ui-path> 中启用 <control>Download sources for dependencies</control>。
+然后从 <control>Gradle</control> 工具窗口中调用 <control>Reload All Gradle Projects</control> 操作。
 
 </tab>
 
-<tab title="Earlier versions">
+<tab title="早期版本">
 
-No additional IDE settings are required.
+无需额外的 IDE 设置。
 
 </tab>
 
 </tabs>
 
-The attaching sources operation in the IDE is handled by the _Plugin DevKit_ plugin, thus it is recommended to always use the latest available IDE version.
+在 IDE 中附加源代码的操作由 _Plugin DevKit_ 插件处理，因此建议始终使用最新的 IDE 版本。
 
-If the opened compiled class has no sources available locally, the _Plugin DevKit_ plugin will detect the relevant source coordinates and provide an action to <control>Download IntelliJ Platform sources</control> or <control>Attach \$API_NAME\$ sources</control>.
+如果打开的编译类文件本地没有源码可用，_Plugin DevKit_ 插件将检测相关的源码坐标，并提供一个用于 <control>Download IntelliJ Platform sources</control> 或 <control>Attach \$API_NAME\$ sources</control> 的操作。
 
-## Configuration
+## 配置 {id="configuration"}
 
-> Auto-completion, Quick Documentation, and other code insight features are available for many extension functions and properties.
+> 自动补全、快速文档以及其他代码洞察功能可用于许多扩展函数和属性。
 >
-{title="Exploring Configuration Options"}
+{title="查看配置选项"}
 
-### Setting Up Repositories
+### 配置仓库 {id="configuration.repositories"}
 
 {#configuration.repositories}
 
-IntelliJ Maven repositories (see [](intellij_artifacts.md)) provide Maven distributions for products that publish them.
-Available distributions vary by product and format; see the [`IntelliJPlatformType` product table](tools_intellij_platform_gradle_plugin_types.md#IntelliJPlatformType) for Maven and installer coordinates.
-IntelliJ Maven repositories are available in three variants:
+IntelliJ Maven 仓库（参见 [](intellij_artifacts.md)）为发布 Maven 分发的产品提供 Maven 分发包。
+可用的分发版本因产品和格式而异；参见 [`IntelliJPlatformType` product table](tools_intellij_platform_gradle_plugin_types.md#IntelliJPlatformType) 中的 Maven 和安装器坐标。
+IntelliJ Maven 仓库有三种变体：
 
-- releases
-- snapshots
-- nightly (only selected artifacts)
+- 发布版
+- 快照版
+- 夜间版（仅部分构件）
 
 <include from="tools_intellij_platform_gradle_plugin_repositories_extension.md" element-id="recommendedCallout"/>
 
-**Example #2:**
+**示例 2：**
 
-Build a plugin against a release version of the IntelliJ Platform with dependency on a plugin from the JetBrains Marketplace:
+使用 IntelliJ 平台的发布版本构建插件，并依赖来自 JetBrains Marketplace 的插件：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -223,13 +223,13 @@ repositories {
 </tabs>
 
 
-See [](tools_intellij_platform_gradle_plugin_repositories_extension.md) on how to configure additional repositories.
+请参阅 [](tools_intellij_platform_gradle_plugin_repositories_extension.md) 了解如何配置额外的仓库。
 
-#### Dependency Resolution Management
+#### 依赖解析管理 {id="configuration.dependencyResolutionManagement"}
 
 {#configuration.dependencyResolutionManagement}
 
-To access the IntelliJ Platform Gradle Plugin within the Gradle Settings file to use with `dependencyResolutionManagement`, add:
+为了在 Gradle 设置文件中访问 IntelliJ Platform Gradle Plugin 以用于 `dependencyResolutionManagement`，请添加：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -283,19 +283,19 @@ dependencyResolutionManagement {
 </tab>
 </tabs>
 
-#### Cache Redirector
+#### 缓存重定向器 {id="configuration.cacheRedirector"}
 {#configuration.cacheRedirector}
 
-Some repositories, by default, point to JetBrains Cache Redirector to provide better resource resolution.
-However, it is possible to use the direct repository URL, if available.
+某些仓库默认指向 JetBrains 缓存重定向器，以提供更好的资源解析。
+然而，如果可用，也可以使用直接的仓库 URL。
 
-To switch off the default usage of JetBrains Cache Redirector, see the [](tools_intellij_platform_gradle_plugin_gradle_properties.md#useCacheRedirector) Gradle property.
+为了关闭 JetBrains 缓存重定向器的默认使用，请查看 [](tools_intellij_platform_gradle_plugin_gradle_properties.md#useCacheRedirector)Gradle 属性。
 
-### Setting Up IntelliJ Platform
+### 配置 IntelliJ 平台 {id="setting-up-intellij-platform"}
 
-Dependencies and [repositories](#configuration.repositories) are handled using explicit entries within `dependencies {}` and `repositories {}` blocks in the Gradle build file.
+依赖项和 [仓库](#configuration.repositories) 通过在 Gradle 构建文件中的 `dependencies {}` 和 `repositories {}` 块内显式声明来处理。
 
-A minimum configuration for targeting IntelliJ IDEA %ijPlatform%:
+针对 IntelliJ IDEA%ijPlatform% 的最小配置：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -338,33 +338,33 @@ dependencies {
 </tab>
 </tabs>
 
-The `intellijIdea` in the previous sample is one of the extension functions available for adding IntelliJ Platform dependencies to the project.
-See [](tools_intellij_platform_gradle_plugin_dependencies_extension.md) on how to target other IDEs.
+上一个示例中的 `intellijIdea` 是用于向项目添加 IntelliJ 平台依赖项的扩展函数之一。
+请参阅 [](tools_intellij_platform_gradle_plugin_dependencies_extension.md) 以了解如何针对其他 IDE。
 
-> When declaring a dependency on IntelliJ Platform, the IDE installer is resolved by default.
-> IDE installers are OS-specific and contain [](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md) bundled.
-> Available release channels depend on the product's published distributions.
+> 在声明 IntelliJ 平台依赖项时，默认会解析 IDE 安装器。
+> IDE 安装器是操作系统特定的，并包含 [](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md) 内置组件。
+> 可用的发布渠道取决于产品的发布分发版本。
 >
-> For Maven-only snapshots or multi-OS archives, opt out from installer releases in the dependency helper configuration with `useInstaller = false`.
+> 对于仅支持 Maven 的快照或跨操作系统的归档文件，可通过在依赖项辅助配置中使用 `useInstaller = false` 来排除安装器发布。
 >
-> **Important:** non-installer archives have no JetBrains Runtime (JBR) bundled; the plugin attempts to resolve a separate runtime from the IDE's metadata.
+> **重要：** 非安装包的归档文件不包含 JetBrains 运行时（JBR）；插件会尝试从 IDE 的元数据中解析一个独立的运行时。
 >
-> Read more about [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-versions).
+> 了解更多关于 [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-versions) 的信息。
 >
 {style="note"}
 
-#### Parametrize IntelliJ Platform Dependency
+#### 参数化 IntelliJ 平台依赖 {id="dependenciesParametrizePlatform"}
 
 {#dependenciesParametrizePlatform}
 
-The dependency helpers accept Gradle providers, allowing the target platform to be configured through <path>gradle.properties</path>:
+依赖助手接受 Gradle 提供者，允许通过 <path>gradle.properties</path> 配置目标平台：
 
 ```properties
 platformType = IU
 platformVersion = %ijPlatform%
 ```
 
-The above Gradle properties can be referenced in the Gradle build file with:
+以上 Gradle 属性可以在 Gradle 构建文件中通过如下方式引用：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -398,7 +398,7 @@ dependencies {
 </tabs>
 
 
-The `create()` helper also accepts the [`IntelliJPlatformType`](tools_intellij_platform_gradle_plugin_types.md#IntelliJPlatformType) type:
+`create()` 辅助类也接受 [`IntelliJPlatformType`](tools_intellij_platform_gradle_plugin_types.md#IntelliJPlatformType) 类型：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -433,11 +433,11 @@ dependencies {
 </tab>
 </tabs>
 
-#### Local IntelliJ Platform IDE Instance
+#### 本地 IntelliJ 平台 IDE 实例 {id="dependenciesLocalPlatform"}
 
 {#dependenciesLocalPlatform}
 
-It is possible to refer to the locally available IntelliJ-based IDE using the `local` helper function:
+可以使用 `local` 辅助函数引用本地可用的基于 IntelliJ 的 IDE：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -479,11 +479,11 @@ dependencies {
 
 <include from="tools_intellij_platform_gradle_plugin_repositories_extension.md" element-id="localPlatformArtifacts_required"/>
 
-### Setting Up Plugin Dependencies
+### 设置插件依赖 {id="setting-up-plugin-dependencies"}
 
-To specify a dependency on a plugin, it is important to distinguish bundled plugins from plugins available in JetBrains Marketplace.
+为了指定对插件的依赖，必须区分内置插件与在 JetBrains Marketplace 中可用的插件。
 
-The [](tools_intellij_platform_gradle_plugin_dependencies_extension.md) provides a set of helpers to manage [plugin dependencies](tools_intellij_platform_gradle_plugin_dependencies_extension.md#plugins):
+[](tools_intellij_platform_gradle_plugin_dependencies_extension.md) 提供了一组辅助工具来管理 [插件依赖](tools_intellij_platform_gradle_plugin_dependencies_extension.md#plugins)：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -531,13 +531,13 @@ dependencies {
 
 <include from="tools_intellij_platform_gradle_plugin_repositories_extension.md" element-id="localPlatformArtifacts_required"/>
 
-### Multi-Module Project Structure
+### 多模块项目结构 {id="multi-module-project-structure"}
 
-When working on a complex plugin, it is often convenient to split the code base into multiple submodules.
-To avoid polluting submodules with tasks or configurations specific to the root module only (for example, tasks for signing, publishing, or running the plugin),
-a dedicated sub-plugin was introduced.
+在开发复杂插件时，将代码库拆分为多个子模块通常更为方便。
+为了避免子模块被仅属于根模块的特定任务或配置（例如签名、发布或运行插件的任务）所污染，
+引入了一个专用的子插件。
 
-The root module of the IntelliJ-based plugin project must apply the main [](tools_intellij_platform_gradle_plugin_plugins.md#platform) plugin as follows:
+基于 IntelliJ 平台的插件项目根模块必须应用主 [](tools_intellij_platform_gradle_plugin_plugins.md#platform) 插件，如下所示：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -561,7 +561,7 @@ plugins {
 </tabs>
 
 
-Submodules containing IntelliJ Platform-dependent plugin code should use the [](tools_intellij_platform_gradle_plugin_plugins.md#module) plugin instead:
+包含 IntelliJ 平台依赖插件代码的子模块应使用 [](tools_intellij_platform_gradle_plugin_plugins.md#module) 插件代替：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -584,9 +584,9 @@ plugins {
 </tab>
 </tabs>
 
-Module projects inherit the root project's target IntelliJ Platform when they do not declare their own `intellijPlatform {}` dependency target.
-Project dependencies on module projects added to the root project's `api`, `implementation`, or `runtimeOnly` configurations are automatically packaged as plugin modules under <path>lib/modules/</path>.
-Use `pluginComposedModule(dependency)` only when a module's classes must be merged into the main plugin JAR instead.
+当子模块未声明自己的 `intellijPlatform {}` 依赖目标时，模块项目会继承根项目的 IntelliJ 平台目标。
+添加到根项目 `api`、`implementation` 或 `runtimeOnly` 配置中的模块项目依赖，将自动打包为位于 <path>lib/modules/</path> 下的插件模块。
+仅在模块的类必须合并到主插件 JAR 中时使用 `pluginComposedModule(dependency)`。
 
 
 <include from="snippets.topic" element-id="missingContent"/>

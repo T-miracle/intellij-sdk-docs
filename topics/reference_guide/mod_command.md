@@ -4,41 +4,41 @@
 <primary-label ref="2024.1"/>
 
 <web-summary>
-Implement intentions and quick fixes in IntelliJ Platform plugins with the ModCommand API, which computes changes in the background and returns them as declarative commands that the IDE previews and executes.
+使用 ModCommand API 在 IntelliJ 平台插件中实现意图和快速修复，该 API 在后台计算变更，并以声明性命令的形式返回，供 IDE 预览和执行。
 </web-summary>
 
-<link-summary>Implementing intentions and quick fixes that return declarative commands instead of modifying code directly.</link-summary>
+<link-summary>实现通过声明式命令而非直接修改代码来返回意图和快速修复。</link-summary>
 
 <tldr>
 
-**Reference**: [](code_intentions.md), [](code_inspections.md), [](code_intentions_preview.md)
+**引用**：[](code_intentions.md)，[](code_inspections.md)，[](code_intentions_preview.md)
 
 </tldr>
 
 A [`ModCommand`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommand.java)
-is a declarative description of a change to the project or workspace state, such as updating a file, moving the caret, or showing a popup.
-An intention or a quick fix implemented with the ModCommand API doesn't modify code directly.
-Instead, it computes a `ModCommand` in a background read action and returns it, and the IntelliJ Platform executes the command.
+是对项目或工作区状态变更的声明式描述，例如更新文件、移动光标或显示弹出窗口。
+使用 ModCommandAPI 实现的意图或快速修复不会直接修改代码。
+相反，它在后台读操作中计算一个 `ModCommand` 并返回该结果，由 IntelliJ 平台执行该命令。
 
-Compared to the classic [`IntentionAction`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java)
-and [`LocalQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java) API, this has the following advantages for a plugin:
+与经典 [`IntentionAction`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java)
+和 [`LocalQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java)API 相比，这对插件具有以下优势：
 
-* The action doesn't block the UI thread while it computes the change.
-* The IntelliJ Platform builds the [intention preview](code_intentions_preview.md) from the command, so the action doesn't need a separate preview implementation.
-* The same action works as an intention, as a quick fix, and in batch mode, for example, when the user applies a fix to all problems in a file.
-* All commands are records, so the IntelliJ Platform can serialize them, for example, to send them to another process.
+* 该操作在计算变更时不会阻塞 UI 线程。
+* IntelliJ 平台从命令中构建 [意图预览](code_intentions_preview.md)，因此该操作无需单独的预览实现。
+* 同一个操作可以作为意图操作、快速修复，以及批量模式下的操作，例如用户对文件中所有问题应用修复时。
+* 所有命令都是记录类型，因此 IntelliJ 平台可以序列化它们，例如发送到另一个进程。
 
-The set of commands is limited to the `ModCommand` sealed hierarchy listed in [](#available-commands).
-An action that needs anything else, such as a custom dialog or a complex cross-file refactoring, can't be implemented with the ModCommand API.
+命令集合被限制在 `ModCommand` 密封层级结构中，该结构列于 [](#available-commands)。
+需要其他额外功能的操作（如自定义对话框或复杂的跨文件重构）无法使用 ModCommandAPI 实现。
 
-> `ModCommand` is not related to the [commands](documents.md) of [`CommandProcessor`](%gh-ic%/platform/core-api/src/com/intellij/openapi/command/CommandProcessor.java), which group modifications for undo.
+> `ModCommand` 与 [`CommandProcessor`](%gh-ic%/platform/core-api/src/com/intellij/openapi/command/CommandProcessor.java) 的 [命令](documents.md)（用于撤销组的修改）无关。
 >
 {style="note"}
 
-## Key Classes
+## 关键类 {id="key-classes"}
 
-The ModCommand API separates computing a change from executing it.
-The following diagram shows the relations between the key classes:
+ModCommandAPI 将变更计算与执行分离。
+以下图表展示了关键类之间的关系：
 
 ```plantuml
 @startuml
@@ -63,319 +63,319 @@ ModCommandExecutor ..> ModCommand : executes
 ```
 
 [`ModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java)
-is an action that produces a [`ModCommand`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommand.java).
-It replaces [`IntentionAction`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java) and is registered as an intention or used as a quick fix.
-The _action_ in the name refers to `IntentionAction`, not to [`AnAction`](action_system.md).
-The base classes
+是一个产生 [`ModCommand`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommand.java) 的操作。
+它替代了 [`IntentionAction`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java)，并作为意图操作注册或用作快速修复。
+名称中的 _action_ 指的是 `IntentionAction`，而不是 [`AnAction`](action_system.md)。
+基类
 [`PsiBasedModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiBasedModCommandAction.java)
-and [`PsiUpdateModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandAction.java)
-implement it and are described in [](#implementing-an-action).
+和 [`PsiUpdateModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandAction.java)
+实现它，并在 [](#implementing-an-action) 中有描述。
 
 [`ActionContext`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ActionContext.java)
-describes where the action is invoked: the project, the file, the caret offset, the selection, and optionally the PSI element the action is invoked on.
+描述操作被调用的位置：项目、文件、光标位置、选择项，以及可选地，操作所作用的 PSI 元素。
 
-`ModCommand` is the resulting command.
-[Commands](#available-commands) can be combined into a composite command, which executes them one after another.
+`ModCommand` 是生成的命令。
+[命令](#available-commands) 可以组合成一个复合命令，依次执行这些命令。
 
 [`ModCommandExecutor`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandExecutor.java)
-is the application service that executes commands: interactively in the editor, in batch mode without user interaction, or on a file copy to build the preview.
+是执行命令的应用服务：在编辑器中交互式执行，批量模式下无用户交互，或在文件复制时用于构建预览。
 
-When the user invokes the action, the IntelliJ Platform:
+当用户调用操作时，IntelliJ 平台：
 
-1. Calls `ModCommandAction.getPresentation()` to check whether the action is available in the context, and to get its name, icon, and priority.
-2. Calls `ModCommandAction.perform()` in a background read action to compute the command.
-3. Executes the command with `ModCommandExecutor` on the UI thread.
+1. 调用 `ModCommandAction.getPresentation()` 以检查操作在当前上下文中的可用性，并获取其名称、图标和优先级。
+2. 在后台读操作中调用 `ModCommandAction.perform()` 来计算命令。
+3. 在 UI 线程上使用 `ModCommandExecutor` 执行该命令。
 
-To show the [preview](#preview), the IntelliJ Platform also calls `perform()` and applies the command to a copy of the file.
+为了显示 [预览](#preview)，IntelliJ 平台也会调用 `perform()` 并将命令应用到文件的副本上。
 
-## Implementing an Action
+## 实现一个操作 {id="implementing-an-action"}
 
-Implement [`ModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java) directly only if the action needs full control over finding its target.
-In most cases, extend one of the following base classes, which find the PSI element the action applies to.
+仅当操作需要完全控制目标查找时，才直接实现 [`ModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java)。
+在大多数情况下，扩展以下基类之一，这些基类会查找操作所作用的 PSI 元素。
 
-### PSI-Based Actions
+### 基于 PSI 的操作 {id="psi-based-actions"}
 
 [`PsiBasedModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiBasedModCommandAction.java)
-is the base class for actions that apply to a PSI element of a given type.
-It has two constructors:
+是针对特定类型 PSI 元素的操作的基类。
+它有两个构造函数：
 
-* The constructor with an element class makes the action look for an element of this class at the caret, starting from the leaf element and continuing to its parents.
-  Use it for intentions.
-* The constructor with an element binds the action to this element.
-  Use it for quick fixes created for a specific problem.
+* 具有元素类的构造函数会使操作从光标位置开始，从叶元素向上查找该类的元素，并继续查找其父元素。
+  用于意图操作。
+* 具有元素绑定的构造函数将操作绑定到该元素上。
+  用于为特定问题创建的快速修复。
 
-The following methods customize the behavior:
+以下方法用于自定义行为：
 
-* `perform(ActionContext, E)` returns the command for the found element.
-  This method is required.
-* `getPresentation(ActionContext, E)` returns `null` if the action isn't available for the element.
-  By default, the action is always available and uses its family name as its text.
-* `isElementApplicable()` filters the elements the action looks for at the caret.
-  If it returns `false`, the action continues with the parent elements.
-  `stopSearchAt()` stops this search at a given element.
-* `isFileAllowed()` checks whether the action is allowed in a file.
-  By default, the action is available only in files that can be modified.
+* `perform(ActionContext, E)` 返回找到元素的命令。
+  此方法是必需的。
+* `getPresentation(ActionContext, E)` 如果该操作对元素不可用，则返回 `null`。
+  默认情况下，操作始终可用，并使用其家族名称作为文本显示。
+* `isElementApplicable()` 在光标位置过滤操作所查找的元素。
+  如果返回 `false`，操作将继续在父元素上进行查找。
+  `stopSearchAt()` 在指定元素处停止此搜索。
+* `isFileAllowed()` 检查操作是否在文件中被允许。
+  默认情况下，操作仅在可被修改的文件中可用。
 
-For example, [`GrCopyStringConcatenationContentIntention`](%gh-ic%/plugins/groovy/src/org/jetbrains/plugins/groovy/intentions/other/GrCopyStringConcatenationContentIntention.java)
-looks for a Groovy string concatenation at the caret and returns a command that copies its content to the clipboard.
+例如，[`GrCopyStringConcatenationContentIntention`](%gh-ic%/plugins/groovy/src/org/jetbrains/plugins/groovy/intentions/other/GrCopyStringConcatenationContentIntention.java)
+在光标位置查找 Groovy 字符串拼接，并返回一个将内容复制到剪贴板的命令。
 
-### PSI Update Actions
+### PSI 更新操作 {id="psi-update-actions"}
 
 [`PsiUpdateModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandAction.java)
-extends [`PsiBasedModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiBasedModCommandAction.java) for actions that modify the file containing the element and, optionally, the editor state.
-Instead of `perform()`, it requires `invoke()`, which receives a writable copy of the element and a [`ModPsiUpdater`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModPsiUpdater.java).
-The action modifies the copy as if it was the original element, and the IntelliJ Platform turns the recorded changes into a command, as described in [](#psi-updates).
+扩展 [`PsiBasedModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiBasedModCommandAction.java) 以支持修改包含该元素的文件以及可选地修改编辑器状态的操作。
+代替 `perform()`，它需要 `invoke()`，该方法接收元素的可写副本以及一个 [`ModPsiUpdater`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModPsiUpdater.java)。
+该操作会像修改原始元素一样修改副本，而 IntelliJ 平台会将记录的变更转换为命令，如 [](#psi-updates) 所述。
 
-For example, [`GrCreateFieldForParameterIntention`](%gh-ic%/plugins/groovy/src/org/jetbrains/plugins/groovy/intentions/declaration/GrCreateFieldForParameterIntention.java)
-adds a field to a Groovy class and starts renaming it.
+例如，[`GrCreateFieldForParameterIntention`](%gh-ic%/plugins/groovy/src/org/jetbrains/plugins/groovy/intentions/declaration/GrCreateFieldForParameterIntention.java)
+为 Groovy 类添加一个字段并开始将其重命名。
 
-### Presentation
+### 展示 {id="presentation"}
 
 [`Presentation`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/Presentation.java)
-defines how the action is shown in the list of intentions and quick fixes.
-Create it with `Presentation.of()` and customize it with the following methods:
+定义该操作在意图列表和快速修复列表中的显示方式。
+使用 `Presentation.of()` 创建它，并通过以下方法进行自定义：
 
-* `withPriority()` sets the [priority](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/PriorityAction.java) that sorts the action among other actions.
-* `withIcon()` sets the icon displayed next to the action name.
-* `withHighlighting()` highlights text ranges in the editor while the action is selected in the list.
-  [`PsiBasedModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiBasedModCommandAction.java) highlights the element it applies to automatically.
-* `withFixAllOption()` adds an option to apply the action to all similar problems in the file.
+* `withPriority()` 设置 [优先级](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/PriorityAction.java)，用于在其他操作中对本操作进行排序。
+* `withIcon()` 设置显示在操作名称旁边的图标。
+* `withHighlighting()` 在操作被选中时，在编辑器中高亮显示文本范围。
+  [`PsiBasedModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiBasedModCommandAction.java) 自动高亮显示其作用的元素。
+* `withFixAllOption()` 添加一个选项，用于将该操作应用于文件中所有类似问题。
 
-To change the presentation of an existing action, for example, its name in a chooser, call [`ModCommandAction.withPresentation()`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java).
+若要更改现有操作的显示方式，例如在选择器中显示的操作名称，请调用 [`ModCommandAction.withPresentation()`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java)。
 
-### Preview
+### 预览 {id="preview"}
 
-The default implementation of [`ModCommandAction.generatePreview()`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java) calls `perform()` and builds the [preview](code_intentions_preview.md) by applying the resulting command to a copy of the file.
-Therefore, `perform()` must not have any side effects: it must not modify physical PSI, documents, or settings.
+[`ModCommandAction.generatePreview()`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java) 的默认实现会调用 `perform()`，并通过将生成的命令应用到文件的副本上构建 [预览](code_intentions_preview.md)。
+因此，`perform()` 不应有任何副作用：它不得修改物理 PSI、文档或设置。
 
-Unlike [`IntentionAction.generatePreview()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java), `ModCommandAction.generatePreview()` receives the context with the physical file, not a copy.
-Override it only if the default preview doesn't describe the action well, and return an
+与 [`IntentionAction.generatePreview()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java) 不同，`ModCommandAction.generatePreview()` 接收包含物理文件的上下文，而非副本。
+仅在默认预览无法准确描述该操作时才需要覆盖它，并返回一个
 [`IntentionPreviewInfo`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/preview/IntentionPreviewInfo.java).
 
-### Actions with Multiple Targets
+### 具有多个目标的操作 {id="actions-with-multiple-targets"}
 
-If an action can be applied to several targets, it can let the user choose one of them.
-To do so, return a command created with [`ModCommand.chooseAction()`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommand.java), which shows a [popup](#user-interaction) with one action per target.
-These actions are used only in the popup, so they don't need a separate class.
-Create them with one of the following methods:
+如果一个操作可应用于多个目标，它可以允许用户从中选择一个。
+为此，返回一个使用 [`ModCommand.chooseAction()`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommand.java) 创建的命令，该命令显示一个 [弹出窗口](#user-interaction)，每个目标对应一个操作。
+这些操作仅在弹出菜单中使用，因此无需单独的类。
+可以通过以下方法创建它们：
 
-* `ModCommand.psiBasedStep()` creates an action that computes the command from the given element, like [`PsiBasedModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiBasedModCommandAction.java).
-* `ModCommand.psiUpdateStep()` creates an action that modifies a writable copy of the given element, like [`PsiUpdateModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandAction.java).
+* `ModCommand.psiBasedStep()` 创建一个操作，该操作从给定元素计算命令，类似于 [`PsiBasedModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiBasedModCommandAction.java)。
+* `ModCommand.psiUpdateStep()` 创建一个操作，该操作修改给定元素的可写副本，类似于 [`PsiUpdateModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandAction.java)。
 
-Both methods take the text shown in the popup.
-While the action is selected in the popup, the editor highlights the text range of the element or the range returned by the optional `range` function.
+两种方法都接收弹出菜单中显示的文本。
+当操作在弹出菜单中被选中时，编辑器会高亮显示元素的文本范围或由可选 `range` 函数返回的范围。
 
-When the user selects an action in the popup, the IntelliJ Platform performs it and executes the resulting command.
-For example, [`EliminateParenthesesIntention`](%gh-ic%/java/java-impl/src/com/siyeh/ipp/expression/eliminate/EliminateParenthesesIntention.java)
-creates an action with `ModCommand.psiUpdateStep()` for each pair of parentheses around the caret that can be removed and lets the user choose one of them.
+当用户在弹出菜单中选择一个操作时，IntelliJ 平台会执行该操作并运行相应命令。
+例如，[`EliminateParenthesesIntention`](%gh-ic%/java/java-impl/src/com/siyeh/ipp/expression/eliminate/EliminateParenthesesIntention.java)
+为围绕光标每一对括号创建一个带有 `ModCommand.psiUpdateStep()` 的操作，这些括号可以被移除，用户可从中选择一个。
 
-## Using the Action
+## 使用操作 {id="using-the-action"}
 
-A [`ModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java) doesn't need an adapter to work as an intention, and it can be added as a quick fix to any reported problem.
+[`ModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java) 无需适配器即可作为意图操作工作，并可作为任何报告问题的快速修复添加。
 
-### Intentions
+### 意图操作 {id="intentions"}
 
-To register a [`ModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java) as an [intention](code_intentions.md),
-specify its class in the `<className>` element of the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.intentionAction"/></include>, the same way as for an [`IntentionAction`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java).
-The [intention description](code_intentions.md#intention-description-and-examples) is required as well.
+为了将一个 [`ModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java) 注册为一个 [意图](code_intentions.md)，
+在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.intentionAction"/></include> 的 `<className>` 元素中指定其类，方式与 [`IntentionAction`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java) 相同。
+[意图描述](code_intentions.md#intention-description-and-examples) 也是必需的。
 
-To pass an action to an API that expects an `IntentionAction`, call `ModCommandAction.asIntention()`.
+要将一个操作传递给期望接收 `IntentionAction` 的 API，请调用 `ModCommandAction.asIntention()`。
 
-### Quick Fixes
+### 快速修复 {id="quick-fixes"}
 
-To add a [`ModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java) as a quick fix to a problem reported by an [inspection](code_inspections.md), use one of the following methods:
+要将一个 [`ModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java) 作为快速修复添加到由 [检查](code_inspections.md) 报告的问题中，可使用以下方法之一：
 
-* Call [`ProblemsHolder.problem()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/ProblemsHolder.java) and add the action with `fix()` or `maybeFix()` of the returned
+* 调用 [`ProblemsHolder.problem()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/ProblemsHolder.java) 并添加带有 `fix()` 或 `maybeFix()` 的返回操作
   [`ProblemBuilder`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/ProblemsHolder.java).
-* Convert the action with [`LocalQuickFix.from()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java)
-  and pass it to any method that accepts a `LocalQuickFix`, for example, `ProblemsHolder.registerProblem()`.
+* 将操作通过 [`LocalQuickFix.from()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java) 转换
+  并传递给任何接受 `LocalQuickFix` 的方法，例如 `ProblemsHolder.registerProblem()`。
 
-The IntelliJ Platform calls the action with an [`ActionContext`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ActionContext.java) created from the problem:
-the caret offset and the selection correspond to the highlighted range, and the context element is the start element of the problem.
-For quick fixes that need the reported problem itself, extend
+IntelliJ 平台会使用从问题创建的 [`ActionContext`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ActionContext.java) 来调用该操作：
+光标位置和选择范围对应于高亮区域，上下文元素是问题的起始元素。
+对于需要报告问题本身的快速修复，扩展
 [`ModCommandQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandQuickFix.java)
-and implement `perform()`, which receives the
+并实现 `perform()`，该方法接收
 [`ProblemDescriptor`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/ProblemDescriptor.java)
-and returns the command.
-For a quick fix that only modifies the problem's start element, extend
+并返回命令。
+对于仅修改问题起始元素的快速修复，扩展
 [`PsiUpdateModCommandQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandQuickFix.java)
-and implement `applyFix()`, which receives a writable copy of the element and a [`ModPsiUpdater`](#psi-updates), as in [`PsiUpdateModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandAction.java).
-For example, see [`RemoveProhibitedPropertyFix`](%gh-ic%/json/backend/src/com/jetbrains/jsonSchema/impl/fixes/RemoveProhibitedPropertyFix.java).
+并实现 `applyFix()`，该方法接收元素的可写副本和一个 [`ModPsiUpdater`](#psi-updates)，如 [`PsiUpdateModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandAction.java) 所示。
+例如，请参阅 [`RemoveProhibitedPropertyFix`](%gh-ic%/json/backend/src/com/jetbrains/jsonSchema/impl/fixes/RemoveProhibitedPropertyFix.java)。
 
-Classes extending `ModCommandQuickFix` must not implement `ModCommandAction` or `IntentionAction`.
-To use the same code both as an intention and as a quick fix, implement `ModCommandAction` and convert it with `LocalQuickFix.from()`.
+扩展 `ModCommandQuickFix` 的类不得实现 `ModCommandAction` 或 `IntentionAction`。
+若要将同一代码同时用作意图操作和快速修复，请实现 `ModCommandAction` 并使用 `LocalQuickFix.from()` 进行转换。
 
-To provide a quick fix for a problem reported by an [annotator](syntax_highlighting_and_error_highlighting.md#annotator),
-pass the action to [`AnnotationBuilder.withFix()`](%gh-ic%/platform/analysis-api/src/com/intellij/lang/annotation/AnnotationBuilder.java) or `AnnotationBuilder.newFix()`, which accept `ModCommandAction` as well.
+为由一个 [注解器](syntax_highlighting_and_error_highlighting.md#annotator) 报告的问题提供快速修复，
+将操作传递给 [`AnnotationBuilder.withFix()`](%gh-ic%/platform/analysis-api/src/com/intellij/lang/annotation/AnnotationBuilder.java) 或 `AnnotationBuilder.newFix()`，它们也接受 `ModCommandAction`。
 
-### Batch Mode
+### 批量模式 {id="batch-mode"}
 
-Besides applying a quick fix interactively in the editor, the user can apply it to many problems at once, for example, from the inspection results.
-In this batch mode, [`ModCommandExecutor`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandExecutor.java) executes the commands without user interaction:
-it skips navigation, conflict views, and renaming, selects the first action in choosers, and uses the default values of template fields.
+除了在编辑器中交互式应用快速修复外，用户还可以一次性应用到多个问题上，例如从检查结果中。
+在此批量模式下，[`ModCommandExecutor`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandExecutor.java) 在无需用户交互的情况下执行命令：
+它会跳过导航、冲突视图和重命名操作，执行选择器中的第一个操作，并使用模板字段的默认值。
 
-If the action doesn't make sense without user interaction, exclude it from batch mode:
+如果该操作在没有用户交互的情况下没有意义，则将其排除在批量模式之外：
 
 <tabs>
 
 <tab title="2026.2+">
 
-Override [`ModCommandAction.availableInBatchMode()`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java) and return `false`.
-The IntelliJ Platform then doesn't offer quick fixes created from the action in batch mode.
+重写 [`ModCommandAction.availableInBatchMode()`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java) 并返回 `false`。
+此时 IntelliJ 平台不会在批量模式下提供由该操作创建的快速修复。
 
 </tab>
 
-<tab title="Pre-2026.2">
+<tab title="2026.2 之前">
 
-Create the quick fix with
+使用以下方法创建快速修复
 [`LocalQuickFix.from(ModCommandAction, boolean)`](%gh-ic-261-master%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java)
-and pass `false` as the second argument.
-This method was removed in 2026.2.
+并将 `false` 作为第二个参数传递。
+该方法在 2026.2 版本中已被移除。
 
 </tab>
 
 </tabs>
 
-## PSI Updates
+## PSI 更新 {id="psi-updates"}
 
-Most intentions and quick fixes modify code and then adjust the editor, for example, move the caret to the inserted code or start renaming a new variable.
-With the ModCommand API, the action makes these modifications in a non-physical copy of the file, and the IntelliJ Platform turns them into a command:
+大多数意图操作和快速修复会修改代码，然后调整编辑器，例如将光标移动到插入的代码位置，或开始重命名新变量。
+使用 ModCommand API 时，该操作会在文件的非物理副本中进行这些修改，而 IntelliJ 平台会将其转换为一个命令：
 
-1. Creates a non-physical copy of the file containing the element.
-2. Calls the action code with a writable copy of the element and a
+1. 创建包含该元素的文件的非物理副本。
+2. 使用操作代码调用一个可写副本的元素和一个
    [`ModPsiUpdater`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModPsiUpdater.java).
-3. Records all changes in the copy and all editor operations requested from `ModPsiUpdater`.
-4. Returns a command that applies the changes to the original file and performs the editor operations.
+3. 记录副本中的所有更改以及从 `ModPsiUpdater` 请求的所有编辑器操作。
+4. 返回一个命令，该命令将更改应用到原始文件并执行编辑器操作。
 
 [`PsiUpdateModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandAction.java)
-and [`PsiUpdateModCommandQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandQuickFix.java)
-do this automatically and pass the copy and the updater to `invoke()` and `applyFix()`.
+和 [`PsiUpdateModCommandQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandQuickFix.java)
+自动执行此操作，并将副本和更新器传递给 `invoke()` 和 `applyFix()`。
 
-To combine a modification with other commands in `perform()`, create the modification with
+为了将修改与其他 `perform()` 中的命令组合，应使用
 [`ModCommand.psiUpdate()`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommand.java).
-For example, [`ConvertInterfaceToClassIntention`](%gh-ic%/java/java-impl/src/com/intellij/codeInsight/daemon/impl/quickfix/ConvertInterfaceToClassIntention.java)
-finds the inheritors of an interface, shows conflicts, and then converts the interface with `showConflicts(conflicts).andThen(psiUpdate(...))`.
+例如，[`ConvertInterfaceToClassIntention`](%gh-ic%/java/java-impl/src/com/intellij/codeInsight/daemon/impl/quickfix/ConvertInterfaceToClassIntention.java)
+查找接口的继承者，显示冲突，然后使用 `showConflicts(conflicts).andThen(psiUpdate(...))` 转换接口。
 
-`psiUpdate()` takes an element and a function that receives a writable copy of the element and, optionally, a `ModPsiUpdater`.
-Another overload takes an [`ActionContext`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ActionContext.java) and passes only the updater, from which the function requests the writable copies.
+`psiUpdate()` 接收一个元素和一个接收元素可写副本的函数，可选地还接收一个 `ModPsiUpdater`。
+另一个重载版本接收一个 [`ActionContext`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ActionContext.java)，并仅传递更新器，从其中函数请求可写副本。
 
-`ModPsiUpdater` provides the following capabilities:
+`ModPsiUpdater` 提供以下功能：
 
-* Modifying other files: `getWritable()` returns a writable copy of an element in another file.
-  For a [`PsiDirectory`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiDirectory.java), the copy only supports creating new files.
-  Request all writable copies before modifying any of them, as a copy can't be created from a file that was already modified.
-* Adjusting the editor: `moveCaretTo()` moves the caret, `select()` selects an element or a text range, and `highlight()` highlights an element or a text range.
-  Offsets are adjusted automatically if the code makes more changes afterwards.
-* Letting the user complete the change: `rename()` starts renaming an element with the suggested names, and `templateBuilder()` returns a
+* 修改其他文件：`getWritable()` 返回另一个文件中元素的可写副本。
+  对于一个 [`PsiDirectory`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiDirectory.java)，副本仅支持创建新文件。
+  在修改任何副本之前，请求所有可写副本，因为从已修改的文件中无法创建副本。
+* 调整编辑器：`moveCaretTo()` 移动光标，`select()` 选择一个元素或文本范围，`highlight()` 高亮一个元素或文本范围。
+  如果代码之后做出更多更改，偏移量会自动调整。
+* 让用户完成变更：`rename()` 以建议的名称开始重命名元素，`templateBuilder()` 返回一个
   [`ModTemplateBuilder`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModTemplateBuilder.java)
-  that starts a [live template](live_templates.md) with fields for the user to fill in.
-* Informing the user: `showConflicts()` shows conflicts before any modification, and the user can cancel the change.
-  `message()` displays a message, and `cancel()` discards all changes and displays an error message instead.
+  用于启动 [实时模板](live_templates.md)，并为用户提供填写字段。
+* 通知用户：`showConflicts()` 在任何修改之前显示冲突，用户可以取消变更。
+  `message()` 显示一条消息，而 `cancel()` 则丢弃所有更改并显示错误消息。
 
-The experimental methods `trackDeclaration()`, `editorAction()`, and `registerTabOut()` create the commands described in [](#available-commands).
-Call `trackDeclaration()` before changing the declaration.
+实验性方法 `trackDeclaration()`、`editorAction()` 和 `registerTabOut()` 创建了在 [](#available-commands) 中描述的命令。
+在修改声明之前，请调用 `trackDeclaration()`。
 
-## Executing Commands
+## 执行命令 {id="executing-commands"}
 
-Intentions and quick fixes don't execute commands themselves, as the IntelliJ Platform does it for them.
-To execute a command from other code, for example, from an [action](action_system.md), call [`ModCommandExecutor.executeInteractively()`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandExecutor.java) on the UI thread.
-It computes the command in the background, which the user can cancel if it takes long, and executes it in the editor.
+意图操作和快速修复不会自行执行命令，因为 IntelliJ 平台会为它们完成此操作。
+从其他代码中（例如从 [操作](action_system.md)）调用命令时，需在 UI 线程上调用 [`ModCommandExecutor.executeInteractively()`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandExecutor.java)。
+它在后台计算命令，用户若觉得耗时可取消，然后在编辑器中执行该命令。
 
-The [`ActionContext`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ActionContext.java) for the call is created with `ActionContext.from()` from an editor and a file, or from a [`ProblemDescriptor`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/ProblemDescriptor.java).
-If the file contains [injected language fragments](language_injection.md), `ActionContext.mapToInjected()` returns the context for a fragment.
-Since 2026.3, the overload without parameters finds the fragment at the caret offset.
+[`ActionContext`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ActionContext.java) 的调用是通过 `ActionContext.from()` 从编辑器和文件，或从 [`ProblemDescriptor`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/ProblemDescriptor.java) 创建的。
+如果文件包含 [注入的语言片段](language_injection.md)，`ActionContext.mapToInjected()` 将返回片段的上下文。
+自2026.3版本起，无参数的重载方法会在光标位置查找片段。
 
-## Available Commands
+## 可用命令 {id="available-commands"}
 
-The [`ModCommand`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommand.java) hierarchy is sealed, so only the commands listed below exist.
-Create them with the static factory methods in `ModCommand` or [`ModPsiUpdater`](#psi-updates) instead of their constructors.
-To combine several commands, call `ModCommand.andThen()`.
+[`ModCommand`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommand.java) 层次结构是封闭的，因此仅存在以下列出的命令。
+请使用 `ModCommand` 或 [`ModPsiUpdater`](#psi-updates) 中的静态工厂方法创建它们，而不是使用其构造函数。
+要组合多个命令，请调用 `ModCommand.andThen()`。
 
-### File Modifications
+### 文件修改 {id="file-modifications"}
 
-| Command                                                                                                    | Created by                                        | Description                                                         |
+| 命令                                                                                                    | 由谁创建                                        | 说明                                                         |
 |------------------------------------------------------------------------------------------------------------|---------------------------------------------------|---------------------------------------------------------------------|
-| [`ModUpdateFileText`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModUpdateFileText.java)     | `psiUpdate()`                                     | Updates the content of a file.                                      |
-| [`ModCreateFile`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCreateFile.java)             | `psiUpdate()` with a writable copy of a directory | Creates a file or a directory with the given content.              |
-| [`ModDeleteFile`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModDeleteFile.java)             | `psiUpdate()`                                     | Deletes a file.                                                     |
-| [`ModMoveFile`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModMoveFile.java)                 | `ModCommand.moveFile()`                           | Moves or renames a file.                                            |
-| [`ModUpdateReferences`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModUpdateReferences.java) | `ModPsiUpdater.trackDeclaration()`                | Updates the usages of a changed declaration. Experimental.         |
+| [`ModUpdateFileText`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModUpdateFileText.java)     | `psiUpdate()`                                     | 更新文件内容。                                      |
+| [`ModCreateFile`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCreateFile.java)             | 使用目录的可写副本调用 `psiUpdate()`。 | 创建具有给定内容的文件或目录。              |
+| [`ModDeleteFile`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModDeleteFile.java)             | `psiUpdate()`                                     | 删除文件。                                                     |
+| [`ModMoveFile`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModMoveFile.java)                 | `ModCommand.moveFile()`                           | 移动或重命名文件。                                            |
+| [`ModUpdateReferences`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModUpdateReferences.java) | `ModPsiUpdater.trackDeclaration()`                | 更新变更声明的引用。实验性功能。         |
 
-### Editor
+### 编辑器 {id="editor"}
 
-| Command                                                                                                | Created by                                                     | Description                                                                 |
+| 命令                                                                                                | 由谁创建                                                     | 说明                                                                 |
 |--------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|-----------------------------------------------------------------------------|
-| [`ModNavigate`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModNavigate.java)             | `ModCommand.moveTo()`, `ModCommand.select()`                   | Moves the caret and changes the selection.                                  |
-| [`ModHighlight`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModHighlight.java)           | `ModCommand.highlight()`                                       | Highlights text ranges in the editor.                                       |
-| [`ModStartTemplate`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModStartTemplate.java)   | `ModPsiUpdater.templateBuilder()`                              | Starts a live template in the editor.                                       |
-| [`ModStartRename`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModStartRename.java)       | `ModPsiUpdater.rename()`                                       | Starts renaming a symbol in the editor.                                     |
-| [`ModLaunchEditorAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModLaunchEditorAction.java) | `ModPsiUpdater.editorAction()`                          | Runs an editor action, for example, code completion. Experimental.          |
-| [`ModRegisterTabOut`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModRegisterTabOut.java) | `ModPsiUpdater.registerTabOut()`                               | Lets the user move the caret out of a range with <shortcut>Tab</shortcut>.  |
+| [`ModNavigate`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModNavigate.java)             | `ModCommand.moveTo()`, `ModCommand.select()`                   | 移动光标并更改选择。                                  |
+| [`ModHighlight`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModHighlight.java)           | `ModCommand.highlight()`                                       | 在编辑器中高亮显示文本范围。                                       |
+| [`ModStartTemplate`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModStartTemplate.java)   | `ModPsiUpdater.templateBuilder()`                              | 在编辑器中启动实时模板。                                       |
+| [`ModStartRename`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModStartRename.java)       | `ModPsiUpdater.rename()`                                       | 在编辑器中开始重命名符号。                                     |
+| [`ModLaunchEditorAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModLaunchEditorAction.java) | `ModPsiUpdater.editorAction()`                          | 执行一个编辑器操作，例如代码补全。实验性功能。          |
+| [`ModRegisterTabOut`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModRegisterTabOut.java) | `ModPsiUpdater.registerTabOut()`                               | 允许用户将光标移出某个范围，使用 <shortcut>Tab</shortcut>。  |
 
-### User Interaction
+### 用户交互 {id="user-interaction"}
 
-| Command                                                                                                | Created by                                         | Description                                                                                   |
+| 命令                                                                                                | 由谁创建                                         | 说明                                                                                   |
 |--------------------------------------------------------------------------------------------------------|----------------------------------------------------|-----------------------------------------------------------------------------------------------|
-| [`ModChooseAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModChooseAction.java)     | `ModCommand.chooseAction()`                        | Shows a popup to choose the `ModCommandAction` to perform next.                               |
-| [`ModEditOptions`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModEditOptions.java)       | `ModCommand.chooseMultipleMembers()`               | Lets the user edit options, for example, select members, and computes the next command.       |
-| [`ModShowConflicts`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModShowConflicts.java)   | `ModCommand.showConflicts()`                       | Shows conflicts and continues only if the user confirms.                                      |
-| [`ModDisplayMessage`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModDisplayMessage.java) | `ModCommand.info()`, `ModCommand.error()`          | Shows an informational or error message in the editor.                                        |
+| [`ModChooseAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModChooseAction.java)     | `ModCommand.chooseAction()`                        | 显示一个弹出窗口，供用户选择接下来执行的 `ModCommandAction`。                               |
+| [`ModEditOptions`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModEditOptions.java)       | `ModCommand.chooseMultipleMembers()`               | 允许用户编辑选项，例如选择成员，并计算下一个命令。       |
+| [`ModShowConflicts`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModShowConflicts.java)   | `ModCommand.showConflicts()`                       | 显示冲突情况，并仅在用户确认后继续执行。                                      |
+| [`ModDisplayMessage`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModDisplayMessage.java) | `ModCommand.info()`, `ModCommand.error()`          | 在编辑器中显示信息或错误消息。                                        |
 
-In the preview and in batch mode, `ModChooseAction` uses the first action.
-For example, the quick fix in [`IncompletePropertyInspection`](%gh-ic%/plugins/properties/properties-psi-impl/src/com/intellij/lang/properties/codeInspection/IncompletePropertyInspection.java)
-creates an action with `ModCommand.psiUpdateStep()` for each properties file missing a translation and lets the user choose one of them.
+在预览模式和批量模式下，`ModChooseAction` 使用第一个操作。
+例如，[`IncompletePropertyInspection`](%gh-ic%/plugins/properties/properties-psi-impl/src/com/intellij/lang/properties/codeInspection/IncompletePropertyInspection.java) 中的快速修复
+为每个缺少翻译的 properties 文件创建一个带有 `ModCommand.psiUpdateStep()` 的操作，并允许用户从中选择一个。
 
-### IDE State
+### IDE 状态 {id="ide-state"}
 
-| Command                                                                                                          | Created by                                                                                           | Description                                                                           |
+| 命令                                                                                                          | 由谁创建                                                                                           | 说明                                                                           |
 |------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
-| [`ModUpdateSystemOptions`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModUpdateSystemOptions.java) | `ModCommand.updateInspectionOption()`, `ModCommand.updateOption()`, `ModCommand.updateOptionList()` | Changes [inspection options](inspection_options.md) or other IDE options. Experimental. |
-| [`ModCopyToClipboard`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCopyToClipboard.java)         | `ModCommand.copyToClipboard()`                                                                       | Copies text to the clipboard.                                                         |
-| [`ModOpenUrl`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModOpenUrl.java)                         | `ModCommand.openUrl()`                                                                               | Opens a URL in the browser.                                                           |
+| [`ModUpdateSystemOptions`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModUpdateSystemOptions.java) | `ModCommand.updateInspectionOption()`, `ModCommand.updateOption()`, `ModCommand.updateOptionList()` | 修改 [检查选项](inspection_options.md) 或其他 IDE 选项。实验性功能。 |
+| [`ModCopyToClipboard`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCopyToClipboard.java)         | `ModCommand.copyToClipboard()`                                                                       | 将文本复制到剪贴板。                                                         |
+| [`ModOpenUrl`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModOpenUrl.java)                         | `ModCommand.openUrl()`                                                                               | 在浏览器中打开一个 URL。                                                           |
 
-### Other Commands
+### 其他命令 {id="other-commands"}
 
-| Command                                                                                                    | Created by                                   | Description                                         |
+| 命令                                                                                                    | 由谁创建                                   | 说明                                         |
 |------------------------------------------------------------------------------------------------------------|----------------------------------------------|-----------------------------------------------------|
-| [`ModNothing`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModNothing.java)                   | `ModCommand.nop()`                           | Does nothing.                                       |
-| [`ModCompositeCommand`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCompositeCommand.java) | `ModCommand.andThen()`                       | Executes several commands one after another.        |
+| [`ModNothing`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModNothing.java)                   | `ModCommand.nop()`                           | 不做任何事。                                       |
+| [`ModCompositeCommand`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCompositeCommand.java) | `ModCommand.andThen()`                       | 依次执行多个命令。        |
 
-## Migrating Existing Intentions and Quick Fixes
+## 迁移现有意图和快速修复 {id="migrating-existing-intentions-and-quick-fixes"}
 
-<procedure id="migrating-quick-fixes" title="Converting a Quick Fix">
+<procedure id="migrating-quick-fixes" title="将快速修复转换为操作">
 
-Most quick fixes implementing [`LocalQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java) can be converted to [`PsiUpdateModCommandQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandQuickFix.java):
+大多数实现 [`LocalQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java) 的快速修复可以转换为 [`PsiUpdateModCommandQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandQuickFix.java)：
 
-1. Replace `implements LocalQuickFix` with `extends PsiUpdateModCommandQuickFix`.
-2. Move the body of `applyFix(Project, ProblemDescriptor)` to `applyFix(Project, PsiElement, ModPsiUpdater)`.
-3. Replace the calls to [`ProblemDescriptor.getStartElement()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/ProblemDescriptor.java) or `ProblemDescriptor.getPsiElement()` with the `element` parameter.
-4. Replace the code that moves the caret, starts a template, or starts renaming an element with the corresponding [`ModPsiUpdater`](#psi-updates) methods.
+1. 将 `implements LocalQuickFix` 替换为 `extends PsiUpdateModCommandQuickFix`。
+2. 将 `applyFix(Project, ProblemDescriptor)` 的主体内容移动到 `applyFix(Project, PsiElement, ModPsiUpdater)` 中。
+3. 将对 [`ProblemDescriptor.getStartElement()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/ProblemDescriptor.java) 或 `ProblemDescriptor.getPsiElement()` 的调用替换为 `element` 参数。
+4. 将移动光标、启动模板或启动元素重命名的代码替换为相应的 [`ModPsiUpdater`](#psi-updates) 方法。
 
 </procedure>
 
-<procedure id="migrating-intentions" title="Converting an Intention">
+<procedure id="migrating-intentions" title="将意图转换为操作">
 
-Intentions extending
+意图扩展
 [`PsiElementBaseIntentionAction`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/intention/PsiElementBaseIntentionAction.java)
-can be converted to [`PsiUpdateModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandAction.java):
+可以转换为 [`PsiUpdateModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/PsiUpdateModCommandAction.java)：
 
-1. Replace `extends PsiElementBaseIntentionAction` with `extends PsiUpdateModCommandAction<E>` and pass the class of the element to the constructor.
-2. Move the code from `isAvailable()` to `getPresentation()`.
-3. Move the code from `invoke()` to `invoke(ActionContext, E, ModPsiUpdater)`.
-4. Replace the code that moves the caret, starts a template, or starts renaming an element with the corresponding [`ModPsiUpdater`](#psi-updates) methods.
-5. Remove the `generatePreview()` implementation unless the default preview isn't sufficient.
+1. 将 `extends PsiElementBaseIntentionAction` 替换为 `extends PsiUpdateModCommandAction<E>`，并将元素的类名传递给构造函数。
+2. 将 `isAvailable()` 中的代码移动到 `getPresentation()` 中。
+3. 将 `invoke()` 中的代码移动到 `invoke(ActionContext, E, ModPsiUpdater)` 中。
+4. 将移动光标、启动模板或启动元素重命名的代码替换为相应的 [`ModPsiUpdater`](#psi-updates) 方法。
+5. 除非默认预览不足，否则移除 `generatePreview()` 的实现。
 
 </procedure>
 
-If an intention or a quick fix can't be converted, because it needs UI or modifications that the ModCommand API doesn't support,
-keep it and additionally provide a simplified [`ModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java) version of it.
-Environments that can only execute commands, for example, headless applications, use this version instead.
-IntelliJ Platform-based IDEs still use the original intention or quick fix.
-Since 2026.3, implement one of the following experimental interfaces and return the simplified action from `getFallbackModCommandAction()`:
+如果意图或快速修复无法转换，因为其需要 UI 或 ModCommandAPI 不支持的修改，则
+保留它，并额外提供其简化版 [`ModCommandAction`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/ModCommandAction.java)。
+仅能执行命令的环境（例如无头应用）应使用此版本。
+基于 IntelliJ 平台的 IDE 仍使用原始的意图操作或快速修复。
+自 2026.3 版本起，实现以下其中一个实验性接口，并返回来自 `getFallbackModCommandAction()` 的简化操作：
 
-* [`IntentionActionWithModCommandFallback`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionActionWithModCommandFallback.java) for intentions.
-  If the intention doesn't override `generatePreview()`, the IntelliJ Platform builds its preview from the fallback action.
-* [`LocalQuickFixWithModCommandFallback`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/LocalQuickFixWithModCommandFallback.java) for quick fixes.
+* 用于意图操作的 [`IntentionActionWithModCommandFallback`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionActionWithModCommandFallback.java)。
+  如果意图未覆盖 `generatePreview()`，IntelliJ 平台将从备用操作中构建其预览。
+* 用于快速修复的 [`LocalQuickFixWithModCommandFallback`](%gh-ic%/platform/analysis-api/src/com/intellij/modcommand/LocalQuickFixWithModCommandFallback.java)。
 
-For example, [`RenameFix`](%gh-ic%/java/java-impl/src/com/siyeh/ig/fixes/RenameFix.java) runs the rename refactoring in the IDE,
-and its fallback action only starts renaming the element with `ModPsiUpdater.rename()`.
+例如，[`RenameFix`](%gh-ic%/java/java-impl/src/com/siyeh/ig/fixes/RenameFix.java) 在 IDE 中执行重命名重构，
+而其备用操作仅使用 `ModPsiUpdater.rename()` 开始对元素进行重命名。

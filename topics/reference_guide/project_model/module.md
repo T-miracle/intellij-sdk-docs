@@ -1,71 +1,71 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
-# Module
+# 模块
 
 <tldr>
 
-**Product Help**: [Modules](https://www.jetbrains.com/help/idea/modules.html)
+**产品帮助**：[模块](https://www.jetbrains.com/help/idea/modules.html)
 
 </tldr>
 
-<link-summary>Modules represent a unit of a project.</link-summary>
+<link-summary>模块代表项目的一个单元。</link-summary>
 
-A module is a discrete unit of functionality that can be run, tested, and debugged independently.
-Modules include such things as source code, build scripts, unit tests, deployment descriptors, etc.
+模块是功能的独立单元，可以独立运行、测试和调试。
+模块包含源代码、构建脚本、单元测试、部署描述符等。
 
-## Module Components
+## 模块组件 {id="module-components"}
 
-### Content Roots
+### 内容根目录 {id="content-roots"}
 
-A content root ([`ContentEntry`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ContentEntry.java)) is a directory whose files belong to the module (source code, resources, etc.).
-A content root defines the filesystem boundary for the module — only files under a content root are considered part of the module.
-Each directory can belong to one and only one module; it is not possible to share a content root between multiple modules.
-A module may have multiple content roots.
+一个内容根目录（[`ContentEntry`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ContentEntry.java)）是其文件属于模块的目录（源代码、资源等）。
+一个内容根目录定义了模块的文件系统边界——只有内容根目录下的文件才被视为属于该模块。
+每个目录只能属于一个模块；不可能在多个模块之间共享一个内容根目录。
+一个模块可以拥有多个内容根目录。
 
-Within each content root, specific subdirectories can be designated as [source roots](#source-roots) or [exclude roots](#exclude-roots).
-Both are represented as subinterfaces of [`ContentFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ContentFolder.java).
+在每个内容根目录内，可以指定特定的子目录为 [源根](#source-roots) 或 [排除根](#exclude-roots)。
+两者都表示为 [`ContentFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ContentFolder.java) 的子接口。
 
-### Source Roots
+### 源根目录 {id="source-roots"}
 
-A source root ([`SourceFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/SourceFolder.java)) marks a directory within a content root that contains source or resource files.
-A content root can have multiple source roots underneath it.
-Source roots can have different types: regular source roots, test source roots, resource roots, test resource roots, etc.
-There is a single `SourceFolder` interface for all root types — they are distinguished by their [`JpsModuleSourceRootType`](%gh-ic%/jps/model-api/src/org/jetbrains/jps/model/module/JpsModuleSourceRootType.java), not by separate classes.
+一个源根目录（[`SourceFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/SourceFolder.java)）标记了内容根目录内的一个目录，该目录包含源文件或资源文件。
+一个内容根目录可以包含多个源根目录。
+源根目录可以有不同的类型：常规源根目录、测试源根目录、资源根目录、测试资源根目录等。
+所有根类型共享一个 `SourceFolder` 接口——它们通过其 [`JpsModuleSourceRootType`](%gh-ic%/jps/model-api/src/org/jetbrains/jps/model/module/JpsModuleSourceRootType.java) 进行区分，而不是通过不同的类。
 
-In IntelliJ IDEA, source roots are used as roots of the package hierarchy structure.
-Java classes directly under a source root will be in the root package.
-Source roots can also be used to implement more fine-grained dependency checks.
-Code under a regular source root cannot depend on code under a test source root.
+在 IntelliJ IDEA 中，源根目录被用作包层次结构的根。
+位于源根目录下的 Java 类将属于根包。
+源根目录也可以用于实现更精细的依赖检查。
+常规源根目录下的代码不能依赖于测试源根目录下的代码。
 
-> Not all other IntelliJ Platform-based IDEs use source roots.
+> 并非所有基于 IntelliJ 平台的 IDE 都使用源根目录。
 
-### Exclude Roots
+### 排除根目录 {id="exclude-roots"}
 
-An exclude root ([`ExcludeFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ExcludeFolder.java)) marks a directory within a content root whose contents are excluded from indexing, code completion, search, navigation, and compilation.
-Typical uses include build output directories, generated files, or large data directories that should not be processed by the IDE.
+一个排除根（[`ExcludeFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ExcludeFolder.java)）标记了一个内容根目录内的目录，其内容将被排除在索引、代码补全、搜索、导航和编译之外。
+典型用途包括构建输出目录、生成文件或不应被 IDE 处理的大型数据目录。
 
-### Order Entries
+### 顺序条目 {id="order-entries"}
 
-The dependencies of a module, which are stored in an ordered list.
-A dependency can be a reference to an [SDK](sdk.md), a [library](library.md), or another module.
+模块的依赖项，存储在一个有序列表中。
+一个依赖项可以是针对一个 [SDK](sdk.md)、一个 [库](library.md) 或另一个模块的引用。
 
-### Facets
+### 面向特性（Facets） {id="facets"}
 
-The list of framework-specific configuration entries represented in a dedicated [facet](facet.md).
+以专用 [面板](facet.md) 表示的框架特定配置条目列表。
 
-### Other
+### 其他 {id="other"}
 
-In addition to that, a module can store other settings, such as a module-specific [SDK](sdk.md), compile output path settings, etc.
-Plugins can store additional data associated with a module by creating facets or module-level components.
+除此之外，模块还可以存储其他设置，例如模块特定的 [SDK](sdk.md)、编译输出路径设置等。
+插件可以通过创建面元（facets）或模块级组件来存储与模块相关的额外数据。
 
-## Working with Modules
+## 模块的使用 {id="working-with-modules"}
 
 <include from="project.md" element-id="useWorkspaceModelAPI"/>
 
-The IntelliJ Platform provides a number of classes and interfaces to work with modules:
+IntelliJ 平台提供了多个类和接口，用于处理模块：
 
 * [`Module`](%gh-ic%/platform/core-api/src/com/intellij/openapi/module/Module.java)
-* [`ModuleUtil`](%gh-ic%/platform/lang-api/src/com/intellij/openapi/module/ModuleUtil.java) and [`ModuleUtilCore`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/module/ModuleUtilCore.java)
+* [`ModuleUtil`](%gh-ic%/platform/lang-api/src/com/intellij/openapi/module/ModuleUtil.java) 和 [`ModuleUtilCore`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/module/ModuleUtilCore.java)
 * [`ModuleManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/module/ModuleManager.kt)
 * [`ModuleRootManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootManager.java)
 * [`ModuleRootModel`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootModel.java)
@@ -76,33 +76,33 @@ The IntelliJ Platform provides a number of classes and interfaces to work with m
 * [`SourceFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/SourceFolder.java)
 * [`ExcludeFolder`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ExcludeFolder.java)
 
-This section discusses how to complete some common tasks related to management of modules.
+本节讨论如何完成与模块管理相关的常见任务。
 
-See [Changing the Project Structure](project.md#changing-the-project-structure) for information on modifying project/module structure.
+请参阅 [修改项目结构](project.md#changing-the-project-structure) 以获取有关修改项目/模块结构的信息。
 
-### How do I get a list of modules the project includes?
+### 如何获取项目包含的模块列表？ {id="how-do-i-get-a-list-of-modules-the-project-includes"}
 
-Use the `ModuleManager.getModules()` method.
+使用 `ModuleManager.getModules()` 方法。
 
-### How do I get dependencies and classpath of a module?
+### 如何获取模块的依赖项和类路径？ {id="how-do-i-get-dependencies-and-classpath-of-a-module"}
 
-_Order entries_ include SDK, libraries and other modules the module uses.
-In the IntelliJ IDEA UI, order entries for a module are shown on the <control>Dependencies</control> tab of the <control>Project Structure</control> dialog box.
+_顺序条目_ 包括模块使用的 SDK、库和其他模块。
+在 IntelliJ IDEA UI 中，模块的顺序条目显示在 <control>Dependencies</control> 选项卡的 <control>Project Structure</control> 对话框中。
 
-To explore the module dependencies, use [`OrderEnumerator`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/OrderEnumerator.java).
+要探索模块依赖关系，请使用 [`OrderEnumerator`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/OrderEnumerator.java)。
 
-The following code snippet illustrates how to get classpath (classes root of all dependencies) for a module:
+以下代码片段展示了如何获取模块的类路径（所有依赖项的类根路径）：
 
 ```java
 VirtualFile[] roots = ModuleRootManager.getInstance(module).orderEntries().classes().getRoots();
 ```
 
-### How do I get the SDK the module uses?
+### 如何获取模块使用的 SDK？ {id="how-do-i-get-the-sdk-the-module-uses"}
 
-Use the `ModuleRootManager.getSdk()` method.
-This method returns a value of the [`Sdk`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/projectRoots/Sdk.java) type.
+使用 `ModuleRootManager.getSdk()` 方法。
+此方法返回 [`Sdk`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/projectRoots/Sdk.java) 类型的值。
 
-The following code snippet illustrates how to get detailed information on SDK the specified module uses:
+以下代码片段说明了如何获取指定模块所使用的 SDK 的详细信息：
 
 ```java
 ModuleRootManager moduleRootManager = ModuleRootManager.getInstance(module);
@@ -113,10 +113,10 @@ String jdkInfo = "Module: " + module.getName() +
     " SDK home directory: " + sdk.getHomePath();
 ```
 
-### How do I get a list of modules on which this module directly depends?
+### 我该如何获取当前模块直接依赖的模块列表？ {id="how-do-i-get-a-list-of-modules-on-which-this-module-directly-depends"}
 
-Use the `ModuleRootManager.getDependencies()` method to get an array of the `Module` type values or the `ModuleRootManager.getDependencyModuleNames()` to get an array of module names.
-To clarify, consider the following code snippet:
+使用 `ModuleRootManager.getDependencies()` 方法获取 `Module` 类型值的数组，或使用 `ModuleRootManager.getDependencyModuleNames()` 获取模块名称的数组。
+为了更清楚，考虑以下代码片段：
 
 ```java
 ModuleRootManager moduleRootManager = ModuleRootManager.getInstance(module);
@@ -124,21 +124,21 @@ Module[] dependentModules = moduleRootManager.getDependencies();
 String[] dependentModulesNames = moduleRootManager.getDependencyModuleNames();
 ```
 
-### How do I get a list of modules that depend on this module?
+### 我该如何获取依赖于当前模块的模块列表？ {id="how-do-i-get-a-list-of-modules-that-depend-on-this-module"}
 
-Use the `ModuleManager.getModuleDependentModules(module)` method.
+使用 `ModuleManager.getModuleDependentModules(module)` 方法。
 
-Note that `ModuleManager.isModuleDependent()` also checks whether a module (*module1*) depends on another specified module (*module2*), in the following way:
+注意 `ModuleManager.isModuleDependent()` 也会检查某个模块（*module1*）是否依赖于另一个指定的模块（*module2*），具体如下：
 
 ```java
 boolean isDependent = ModuleManager.getInstance(project).isModuleDependent(module1, module2);
 ```
 
-### How do I get a module to which the specified file or PSI element belongs?
+### 我该如何获取指定文件或 PSI 元素所属的模块？ {id="how-do-i-get-a-module-to-which-the-specified-file-or-psi-element-belongs"}
 
-* To get the project module to which the specified file belongs, use the `ModuleUtil.findModuleForFile()` static method.
+* 要获取指定文件所属的项目模块，请使用 `ModuleUtil.findModuleForFile()` 静态方法。
 
-  To clarify, consider the following code snippet:
+  为了更清楚，考虑以下代码片段：
 
 ```java
 String pathToFile = "/Users/john/plugins/myPlugin/src/MyAction.java";
@@ -147,38 +147,38 @@ Module module = ModuleUtil.findModuleForFile(virtualFile, myProject);
 String moduleName = module == null ? "Module not found" : module.getName();
 ```
 
-* To get the project module to which the specified [PSI element](psi_elements.md) belongs, use the `ModuleUtil.findModuleForPsiElement()` method.
+* 要获取指定 [PSI 元素](psi_elements.md) 所属的项目模块，请使用 `ModuleUtil.findModuleForPsiElement()` 方法。
 
-### Storing a Reference to a Module
+### 存储对模块的引用 {id="storing-a-reference-to-a-module"}
 
-Use [`ModulePointer`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/module/ModulePointer.java) to store a reference to a `Module` by its instance or name.
-A removal or rename of the `Module` will be tracked automatically.
+使用 [`ModulePointer`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/module/ModulePointer.java) 以实例或名称存储对 `Module` 的引用。
+`Module` 的删除或重命名将被自动跟踪。
 
-### Accessing Module Roots
+### 访问模块根路径 {id="accessing-module-roots"}
 
-Information about module roots can be accessed via [`ModuleRootManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootManager.java).
-For example, the following snippet shows how to access the content roots of a module:
+模块根路径的信息可通过 [`ModuleRootManager`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootManager.java) 获取。
+例如，以下代码片段展示了如何访问模块的内容根路径：
 
 ```java
 VirtualFile[] contentRoots = ModuleRootManager.getInstance(module).getContentRoots();
 ```
 
-### Checking Belonging to a Module Source Root
+### 检查文件或目录是否属于模块源根 {id="checking-belonging-to-a-module-source-root"}
 
-To check if a virtual file or directory belongs to a module source root, use the `ProjectFileIndex.getSourceRootForFile()` method.
-This method returns `null` if the file or directory does not belong to any source root of modules in the project.
+为了检查虚拟文件或目录是否属于模块源根，使用 `ProjectFileIndex.getSourceRootForFile()` 方法。
+如果该文件或目录不属于项目中任何模块的源根，此方法将返回 `null`。
 
 ```java
 VirtualFile moduleSourceRoot = ProjectRootManager.getInstance(project).getFileIndex().getSourceRootForFile(virtualFileOrDirectory);
 ```
 
-### Java: Compiler Output Properties
+### Java：编译输出属性 {id="java-compiler-output-properties"}
 
-Obtain [`CompilerModuleExtension`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/CompilerModuleExtension.java) for given `Module` instance to access <control>Compiler Output</control> path related properties.
+通过给定的 `Module` 实例获取 [`CompilerModuleExtension`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/CompilerModuleExtension.java)，以访问与 <control>Compiler Output</control> 路径相关的属性。
 
-## Receiving Notifications About Module Changes
+## 接收模块变更通知 {id="receiving-notifications-about-module-changes"}
 
-To receive notifications about module changes (modules being added, removed or renamed), use the [message bus](messaging_infrastructure.md) and the `ProjectTopics.MODULES` topic:
+为了接收有关模块变更（模块被添加、删除或重命名）的通知，请使用 [消息总线](messaging_infrastructure.md) 和 `ProjectTopics.MODULES` 主题：
 
 ```java
 project.getMessageBus().connect().subscribe(
@@ -191,4 +191,4 @@ project.getMessageBus().connect().subscribe(
     });
 ```
 
-[Declarative registration](plugin_listeners.md) is available as well.
+[声明式注册](plugin_listeners.md) 也可单独使用。

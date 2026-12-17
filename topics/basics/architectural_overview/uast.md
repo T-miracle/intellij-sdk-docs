@@ -1,50 +1,50 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# UAST – Unified Abstract Syntax Tree
+# UAST – 统一抽象语法树
 
-<link-summary>Handle different JVM languages syntax trees with a single implementation.</link-summary>
+<link-summary>使用单一实现处理不同 JVM 语言的语法树。</link-summary>
 
-UAST (Unified Abstract Syntax Tree) is an abstraction layer on the [PSI](psi_elements.md) of different programming languages targeting the JVM (Java Virtual Machine).
-It provides a unified API for working with common language elements like classes and method declarations, literal values, and control flow operators.
+UAST（统一抽象语法树）是针对 JVM（Java 虚拟机）上不同编程语言的语法树的抽象层。[PSI](psi_elements.md)。
+它为处理常见的语言元素（如类和方法声明、字面量值以及控制流操作符）提供了统一的 API。
 
-Different JVM languages have their own [PSI](psi_elements.md), but many IDE features like inspections, gutter markers, reference injection, and many others work the same way for all these languages.
-Using UAST allows providing features that will work across all [supported JVM languages](#which-languages-are-supported) using a single implementation.
+不同的 JVM 语言各自有其自己的 [PSI](psi_elements.md)，但许多 IDE 功能（如检查、编辑栏标记、引用注入等）在这些语言之间表现一致。
+使用 UAST 可以通过单一实现为所有 [支持的 JVM 语言](#which-languages-are-supported) 提供一致的功能。
 
-Presentation [Writing IntelliJ Plugins for Kotlin](https://www.youtube.com/watch?v=j2tvi4GbOr4) offers a thorough overview of using UAST in real-world scenarios.
-See also the [AST/UAST](https://googlesamples.github.io/android-custom-lint-rules/api-guide.md.html#astanalysis) section from the _Android Lint API Guide_.
+Presentation [使用 Kotlin 编写 IntelliJ 插件](https://www.youtube.com/watch?v=j2tvi4GbOr4) 详细介绍了 UAST 在实际场景中的使用方法。
+参阅 _Android Lint API Guide_ 中的 [AST/UAST](https://googlesamples.github.io/android-custom-lint-rules/api-guide.md.html#astanalysis) 部分。
 
-### When should I use UAST?
+### 在什么情况下应使用 UAST？ {id="when-should-i-use-uast"}
 
-For plugins, that should work for all JVM languages in the same way.
+对于插件而言，应确保其在所有 JVM 语言中表现一致。
 
-Some known examples are:
-* [Spring Framework](spring_api.md)
+一些已知示例包括：
+* [Spring 框架](spring_api.md)
 * [Android Studio](android_studio.md)
 * [Plugin DevKit](%gh-ic%/plugins/devkit/devkit-core)
 
-### Which languages are supported?
+### 哪些语言被支持？ {id="which-languages-are-supported"}
 
-* Java: full support
-* Kotlin: full support
-* Scala: beta, but full support
-* Groovy: declarations only, method bodies not supported
+* Java：完整支持
+* Kotlin：完整支持
+* Scala：beta 版本，但支持完整
+* Groovy：仅支持声明，不支持方法体
 
-### What about modifying PSI?
+### 那么修改 PSI 会怎样？ {id="what-about-modifying-psi"}
 
-UAST is a read-only API.
-[`UastCodeGenerationPlugin`](%gh-ic%/uast/uast-common-ide/src/org/jetbrains/uast/generate/UastCodeGenerationPlugin.kt) and [`JvmElementActionsFactory`](%gh-ic%/java/java-analysis-api/src/com/intellij/lang/jvm/actions/JvmElementActionsFactory.kt) are experimental and currently not recommended for external usage.
+UAST 是一个只读 API。
+[`UastCodeGenerationPlugin`](%gh-ic%/uast/uast-common-ide/src/org/jetbrains/uast/generate/UastCodeGenerationPlugin.kt) 和 [`JvmElementActionsFactory`](%gh-ic%/java/java-analysis-api/src/com/intellij/lang/jvm/actions/JvmElementActionsFactory.kt) 当前处于实验阶段，不推荐外部使用。
 
-## Working with UAST
+## 使用 UAST {id="working-with-uast"}
 
-The base element of UAST is [`UElement`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/baseElements/UElement.kt).
-All common base sub-interfaces are located in the [declarations](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/declarations) and [expressions](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/expressions) directories of the **uast** module.
+UAST 的基础元素是 [`UElement`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/baseElements/UElement.kt)。
+所有常见的基础子接口位于 **uast** 模块的 [声明](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/declarations) 和 [表达式](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/expressions) 目录中。
 
-All these sub-interfaces provide methods to get the information about common syntax elements:
-[`UClass`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/declarations/UClass.kt) about class declarations, [`UIfExpression`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/controlStructures/UIfExpression.kt) about conditional expressions, and so on.
+所有这些子接口都提供了获取常见语法元素信息的方法：
+关于类声明的 [`UClass`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/declarations/UClass.kt)，关于条件表达式的 [`UIfExpression`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/controlStructures/UIfExpression.kt)，等等。
 
-### PSI to UAST Conversion
+### PSI 到 UAST 的转换 {id="psi-to-uast-conversion"}
 
-To obtain UAST for a given `PsiElement` of one of the supported languages, use [`UastFacade`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/UastContext.kt) or [`UastContextKt.toUElement()`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/UastContext.kt):
+要获取某一种支持语言的给定 `PsiElement` 的 UAST，可使用 [`UastFacade`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/UastContext.kt) 或 [`UastContextKt.toUElement()`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/UastContext.kt)：
 
 <tabs group="languages">
 <tab title="Java" group-key="java">
@@ -63,9 +63,9 @@ element.toUElement()
 </tab>
 </tabs>
 
-To convert `PsiElement` to the specific `UElement`, use one of the following approaches:
+要将 `PsiElement` 转换为特定的 `UElement`，可采用以下方法之一：
 
-- for simple conversion:
+- 对于简单转换：
 
   <tabs group="languages">
   <tab title="Java" group-key="java">
@@ -84,7 +84,7 @@ To convert `PsiElement` to the specific `UElement`, use one of the following app
   </tab>
   </tabs>
 
-- for conversion to one of different given options:
+- 对于转换为给定的不同选项：
 
   <tabs group="languages">
   <tab title="Java" group-key="java">
@@ -105,9 +105,9 @@ To convert `PsiElement` to the specific `UElement`, use one of the following app
   </tab>
   </tabs>
 
-- in some cases, `PsiElement` could represent several `UElement`s.
-  For instance, the parameter of a primary constructor in Kotlin is `UField` and `UParameter` at the same time.
-  When needing all options, use:
+- 在某些情况下，`PsiElement` 可以表示多个 `UElement`。
+  例如，在 Kotlin 中，主构造函数的参数既是 `UField` 又是 `UParameter`。
+  当需要所有选项时，使用：
 
   <tabs group="languages">
   <tab title="Java" group-key="java">
@@ -128,146 +128,146 @@ To convert `PsiElement` to the specific `UElement`, use one of the following app
   </tab>
   </tabs>
 
-> It is always better to convert to the specific type of `UElement`, rather than to convert without a type and then cast to the specific type:
-> * Because of performance: `toUElement()` with type is fail-fast
-> * Because of possibly getting different results in some cases: conversion with type is more predictable
+> 始终最好将 `UElement` 转换为具体的类型，而不是先无类型转换再强制转换为具体类型：
+> * 由于性能原因：带类型的 `toUElement()` 是快速失败的
+> * 由于在某些情况下可能得到不同的结果：带类型的转换更可预测
 >
 {style="note"}
 
-### UAST to PSI Conversion
+### UAST 到 PSI 的转换 {id="uast-to-psi-conversion"}
 
-Sometimes it's required to get from the `UElement` back to sources of the underlying language.
-For that purpose, the `UElement#sourcePsi` property returns the corresponding `PsiElement` of the original language.
+有时需要从 `UElement` 回退到底层语言的源代码。
+为此，`UElement#sourcePsi` 属性返回原始语言对应的 `PsiElement`。
 
-The `sourcePsi` is a "physical" `PsiElement`, and it is mostly used for getting text ranges in the original file (e.g., for highlighting).
-Avoid casting the `sourcePsi` to specific classes because it means falling back from the UAST abstraction to the language-specific PSI.
-Some `UElement` are "virtual" and thus do not have `sourcePsi`.
-For some `UElement`, the `sourcePsi` could be different from the element from which the `UElement` was obtained.
+`sourcePsi` 是一个“物理”的 `PsiElement`，主要用于在原始文件中获取文本范围（例如用于高亮显示）。
+避免将 `sourcePsi` 转换为特定类，因为这意味着从 UAST 抽象层回落到语言特定的 PSI。
+一些 `UElement` 是“虚拟”的，因此没有 `sourcePsi`。
+对于某些 `UElement`，`sourcePsi` 可能与获取 `UElement` 的元素不同。
 
-Also, there is a `UElement#javaPsi` property that returns a "Java-like" `PsiElement`.
-It is a "fake" `PsiElement` to make different JVM languages emulate Java language to keep compatibility with Java-API.
-For instance, when calling `MethodReferencesSearch.search(PsiMethod)`, only Java natively provides `PsiMethod`;
-other JVM languages thus provide a "fake" `PsiMethod` via `UMethod#javaPsi`.
+此外，还存在一个 `UElement#javaPsi` 属性，返回一个“Java 风格”的 `PsiElement`。
+这是一个“伪”`PsiElement`，用于使不同的 JVM 语言模拟 Java 语言，以保持与 Java API 的兼容性。
+例如，当调用 `MethodReferencesSearch.search(PsiMethod)` 时，只有 Java 原生提供 `PsiMethod`；
+其他 JVM 语言因此通过 `UMethod#javaPsi` 提供一个“伪”`PsiMethod`。
 
-Note that `UElement#javaPsi` is physical for Java only.
-Thus, `UElement#sourcePsi` should be used to obtain text-range or an anchor element for inspection warnings/gutter marker placement.
+注意，`UElement#javaPsi` 仅对 Java 是物理存在的。
+因此，`UElement#sourcePsi` 应用于获取文本范围或锚点元素，用于检查警告或编辑器边缘标记的放置。
 
-In short:
+总之：
 
 `sourcePsi`:
 
- * is physical: represents a real existing `PsiElement` in the sources of the original language
- * can be used for highlighting, PSI modifications, creating smart-pointers, etc.
- * should not be cast unless absolutely required (for instance, handling a language-specific case)
+ * 是物理的：表示在原始语言源码中真实存在的 `PsiElement`
+ * 可用于高亮显示、PSI 修改、创建智能指针等操作。
+ * 除非绝对必要（例如处理特定语言情况），否则不应进行类型转换
 
 `javaPsi`:
 
- * should be used only as a representation of JVM-visible declarations: `PsiClass`, `PsiMethod`, `PsiField` for getting their names, types, parameters, etc., or to pass them to methods that accept Java-PSI declarations
- * not guaranteed to be physical: could not exist in sources
- * not modifiable: calling modification methods could throw exceptions for non-Java languages
+ * 应仅用于表示 JVM 可见的声明：`PsiClass`、`PsiMethod`、`PsiField` 用于获取其名称、类型、参数等信息，或传递给接受 Java-PSI 声明的方法
+ * 无法保证是物理的：可能在源码中不存在
+ * 不可修改：调用修改方法可能会在非 Java 语言中抛出异常
 
-Note: both `sourcePsi` and `javaPsi` can be [converted](#psi-to-uast-conversion) back to the `UElement`.
+注意：`sourcePsi` 和 `javaPsi` 都可以被 [转换后的](#psi-to-uast-conversion) 转换回 `UElement`。
 
-## UAST Visitors
+## UAST 访问器 {id="uast-visitors"}
 
-In UAST there is no unified way to get _children_ of the `UElement` (though it is possible to get its parent via `UElement#uastParent`).
-Thus, the only way to walk the UAST as a tree is passing the
-[`UastVisitor`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/visitor/UastVisitor.kt) to `UElement.accept()` method.
+在 UAST 中，没有统一的方式获取 `UElement` 的_子节点_（尽管可以通过 `UElement#uastParent` 获取其父节点）。
+因此，要按树结构遍历 UAST，唯一的方法是将
+[`UastVisitor`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/visitor/UastVisitor.kt) 传给 `UElement.accept()` 方法。
 
-Note: there is a convention in UAST-visitors that a visitor will not be passed to children if `visit*()` returns `true`.
-Otherwise, `UastVisitor` will continue the walk into depth.
+注意：在 UAST-访问器中有一个约定，如果 `visit*()` 返回 `true`，则不会将访问器传递给子节点。
+否则，`UastVisitor` 将继续深入遍历。
 
-`UastVisitor` can be converted to [`PsiElementVisitor`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiElementVisitor.java) using [`UastVisitorAdapter`](%gh-ic%/java/java-analysis-api/src/com/intellij/uast/UastVisitorAdapter.java)
-or [`UastHintedVisitorAdapter`](%gh-ic%/java/java-analysis-api/src/com/intellij/uast/UastHintedVisitorAdapter.kt).
-The latter is preferable as it offers better performance and more predictable results.
+`UastVisitor` 可以使用 [`UastVisitorAdapter`](%gh-ic%/java/java-analysis-api/src/com/intellij/uast/UastVisitorAdapter.java) 转换为 [`PsiElementVisitor`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiElementVisitor.java)
+或者 [`UastHintedVisitorAdapter`](%gh-ic%/java/java-analysis-api/src/com/intellij/uast/UastHintedVisitorAdapter.kt).
+后者更推荐，因为它提供了更好的性能和更可预测的结果。
 
-As a general rule, it's recommended to abstain from using `UastVisitor`: if there is no need to process many `UElement`s of different types and if the structure of elements is not very important, then it is better to walk the PSI-tree using `PsiElementVisitor` and [convert](#psi-to-uast-conversion) each `PsiElement` to its corresponding UAST explicitly via `UastContext.toUElement()`.
+通常情况下，建议避免使用 `UastVisitor`：如果无需处理多种类型的 `UElement`，且元素结构不重要，则最好通过 `PsiElementVisitor` 和 [转换](#psi-to-uast-conversion) 遍历 PSI 树，并通过 `UastContext.toUElement()` 显式将每个 `PsiElement` 映射到其对应的 UAST。
 
-See also inspection <control>Plugin DevKit | Code | 'UastHintedVisitorAdapter' hints problems</control> (2024.2+).
+参阅检查项 <control>Plugin DevKit | Code | 'UastHintedVisitorAdapter' hints problems</control>（2024.2+）。
 
-## UAST Performance Hints
+## UAST 性能提示 {id="uast-performance-hints"}
 
-UAST is not a zero-cost abstraction: [some methods](https://youtrack.jetbrains.com/issue/KT-29856) could be unexpectedly expensive for some languages,
-so be careful with optimizations because it could yield the opposite effect.
+UAST 并不是零成本的抽象：[一些方法](https://youtrack.jetbrains.com/issue/KT-29856) 在某些语言中可能意外地代价高昂，
+因此在进行优化时需谨慎，否则可能导致相反的效果。
 
-[Converting](#psi-to-uast-conversion) to `UElement` also could require resolve for some languages in some cases, again, possibly unexpectedly expensive.
-Converting to UAST should be performed only when necessary.
-For instance, converting the whole `PsiFile` to `UFile` and then walk it solely to collect `UMethod` declarations is inefficient.
-Instead, walk the `PsiFile` and convert each encountered matching element to `UMethod` explicitly.
+将 [转换](#psi-to-uast-conversion) 转换为 `UElement` 在某些语言和某些情况下也可能需要解析，再次可能意外地代价高昂。
+仅在必要时才应进行到 UAST 的转换。
+例如，将整个 `PsiFile` 转换为 `UFile` 后再仅遍历以收集 `UMethod` 的声明是低效的。
+相反，应遍历 `PsiFile`，并显式地将遇到的每个匹配元素转换为 `UMethod`。
 
-UAST is lazy when passing visitors to `UElement.accept()` or getting `UElement#uastParent`.
+当将访问者传递给 `UElement.accept()` 或获取 `UElement#uastParent` 时，UAST 是惰性的。
 
-For really hard performance optimization consider using `UastLanguagePlugin.getPossiblePsiSourceTypes()` to pre-filter `PsiElement`s before converting them to UAST.
+对于真正困难的性能优化，可考虑使用 `UastLanguagePlugin.getPossiblePsiSourceTypes()` 预先过滤 `PsiElement`，然后再将其转换为 UAST。
 
-## UAST Caveats
+## UAST 注意事项 {id="uast-caveats"}
 
-### `ULiteralExpression` should not be used for strings
+### `ULiteralExpression` 不应用于字符串 {id="uliteralexpression-should-not-be-used-for-strings"}
 
-[`ULiteralExpression`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/expressions/ULiteralExpression.kt) represents literal values like numbers, booleans, and string.
-Although string values are also literals, `ULiteralExpression` is not very handy to work with them.
-For instance, it doesn't handle Kotlin's string interpolations.
-To process string literals when evaluating their value or to perform language injection, use [`UInjectionHost`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/expressions/UInjectionHost.kt) instead.
+[`ULiteralExpression`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/expressions/ULiteralExpression.kt) 表示字面量值，如数字、布尔值和字符串。
+尽管字符串值也是字面量，但 `ULiteralExpression` 在处理它们时并不方便。
+例如，它不支持 Kotlin 的字符串插值。
+若要处理字符串字面量以评估其值或执行语言注入，请使用 [`UInjectionHost`](%gh-ic%/uast/uast-common/src/org/jetbrains/uast/expressions/UInjectionHost.kt)。
 
-### `sourcePsi` and `javaPsi`, `psi` and `UElement` as PSI
+### `sourcePsi` 和 `javaPsi`，`psi` 和 `UElement` 作为 PSI {id="sourcepsi-and-javapsi-psi-and-uelement-as-psi"}
 
-For historical reasons, the relations between `UElement` and `PsiElement` are complicated.
-Some `UElement`s implement `PsiElement`; for instance, `UMethod` implements `PsiMethod`.
-It is strongly discouraged to use `UElement` as `PsiElement`, and Plugin DevKit provides a corresponding inspection (<control>Plugin DevKit | Code | UElement as PsiElement usage</control>).
-This _"implements"_ is considered deprecated and might be removed in the future.
+由于历史原因，`UElement` 与 `PsiElement` 之间的关系较为复杂。
+一些 `UElement` 实现了 `PsiElement`；例如，`UMethod` 实现了 `PsiMethod`。
+强烈不建议将 `UElement` 用作 `PsiElement`，且 Plugin DevKit 提供了一个相应的检查（<control>Plugin DevKit | Code | UElement as PsiElement usage</control>）。
+此“实现”被视为已弃用，未来可能会被移除。
 
-Also, there is the `UElement#psi` property; it returns the same element as `javaPsi` or the `sourcePsi`.
-As it is hard to guess what will be returned, it is also deprecated.
+此外，还有 `UElement#psi` 属性；它返回与 `javaPsi` 相同元素或 `sourcePsi`。
+由于很难猜测其返回值，因此该方式也被弃用。
 
-Thus, `sourcePsi` and `javaPsi` should be the only ways to obtain `PsiElement` from `UElement`.
-See the [corresponding section](#uast-to-psi-conversion).
+因此，`sourcePsi` 和 `javaPsi` 应该是从 `UElement` 获取 `PsiElement` 的唯一方式。
+请参阅 [对应部分](#uast-to-psi-conversion)。
 
-### Using UAST or PSI
+### 使用 UAST 或 PSI {id="using-uast-or-psi"}
 
-UAST provides a unified way to represent JVM compatible declarations via `UMethod`, `UField`, `UClass`, and so on.
-But at the same time, all JVM language plugins implement `PsiMethod`, `PsiClass`, and so on to be compatible with Java.
-These implementations could be [obtained](#uast-to-psi-conversion) via the `UElement#javaPsi` property.
+UAST 通过 `UMethod`、`UField`、`UClass` 等方式提供统一表示 JVM 兼容声明的途径。
+但同时，所有 JVM 语言插件都实现了 `PsiMethod`、`PsiClass` 等接口，以兼容 Java。
+这些实现可通过 `UElement#javaPsi` 属性进行 [获得的](#uast-to-psi-conversion)。
 
-So the question is: "What should I use to represent the Java declaration in my code?".
-The answer is: prefer using `PsiMethod`, `PsiClass` as common interfaces for Java declarations regardless of the JVM language
-and avoid exposing the UAST interfaces in the API.
+因此问题在于：“在代码中应使用什么来表示 Java 声明？”。
+答案是：优先使用 `PsiMethod`、`PsiClass` 作为 Java 声明的通用接口，无论 JVM 语言如何。
+并避免在 API 中暴露 UAST 接口。
 
-Note: for method bodies, there are no such alternatives, so exposing, for instance, the `UExpression` is not discouraged.
-Still, consider exposing the raw `PsiElement` instead.
+注意：对于方法体，不存在这样的替代方案，因此暴露例如 `UExpression` 并不被劝阻。
+仍然，请考虑暴露原始 `PsiElement`。
 
-### UAST/PSI Tree Structure Mismatch
+### UAST/PSI 树结构不匹配 {id="uastpsi-tree-structure-mismatch"}
 
-UAST is an abstraction level on top of PSI of different languages and tries to build a unified tree (see [Inspecting UAST Tree](#inspecting-uast-tree)).
-It leads to the fact that the tree structure could seriously diverge between UAST and original language,
-so no ancestor-descendant relation preserving is guaranteed.
+UAST 是在不同语言的 PSI 基础上构建的一个抽象层级，旨在建立统一的树结构（参阅 [检查 UAST 树](#inspecting-uast-tree)）。
+这导致 UAST 与原始语言之间的树结构可能严重偏离。
+因此，无法保证祖先-后代关系的保持。
 
-For instance, the results of:
+例如，以下结果：
 
 ```kotlin
 generateSequence(uElement, UElement::uastParent).mapNotNull { it.sourcePsi }
 generateSequence(uElement.sourcePsi) { it.parent }
 ```
 
-could be different, not only in the number of elements, but also in their order.
+可能存在差异，不仅体现在元素数量上，还体现在元素顺序上。
 
-## Using UAST in Plugins
+## 在插件中使用 UAST {id="using-uast-in-plugins"}
 
-To use UAST in a plugin, add a [dependency](plugin_dependencies.md) on the bundled [](idea.md#java-plugin).
+要在插件中使用 UAST，请在内置的 [](idea.md#java-plugin) 上添加一个 [依赖](plugin_dependencies.md)。
 
-### Language Extensions
+### 语言扩展 {id="language-extensions"}
 
-To register [extensions](plugin_extensions.md) applicable to UAST, specify `language="UAST"` in their registration in <path>[plugin.xml](plugin_configuration_file.md)</path>.
+要注册适用于 UAST 的 [扩展](plugin_extensions.md)，需在其注册中指定 `language="UAST"` 在 <path>[plugin.xml](plugin_configuration_file.md)</path> 中。
 
-### Inspecting UAST Tree
+### 检查 UAST 树 {id="inspecting-uast-tree"}
 
-To inspect UAST Tree, invoke the [internal action](enabling_internal.md) <ui-path>Tools | Internal Actions | UAST | Dump UAST Tree (By Each PsiElement)</ui-path>.
+要检查 UAST 树，请调用 [内部操作](enabling_internal.md) <ui-path>Tools | Internal Actions | UAST | Dump UAST Tree (By Each PsiElement)</ui-path>。
 
-### Inspections
+### 代码检查 {id="inspections"}
 
-Use [`AbstractBaseUastLocalInspectionTool`](%gh-ic%/java/java-analysis-api/src/com/intellij/codeInspection/AbstractBaseUastLocalInspectionTool.java) as the base class and specify `language="UAST"` in registration.
-If the inspection targets only a subset of default types (`UFile`, `UClass`, `UField`, and `UMethod`), specify `UElement`s as hints in the overloaded constructor to improve performance.
+使用 [`AbstractBaseUastLocalInspectionTool`](%gh-ic%/java/java-analysis-api/src/com/intellij/codeInspection/AbstractBaseUastLocalInspectionTool.java) 作为基类，并在注册中指定 `language="UAST"`。
+如果检查仅针对默认类型的一个子集（`UFile`、`UClass`、`UField` 和 `UMethod`），请在重载构造函数中指定 `UElement` 作为提示，以提升性能。
 
-Use [`ProblemsHolder.registerUProblem()`](%gh-ic%/java/java-analysis-api/src/com/intellij/codeInspection/problemHolderUtil.kt) extension functions for registering problems (2023.2).
+使用 [`ProblemsHolder.registerUProblem()`](%gh-ic%/java/java-analysis-api/src/com/intellij/codeInspection/problemHolderUtil.kt) 扩展函数注册问题（2023.2）。
 
-### Line Marker
+### 行标记 {id="line-marker"}
 
-Use `UastUtils.getUParentForIdentifier()` or `UAnnotationUtils.getIdentifierAnnotationOwner()` for annotations to obtain suitable "identifier" element (see [Line Marker Provider](line_marker_provider.md) for details).
+使用 `UastUtils.getUParentForIdentifier()` 或 `UAnnotationUtils.getIdentifierAnnotationOwner()` 进行注解，以获取合适的“标识符”元素（详情参阅 [行标记提供器](line_marker_provider.md)）。

@@ -1,50 +1,50 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Component Model
+# 组件模型
 
 <web-summary>
-How the IntelliJ Platform hosts the services, extensions, and listeners of plugins in application, project, and module containers, how it creates them, and when it disposes them.
+IntelliJ 平台如何在应用、项目和模块容器中托管插件的服务、扩展和监听器，如何创建它们，以及何时释放它们。
 </web-summary>
 
-<link-summary>How the application, project, and module containers create, provide, and dispose the services, extensions, and listeners of plugins.</link-summary>
+<link-summary>应用、项目和模块容器如何创建、提供并释放插件的服务、扩展和监听器。</link-summary>
 
-Plugins do not create their main objects directly.
-A plugin declares [services](plugin_services.md), [extensions](plugin_extensions.md), and [listeners](plugin_listeners.md)
-in its <path>[plugin.xml](plugin_configuration_file.md)</path> file or with annotations,
-and _containers_ of the IntelliJ Platform create them when they are first needed, pass them their dependencies, and dispose them when they are no longer needed.
+插件不会直接创建其主对象。
+插件声明 [服务](plugin_services.md)，[扩展](plugin_extensions.md)，和 [监听器](plugin_listeners.md)
+在其 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件中或通过注解，
+并且 IntelliJ 平台的 _容器_ 在首次需要时创建它们，传递它们的依赖项，并在不再需要时释放它们。
 
-The container that holds an object defines:
+存储对象的容器定义了：
 
-* Where plugin code gets the object.
-* Which parameters the object receives in its constructor.
-* How long the object lives, and which other objects it can safely reference.
+* 插件代码如何获取该对象。
+* 该对象在构造函数中接收哪些参数。
+* 该对象的生命周期以及它能够安全引用的其他对象。
 
-These rules apply to every plugin.
-Breaking them leads to memory leaks after closing a project, errors after unloading a plugin, and slower IDE startup.
+这些规则适用于每个插件。
+违反这些规则会导致关闭项目后出现内存泄漏、卸载插件时出错以及 IDE 启动变慢。
 
-> The name _component model_ comes from plugin components, which containers created eagerly in older versions of the IntelliJ Platform.
-> [Components](plugin_components.md) are deprecated.
-> New plugins use services, extensions, and listeners instead.
+> _组件模型_ 这个名称源自于插件组件，这些组件在 IntelliJ 平台早期版本中被容器立即创建。
+> [组件](plugin_components.md) 已被弃用。
+> 新插件使用服务、扩展和监听器代替。
 >
 {style="note"}
 
-## Containers
+## 容器 {id="containers"}
 
-Every container implements [`ComponentManager`](%gh-ic%/platform/extensions/src/com/intellij/openapi/components/ComponentManager.java).
-There are three kinds of containers:
+每个容器都实现了 [`ComponentManager`](%gh-ic%/platform/extensions/src/com/intellij/openapi/components/ComponentManager.java)。
+有三种类型的容器：
 
-* The [`Application`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java) container exists once for the whole IDE session.
-  Plugin code gets it with [`ApplicationManager.getApplication()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/ApplicationManager.java).
-* A [`Project`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java) container exists for each open [project](project.md).
-  The _default project_ returned by
+* [`Application`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java) 容器在整个 IDE 会话中仅存在一次。
+  插件代码通过 [`ApplicationManager.getApplication()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/ApplicationManager.java) 获取它。
+* 每个打开的 [项目](project.md) 都有一个 [`Project`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java) 容器。
+  由返回的_默认项目_
   [`ProjectManager.getDefaultProject()`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/project/ProjectManager.java)
-  is a project container too: it stores the template settings for new projects.
-  `Project.isDefault()` returns `true` for it.
-* A [`Module`](%gh-ic%/platform/core-api/src/com/intellij/openapi/module/Module.java) container exists for each [module](module.md) of a project.
+  返回的 _default project_ 也是一个项目容器：它存储新项目模板的设置。
+  `Project.isDefault()` 为它返回 `true`。
+* 一个 [`Module`](%gh-ic%/platform/core-api/src/com/intellij/openapi/module/Module.java) 容器为项目中的每个 [模块](module.md) 存在。
 
-The containers form a hierarchy:
-the application container is the parent of all project containers, and each project container is the parent of the containers of its modules.
-A container never outlives its parent: closing a project disposes its modules, and exiting the IDE closes all projects.
+容器形成一个层次结构：
+应用程序容器是所有项目容器的父容器，每个项目容器又是其模块容器的父容器。
+容器永远不会超过其父容器的生命周期：关闭一个项目会释放其模块，退出 IDE 会关闭所有项目。
 
 ```plantuml
 @startuml
@@ -69,140 +69,140 @@ Project "1" o-- "*" Module : parent of
 @enduml
 ```
 
-Each container holds the objects that plugins declare for its level, and it provides some infrastructure for them:
+每个容器持有插件在其层级上声明的对象，并为其提供一些基础设施：
 
-| Container   | Services                                                                                                         | Extensions of extension points with area | Listeners                | Message bus and coroutine scope |
+| 容器   | 服务                                                                                                         | 具有区域的扩展点扩展 | 监听器                | 消息总线和协程作用域 |
 |-------------|------------------------------------------------------------------------------------------------------------------|------------------------------------------|--------------------------|---------------------------------|
-| Application | `<applicationService>`, [`@Service`](%gh-ic%/platform/core-api/src/com/intellij/openapi/components/Service.java) | `IDEA_APPLICATION` (default)             | `<applicationListeners>` | Yes                             |
-| Project     | `<projectService>`, `@Service(Service.Level.PROJECT)`                                                            | `IDEA_PROJECT`                           | `<projectListeners>`     | Yes                             |
-| Module      | `<moduleService>` ([not recommended](plugin_services.md#types))                                                  | `IDEA_MODULE` (deprecated)               | –                        | No                              |
+| 应用程序 | `<applicationService>`, [`@Service`](%gh-ic%/platform/core-api/src/com/intellij/openapi/components/Service.java) | `IDEA_APPLICATION`（默认）             | `<applicationListeners>` | 是                             |
+| 项目     | `<projectService>`, `@Service(Service.Level.PROJECT)`                                                            | `IDEA_PROJECT`                           | `<projectListeners>`     | 是                             |
+| 模块      | `<moduleService>` ([不推荐](plugin_services.md#types))                                                  | `IDEA_MODULE`（已弃用）               | –                        | 否                              |
 
-Most extension points are application-level, including the ones for project-specific features, such as [inspections](code_inspections_and_intentions.md).
-Their extensions receive the project as a method parameter, so a single extension instance serves all open projects.
-For the message bus of each container, see [](messaging_infrastructure.md).
-For the coroutine scopes of the application and project containers, see [](coroutine_scopes.md).
+大多数扩展点是应用级别的，包括针对项目特定功能的扩展点，例如 [代码检查](code_inspections_and_intentions.md)。
+它们的扩展以项目作为方法参数接收，因此单个扩展实例服务于所有打开的项目。
+关于每个容器的消息总线，请参阅 [](messaging_infrastructure.md)。
+关于应用程序和项目容器的协程作用域，请参阅 [](coroutine_scopes.md)。
 
-## Creating Objects
+## 创建对象 {id="creating-objects"}
 
-When the IntelliJ Platform creates a container, the container registers the services, extensions, and listeners that enabled plugins declare for its level.
-Except for deprecated components, it does not create any instances at this point.
-It creates them on first use:
+当 IntelliJ 平台创建一个容器时，该容器会注册插件声明的在该层级上启用的服务、扩展和监听器。
+除了已弃用的组件外，此时不会创建任何实例。
+它们在首次使用时创建：
 
-* A service when plugin or platform code first [retrieves it](plugin_services.md#retrieving-a-service).
-* The extensions of an extension point when code first requests them, for example, with
+* 当插件或平台代码首次 [获取它](plugin_services.md#retrieving-a-service) 时创建一个服务。
+* 当代码首次请求时创建扩展点的扩展，例如通过
   [`ExtensionPointName.getExtensionList()`](%gh-ic%/platform/extensions/src/com/intellij/openapi/extensions/ExtensionPointName.kt).
-* A listener when the first message is sent to its topic.
+* 当首次向其主题发送消息时创建一个监听器。
 
-Therefore, the objects of a plugin cost nothing until they are used.
-Do not create them early, for example, by retrieving services on IDE startup "to be ready", as this slows down startup for all users of the plugin.
+因此，插件的对象在被使用之前不会产生任何开销。
+不要在 IDE 启动时提前创建它们，例如通过在 IDE 启动时检索服务以“准备就绪”，因为这会减慢所有插件用户的启动速度。
 
-The container creates the instance of a service in the first thread that requests it, and other threads requesting the same service wait until it is ready.
-The creation can't be canceled, and if creating a service requires the same service again, for example, through another service, the container reports an error.
-Keep constructors fast, and do not get other services in constructors, see [](#getting-objects-on-demand).
+容器会在第一个请求该服务的线程中创建该服务的实例，其他请求相同服务的线程则会等待直到服务准备就绪。
+创建过程无法取消，如果创建服务需要再次引用同一个服务，例如通过另一个服务，容器将报告错误。
+保持构造函数快速，并且不要在构造函数中获取其他服务，请参阅 [](#getting-objects-on-demand)。
 
-### Constructor Parameters
+### 构造函数参数 {id="constructor-parameters"}
 
-The container calls a constructor with one of the parameter lists it supports for the object kind and container level:
+容器调用一个构造函数，该构造函数接受容器支持的参数列表之一，用于对象类型和容器级别：
 
-| Object                | Application              | Project                                                            | Module           |
+| 对象                | 应用程序              | 项目                                                            | 模块           |
 |-----------------------|--------------------------|--------------------------------------------------------------------|------------------|
-| Service               | `()`, `(CoroutineScope)` | `()`, `(Project)`, `(CoroutineScope)`, `(Project, CoroutineScope)` | `()`, `(Module)` |
-| Extension or listener | `()`                     | `()`, `(Project)`                                                  | `()`, `(Module)` |
+| 服务               | `()`, `(CoroutineScope)` | `()`, `(Project)`, `(CoroutineScope)`, `(Project, CoroutineScope)` | `()`, `(Module)` |
+| 扩展或监听器 | `()`                     | `()`, `(Project)`                                                  | `()`, `(Module)` |
 
-A `Project` or `Module` parameter receives the container that creates the instance.
-A `CoroutineScope` parameter receives a [service scope](coroutine_scopes.md#service-scopes), which the IntelliJ Platform cancels when the container is disposed or the plugin is unloaded.
+一个 `Project` 或 `Module` 参数接收创建实例的容器。
+一个 `CoroutineScope` 参数接收一个 [服务作用域](coroutine_scopes.md#service-scopes)，当容器被释放或插件被卸载时，IntelliJ 平台会取消该参数。
 
-Injecting other services in constructors is deprecated and not supported for light services, see [](#why-there-is-no-dependency-injection).
+在构造函数中注入其他服务已被弃用，且不支持轻量级服务，请参阅 [](#why-there-is-no-dependency-injection)。
 
-> Use inspection <control>Plugin DevKit | Code | Non-default constructors for service and extension class</control> to highlight constructors with unsupported parameters.
+> 使用检查 <control>Plugin DevKit | Code | Non-default constructors for service and extension class</control> 来突出显示包含不支持参数的构造函数。
 
-## Retrieving Objects
+## 获取对象 {id="retrieving-objects"}
 
-Retrieve an object from the container whose level matches the object's declaration:
+从与对象声明级别匹配的容器中获取对象：
 
-* Application-level services from the `Application`, for example, with `ApplicationManager.getApplication().getService()` or `service<T>()` in Kotlin.
-* Project-level services from the `Project` they belong to, for example, with `project.getService()` or `project.service<T>()` in Kotlin.
-* Extensions of application-level extension points with
+* 来自 `Application` 的应用级服务，例如在 Kotlin 中使用 `ApplicationManager.getApplication().getService()` 或 `service<T>()`。
+* 来自 `Project` 所属的项目级服务，例如在 Kotlin 中使用 `project.getService()` 或 `project.service<T>()`。
+* 对应用级扩展点的扩展，带有
   [`ExtensionPointName.getExtensionList()`](%gh-ic%/platform/extensions/src/com/intellij/openapi/extensions/ExtensionPointName.kt),
-  and extensions of project-level extension points with
+  以及对项目级扩展点的扩展，带有
   [`ProjectExtensionPointName.getExtensions(project)`](%gh-ic%/platform/extensions/src/com/intellij/openapi/extensions/ProjectExtensionPointName.kt).
 
-Retrieving a service from the wrong container doesn't fail, but it doesn't work as expected either:
+从错误的容器中获取服务不会失败，但也不会按预期工作：
 
-* A project container finds an application-level service declared in <path>plugin.xml</path> through its parent, but logs an error.
-* A container creates a light service when code retrieves it from this container, regardless of the level in the `@Service` annotation.
-  For example, retrieving an application-level light service from a project creates a separate instance for this project.
+* 项目容器会通过其父容器找到在 <path>plugin.xml</path> 中声明的应用级服务，但会记录错误日志。
+* 容器在代码获取服务时会创建一个轻量级服务，无论该服务在 `@Service` 注解中属于哪一层级。
+  例如，从项目容器中获取应用级轻量级服务时，会为该项目创建一个独立实例。
 
-Use inspection <control>Plugin DevKit | Code | Incorrect service retrieving</control> to highlight such calls.
+使用检查项 <control>Plugin DevKit | Code | Incorrect service retrieving</control> 来突出显示此类调用。
 
-When code must not create a service that doesn't exist yet, for example, to clean up the service's data only if it was used,
-call [`ComponentManager.getServiceIfCreated()`](%gh-ic%/platform/extensions/src/com/intellij/openapi/components/ComponentManager.java) (`serviceIfCreated<T>()` in Kotlin).
+当代码必须不创建尚未存在的服务时，例如，仅在服务被使用时才清理其数据，
+调用 [`ComponentManager.getServiceIfCreated()`](%gh-ic%/platform/extensions/src/com/intellij/openapi/components/ComponentManager.java)（`serviceIfCreated<T>()` 在 Kotlin 中）。
 
-Retrieve an object each time code needs it, and do not keep it in a field for later use.
-The reasons follow from the lifetimes of objects, described in the next section, and are summarized in [](#getting-objects-on-demand).
+每次代码需要对象时都获取一个实例，不要将其保留在字段中以供后续使用。
+原因源自下一部分中描述的对象生命周期，详见 [](#getting-objects-on-demand)。
 
-## Lifetimes
+## 生命周期 {id="lifetimes"}
 
-An object lives as long as both its container and its plugin.
-The IntelliJ Platform creates it on first use, as described in [](#creating-objects), and ends its life in one of two cases:
-when the container is disposed, or when the plugin is unloaded.
+一个对象的生命周期与它的容器和插件的生命周期相同。
+IntelliJ 平台在首次使用时创建该对象，如 [](#creating-objects) 所述，并在以下两种情况之一中结束其生命周期：
+当容器被释放时，或当插件被卸载时。
 
-### Disposing a Container
+### 释放容器 {id="disposing-a-container"}
 
-When the user closes a project, the IntelliJ Platform disposes its project and module containers.
-When the user exits the IDE, the IntelliJ Platform disposes all project containers and then the application container.
-A container goes through the following steps:
+当用户关闭项目时，IntelliJ 平台会释放其项目和模块容器。
+当用户退出 IDE 时，IntelliJ 平台会释放所有项目容器，然后释放应用程序容器。
+一个容器会经历以下步骤：
 
-1. The container disposes the objects registered with it as a parent [disposable](disposers.md) and the connections to its message bus.
-   From now on, [`ComponentManager.isDisposed()`](%gh-ic%/platform/extensions/src/com/intellij/openapi/components/ComponentManager.java) returns `true`.
-2. The container cancels its coroutine scope, and with it the scopes injected into its services.
-3. The container disposes its created services that implement [`Disposable`](%gh-ic%/platform/util/src/com/intellij/openapi/Disposable.java) and releases all instances it holds.
+1. 容器会释放其作为父容器注册的对象 [Disposable](disposers.md) 以及与消息总线的连接。
+   从现在起，[`ComponentManager.isDisposed()`](%gh-ic%/platform/extensions/src/com/intellij/openapi/components/ComponentManager.java) 返回 `true`。
+2. 容器会取消其协程作用域，以及注入到其服务中的作用域。
+3. 容器会释放其创建的实现 [`Disposable`](%gh-ic%/platform/util/src/com/intellij/openapi/Disposable.java) 的服务，并释放其持有的所有实例。
 
-Extensions and listeners are not disposed, see [](disposers.md#automatically-disposed-objects).
+扩展和监听器不会被释放，参阅 [](disposers.md#automatically-disposed-objects)。
 
-Disposal affects plugin code in two ways.
+释放对插件代码有两方面影响。
 
-First, asynchronous code can run while its project is being closed.
-From the moment disposal starts, `getService()` throws a `CancellationException`.
-Treat it like any other [cancellation](background_processes.md#handling-cancellation) and never swallow or log it.
-An [`AlreadyDisposedException`](%gh-ic%/platform/core-api/src/com/intellij/serviceContainer/AlreadyDisposedException.java) in the IDE log usually means that the code caught this exception and logged it instead of rethrowing it.
+首先，异步代码可以在项目关闭过程中继续运行。
+从释放开始的那一刻起，`getService()` 会抛出 `CancellationException`。
+将其视为任何其他 [取消](background_processes.md#handling-cancellation)，绝不要捕获或记录它。
+在 IDE 日志中出现一个 [`AlreadyDisposedException`](%gh-ic%/platform/core-api/src/com/intellij/serviceContainer/AlreadyDisposedException.java) 通常意味着代码捕获了该异常并记录它，而不是重新抛出它。
 
-> Use inspection <control>Plugin DevKit | Code | Cancellation exception handled incorrectly</control> to highlight such code.
+> 使用检查 <control>Plugin DevKit | Code | Cancellation exception handled incorrectly</control> 来突出显示此类代码。
 
-Launch coroutines [in a service scope](launching_coroutines.md#launching-coroutine-from-service-scope), so that the IntelliJ Platform cancels them when the project closes.
-For [`Application.invokeLater()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java), pass `project.getDisposed()` as the `expired` condition, so that the IntelliJ Platform does not run the code after the project is disposed.
+启动协程 [在服务作用域中](launching_coroutines.md#launching-coroutine-from-service-scope)，以便当项目关闭时 IntelliJ 平台能够取消它们。
+对于 [`Application.invokeLater()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java)，将 `project.getDisposed()` 作为 `expired` 条件传递，以便 IntelliJ 平台在项目被释放后不会执行代码。
 
-Second, an object must not keep references to objects in a container with a shorter lifetime.
-For example, an application-level service that stores a `Project` in a field keeps the closed project in memory until the IDE exits.
-Pass the project as a method parameter instead, or move the project-specific state to a project-level service.
+第二，对象不得持有容器中生命周期更短的对象的引用。
+例如，一个应用级服务将 `Project` 存储在字段中，会一直将关闭的项目保留在内存中，直到 IDE 退出。
+应将项目作为方法参数传递，或者将项目特定状态移至项目级服务中。
 
-### Unloading a Plugin
+### 卸载插件 {id="unloading-a-plugin"}
 
-When the user installs, updates, or uninstalls a [dynamic plugin](dynamic_plugins.md), the IntelliJ Platform unloads the plugin without restarting the IDE.
-Each container then unregisters the services, extensions, and listeners of the plugin,
-disposes the plugin's created services that implement `Disposable`,
-and cancels the coroutine scopes of the plugin.
-The containers and the objects of other plugins remain.
+当用户安装、更新或卸载一个 [动态插件](dynamic_plugins.md) 时，IntelliJ 平台会卸载该插件而无需重启 IDE。
+每个容器随后会注销该插件的服务、扩展和监听器，
+释放该插件创建的实现 `Disposable` 的服务，
+并取消该插件的协程作用域。
+容器和其他插件的对象仍然保留。
 
-The plugin can be unloaded only if no remaining object references its classes.
-Therefore:
+仅当没有剩余对象引用该插件的类时，才能卸载该插件。
+因此：
 
-* Register the resources of a plugin with a service of the plugin as the parent disposable, not with the `Application` or `Project`.
-  See [](disposers.md#choosing-a-disposable-parent).
-* Register listeners and callbacks with a parent disposable or a coroutine scope of the plugin, so that the IntelliJ Platform and other plugins don't keep references to them after the plugin is unloaded.
+* 应将插件的资源注册到该插件自身服务的父级可释放对象中，而不是注册到 `Application` 或 `Project` 中。
+  请参阅 [](disposers.md#choosing-a-disposable-parent)。
+* 应将监听器和回调注册到插件的父级可释放对象或协程作用域中，以确保在插件被卸载后，IntelliJ 平台和其他插件不会保留对其的引用。
 
-To find objects that keep a closed project or an unloaded plugin in memory, see [](disposers.md#diagnosing-disposer-leaks) and [](dynamic_plugins.md#diagnosing-leaks).
+为查找保留了关闭项目或未加载插件实例的对象，请参阅 [](disposers.md#diagnosing-disposer-leaks) 和 [](dynamic_plugins.md#diagnosing-leaks)。
 
-## Getting Objects on Demand
+## 按需获取对象 {id="getting-objects-on-demand"}
 
-Plugin code must not keep instances of services or extensions in fields, properties, static variables, or Kotlin objects.
-Instead, it gets them in the method that uses them, each time the method runs.
+插件代码不得在字段、属性、静态变量或 Kotlin 对象中保留服务或扩展的实例。
+相反，它应在使用它们的方法中每次运行时获取这些对象。
 
-Keeping an instance in a local variable while the method runs is fine, because the variable does not outlive the method call.
-A lambda or an anonymous class that captures the variable and runs later, such as a callback, keeps the instance like a field.
-Retrieve the object inside the callback instead.
+方法运行期间在局部变量中保留实例是完全可以的，因为该变量不会超出方法调用的生命周期。
+一个捕获变量并在之后运行的 lambda 或匿名类（例如回调）会像字段一样保留实例。
+应在回调内部获取该对象。
 
-The following example gets a service in a method and keeps it in a local variable:
+以下示例在方法中获取服务并将其保留在局部变量中：
 
 <tabs group="languages">
 
@@ -248,49 +248,49 @@ class MyProjectService(private val project: Project) {
 
 </tabs>
 
-A reference kept in a field fixes the instance that existed when the code retrieved it.
-The container, however, controls the lifetime of the instance and can end it at any time, as described in [](#lifetimes):
+存储在字段中的引用会固定在代码获取它时存在的实例。
+然而，容器控制实例的生命周期，并可在任何时候终止该实例，如 [](#lifetimes) 所述：
 
-* After the user closes a project, a project-level service kept in a field is a disposed object with an outdated state, and it keeps the closed project in memory.
-  A new `getService()` call throws a `CancellationException` instead, which the calling code handles like any other cancellation.
-* After a plugin is unloaded, a field referencing its service or extension prevents unloading the plugin's classes.
-  After the plugin is loaded again, the container creates new instances, and the field still references the old one.
-* The list of extensions of a [dynamic extension point](plugin_extension_points.md#dynamic-extension-points) changes when plugins are loaded or unloaded.
-  A list kept in a field misses the new extensions and keeps the removed ones.
-* In tests, [`ComponentManager.replaceService()`](%gh-ic%/platform/testFramework/common/src/ServiceContainerUtil.kt) from the test framework replaces a service with a test implementation for a single test.
-  A field initialized before the replacement bypasses it.
-* A service assigned to a field when its owner is created is created together with the owner, even if the owner never uses it.
-  This slows down IDE startup and project opening.
+* 用户关闭项目后，项目级服务保留在字段中的对象处于已释放状态且状态过时，仍会将已关闭的项目保留在内存中。
+  新的 `getService()` 调用会抛出 `CancellationException`，调用代码会像处理其他取消情况一样处理该异常。
+* 插件卸载后，字段中引用其服务或扩展会阻止插件类的卸载。
+  插件重新加载后，容器会创建新实例，而字段仍引用旧实例。
+* [动态扩展点](plugin_extension_points.md#dynamic-extension-points) 的扩展列表在插件加载或卸载时会发生变化。
+  字段中保存的列表会遗漏新扩展，仍保留被移除的扩展。
+* 在测试中，[`ComponentManager.replaceService()`](%gh-ic%/platform/testFramework/common/src/ServiceContainerUtil.kt) 从测试框架中会用测试实现替换服务，以支持单个测试。
+  在替换之前初始化的字段会绕过该替换。
+* 当拥有者被创建时，将其赋值给字段的服务会与拥有者一起创建，即使拥有者从未使用它。
+  这会减慢 IDE 启动和项目打开的速度。
 
-Getting an object again is cheap:
-after the first call, `getService()` returns the existing instance found by its class, and `ExtensionPointName.getExtensionList()` returns the cached list.
+再次获取对象的成本很低：
+在第一次调用之后，`getService()` 会返回其类找到的现有实例，而 `ExtensionPointName.getExtensionList()` 会返回缓存的列表。
 
-### Why There Is No Dependency Injection
+### 为何没有依赖注入 {id="why-there-is-no-dependency-injection"}
 
-Many frameworks inject the dependencies of an object as constructor parameters.
-Older versions of the IntelliJ Platform did this for components and services too, and the IntelliJ Platform deprecated it for the following reasons:
+许多框架会将对象的依赖项作为构造函数参数注入。
+IntelliJ 平台的早期版本也对组件和服务使用了这种注入方式，但由于以下原因，IntelliJ 平台已弃用该方式：
 
-* Injecting creates all dependencies of an instance together with it.
-  Creating one service would create its entire dependency tree, even if the code using a dependency never runs.
-* Injected dependencies are stored in fields, so they have all the problems of [references kept in fields](#getting-objects-on-demand).
-* Two services that use each other can't be created by injecting them into each other.
-  With services retrieved on demand, they work as long as their constructors don't retrieve each other.
+* 注入会将实例的所有依赖项与实例一起创建。
+  创建一个服务会创建其整个依赖树，即使使用该依赖的代码从未运行。
+* 注入的依赖被存储在字段中，因此它们会面临所有 [字段中保留引用](#getting-objects-on-demand) 的问题。
+* 两个相互依赖的服务无法通过相互注入来创建。
+  通过按需获取服务，只要其构造函数不相互获取，它们就能正常工作。
 
-The container injects only objects that live at least as long as the instance it creates:
-the `Project` or `Module` that owns the instance, and the coroutine scope of the instance itself.
-Therefore, a project-level service can keep its `Project` in a field, as shown in the example above.
+容器只会注入生命周期至少与它创建的实例一样长的对象：
+`Project` 或 `Module` 所拥有的实例，以及实例本身的协程作用域。
+因此，项目级服务可以将其 `Project` 保留在字段中，如上例所示。
 
-## Choosing a Level
+## 选择层级 {id="choosing-a-level"}
 
-The level of a service, extension point, or listener follows from the data it works with:
+服务、扩展点或监听器的层级由其处理的数据决定：
 
-* For state that belongs to a project, use a project-level service, even if every project uses the same logic.
-  For state shared by the whole IDE, such as caches that don't depend on a project, use an application-level service.
-* Avoid module-level services, as each module of every open project gets its own instance.
-  Use a project-level service with methods that take the module as a parameter instead.
-  Light services are not available on the module level.
-* For new extension points, use the default application level and pass the `Project` as a method parameter.
-  See the `area` attribute in [](plugin_configuration_file.md#idea-plugin__extensionPoints__extensionPoint).
-* For events of a specific project, register a project-level listener.
-  Its instance receives the `Project` in the constructor.
-  To receive the events of an application-level topic in a project-level listener, the topic must [broadcast](messaging_infrastructure.md#broadcasting) to child buses.
+* 对属于项目的状态，使用项目级服务，即使每个项目都使用相同的逻辑。
+  对于整个 IDE 共享的状态，例如不依赖项目的缓存，使用应用级服务。
+* 避免使用模块级服务，因为每个打开项目的每个模块都会拥有自己的实例。
+  使用项目级服务，并为其方法添加模块参数。
+  轻量级服务在模块级别不可用。
+* 对于新的扩展点，使用默认的应用级服务，并将 `Project` 作为方法参数传递。
+  参阅 [](plugin_configuration_file.md#idea-plugin__extensionPoints__extensionPoint) 中的 `area` 属性。
+* 对于特定项目的事件，注册项目级监听器。
+  其实例在构造函数中接收 `Project`。
+  若要在项目级监听器中接收应用程序级主题的事件，该主题必须 [广播](messaging_infrastructure.md#broadcasting) 连接到子总线。

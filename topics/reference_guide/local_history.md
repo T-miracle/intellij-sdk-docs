@@ -1,56 +1,56 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Local History
+# 本地历史记录
 
 <web-summary>
-Use the Local History API in IntelliJ Platform plugins to group file changes into named entries, mark points in the history with labels, revert files to a label, and read earlier file content.
+在 IntelliJ 平台插件中使用 Local History API 将文件变更分组为命名条目，为历史记录中的关键点添加标签，将文件还原到某个标签，以及读取文件的早期内容。
 </web-summary>
 
-<link-summary>Grouping file changes, putting labels, reverting files, and reading earlier file content using the Local History API.</link-summary>
+<link-summary>使用 Local History API 对文件变更进行分组、添加标签、将文件还原到指定点，以及读取文件早期内容。</link-summary>
 
 <tldr>
 
-**Product Help**: [Local History](https://www.jetbrains.com/help/idea/local-history.html)
+**产品帮助**：[本地历史记录](https://www.jetbrains.com/help/idea/local-history.html)
 
 </tldr>
 
-Local History records changes to files independently of any version control system, so the user can review and revert them in the <control>Local History</control> view.
-The IntelliJ Platform records changes made by plugins automatically.
-A plugin uses the Local History API to present its changes as a single named entry, to mark points in the history before or after an operation, to revert files to such a point, or to read the content a file had at an earlier time.
+Local History 记录文件变更，与任何版本控制系统无关，因此用户可以在 <control>Local History</control> 视图中查看并还原这些变更。
+IntelliJ 平台会自动记录插件所作的变更。
+插件使用 Local History API 将其变更呈现为一个命名条目，标记操作前后历史中的关键点，将文件还原到该点，或读取文件在早期时间点的内容。
 
-The API is provided by [`LocalHistory`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt), an application service available via `LocalHistory.getInstance()`.
+该 API 由 [`LocalHistory`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt) 提供，是一个通过 `LocalHistory.getInstance()` 可用的应用服务。
 
-## Recorded Changes
+## 记录的变更 {id="recorded-changes"}
 
-Local History listens to [Virtual File System](virtual_file_system.md) events and stores the changes as _change sets_.
-Changes performed in a [command](documents.md) are grouped into one change set named after the command, and changes detected by a VFS refresh are grouped as external changes.
-Local History also stores the content of documents that have not been saved yet when an action starts or finishes, or when a label is put.
+本地历史监听 [虚拟文件系统](virtual_file_system.md) 事件，并将变更存储为 _变更集_。
+在一个 [命令](documents.md) 中执行的变更会被归入一个以命令命名的变更集，而由 VFS 刷新检测到的变更则被归为外部变更。
+本地历史在操作开始或结束，或标签被添加时，也会存储尚未保存的文档内容。
 
-Local History tracks the following files from the local file system:
+本地历史跟踪来自本地文件系统的以下文件：
 
-* Files under a content or library root of an open project, unless they are excluded or ignored.
-* Files outside all open projects, for example, scratch files, unless they match an ignored file pattern.
+* 开启项目中内容或库根目录下的文件，除非被排除或忽略。
+* 所有打开项目之外的文件，例如临时文件，除非匹配被忽略的文件模式。
 
-Local History doesn't track <path>.class</path>, <path>workspace.xml</path>, and <path>.iws</path> files, and it records content changes only for files of non-binary file types and scratch files.
-To check whether a file is tracked, call [`LocalHistory.isUnderControl()`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt).
+本地历史不跟踪 <path>.class</path>、<path>workspace.xml</path> 和 <path>.iws</path> 文件，并且仅记录非二进制文件类型和临时文件的内容变更。
+为了检查文件是否被跟踪，请调用 [`LocalHistory.isUnderControl()`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt)。
 
-By default, files of other virtual file systems are not tracked.
-A custom virtual file system controls this by implementing
+默认情况下，其他虚拟文件系统的文件不会被跟踪。
+自定义虚拟文件系统通过实现
 [`VersionManagingFileSystem`](%gh-ic%/platform/core-api/src/com/intellij/openapi/vfs/VersionManagingFileSystem.java)
-and returning a `VersioningType` from `getVersioningType()`:
+并从 `getVersioningType()` 返回一个 `VersioningType`：
 
-* `DISABLED` excludes the file from Local History.
-* `LOCAL` tracks the file if it is a local file, which is the default behavior.
-* `ENFORCED_NON_LOCAL` tracks the file even though it is not a local file.
+* `DISABLED` 会将文件排除在本地历史之外。
+* `LOCAL` 如果文件是本地文件，则会跟踪该文件，这是默认行为。
+* `ENFORCED_NON_LOCAL` 即使文件不是本地文件，也会对其进行跟踪。
 
-Local History keeps changes only for a limited period, five days by default, and then purges them together with their labels.
+本地历史仅保留更改一段时间，默认为五天，之后会将更改及其标签一并清除。
 
-## Grouping Changes
+## 更改分组 {id="grouping-changes"}
 
-To present the changes of an operation as one entry with a meaningful name, wrap the operation with [`LocalHistory.startAction()`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt).
-It returns a [`LocalHistoryAction`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistoryAction.java),
-and all file changes made until `LocalHistoryAction.finish()` is called are grouped together.
-Always call `finish()` in a `finally` block, as an unbalanced action breaks the grouping of the following changes:
+为了将操作的更改以一个有意义的名称呈现为一个条目，请用 [`LocalHistory.startAction()`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt) 包裹该操作。
+它返回一个 [`LocalHistoryAction`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistoryAction.java)，
+并且在调用 `LocalHistoryAction.finish()` 之前所作的所有文件更改都会被合并在一起。
+始终在 `finally` 块中调用 `finish()`，因为未平衡的操作会破坏后续变更的分组：
 
 ```kotlin
 val action = LocalHistory.getInstance().startAction(MyBundle.message("local.history.generate.sources"))
@@ -62,38 +62,38 @@ finally {
 }
 ```
 
-The name is shown in the UI, so it must be a localized string (see [](internationalization.md)).
-Starting an action finishes the current change set, so the changes of the operation are not mixed with earlier changes.
-If the action runs inside a command, the change set gets the name of the outermost command.
-To name the change set after the action, start the action outside the command.
+名称在用户界面中显示，因此必须是本地化字符串（参阅 [](internationalization.md)）。
+启动一个操作会结束当前的变更集，因此该操作的变更不会与之前的变更混合。
+如果操作在命令内部运行，变更集将继承最外层命令的名称。
+若要将变更集名称设置为操作名称，应将操作置于命令外部启动。
 
-For example, [`PatchApplier`](%gh-ic%/platform/vcs-impl/src/com/intellij/openapi/diff/impl/patch/formove/PatchApplier.java)
-starts an action and then runs the command applying a patch inside it.
+例如，[`PatchApplier`](%gh-ic%/platform/vcs-impl/src/com/intellij/openapi/diff/impl/patch/formove/PatchApplier.java)
+启动一个操作，然后在其中运行应用补丁的命令。
 
-## Labels
+## 标签 {id="labels"}
 
-A label marks a point in the Local History of a project.
-Put a label before an operation that changes many files, such as a code generation or a VCS update, so that the user can find the state before the operation and revert to it.
+标签标记项目本地历史中的一个点。
+在修改大量文件的操作前（如代码生成或版本控制系统更新）添加标签，以便用户可以找到操作前的状态并将其恢复。
 
-To put a label, call [`LocalHistory.putSystemLabel()`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt) with the project and a localized label name.
-Optionally, pass the color of the label as returned by `java.awt.Color.getRGB()`.
-Whether system labels are shown depends on the settings of the <control>Local History</control> view.
-For example, [`VcsUpdateTask`](%gh-ic%/platform/vcs-impl/src/com/intellij/openapi/vcs/update/VcsUpdateTask.kt) puts labels before and after updating the project from VCS.
+要添加一个标签，请调用 [`LocalHistory.putSystemLabel()`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt)，传入项目和本地化的标签名称。
+可选地，传递由 `java.awt.Color.getRGB()` 返回的颜色。
+系统标签是否显示取决于 <control>Local History</control> 视图的设置。
+例如，[`VcsUpdateTask`](%gh-ic%/platform/vcs-impl/src/com/intellij/openapi/vcs/update/VcsUpdateTask.kt) 在从 VCS 更新项目前后会添加标签。
 
-To mark an IDE event that the user is expected to see in the history, for example, a commit, call `LocalHistory.putEventLabel()`.
-It requires an [`ActivityId`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/ActivityId.kt) described in [](#activity-presentation).
+为了标记一个用户在历史中预期看到的 IDE 事件（例如提交），请调用 `LocalHistory.putEventLabel()`。
+它需要一个在 [](#activity-presentation) 中描述的 [`ActivityId`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/ActivityId.kt)。
 
-The methods return a [`Label`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/Label.kt),
-or `Label.NULL_INSTANCE` if Local History is not available.
+这些方法返回一个 [`Label`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/Label.kt)，
+或者在本地历史不可用时返回 `Label.NULL_INSTANCE`。
 
-### Reverting to a Label
+### 恢复到标签 {id="reverting-to-a-label"}
 
 <tabs>
 
 <tab title="2026.2+">
 
-To revert a file or a directory with everything under it to the state at a label, call the suspending [`LocalHistory.revertToLabel()`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt) function with the ID of the label returned by `Label.id`.
-Because Local History purges old changes, check that the label still exists with `LocalHistory.isLabelValid()` first:
+要将文件或目录及其所有内容恢复到某个标签所表示的状态，请调用挂起的 [`LocalHistory.revertToLabel()`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt) 函数，传入由 `Label.id` 返回的标签 ID。
+因为本地历史会清除旧的变更，请先使用 `LocalHistory.isLabelValid()` 检查该标签是否仍然存在：
 
 ```kotlin
 val localHistory = LocalHistory.getInstance()
@@ -102,14 +102,14 @@ if (localHistory.isLabelValid(project, labelId)) {
 }
 ```
 
-`revertToLabel()` throws [`LocalHistoryException`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistoryException.java) if Local History is not available or the revert fails.
+`revertToLabel()` 在本地历史不可用或回滚失败时抛出 [`LocalHistoryException`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistoryException.java)。
 
 </tab>
 
-<tab title="Pre-2026.2">
+<tab title="2026.2 之前">
 
-To revert a file or a directory with everything under it to the state at a label, call `Label.revert()` on the label with the project and the file or directory.
-It throws [`LocalHistoryException`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistoryException.java) if the revert fails.
+要将文件或目录及其所有子项回滚到标签所表示的状态，调用 `Label.revert()`，传入项目和文件或目录。
+如果回滚失败，则抛出 [`LocalHistoryException`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistoryException.java)。
 
 ```kotlin
 val label = LocalHistory.getInstance().putSystemLabel(project, labelName)
@@ -117,33 +117,33 @@ val label = LocalHistory.getInstance().putSystemLabel(project, labelName)
 label.revert(project, directory)
 ```
 
-`Label.revert()` is obsolete since 2026.2.
+`Label.revert()` 自2026.2版本起已过时。
 
 </tab>
 
 </tabs>
 
-## Reading Earlier File Content
+## 读取早期文件内容 {id="reading-earlier-file-content"}
 
-To get the content a file had at an earlier time, call [`LocalHistory.getByteContent()`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt) in a background thread.
-It takes a [`FileRevisionTimestampComparator`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/FileRevisionTimestampComparator.java)
-and returns the content of the most recent revision for which `isSuitable()` returns `true`.
-The method returns `null` if the file is not tracked, no revision matches, or the content is not available.
+为了获取文件在早期时间点的内容，应在后台线程中调用 [`LocalHistory.getByteContent()`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt)。
+它接受一个 [`FileRevisionTimestampComparator`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/FileRevisionTimestampComparator.java)
+并返回最近一次修订的内容，该修订满足 `isSuitable()` 返回 `true`。
+如果文件未被跟踪、没有匹配的版本，或内容不可用，则该方法返回 `null`。
 
-For example, [`LineHistoryMapper`](%gh-ic%/plugins/coverage-common/src/com/intellij/coverage/LineHistoryMapper.java) gets the content of a file at the time of a coverage run to map the coverage data to the current lines.
+例如，[`LineHistoryMapper`](%gh-ic%/plugins/coverage-common/src/com/intellij/coverage/LineHistoryMapper.java) 获取覆盖运行时文件的内容，以便将覆盖数据映射到当前行。
 
-## Activity Presentation
+## 活动展示 {id="activity-presentation"}
 
-> `ActivityId` and `ActivityPresentationProvider` are marked as `@ApiStatus.Experimental`.
+> `ActivityId` 和 `ActivityPresentationProvider` 被标记为 `@ApiStatus.Experimental`。
 >
 {style="note"}
 
-An [`ActivityId`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/ActivityId.kt) identifies the IDE activity that created a change set or a label and customizes its presentation in the <control>Local History</control> view.
-It consists of the ID of a presentation provider and a `kind` interpreted by the provider.
-Pass it to [`LocalHistory.startAction()`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt) or `LocalHistory.putEventLabel()`.
+一个 [`ActivityId`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/ActivityId.kt) 标识了创建变更集或标签的 IDE 活动，并自定义其在 <control>Local History</control> 视图中的呈现方式。
+它由一个呈现提供者的 ID 和一个由提供者解释的 `kind` 组成。
+传递给 [`LocalHistory.startAction()`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/LocalHistory.kt) 或 `LocalHistory.putEventLabel()`。
 
-To provide an icon for the activities of a plugin, implement [`ActivityPresentationProvider`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/ActivityPresentationProvider.kt)
-and register it in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.history.activityPresentationProvider"/></include>.
-Its `id` must match the provider ID of the plugin's `ActivityId` objects, and `getIcon()` returns the icon for a `kind`.
+为插件的活动提供图标，需实现 [`ActivityPresentationProvider`](%gh-ic%/platform/lvcs-api/src/com/intellij/history/ActivityPresentationProvider.kt)。
+并在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.history.activityPresentationProvider"/></include> 中注册它。
+其 `id` 必须与插件的 `ActivityId` 对象的提供者 ID 匹配，且 `getIcon()` 返回 `kind` 的图标。
 
-For example, [`VcsActivityPresentationProvider`](%gh-ic%/platform/vcs-impl/src/com/intellij/vcs/VcsActivityPresentationProvider.kt) defines the VCS activities, such as commit and update, and their icons.
+例如，[`VcsActivityPresentationProvider`](%gh-ic%/platform/vcs-impl/src/com/intellij/vcs/VcsActivityPresentationProvider.kt) 定义了 VCS 活动（如提交和更新）及其图标。

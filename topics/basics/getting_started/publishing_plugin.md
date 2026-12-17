@@ -30,9 +30,9 @@
 在发布插件之前，请确保已签名插件。
 有关生成适当证书和配置签名过程的详细信息，请查阅 [插件签名](plugin_signing.md) 文章。
 
-<procedure title="Creating a JetBrains Account">
+<procedure title="创建 JetBrains 账户">
 
-要将插件上传至 [JetBrains Marketplace](https://plugins.jetbrains.com)，请使用您的个人 JetBrains 账户登录。
+要将插件上传至 [JetBrains Marketplace](https://plugins.jetbrains.com)，请使用个人 JetBrains 账户登录。
 
 1. 打开 [JetBrains 账户中心](https://account.jetbrains.com) 并点击 <control>创建账户</control>。
 2. 填写打开的 <control>创建 JetBrains 账户</control> 表单中的所有字段，然后点击 <control>注册</control>。
@@ -41,9 +41,9 @@
 
 <procedure title="上传插件">
 
-To upload a plugin to [JetBrains Marketplace](https://plugins.jetbrains.com):
+将插件上传至 [JetBrains Marketplace](https://plugins.jetbrains.com)：
 
-1. 使用您的个人 JetBrains 账户 [登录 JetBrains Marketplace](https://plugins.jetbrains.com/author/me)。
+1. 使用个人 JetBrains 账户登录 [登录 JetBrains Marketplace](https://plugins.jetbrains.com/author/me)。
 2. 在打开的个人资料页面上，点击 <control>添加新插件</control>。
 3. 填写打开的 <control>添加新插件</control> 表单，并点击 <control>添加插件</control> 按钮来上传插件。
 
@@ -53,17 +53,17 @@ To upload a plugin to [JetBrains Marketplace](https://plugins.jetbrains.com):
 
 ### 上传新版本 {id=uploading-a-new-version}
 
-新版本可以通过插件的详细页面手动上传，详情请参见 [Marketplace 文档](https://plugins.jetbrains.com/docs/marketplace/plugin-updates.html)。  
-有关如何使用 Gradle 发布新版本，请参见 [](#deploying-a-plugin-with-gradle)。
+新版本可以通过插件的详细页面手动上传，详情请参阅 [Marketplace 文档](https://plugins.jetbrains.com/docs/marketplace/plugin-updates.html)。<br/>
+有关如何使用 Gradle 发布新版本，请参阅 [](#deploying-a-plugin-with-gradle)。
 
 ## 使用 Gradle 发布插件 {id=publishing-plugin-with-gradle}
 
 一旦 [Gradle 支持](creating_plugin_project.md) 配置完成，并且插件至少被 [手动上传](#uploading-a-plugin-to-jetbrains-marketplace) 至插件仓库一次，  
 就可以使用专用的 Gradle 任务自动构建并部署到 [JetBrains Marketplace](https://plugins.jetbrains.com)。
 
-> In the following sections
-> - **2.x** refers to [](tools_intellij_platform_gradle_plugin.md)
-> - **1.x** refers to [](tools_gradle_intellij_plugin.md)
+> 在以下章节中
+> - **2.x** 指 [](tools_intellij_platform_gradle_plugin.md)
+> - **1.x** 指 [](tools_gradle_intellij_plugin.md)
 >
 
 ### 构建分发包 {id=building-distribution}
@@ -78,7 +78,7 @@ To upload a plugin to [JetBrains Marketplace](https://plugins.jetbrains.com):
 
 ### 提供个人访问令牌给 Gradle {id=providing-the-personal-access-token-to-gradle}
 
-要将插件部署到 JetBrains Marketplace，提供个人访问令牌（Personal Access Token），该令牌可以在您的个人资料页面的 [My Tokens](https://plugins.jetbrains.com/author/me/tokens) 部分找到。
+要将插件部署到 JetBrains Marketplace，提供个人访问令牌（Personal Access Token），该令牌可以在你的个人资料页面的 [我的令牌](https://plugins.jetbrains.com/author/me/tokens) 部分找到。
 
 要创建新令牌，请提供其名称并点击<control>生成令牌</control>按钮。
 新令牌将被创建并显示在下方。
@@ -104,7 +104,7 @@ export ORG_GRADLE_PROJECT_intellijPlatformPublishingToken='YOUR_TOKEN'
 > 在 macOS 系统上，设置在 <path>.bash_profile</path> 中的环境变量只对从 bash 运行的进程可见。
 > 要让所有进程可见的环境变量需要在 [Environment.plist](https://developer.apple.com/library/archive/qa/qa1067/_index.html) 中定义。
 >
-{style="note" title="macOS Note"}
+{style="note" title="macOS 注意事项"}
 
 现在，在运行 `publishPlugin` 任务的本地运行配置中提供环境变量  
 (参考：[2.x](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin)，[1.x](tools_gradle_intellij_plugin.md#tasks-publishplugin))。  
@@ -112,7 +112,7 @@ export ORG_GRADLE_PROJECT_intellijPlatformPublishingToken='YOUR_TOKEN'
 
 <tabs group="gradlePluginVersion">
 
-<tab title="IntelliJ Platform Gradle Plugin (2.x)" group-key="2.x">
+<tab title="IntelliJ Platform Gradle Plugin（2.x）" group-key="2.x">
 
 ```kotlin
 intellijPlatform {
@@ -124,7 +124,7 @@ intellijPlatform {
 
 </tab>
 
-<tab title="Gradle IntelliJ Plugin (1.x)" group-key="1.x">
+<tab title="Gradle IntelliJ Plugin（1.x）" group-key="1.x">
 
 ```kotlin
 tasks {
@@ -153,7 +153,7 @@ tasks {
 ### 使用 Gradle 部署插件 {id="deploying-a-plugin-with-gradle"}
 
 在部署插件时的第一步是确认其能够正确运行。
-通过在目标IDE的新实例中[从磁盘安装插件](https://www.jetbrains.com/help/idea/managing-plugins.html)，来验证插件的正确性。
+通过在目标IDE 的新实例中[从磁盘安装插件](https://www.jetbrains.com/help/idea/managing-plugins.html)，来验证插件的正确性。
 
 #### 签署插件 {id=signing-a-plugin}
 
@@ -163,7 +163,7 @@ Marketplace 签名旨在确保插件在发布和交付过程中不会被修改�
 将在 `publishPlugin` 任务  
 (参考：[2.x](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin)，[1.x](tools_gradle_intellij_plugin.md#tasks-publishplugin)) 之前自动执行。
 
-有关生成正确证书和配置 `signPlugin` 任务的更多细节，请参见 [](plugin_signing.md)。
+有关生成正确证书和配置 `signPlugin` 任务的更多细节，请参阅 [](plugin_signing.md)。
 
 #### 发布插件 {id=publishing-a-plugin}
 
@@ -178,7 +178,7 @@ Marketplace 签名旨在确保插件在发布和交付过程中不会被修改�
 
 <tabs group="gradlePluginVersion">
 
-<tab title="IntelliJ Platform Gradle Plugin (2.x)" group-key="2.x">
+<tab title="IntelliJ Platform Gradle Plugin（2.x）" group-key="2.x">
 
 可以通过配置 [`intellijPlatform.publishing.channels`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-publishing-channels) 扩展属性，将插件部署到指定的发布渠道。
 
@@ -208,7 +208,7 @@ intellijPlatform {
 </tabs>
 
 </tab>
-<tab title="Gradle IntelliJ Plugin (1.x)" group-key="1.x">
+<tab title="Gradle IntelliJ Plugin（1.x）" group-key="1.x">
 
 可以通过配置 [`publishPlugin.channels`](tools_gradle_intellij_plugin.md#tasks-publishplugin-channels) 任务属性，将插件部署到指定的发布渠道。
 

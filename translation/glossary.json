@@ -216,5 +216,73 @@
   {
     "en": "Gradle IntelliJ Plugin",
     "zh": "Gradle IntelliJ Plugin"
+  },
+  {
+    "en": "Stub",
+    "zh": "存根"
+  },
+  {
+    "en": "Stub Index",
+    "zh": "存根索引"
+  },
+  {
+    "en": "Stub Tree",
+    "zh": "存根树"
+  },
+  {
+    "en": "Mnemonic",
+    "zh": "助记键"
+  },
+  {
+    "en": "Test Fixture",
+    "zh": "测试夹具"
+  },
+  {
+    "en": "Coroutine Dump",
+    "zh": "协程转储"
+  },
+  {
+    "en": "Roaming Settings",
+    "zh": "设置漫游"
+  },
+  {
+    "en": "Facet",
+    "zh": "模块配置（Facet）"
+  },
+  {
+    "en": "Combo Box",
+    "zh": "组合框"
+  },
+  {
+    "en": "Parser",
+    "zh": "解析器"
+  },
+  {
+    "en": "Lexer",
+    "zh": "词法分析器"
+  },
+  {
+    "en": "Artifact",
+    "zh": "构件"
+  },
+  {
+    "en": "Find Usages",
+    "zh": "查找用法"
+  },
+  {
+    "en": "Code Folding",
+    "zh": "代码折叠"
+  },
+  {
+    "en": "Structure View",
+    "zh": "结构视图"
+  },
+  {
+    "en": "Poly Symbols",
+    "zh": "Poly Symbols"
+  },
+  {
+    "en": "Web Types",
+    "zh": "Web Types"
   }
 ]

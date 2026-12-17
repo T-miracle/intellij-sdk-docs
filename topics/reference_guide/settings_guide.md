@@ -1,52 +1,52 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
-# Settings Guide
+# 设置指南
 
-<link-summary>Adding entries in Settings.</link-summary>
+<link-summary>在设置中添加条目。</link-summary>
 
-_Settings_ persistently store states that control the behavior and appearance of IntelliJ Platform-based IDEs.
-On this page, the term "Settings" means the same as "Preferences" on some platforms.
+_设置_ 持久化存储控制基于 IntelliJ 平台的 IDE 行为和外观的状态。
+在本页中，“设置”一词在某些平台中等同于“偏好设置”。
 
-Plugins can create and store Settings to capture their configuration in a way that uses the IntelliJ Platform [Persistence Model](persisting_state_of_components.md).
-The User Interface (UI) for these custom Settings can be added to the [IDE Settings dialog](https://www.jetbrains.com/help/idea/settings-preferences-dialog.html).
-For [split plugins](split_mode_and_remote_development.md), settings persistence may also require explicit frontend and backend synchronization.
-See [](persistent_state_in_split_mode.md).
+插件可以创建和存储设置，以使用 IntelliJ 平台 [持久化模型](persisting_state_of_components.md) 捕获其配置。
+这些自定义设置的用户界面（UI）可以添加到 [IDE 设置对话框](https://www.jetbrains.com/help/idea/settings-preferences-dialog.html) 中。
+对于 [分离插件](split_mode_and_remote_development.md)，设置的持久化可能还需要前端和后端的显式同步。
+请参阅 [](persistent_state_in_split_mode.md)。
 
-Settings can [affect different levels](https://www.jetbrains.com/help/idea/configuring-project-and-ide-settings.html) of scope.
-This document describes adding custom Settings at the Project and Application (or Global, IDE) levels.
+设置可以 [影响不同层级](https://www.jetbrains.com/help/idea/configuring-project-and-ide-settings.html) 作用域。
+本文档描述在项目和应用（或全局、IDE）层级添加自定义设置。
 
-> See [](settings_tutorial.md) for step-by-step instructions for creating a simple set of custom Settings.
+> 请参阅 [](settings_tutorial.md) 以获取创建简单自定义设置的详细步骤。
 >
 {style="note"}
 
 <snippet id="settings_ui_inspector">
 
-> See [](internal_ui_inspector.md#inspecting-settings) on how to gather information in the IDE instance for <control>Settings</control> dialog.
+> 请参阅 [](internal_ui_inspector.md#inspecting-settings) 了解如何在 IDE 实例中收集用于 <control>Settings</control> 对话框的信息。
 >
 {style="tip"}
 
 </snippet>
 
-## Extension Points for Settings
+## 设置的扩展点 {id="extension-points-for-settings"}
 
-Custom Settings implementations are declared in the <path>[plugin.xml](plugin_configuration_file.md)</path> file using one of two extension points (EP), depending on the level of the Settings.
-Many [attributes](#settings-declaration-attributes) are shared between the EP declarations.
+自定义设置的实现声明在 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件中，通过两个扩展点（EP）之一完成，具体取决于设置的层级。
+许多 [属性](#settings-declaration-attributes) 在 EP 声明之间是共享的。
 
-Application and Project Settings typically provide an implementation based on [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java) because they do not have runtime dependencies.
-See [Implementations for Settings Extension Points](#implementations-for-settings-extension-points) for more information.
+应用程序和项目设置通常基于 [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java) 实现，因为它们没有运行时依赖。
+请参阅 [设置扩展点的实现](#implementations-for-settings-extension-points) 以获取更多信息。
 
-> For performance reasons, it is recommended to declare as much information as possible about a 'Settings' implementation using attributes in the EP element in the <path>plugin.xml</path> descriptor.
-> If it is not declared, the component must be loaded to retrieve it from the implementation, degrading UI responsiveness.
+> 为性能考虑，建议在 <path>plugin.xml</path> 描述符的 EP 元素中尽可能多地使用属性声明关于“设置”实现的信息。
+> 如果未声明，组件必须被加载以从实现中获取，从而降低 UI 响应性。
 >
 {style="note"}
 
-### Declaring Application Settings
+### 声明应用程序设置 {id="declaring-application-settings"}
 
-The application-level settings are declared using <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationConfigurable"/></include>.
+应用程序级别的设置使用 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationConfigurable"/></include> 进行声明。
 
-An example `<applicationConfigurable>` EP declaration is shown below.
-The declaration indicates the settings are a child of the `tools` settings group, the implementation FQN is `com.example.ApplicationSettingsConfigurable`, the unique ID is the same as the implementation fully qualified name (FQN), and the (non-localized) title displayed to users is "My Application Settings".
-See [](#settings-declaration-attributes) for more information.
+一个 `<applicationConfigurable>` 扩展点声明示例如下所示。
+该声明表明这些设置是 `tools` 设置组的子设置，实现的FQN为 `com.example.ApplicationSettingsConfigurable`，唯一ID与实现的完整限定名（FQN）相同，向用户显示的（非本地化）标题为“My Application Settings”。
+请参阅 [](#settings-declaration-attributes) 以获取更多信息。
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -58,16 +58,16 @@ See [](#settings-declaration-attributes) for more information.
 </extensions>
 ```
 
-> To [localize](providing_translations.md) the display name, instead of the `displayName` attribute, use `key` and `bundle` attributes pointing to a key in a [message bundle](internationalization.md#message-bundles).
-> The same applies for [`projectConfigurable`](#declaring-project-settings) extensions.
+> 若要 [定位](providing_translations.md) 显示名称，而不是使用 `displayName` 属性，应使用 `key` 和 `bundle` 属性，指向一个 [消息包](internationalization.md#message-bundles) 中的键。
+> 对于 [`projectConfigurable`](#declaring-project-settings) 扩展也适用。
 
-### Declaring Project Settings
+### 声明项目设置 {id="declaring-project-settings"}
 
-The project-level settings are declared using <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectConfigurable"/></include>.
+项目级别的设置使用 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectConfigurable"/></include> 进行声明。
 
-An example `<projectConfigurable>` EP declaration is shown below.
-Similar to the application setting example above, but it includes the additional attribute `nonDefaultProject` indicating these settings do not apply to the [default project](https://www.jetbrains.com/help/idea/configure-project-settings.html#new-default-settings).
-See [](#settings-declaration-attributes) for details.
+一个 `<projectConfigurable>` 扩展点声明示例如下所示。
+与上述应用程序设置示例类似，但包含额外属性 `nonDefaultProject`，表明这些设置不适用于 [默认项目](https://www.jetbrains.com/help/idea/configure-project-settings.html#new-default-settings)。
+详情请参阅 [](#settings-declaration-attributes)。
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -80,136 +80,136 @@ See [](#settings-declaration-attributes) for details.
 </extensions>
 ```
 
-### Settings Declaration Attributes
+### 设置声明属性 {id="settings-declaration-attributes"}
 
-Readers are encouraged to review the Javadoc comments for [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java) because the attribute information applies to `ConfigurableProvider` as well as `Configurable`, as noted.
-This section provides some additional clarification of those comments.
+读者被鼓励查阅 [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java) 的 Javadoc 注释，因为属性信息也适用于 `ConfigurableProvider` 和 `Configurable`，如注释中所述。
+本节提供这些注释的一些额外说明。
 
-#### Table of Attributes
+#### 属性表 {id="table-of-attributes"}
 
-The attributes supported by <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationConfigurable"/></include> and <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectConfigurable"/></include> are in the table below:
+<include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationConfigurable"/></include> 和 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectConfigurable"/></include> 支持的属性如下表所示：
 
-| Attribute           | Required                        | <p>Attribute</p><p>Value</p>                                                                                                                                                                                                                                                                                                                                                                        | <p>Implementation</p><p>Basis</p>                  |
+| 属性           | 必填                        | <p>属性 </p><p> 值</p>                                                                                                                                                                                                                                                                                                                                                                        | <p>实现 </p><p> 基础</p>                  |
 |---------------------|---------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------|
-| `instance`          | **yes** [(1)](#attribute-notes) | FQN of implementation. See [](#the-configurable-interface) for more information.                                                                                                                                                                                                                                                                                                                    | `Configurable`                                     |
-| `provider`          | **yes** [(1)](#attribute-notes) | FQN of implementation. See [](#the-configurableprovider-class) for more information.                                                                                                                                                                                                                                                                                                                | `ConfigurableProvider`                             |
-| `nonDefaultProject` | **yes**                         | <p>Applicable _only_ to the `com.intellij.projectConfigurable` (project Settings) EP.</p><p>`true` = show Settings for all projects _except_ the [default project](https://www.jetbrains.com/help/idea/configure-project-settings.html#new-default-settings).</p><p>`false` = show Settings for all projects.</p>                                                                                   | `Configurable`                                     |
-| `displayName`       | **yes** [(2)](#attribute-notes) | <p>The non-localized Settings name visible to users, which is needed for the Settings dialog left-side menu.</p><p>For a _localized_ visible name omit `displayName` and use the `key` and `bundle` attributes.</p>                                                                                                                                                                                 | <p>`Configurable`</p><p>`ConfigurableProvider`</p> |
-| `key` and `bundle`  | **yes** [(2)](#attribute-notes) | <p>The [localization](internationalization.md#message-bundles) key and bundle for the Settings name visible to users.</p><p>For non-localized visible names omit `key` and `bundle` and use `displayName`.</p>                                                                                                                                                                                      | <p>`Configurable`</p><p>`ConfigurableProvider`</p> |
-| `id`                | **yes**                         | <p>The unique, FQN identifier for this implementation.</p><p>The FQN should be based on the plugin `id` to ensure uniqueness.</p>                                                                                                                                                                                                                                                                   | <p>`Configurable`</p><p>`ConfigurableProvider`</p> |
-| `parentId`          | **yes**                         | <p>This attribute is used to create a hierarchy of Settings. This component is declared one of the specified `parentId` component's children. Typically used for placing a Settings panel within the Settings Dialog menu. Acceptable values for `parentId` are given in [](#values-for-parent-id-attribute).</p><p>`groupId` is deprecated. [(3)](#attribute-notes)</p>                            | <p>`Configurable`</p><p>`ConfigurableProvider`</p> |
-| `groupWeight`       | no                              | <p>Specifies the weight (stacking order) of this component within the group of a parent configurable component. The default weight is 0, meaning lowest in the order.</p><p>If one child in a group or a parent component has non-zero weight, all children will be sorted descending by their weight. If the weights are equal, the components will be sorted ascending by their display name.</p> | <p>`Configurable`</p><p>`ConfigurableProvider`</p> |
-| `dynamic`           | no                              | <p>This component's children are dynamically calculated by calling the `getConfigurables()` method.</p><p>Not recommended because it requires loading additional classes while building a Settings tree. If possible, use XML attributes instead.</p>                                                                                                                                               | `Configurable.Composite`                           |
-| `childrenEPName`    | no                              | Specifies the FQN name of the Extension Point that will be used to calculate the children of this component.                                                                                                                                                                                                                                                                                        | `Configurable`                                     |
-| `beta`              | no                              | <p>_(2026.3)_ `true` adds a <control>Beta</control> label next to the Settings name in the <control>Settings</control> tree.</p><p>It replaces the deprecated [`Configurable.Beta`](#configurable-marker-interfaces) marker interface.</p>                                                                                                                                                          | <p>`Configurable`</p><p>`ConfigurableProvider`</p> |
+| `instance`          | **是** [(1)](#attribute-notes) | 实现的全限定名。更多详情请参阅 [](#the-configurable-interface)。                                                                                                                                                                                                                                                                                                                    | `Configurable`                                     |
+| `provider`          | **是** [(1)](#attribute-notes) | 实现的全限定名。更多详情请参阅 [](#the-configurableprovider-class)。                                                                                                                                                                                                                                                                                                                | `ConfigurableProvider`                             |
+| `nonDefaultProject` | **是**                         | <p>仅适用于 `com.intellij.projectConfigurable`（项目设置）扩展点。</p><p>`true`= 显示所有项目（除 [默认项目](https://www.jetbrains.com/help/idea/configure-project-settings.html#new-default-settings) 外）的设置。</p><p>`false`= 显示所有项目的设置。</p>                                                                                   | `Configurable`                                     |
+| `displayName`       | **是** [(2)](#attribute-notes) | <p>用户可见的非本地化设置名称，用于设置对话框左侧菜单。</p><p> 对于本地化可见名称，可省略 `displayName`，并使用 `key` 和 `bundle` 属性。</p>                                                                                                                                                                                 | <p>`Configurable`</p><p>`ConfigurableProvider`</p> |
+| `key` 和 `bundle`  | **是** [(2)](#attribute-notes) | <p>[本地化](internationalization.md#message-bundles) 键和设置名称，对用户可见。</p><p> 对于非本地化可见名称，省略 `key` 和 `bundle`，使用 `displayName`。</p>                                                                                                                                                                                      | <p>`Configurable`</p><p>`ConfigurableProvider`</p> |
+| `id`                | **是**                         | <p>该实现的唯一、全限定名称（FQN）。</p><p>FQN 应基于插件 `id` 以确保唯一性。</p>                                                                                                                                                                                                                                                                   | <p>`Configurable`</p><p>`ConfigurableProvider`</p> |
+| `parentId`          | **是**                         | <p>该属性用于创建设置的层级结构。此组件被声明为指定 `parentId` 组件的子组件之一。通常用于在设置对话框菜单中放置一个设置面板。`parentId` 的可接受值在 [](#values-for-parent-id-attribute) 中给出。</p><p>`groupId` 已弃用。[(3)](#attribute-notes)</p>                            | <p>`Configurable`</p><p>`ConfigurableProvider`</p> |
+| `groupWeight`       | 否                              | <p>指定此组件在父配置组件子组件组内的权重（堆叠顺序）。默认权重为 0，表示顺序中最靠下。</p><p> 如果组内或父组件中的某个子组件具有非零权重，则所有子组件将按权重从高到低排序。若权重相等，则按显示名称升序排序。</p> | <p>`Configurable`</p><p>`ConfigurableProvider`</p> |
+| `dynamic`           | 否                              | <p>该组件的子组件通过调用 `getConfigurables()` 方法动态计算。</p><p> 不推荐，因为这会在构建设置树时加载额外的类。如果可能，请改用 XML 属性。</p>                                                                                                                                               | `Configurable.Composite`                           |
+| `childrenEPName`    | 否                              | 指定用于计算此组件子组件的扩展点的全限定名称（FQN）。                                                                                                                                                                                                                                                                                        | `Configurable`                                     |
+| `beta`              | 否                              | <p>_(2026.3)_ 设为 `true` 时，<control>Settings</control> 树中的设置项名称旁会显示 <control>Beta</control> 标签。</p><p>此属性取代已弃用的标记接口 [`Configurable.Beta`](#configurable-marker-interfaces)。</p>                                                                                                                                                          | <p>`Configurable`</p><p>`ConfigurableProvider`</p> |
 
-##### Attribute Notes
+##### 属性说明 {id="attribute-notes"}
 
-(1) Either `instance` or `provider` must be specified depending on the implementation.
+(1) 根据实现方式，必须指定 `instance` 或 `provider`。
 
-(2) Either `displayName` or `key` and `bundle` must be specified depending on whether the displayed Settings name is localized.
+(2) 根据显示的设置名称是否本地化，必须指定 `displayName` 或 `key` 和 `bundle`。
 
-(3) If both `groupId` and `parentId` are specified, a warning is logged.
-Also, see _default_ entry in [](#values-for-parent-id-attribute).
+(3) 如果同时指定了 `groupId` 和 `parentId`，将记录一条警告。
+同时，请参阅 [](#values-for-parent-id-attribute) 中的 _default_ 条目。
 
-#### Values for Parent ID Attribute
+#### 父 ID 属性的值 {id="values-for-parent-id-attribute"}
 
-The table below shows all <control>Settings</control> groups and their corresponding value for the `parentId` attribute.
-See the [previous section](#table-of-attributes) for all supported attributes.
+下表列出了所有 <control>Settings</control> 组及其对应的 `parentId` 属性值。
+请参阅 [上一节](#table-of-attributes) 以了解所有支持的属性。
 
-| Group                                                | `parentId` Value | Details                                                                                                                                                                                                                                                                                                  |
+| 组                                                | `parentId` 值 | 详情                                                                                                                                                                                                                                                                                                  |
 |------------------------------------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Appearance & Behavior                                | `appearance`     | This child group contains Settings to personalize IDE appearance, such as: changing themes and font size. Also, it covers Settings to customize behavior such as keymaps, configuring plugins, and system Settings such as password policies, HTTP proxy, updates, and more.                             |
-| Build, Execution, Deployment                         | `build`          | Child group containing Settings to configure project integration with different build tools, modify the default compiler Settings, manage server access configurations, customize the debugger behavior, etc.                                                                                            |
-| Build Integration                                    | `build.tools`    | A subgroup of `build`. This subgroup configures project integration with build tools such as Maven, Gradle, or Gant.                                                                                                                                                                                     |
-| Editor                                               | `editor`         | Child group containing Settings to personalize source code appearance, such as fonts, highlighting styles, indents, etc. It also contains Settings to customize the editor's appearance, such as line numbers, caret placement, tabs, source code inspections, setting up templates, and file encodings. | |
-| Languages and Frameworks                             | `language`       | Child group containing Settings related to specific language frameworks and technologies used in the project.                                                                                                                                                                                            |
-| 3rd Party Settings                                   | `tools`          | Child group containing Settings to configure integration with third-party applications, specify the SSH Terminal connection Settings, manage server certificates and tasks, configure diagrams layout, etc.                                                                                              |
-| Super Parent                                         | `root`           | The invisible parent of all existing groups. Not used except for IDEs built on top of the IntelliJ Platform, or extensive suites of Settings. Do not place settings in this group.                                                                                                               |
-| <p>`other`</p><p>**Do not use**</p>                  | _default_        | If neither `parentId` nor `groupId` attribute is set, the component is added to the `other` Settings group. This is undesirable; see `other` group description.                                                                                                                                          |
-| <p>Catch-all</p><p>**Deprecated**</p>                | `other`          | The IntelliJ Platform no longer uses this group. Do not use this group. Use the `tools` group instead.                                                                                                                                                                                                   |
-| <p>Project-related Settings</p><p>**Deprecated**</p> | `project`        | The IntelliJ Platform no longer uses this group. It was intended to store some project-related settings. Do not use this group.                                                                                                                                                                          |
+| 外观与行为                                | `appearance`     | 该子组包含用于个性化 IDE 外观的设置，例如：更改主题和字体大小。同时，它还涵盖用于自定义行为的设置，例如键映射、配置插件，以及系统设置，如密码策略、HTTP 代理、更新等。                             |
+| 构建、执行、部署                         | `build`          | 包含项目与不同构建工具集成设置的子组，用于配置默认编译器设置、管理服务器访问配置、自定义调试器行为等。                                                                                            |
+| 构建集成                                    | `build.tools`    | `build` 的子组。该子组配置项目与 Maven、Gradle 或 Gant 等构建工具的集成。                                                                                                                                                                                     |
+| 编辑器                                               | `editor`         | 包含源代码外观个性化设置的子组，例如字体、高亮样式、缩进等。也包含编辑器外观设置，例如行号、光标位置、制表符、源代码检查、模板设置以及文件编码。 |
+| 语言和框架                             | `language`       | 包含与项目中使用的特定语言框架和技术相关的设置的子组。                                                                                                                                                                                            |
+| 第三方设置                                   | `tools`          | 包含设置的子组，用于配置与第三方应用的集成，指定 SSH 终端连接设置，管理服务器证书和任务，配置图表布局等。                                                                                              |
+| 上级父组                                         | `root`           | 所有现有组的不可见父组。仅在基于 IntelliJ 平台构建的 IDE 或包含大量设置的完整套件中使用。请勿将设置放入此组。                                                                                                               |
+| <p>`other`</p><p>**不要使用**</p>                  | _default_        | 如果未设置 `parentId` 或 `groupId` 属性，则组件将被添加到 `other` 设置组中。这并不理想；请参阅 `other` 组的描述。                                                                                                                                          |
+| <p>通用兜底组 </p><p>**已弃用**</p>                | `other`          | IntelliJ 平台已不再使用此组。请勿使用此组。请改用 `tools` 组。                                                                                                                                                                                                   |
+| <p>与项目相关的设置 </p><p>**已弃用**</p> | `project`        | IntelliJ 平台不再使用此组。它本意用于存储一些项目相关设置。请勿使用此组。                                                                                                                                                                          |
 
-## Implementations for Settings Extension Points
+## 设置扩展点的实现 {id="implementations-for-settings-extension-points"}
 
-Implementations for <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationConfigurable"/></include> and <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectConfigurable"/></include> can have one of two bases:
-* [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java), which provides a named configurable component with a Swing form.
-  Most Settings providers are based on `Configurable` or one of its sub- or supertypes.
-* [`ConfigurableProvider`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/ConfigurableProvider.java), which can hide a configurable component from the Settings dialog based on runtime conditions.
+<include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationConfigurable"/></include> 和 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectConfigurable"/></include> 的实现可以基于两种基础：
+* [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java)，提供一个带有 Swing 表单的命名可配置组件。
+  大多数设置提供者基于 `Configurable` 或其子类或超类。
+* [`ConfigurableProvider`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/ConfigurableProvider.java)，可根据运行时条件从设置对话框中隐藏可配置组件。
 
-### The `Configurable` Interface
+### `Configurable` 接口 {id="the-configurable-interface"}
 
-Many Settings in the `intellij-community` code base implement `Configurable` or one of its subtypes, such as [`SearchableConfigurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/SearchableConfigurable.java).
-Readers are encouraged to review the Javadoc comments for `Configurable`.
+`intellij-community` 代码库中的许多设置实现了 `Configurable` 或其子类型，例如 [`SearchableConfigurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/SearchableConfigurable.java)。
+读者被鼓励查阅 `Configurable` 的 Javadoc 注释。
 
-#### Constructors
+#### 构造函数 {id="constructors"}
 
-Implementations must meet several requirements for constructors.
-* Application Settings implementations, declared using the [`applicationConfigurable` EP](#declaring-application-settings), must have a default constructor with no arguments.
-* Project Settings implementations, declared using the [`projectConfigurable` EP](#declaring-project-settings), must declare a constructor with a single argument of type [`Project`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java).
-* Constructor injection (other than for `Project`) is not allowed.
+实现必须满足构造函数的若干要求。
+* 使用 [`applicationConfigurable` EP](#declaring-application-settings) 声明的应用程序设置实现，必须具有无参数的默认构造函数。
+* 项目设置实现，使用 [`projectConfigurable` EP](#declaring-project-settings) 声明的，必须声明一个接受单个 [`Project`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java) 类型参数的构造函数。
+* 除 `Project` 外，构造函数注入是不允许的。
 
-For a `Configurable` implementation correctly declared using an EP, the implementation's constructor is not invoked by the IntelliJ Platform until a user chooses the corresponding Settings `displayName` in the Settings Dialog menu.
+对于正确使用扩展点（EP）声明的 `Configurable` 实现，其构造函数不会在用户在设置对话框菜单中选择对应的设置 `displayName` 之前被 IntelliJ 平台调用。
 
-> The IntelliJ Platform may instantiate a `Configurable` implementation on a background thread, so creating Swing components in a constructor can degrade UI responsiveness.
+> IntelliJ 平台可能在后台线程上实例化 `Configurable` 实现，因此在构造函数中创建 Swing 组件可能降低 UI 响应性。
 >
 {style="warning"}
 
-#### IntelliJ Platform Interactions with `Configurable`
+#### IntelliJ 平台与 `Configurable` 的交互 {id="intellij-platform-interactions-with-configurable"}
 
-The instantiation of a generic `Configurable` implementation is documented in the interface file.
-A few high-level points are reviewed here:
-* The `Configurable.reset()` method is invoked immediately after `Configurable.createComponent()`.
-  Initialization of Setting values in the constructor or `createComponent()` is unnecessary.
-* See the [](#constructors) section for information about when a Settings object is instantiated.
-* Once instantiated, a `Configurable` instance's lifetime continues regardless of whether the implementation's Settings are changed, or the user chooses a different entry on the Settings Dialog menu.
-* A `Configurable` instance's lifetime ends when <control>OK</control> or <control>Cancel</control> is selected in the Settings Dialog.
-  An instance's `Configurable.disposeUIResources()` is called when the Settings Dialog is closing.
+通用 `Configurable` 实现的实例化在接口文件中有文档说明。
+这里回顾了一些高层要点：
+* `Configurable.reset()` 方法在 `Configurable.createComponent()` 之后立即被调用。
+  在构造函数或 `createComponent()` 中初始化设置值是不必要的。
+* 请参阅 [](#constructors) 部分，了解Settings对象在何时被实例化。
+* 一旦实例化，`Configurable` 实例的生命周期将持续存在，无论实现中的设置是否被更改，或者用户是否在设置对话框菜单中选择了不同的选项。
+* 当在设置对话框中选择 <control>OK</control> 或 <control>Cancel</control> 时，`Configurable` 实例的生命周期结束。
+  当关闭设置对话框时，会调用实例的 `Configurable.disposeUIResources()`。
 
-To open the Settings dialog or show a specific `Configurable`, see [`ShowSettingsUtil`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/options/ShowSettingsUtil.java).
+要打开设置对话框或显示特定的 `Configurable`，请参阅 [`ShowSettingsUtil`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/options/ShowSettingsUtil.java)。
 
-#### `Configurable` Marker Interfaces
+#### `Configurable` 标记接口 {id="configurable-marker-interfaces"}
 
-Implementations based on `Configurable` can implement marker interfaces, which provide additional flexibility in the implementation.
+基于 `Configurable` 的实现可以实现标记接口，从而在实现中提供额外的灵活性。
 
 `Configurable.NoScroll`
-: Do not add scroll bars to the form.
-  By default, a plugin's Settings component is put into a scrollable pane.
-  However, a Settings panel can have a `JTree`, which requires its own `JScrollPane`.
-  So `NoScroll` should be used to remove the outer `JScrollPane`.
+: 不要在窗体中添加滚动条。
+  默认情况下，插件的设置组件会被放入一个可滚动的面板中。
+  然而，一个设置面板可以有一个 `JTree`，这需要其自身的 `JScrollPane`。
+  因此，应使用 `NoScroll` 来移除外部的 `JScrollPane`。
 
 `Configurable.NoMargin`
-: Do not add an empty border to the form.
-  By default, an empty border is added for a plugin's Settings component.
+: 不要在表单上添加空边框。
+  默认情况下，插件的设置组件会添加一个空边框。
 
 `Configurable.Beta`
-: _(2022.3)_ Adds <control>Beta</control> label next to settings page title in <control>Settings</control> tree.
-  **_Deprecated since 2026.3 and scheduled for removal_**: The <control>Settings</control> tree no longer reads this interface.
-  Use the [`beta="true"`](#table-of-attributes) attribute instead.
+: _(2022.3)_ 在 <control>Settings</control> 树中设置页面标题旁边添加 <control>Beta</control> 标签。
+  **_自 2026.3 版本起已弃用并计划移除_**：<control>Settings</control> 树不再读取此接口。
+  请改用 [`beta="true"`](#table-of-attributes) 属性。
 
-#### Additional Interfaces Based on `Configurable`
+#### 基于 `Configurable` 的其他接口 {id="additional-interfaces-based-on-configurable"}
 
-There are classes in the IntelliJ Platform specialized in particular types of Settings.
-These subtypes are based on `com.intellij.openapi.options.ConfigurableEP`.
-For example, <ui-path>Settings | Editor | General | Appearance</ui-path> allows adding Settings via [`EditorSmartKeysConfigurableEP`](%gh-ic%/platform/lang-impl/src/com/intellij/application/options/editor/EditorSmartKeysConfigurableEP.java)
-registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.editorSmartKeysConfigurable"/></include>.
+IntelliJ 平台中有一些专门用于特定类型设置的类。
+这些子类型基于 `com.intellij.openapi.options.ConfigurableEP`。
+例如，<ui-path>Settings | Editor | General | Appearance</ui-path> 允许通过 [`EditorSmartKeysConfigurableEP`](%gh-ic%/platform/lang-impl/src/com/intellij/application/options/editor/EditorSmartKeysConfigurableEP.java) 添加设置。
+在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.editorSmartKeysConfigurable"/></include> 中注册。
 
-#### Examples
+#### 示例 {id="examples"}
 
-Existing implementations of `Configurable` in the IntelliJ Platform that can serve as a reference are:
-* [`ConsoleConfigurable`](%gh-ic%/platform/lang-impl/src/com/intellij/execution/console/ConsoleConfigurable.java) (application configurable)
-* [`AutoImportOptionsConfigurable`](%gh-ic%/platform/lang-impl/src/com/intellij/application/options/editor/AutoImportOptionsConfigurable.kt) (project configurable)
+IntelliJ 平台中已有的 `Configurable` 实现可作为参考：
+* [`ConsoleConfigurable`](%gh-ic%/platform/lang-impl/src/com/intellij/execution/console/ConsoleConfigurable.java)（应用可配置）
+* [`AutoImportOptionsConfigurable`](%gh-ic%/platform/lang-impl/src/com/intellij/application/options/editor/AutoImportOptionsConfigurable.kt)（项目可配置）
 
-### The `ConfigurableProvider` Class
+### `ConfigurableProvider` 类 {id="the-configurableprovider-class"}
 
-[`ConfigurableProvider`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/ConfigurableProvider.java) only provides a `Configurable` implementation if its runtime conditions are met.
-The IntelliJ Platform first calls the `ConfigurableProvider.canCreateConfigurable()`, which evaluates runtime conditions to determine if Settings changes make sense in the current context.
-If the Settings make sense to display, `canCreateConfigurable()` returns `true`.
-In that case the IntelliJ Platform calls `ConfigurableProvider.createConfigurable()`, which returns the `Configurable` instance for its Settings implementation.
+[`ConfigurableProvider`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/ConfigurableProvider.java) 仅在满足其运行时条件时提供 `Configurable` 实现。
+IntelliJ 平台首先调用 `ConfigurableProvider.canCreateConfigurable()`，以评估运行时条件，判断当前上下文中是否合理显示设置更改。
+如果设置更改在当前上下文中合理，则 `canCreateConfigurable()` 返回 `true`。
+在这种情况下，IntelliJ 平台调用 `ConfigurableProvider.createConfigurable()`，返回其设置实现的 `Configurable` 实例。
 
-By choosing not to provide a `Configuration` implementation in some circumstances, the `ConfigurableProvider` opts out of the Settings display and modification process.
-The use of `ConfigurableProvider` as a basis for a Settings implementation is declared using [attributes](#table-of-attributes) in the EP declaration.
+在某些情况下不提供 `Configuration` 实现，意味着 `ConfigurableProvider` 选择退出设置的显示和修改流程。
+使用 `ConfigurableProvider` 作为设置实现基础的声明，通过 [属性](#table-of-attributes) 在扩展点声明中完成。
 
-**Examples:**
+**示例：**
 - [`RunToolbarSettingsConfigurableProvider`](%gh-ic%/platform/execution-impl/src/com/intellij/execution/runToolbar/RunToolbarSettingsConfigurableProvider.kt)
 - [`VcsManagerConfigurableProvider`](%gh-ic%/platform/vcs-impl/src/com/intellij/openapi/vcs/configurable/VcsManagerConfigurableProvider.java)

@@ -1,128 +1,128 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Spell Checking
+# 拼写检查
 
-<link-summary>Providing spellchecking for custom language.</link-summary>
+<link-summary>为自定义语言提供拼写检查功能。</link-summary>
 
 <tldr>
 
-**Product Help**: [Spell Checking](https://www.jetbrains.com/help/idea/spellchecking.html)
+**产品帮助**：[拼写检查](https://www.jetbrains.com/help/idea/spellchecking.html)
 
 </tldr>
 
-Spell Checking is used to check the correctness of natural languages within code.
-Language plugins can implement customized spell checking by implementing
+拼写检查用于检查代码中自然语言的正确性。
+语言插件可以通过实现来实现自定义拼写检查
 [`SpellcheckingStrategy`](%gh-ic%/spellchecker/src/com/intellij/spellchecker/tokenizer/SpellcheckingStrategy.java)
-and registering it in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spellchecker.support"/></include>.
+并在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spellchecker.support"/></include> 中注册它。
 
-**Examples:**
+**示例：**
 
-- [Custom Language Support Tutorial: Spell Checking](spell_checking_strategy.md)
+- [自定义语言支持教程：拼写检查](spell_checking_strategy.md)
 - [`JavaSpellcheckingStrategy`](%gh-ic%/java/java-impl/src/com/intellij/spellchecker/JavaSpellcheckingStrategy.java)
 - [`HtmlSpellcheckingStrategy`](%gh-ic%/spellchecker/xml/src/HtmlSpellcheckingStrategy.java)
 
 ## `SpellcheckingStrategy`
 
-`SpellcheckingStrategy` adjusts the spell checking behavior for PSI elements of a custom language by providing methods to define:
+`SpellcheckingStrategy` 通过提供方法来定义自定义语言中 PSI 元素的拼写检查行为：
 
-1. Which PSI elements should be checked by this strategy.
-2. How to extract the text from PSI elements.
-3. How the text is broken into single words.
+1. 哪些 PSI 元素应由该策略进行检查。
+2. 如何从 PSI 元素中提取文本。
+3. 文本如何被分割为单个单词。
 
-The class already contains a default strategy for spell checking of basic parts such as comments, identifiers and plain text.
-If nothing else is needed, just inherit from this class and register it.
+该类已包含对注释、标识符和纯文本等基本部分的拼写检查默认策略。
+如果无需额外功能，只需继承该类并注册即可。
 
-To check spelling for some specific elements in the language, override `getTokenizer()`
-and use `isMyContext()` to determine if a PSI element should be checked by the strategy.
-The `getTokenizer()` method returns an instance of
-[Tokenizer](%gh-ic%/spellchecker/src/com/intellij/spellchecker/tokenizer/Tokenizer.java)
-and is explained below.
+为了对语言中的某些特定元素进行拼写检查，需重写 `getTokenizer()`
+并使用 `isMyContext()` 来判断某个 PSI 元素是否应由该策略进行检查。
+`getTokenizer()` 方法返回一个
+[分词器](%gh-ic%/spellchecker/src/com/intellij/spellchecker/tokenizer/Tokenizer.java)
+并在下文进行说明。
 
 ### `Tokenizer`
 
-The `tokenize()` method of `Tokenizer` defines which portions of a PSI element need to be spell-checked by feeding them into the
+`tokenize()` 方法在 `Tokenizer` 中定义了需要进行拼写检查的 PSI 元素部分，通过将这些部分传递给
 [`TokenConsumer`](%gh-ic%/spellchecker/src/com/intellij/spellchecker/tokenizer/TokenConsumer.java).
-In the simplest case, the whole PSI element is consumed and its entire text is split into words and checked for spelling.
-For these simple cases, `SpellcheckingStrategy` already contains predefined tokenizers:
+在最简单的情况下，整个 PSI 元素会被消耗，其全部文本会被分割成单词并进行拼写检查。
+对于这些简单情况，`SpellcheckingStrategy` 已经包含预定义的分词器：
 
-- `SpellcheckingStrategy.TEXT_TOKENIZER` for simple text elements.
-- `SpellcheckingStrategy.EMPTY_TOKENIZER` for elements that don't require checking.
-- `myCommentTokenizer` for comments.
-- `myXmlAttributeTokenizer` for XML attributes.
+- `SpellcheckingStrategy.TEXT_TOKENIZER` 用于简单的文本元素。
+- `SpellcheckingStrategy.EMPTY_TOKENIZER` 用于不需要检查的元素。
+- `myCommentTokenizer` 用于注释。
+- `myXmlAttributeTokenizer` 用于 XML 属性。
 
-However, there are situations where only fragments of the PSI element are textual content.
-In these cases, `tokenize()` can take care of extracting the correct text-ranges and feed them sequentially into the `TokenConsumer`.
-If elements in the language require such special handling, then define a tokenizer by deriving from `Tokenizer`
-and implement `tokenize()` with the required logic.
+然而，存在某些情况，PSI 元素中仅包含文本内容的片段。
+在这些情况下，`tokenize()` 可以负责提取正确的文本范围，并将其依次传递给 `TokenConsumer`。
+如果语言中的元素需要这种特殊处理，则应通过继承 `Tokenizer` 来定义分词器
+并实现 `tokenize()` 中的所需逻辑。
 
-**Example:**
+**示例：**
 [`MethodNameTokenizerJava`](%gh-ic%/java/java-impl/src/com/intellij/spellchecker/MethodNameTokenizerJava.java)
 
 #### `Splitter`
 
-In `Tokenizer.tokenize()` the `consumeToken()` method can take an instance of
-[`Splitter`](%gh-ic%/spellchecker/src/com/intellij/spellchecker/inspections/Splitter.java) as the second argument.
-The `Splitter` defines how the text is broken into words which is not always as simple as splitting at white space.
-Consider, for instance, identifiers or variables that follow camel-case or snake-case naming and that need to be separated differently to spell check single parts.
-As an example, please see how
+在 `Tokenizer.tokenize()` 中，`consumeToken()` 方法可以接受一个
+[`Splitter`](%gh-ic%/spellchecker/src/com/intellij/spellchecker/inspections/Splitter.java) 实例作为第二个参数。
+`Splitter` 定义了文本如何被分割成单词，这并不总是简单地在空白处分割。
+例如，标识符或变量采用驼峰命名法或下划线命名法，需要以不同方式分割，以便拼写检查单独的部分。
+以示例来看，
 [`IdentifierSplitter`](%gh-ic%/spellchecker/src/com/intellij/spellchecker/inspections/IdentifierSplitter.java),
-splits identifiers into separate words.
+如何将标识符分割为独立的单词。
 
-A custom language can define special splitting rules for elements by deriving from `Splitter` and implementing the logic for obtaining words from the passed text in the `split()` method.
+自定义语言可以通过继承 `Splitter` 并实现 `split()` 方法中的逻辑，来为元素定义特殊的分割规则，以获取文本中的单词。
 
-## Suppressing Spellchecking
+## 抑制拼写检查 {id="suppressing-spellchecking"}
 
-Custom languages that support the suppression of inspection annotations can derive from
+支持抑制检查注解的自定义语言可以继承
 [`SuppressibleSpellcheckingStrategy`](%gh-ic%/spellchecker/src/com/intellij/spellchecker/tokenizer/SuppressibleSpellcheckingStrategy.java)
-to make spell checking suppressible.
-The implementation overrides `isSuppressedFor()` to check if a spell check warning is suppressed for the passed element
-and overriding `getSuppressActions()` to add quick fix actions that suppress warnings.
+以使拼写检查可抑制。
+实现会重写 `isSuppressedFor()`，以检查所传入元素是否已抑制拼写检查警告
+并重写 `getSuppressActions()` 以添加抑制警告的快速修复操作。
 
-**Example:**
+**示例：**
 [`XmlSpellcheckingStrategy`](%gh-ic%/spellchecker/xml/src/XmlSpellcheckingStrategy.java)
 
-## Providing Dictionaries
+## 提供字典 {id="providing-dictionaries"}
 
 ### `BundledDictionaryProvider`
 
-Some custom languages may have a distinct fixed set of words or key identifiers.
-These words can be provided in additional dictionaries from
+一些自定义语言可能具有特定的固定词汇或键标识符。
+这些词汇可以提供在额外的字典中
 [BundledDictionaryProvider](%gh-ic%/spellchecker/src/com/intellij/spellchecker/BundledDictionaryProvider.java).
-Implement `getBundledDictionaries()` to return paths to the word dictionaries (<path>*.dic</path> files)
-and register it with the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spellchecker.bundledDictionaryProvider"/></include>.
+实现 `getBundledDictionaries()` 以返回词汇字典的路径（<path>*.dic</path> 文件）
+并将其注册到 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spellchecker.bundledDictionaryProvider"/></include> 中。
 
-**Example:**
+**示例：**
 [`PythonBundledDictionaryProvider`](%gh-ic%/python/src/com/jetbrains/python/spellchecker/PythonBundledDictionaryProvider.java)
 
 ### `RuntimeDictionaryProvider`
 
 [`RuntimeDictionaryProvider`](%gh-ic%/spellchecker/src/com/intellij/spellchecker/dictionary/RuntimeDictionaryProvider.java)
-allows providing (dynamic) dictionaries generated at runtime, e.g., downloaded from a server, created from project sources on-the-fly, etc.
-Register in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spellchecker.dictionary.runtimeDictionaryProvider"/></include>.
+允许提供（动态）字典，这些字典在运行时生成，例如从服务器下载，或从项目源代码即时创建等。
+在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spellchecker.dictionary.runtimeDictionaryProvider"/></include> 中注册。
 
-**Example:**
+**示例：**
 [`PyPackagesDictionary`](%gh-ic%/python/src/com/jetbrains/python/packaging/PyPackagesDictionary.kt)
 
-## Grammar Checks (Grazie plugin)
+## 语法检查（Grazie 插件）
 {id="grammar-checks"}
 
-[Grazie Lite](https://plugins.jetbrains.com/plugin/12175-grazie-lite) (bundled) and
+[Grazie Lite](https://plugins.jetbrains.com/plugin/12175-grazie-lite)（内置）和
 [Grazie Pro](https://plugins.jetbrains.com/plugin/16136-grazie-pro/)
-plugins provide intelligent spelling and grammar checks for all texts.
+插件为所有文本提供智能拼写和语法检查。
 
-To use the API mentioned below, add a [dependency](plugin_dependencies.md) on plugin ID `tanvd.grazi`.
+要使用下面提到的 API，需在插件 ID `tanvd.grazi` 上添加一个 [依赖](plugin_dependencies.md)。
 
 ### `TextExtractor`
 
-To define how to extract natural language text from PSI, implement
+为定义如何从 PSI 提取自然语言文本，需实现
 [`TextExtractor`](%gh-ic%/plugins/grazie/src/main/kotlin/com/intellij/grazie/text/TextExtractor.java)
-and register in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.grazie.textExtractor"/></include>.
+并在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.grazie.textExtractor"/></include> 中注册。
 
-**Example:** [`JavaTextExtractor`](%gh-ic%/plugins/grazie/java/src/main/kotlin/com/intellij/grazie/ide/language/java/JavaTextExtractor.java)
+**示例：** [`JavaTextExtractor`](%gh-ic%/plugins/grazie/java/src/main/kotlin/com/intellij/grazie/ide/language/java/JavaTextExtractor.java)
 
 ### `ProblemFilter`
 
-To ignore specific reported problems, implement [`ProblemFilter`](%gh-ic%/plugins/grazie/src/main/kotlin/com/intellij/grazie/text/ProblemFilter.java)
-registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.grazie.problemFilter"/></include>.
+为忽略特定报告的问题，实现 [`ProblemFilter`](%gh-ic%/plugins/grazie/src/main/kotlin/com/intellij/grazie/text/ProblemFilter.java)
+在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.grazie.problemFilter"/></include> 中注册。
 
-**Example:** [`JavadocProblemFilter`](%gh-ic%/plugins/grazie/java/src/main/kotlin/com/intellij/grazie/ide/language/java/JavadocProblemFilter.java)
+**示例：** [`JavadocProblemFilter`](%gh-ic%/plugins/grazie/java/src/main/kotlin/com/intellij/grazie/ide/language/java/JavadocProblemFilter.java)

@@ -2,9 +2,9 @@
 
 # UI Kit
 
-<link-summary>IntelliJ Platform UI resources for Figma.</link-summary>
+<link-summary>IntelliJ 平台 UI 资源用于 Figma。</link-summary>
 
-Resources for Figma:
+Figma 的资源：
 
 - [Int UI Kit](https://www.figma.com/community/file/1227732692272811382/int-ui-kit)
 - [Int UI Icons](https://www.figma.com/community/file/1227729570033544559/int-ui-icons)

@@ -1,35 +1,35 @@
 <!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 9. Completion Contributor
+# 9. 代码补全贡献者
 
-<link-summary>Sample implementation of code completion in Simple language files.</link-summary>
+<link-summary>Simple 语言文件中代码补全的示例实现。</link-summary>
 
 <tldr>
 
-**Reference**: [](code_completion.md)
+**引用**: [](code_completion.md)
 
-**Code**: [`SimpleCompletionContributor`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCompletionContributor.java)
+**代码**：[`SimpleCompletionContributor`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCompletionContributor.java)
 
 </tldr>
 
 <include from="language_and_filetype.md" element-id="custom_language_tutorial_header"></include>
 
-Custom languages provide code completion using one of two approaches: Contributor and Reference-based (see [](reference_contributor.md)) completion.
+自定义语言通过两种方式提供代码补全：贡献者方式和基于引用的方式（参阅 [](reference_contributor.md)）。
 
-## Define a Completion Contributor
+## 定义一个补全贡献者 {id="define-a-completion-contributor"}
 
-For this tutorial, the `simple_language_plugin` provides custom completion for values in Simple Language property files.
-Create [`SimpleCompletionContributor`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCompletionContributor.java)
-by subclassing [`CompletionContributor`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/completion/CompletionContributor.java).
-This rudimentary completion contributor always adds "Hello" to the completion variants result set, regardless of context:
+本教程中，`simple_language_plugin` 为 Simple Language 属性文件中的值提供自定义补全。
+创建 [`SimpleCompletionContributor`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCompletionContributor.java)
+通过继承 [`CompletionContributor`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/completion/CompletionContributor.java) 实现。
+此基础补全贡献者无论上下文如何，始终将 "Hello" 添加到补全候选结果集中：
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCompletionContributor.java" include-symbol="SimpleCompletionContributor"}
 
-## Register the Completion Contributor
+## 注册补全贡献者 {id="register-the-completion-contributor"}
 
-The `SimpleCompletionContributor` implementation is registered in the plugin configuration file using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.completion.contributor"/></include> and specifying `language="Simple"`.
+`SimpleCompletionContributor` 的实现通过插件配置文件中的 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.completion.contributor"/></include> 进行注册，并指定 `language="Simple"`。
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -39,12 +39,12 @@ The `SimpleCompletionContributor` implementation is registered in the plugin con
 </extensions>
 ```
 
-## Run the Project
+## 运行项目 {id="run-the-project"}
 
-[Run](creating_plugin_project.md#running-the-plugin) the plugin.
+安装插件 [运行](creating_plugin_project.md#running-the-plugin)。
 
-Open the [`test.simple`](lexer_and_parser_definition.md#run-the-project) file.
-Erase the property "English" and invoke [Basic Code Completion](https://www.jetbrains.com/help/idea/auto-completing-code.html#invoke-basic-completion).
-The choice "Hello" is shown:
+打开 [`test.simple`](lexer_and_parser_definition.md#run-the-project) 文件。
+删除属性 "English" 并触发 [基本代码补全](https://www.jetbrains.com/help/idea/auto-completing-code.html#invoke-basic-completion)。
+显示选项 "Hello"：
 
-![Completion](completion.png)
+![补全](completion.png)

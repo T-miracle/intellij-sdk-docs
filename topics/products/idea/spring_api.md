@@ -3,124 +3,124 @@
 # Spring API
 <primary-label ref="IntelliJIDEA"/>
 
-<link-summary rel="excerpt"/>
+<link-summary>通过 Spring API 扩展 IntelliJ IDEA 对 Spring 框架的支持。</link-summary>
 <p id="excerpt">
-Spring API allows third party plugins to re-use, integrate with, or extend existing Spring Framework support in IntelliJ IDEA.
+第三方插件可以通过 Spring API 复用、集成或扩展 IntelliJ IDEA 对 Spring 框架的支持。
 </p>
 
-Please see [Spring Framework Support](https://lp.jetbrains.com/intellij-idea-spring/) for a general feature overview.
+请参阅 [Spring 框架支持](https://lp.jetbrains.com/intellij-idea-spring/) 以获取一般功能概览。
 
-A popular plugin using Spring API is [hybris integration](https://plugins.jetbrains.com/plugin/7525-hybris-integration).
+使用 Spring API 的一个流行插件是 [hybris集成](https://plugins.jetbrains.com/plugin/7525-hybris-integration)。
 
-Developing plugins requires _IntelliJ IDEA_.
+开发插件需要 _IntelliJ IDEA_。
 
-## Setting up Project
+## 项目设置 {id="setting-up-project"}
 
-Set up [Gradle](creating_plugin_project.md) to target [IntelliJ IDEA](idea.md), then [add dependency](plugin_dependencies.md) to the bundled Spring plugin with ID `com.intellij.spring`.
+配置 [Gradle](creating_plugin_project.md) 以指向 [IntelliJ IDEA](idea.md)，然后 [添加依赖](plugin_dependencies.md) 到内置的 Spring 插件，ID 为 `com.intellij.spring`。
 
-Please use only Spring-related functionality exposed in <path>spring-api.jar</path> (sources are provided in <path>\$IDEA_HOME\$/lib/src/src_spring-boot-openapi.zip</path>) in the plugin.
-Using any other "internal" (implementation) classes from the Spring plugin itself (<path>spring.jar</path>) is _not_ supported.
+请仅在插件中使用 <path>spring-api.jar</path> 中暴露的与 Spring 相关的功能（源码位于 <path>\$IDEA_HOME\$/lib/src/src_spring-boot-openapi.zip</path>）。
+使用 Spring 插件本身（<path>spring.jar</path>）中的任何其他“内部”（实现）类是 _不支持_ 的。
 
 ### plugin.xml
-Add `<depends>com.intellij.spring</depends>` to the <path>[plugin.xml](plugin_configuration_file.md)</path> to require the "Spring Support" plugin to be activated.
-All available extension points are provided under the `com.intellij.spring` prefix.
-Note that the "Spring Support" plugin itself has dependencies on a few other plugins which need to be enabled in the sandbox (see notifications on startup).
+将 `<depends>com.intellij.spring</depends>` 添加到 <path>[plugin.xml](plugin_configuration_file.md)</path> 中，以要求“Spring 支持”插件被激活。
+所有可用的扩展点均在 `com.intellij.spring` 前缀下提供。
+请注意，“Spring Support”插件本身依赖于几个其他插件，这些插件需要在沙箱中启用（请参阅启动时的通知）。
 
-## Main Concepts
-A Spring facet can be attached to a Module.
-Nearly all Spring functionality requires an existing and correct setup Spring facet.
+## 主要概念 {id="main-concepts"}
+Spring 面板可以附加到一个模块上。
+几乎所有 Spring 功能都需要一个已存在且正确的 Spring 面板配置。
 
-Spring facets usually contain one more user-configured or automatically provided filesets, which group a set of Spring-related configuration files (XML, Code, .properties, or other configuration files).
+Spring 面板通常包含一个或多个由用户配置或自动提供文件集，这些文件集将一组与 Spring 相关的配置文件（XML、代码、.properties 或其他配置文件）分组在一起。
 
-A fileset usually corresponds to an actual application context configuration at runtime.
-Hierarchies can be modeled by depending on another fileset (possibly from another module).
+一个文件集通常对应于运行时的实际应用上下文配置。
+可以通过依赖于另一个文件集（可能来自另一个模块）来建模层次结构。
 
-API consumers usually prefer working with `SpringModel`, which is built on top of fileset(s).
+API 使用者通常更倾向于使用 `SpringModel`，它建立在文件集之上。
 
-## API Updates
-> 2017.3: `LocalXmlModel#setActiveProfiles` & `LocalAnnotationModel#setActiveProfiles` have been deprecated and will be removed in 2018.1.
+## API 更新 {id="api-updates"}
+> 2017.3: `LocalXmlModel#setActiveProfiles` & `LocalAnnotationModel#setActiveProfiles` 已被弃用，并将在 2018.1 中移除。
 >
 {style="note"}
 
-> Starting with 2016.2, the internal representation of bean _type_ has been changed from `PsiClass` to `PsiType`, please note deprecations.
+> 自 2016.2 版本起，bean _type_ 的内部表示已从 `PsiClass` 更改为 `PsiType`，请注意弃用情况。
 >
 {style="note"}
 
-> Some core classes have been changed in 14(.1); please see "_Version 14(.1)_" notes for info on how to replace existing API calls.
+> 一些核心类在 14(.1) 中发生了变更；请参阅 "_版本 14(.1)_" 中的说明，了解如何替换现有的 API 调用。
 >
 {style="note"}
 
-## How Do I...
+## 如何操作... {id="how-do-i"}
 
-> See [](spring_extension_point_list.md) for the complete list.
+> 请参阅 [](spring_extension_point_list.md) 以获取完整列表。
 >
 {style="note"}
 
-### Spring Setup
-To check the availability of Spring/Spring Facet, see `com.intellij.spring.model.utils.SpringCommonUtils`.
+### Spring 配置 {id="spring-setup"}
+要检查 Spring/Spring 组件是否存在，请参阅 `com.intellij.spring.model.utils.SpringCommonUtils`。
 
-_2016.2_ See `com.intellij.spring.SpringLibraryUtil` to obtain information about the exact version of Spring in use.
+_2016.2_ 请参阅 `com.intellij.spring.SpringLibraryUtil` 以获取当前使用的 Spring 版本信息。
 
-### Spring Model
+### Spring 模型 {id="spring-model"}
 
-#### Obtain Spring Model by a File, PSI Element, ...
-See `SpringManager#getSpringModel(s)...` and `com.intellij.spring.model.utils.SpringModelUtils`.
+#### 通过文件、PSI 元素等获取 Spring 模型 {id="obtain-spring-model-by-a-file-psi-element"}
+参阅 `SpringManager#getSpringModel(s)...` 和 `com.intellij.spring.model.utils.SpringModelUtils`。
 
-#### Contribute Implicit Model
-See `com.intellij.spring.SpringModelProvider` to provide implicit filesets (e.g., provided by another framework in a specific configuration file).
+#### 贡献隐式模型 {id="contribute-implicit-model"}
+请参阅 `com.intellij.spring.SpringModelProvider` 以提供隐式文件集（例如由另一个框架在特定配置文件中提供）。
 
-_Version 15_
-See `com.intellij.spring.facet.SpringAutodetectedFileSet` for a convenient base class.
-Please note that auto-detected filesets cannot be edited/modified by users in Spring facet.
+_版本 15_
+请参阅 `com.intellij.spring.facet.SpringAutodetectedFileSet` 以获取一个便捷的基类。
+请注意，在 Spring 面板中无法由用户编辑/修改自动检测到的文件集。
 
-#### Customize Implicit Models Configuration
-_2017.1_ See `com.intellij.spring.facet.SpringFileSetEditorCustomization` to customize presentation and/or add extra settings/actions for specific auto-detected filesets.
+#### 自定义隐式模型配置 {id="customize-implicit-models-configuration"}
+_2017.1_ 请参阅 `com.intellij.spring.facet.SpringFileSetEditorCustomization` 以自定义特定自动检测文件集的显示内容和/或添加额外设置/操作。
 
-#### Contribute Implicit Beans
-See `com.intellij.spring.model.jam.CustomComponentsDiscoverer` or `com.intellij.spring.model.SpringImplicitBeansProviderBase` to provide implicit (framework-specific) beans (e.g. "servletContext" by Spring MVC).
+#### 贡献隐式 Bean {id="contribute-implicit-beans"}
+请参阅 `com.intellij.spring.model.jam.CustomComponentsDiscoverer` 或 `com.intellij.spring.model.SpringImplicitBeansProviderBase` 以提供隐式（框架特定）的 Bean（例如“servletContext”由 Spring MVC 提供）。
 
-_Version 15_
-`CustomComponentsDiscoverer` has been split into `com.intellij.spring.model.custom.CustomLocalComponentsDiscoverer` and `com.intellij.spring.model.custom.CustomModuleComponentsDiscoverer` respectively.
+_版本 15_
+`CustomComponentsDiscoverer` 已分别拆分为 `com.intellij.spring.model.custom.CustomLocalComponentsDiscoverer` 和 `com.intellij.spring.model.custom.CustomModuleComponentsDiscoverer`。
 
-#### Contribute Custom Bean Scope
-_Version 14_
-See `com.intellij.spring.model.scope.SpringCustomBeanScope` to provide custom (e.g. framework specific) bean scopes.
+#### 贡献自定义 Bean 作用域 {id="contribute-custom-bean-scope"}
+_版本 14_
+请参阅 `com.intellij.spring.model.scope.SpringCustomBeanScope` 以提供自定义（例如 框架特定）的 Bean 作用域。
 
-#### Obtain/Create Spring Profiles
-_Version 14.1_
+#### 获取/创建 Spring 配置文件 {id="obtaincreate-spring-profiles"}
+_版本 14.1_
 `com.intellij.spring.profiles.SpringProfilesFactory`
 
-### Beans
+### Bean {id="beans"}
 
-#### Search for Bean by Name
+#### 按名称搜索 Bean {id="search-for-bean-by-name"}
 `com.intellij.spring.CommonSpringModel#findBeanByName`
 
-_Version 14_: `com.intellij.spring.model.utils.SpringModelSearchers#findBean`
+_版本 14_：`com.intellij.spring.model.utils.SpringModelSearchers#findBean`
 
-#### Search for Beans by Type
-Choose one of `com.intellij.spring.CommonSpringModel#findBeansByPsiClassXXX` variants (please note deprecated methods).
+#### 按类型搜索 Bean {id="search-for-beans-by-type"}
+选择 `com.intellij.spring.CommonSpringModel#findBeansByPsiClassXXX` 的一个变体（请注意已弃用的方法）。
 
-_Version 14_: `com.intellij.spring.model.utils.SpringModelSearchers#findBeans`
+_版本 14_：`com.intellij.spring.model.utils.SpringModelSearchers#findBeans`
 
-_Version 16_: note deprecation of `SpringModelSearchParameters.BeanClass#withInheritors(GlobalSearchScope)`
+_版本 16_：注意 `SpringModelSearchParameters.BeanClass#withInheritors(GlobalSearchScope)` 的弃用
 
-#### Check If a Bean with Given Name/Type Exists
-_Version 14_: `com.intellij.spring.model.utils.SpringModelSearchers#doesBeanExist` (please note deprecated methods)
+#### 检查是否存在具有给定名称/类型的 Bean {id="check-if-a-bean-with-given-nametype-exists"}
+_版本 14_：`com.intellij.spring.model.utils.SpringModelSearchers#doesBeanExist`（请注意已弃用的方法）
 
-#### Mark Bean as Infrastructure Bean
-_Version 14_: implement `SpringInfrastructureBean`, such beans obtain a special icon and can be filtered in various places in UI.
+#### 将 Bean 标记为基础设施 Bean {id="mark-bean-as-infrastructure-bean"}
+_版本 14_：实现 `SpringInfrastructureBean`，此类 Bean 会获得特殊图标，并可在 UI 的多个位置进行过滤。
 
-### XML Configuration
-All support for XML-based Spring configuration files is provided via [DOM API](xml_models_dom.md).
+### XML 配置 {id="xml-configuration"}
+所有基于 XML 的 Spring 配置文件的支持均通过 [DOM API](xml_models_dom.md) 提供。
 
-#### Add Support for Additional Spring Namespace
-See <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spring.customNamespaces"/></include>, the registered namespace-key must match the one registered with the plugin's DOM elements via `@Namespace`.
-Register available elements via standard `DomExtender<Beans>` EP or `com.intellij.spring.dom.SpringCustomNamespaces#registerExtensions` (Version 14).
+#### 增加对额外 Spring 命名空间的支持 {id="add-support-for-additional-spring-namespace"}
+参阅 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spring.customNamespaces"/></include>，注册的命名空间键必须与插件通过 `@Namespace` 注册的 DOM 元素命名空间键一致。
+通过标准 `DomExtender<Beans>` 扩展点或 `com.intellij.spring.dom.SpringCustomNamespaces#registerExtensions`（版本 14）注册可用元素。
 
-Please pay attention to `getModelVersion` and `getStubVersion` (see Javadoc).
+请注意 `getModelVersion` 和 `getStubVersion`（参阅 Javadoc）。
 
-#### Add Reference to Spring Bean in DOM Element
-Use the following template:
+#### 在 DOM 元素中添加对 Spring Bean 的引用 {id="add-reference-to-spring-bean-in-dom-element"}
+使用以下模板：
 
 ```java
 @Convert(SpringBeanResolveConverter.class)
@@ -128,10 +128,10 @@ Use the following template:
 GenericAttributeValue<SpringBeanPointer> getMyAttributeName();
 ```
 
-### Code Configuration
+### 代码配置 {id="code-configuration"}
 
-#### Add Reference to Spring Bean in JAM Element
-_Version 14_
+#### 在 JAM 元素中添加对 Spring Bean 的引用 {id="add-reference-to-spring-bean-in-jam-element"}
+_版本 14_
 
 ```java
 JamStringAttributeMeta.Single<SpringBeanPointer> ATTRIBUTE_META =
@@ -140,60 +140,60 @@ JamStringAttributeMeta.Single<SpringBeanPointer> ATTRIBUTE_META =
 ```
 
 #### @AliasFor
-_Version 16_
-See `com.intellij.spring.model.aliasFor.SpringAliasForUtils` to obtain corresponding `@AliasFor` JAM.
+_版本 16_
+请参阅 `com.intellij.spring.model.aliasFor.SpringAliasForUtils` 以获取相应的 `@AliasFor` JAM。
 
 ### spring.factories
-_Version 15_
-See `com.intellij.spring.spi.SpringSpiManager`.
+_版本 15_
+请参阅 `com.intellij.spring.spi.SpringSpiManager`。
 
-### IDE Features
+### IDE 功能 {id="ide-features"}
 
-#### Add Inspections to Spring Validator
-Add additional inspections (e.g., for custom namespace) to Spring Validator (*Settings|Compiler|Validation*) via `com.intellij.spring.SpringInspectionsRegistry$Contributor` in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spring.inspectionsRegistryContributor"/></include>.
+#### 为 Spring Validator 添加检查 {id="add-inspections-to-spring-validator"}
+为 Spring Validator（*设置）添加额外的检查（例如用于自定义命名空间）|编译器|通过 `com.intellij.spring.SpringInspectionsRegistry$Contributor` 在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spring.inspectionsRegistryContributor"/></include> 中进行验证。
 
-#### Add Additional Files to Spring Validator
-_Version 14.1_
-Additional files to be processed by inspections registered with Spring Validator (e.g., specific <path>.properties</path> configuration files) can be registered via `com.intellij.spring.SpringInspectionsRegistry$AdditionalFilesContributor`
+#### 为 Spring Validator 添加额外文件 {id="add-additional-files-to-spring-validator"}
+_版本 14.1_
+通过 `com.intellij.spring.SpringInspectionsRegistry$AdditionalFilesContributor` 注册由 Spring Validator 注册的检查可处理的额外文件（例如特定的 <path>.properties</path> 配置文件）
 
-#### Configure Spring Support for Other Frameworks
-Use `com.intellij.spring.facet.SpringConfigurator` to provide "automatic" configuration when Spring facet is added via the framework wizard.
+#### 配置其他框架的 Spring 支持 {id="configure-spring-support-for-other-frameworks"}
+使用 `com.intellij.spring.facet.SpringConfigurator` 在通过框架向导添加 Spring 组件时提供“自动”配置。
 
-#### UI/Presentation
-Please do not reference bean icons from `SpringApiIcons` directly, but use `SpringPresentationProvider` to re-use the unified icon/bean name.
-See `SpringBeansPsiElementCellRenderer` as a popup/list renderer.
+#### 用户界面/展示 {id="uipresentation"}
+请不要直接引用 `SpringApiIcons` 中的 bean 图标，而应使用 `SpringPresentationProvider` 以复用统一的图标/bean 名称。
+请参阅 `SpringBeansPsiElementCellRenderer` 作为弹出框/列表渲染器。
 
 ## Spring Boot
 _2018.1_
 
-Spring Boot API allows extending/accessing Spring Boot-specific support in the IDE.
+Spring Boot API 允许在 IDE 中扩展或访问 Spring Boot 特定的支持功能。
 
-> While JetBrains tries to maintain compatibility, please be prepared for a less strict policy.
+> 虽然 JetBrains 试图保持兼容性，请做好政策可能更加宽松的准备。
 >
 {style="warning"}
 
-### Setting Up
-[Add dependency](plugin_dependencies.md) to the bundled Spring Boot plugin with ID `com.intellij.spring.boot`.
-Sources for Spring Boot API are available in <path>\$IDEA_HOME\$/lib/src/src_spring-boot-openapi.zip</path>.
+### 设置 {id="setting-up"}
+将 [添加依赖](plugin_dependencies.md) 添加到内置的 Spring Boot 插件（ID 为 `com.intellij.spring.boot`）。
+Spring Boot API 的源代码可在 <path>\$IDEA_HOME\$/lib/src/src_spring-boot-openapi.zip</path> 中获取。
 
-### Update plugin.xml
-Add `<depends>com.intellij.spring.boot</depends>` to the <path>[plugin.xml](plugin_configuration_file.md)</path> to require the "Spring Boot" plugin to be activated.
-All available extension points are provided under the `com.intellij.spring.boot` prefix.
+### 更新 plugin.xml {id="update-pluginxml"}
+将 `<depends>com.intellij.spring.boot</depends>` 添加到 <path>[plugin.xml](plugin_configuration_file.md)</path> 中，以要求激活“Spring Boot”插件。
+所有可用的扩展点均在 `com.intellij.spring.boot` 前缀下提供。
 
-### Spring Boot Library
-Use `com.intellij.spring.boot.library.SpringBootLibraryUtil` to query the version and availability of common additional libraries.
+### Spring Boot 库 {id="spring-boot-library"}
+使用 `com.intellij.spring.boot.library.SpringBootLibraryUtil` 查询常用附加库的版本和可用性。
 
-### Custom Configuration Files Format
-`com.intellij.spring.boot.model.SpringBootModelConfigFileContributor` allows adding support for custom config file formats.
+### 自定义配置文件格式 {id="custom-configuration-files-format"}
+`com.intellij.spring.boot.model.SpringBootModelConfigFileContributor` 支持添加对自定义配置文件格式的支持。
 
-### Auto-Configuration Support
-Existing `Condition` implementations can be simulated at design time in IDE via `com.intellij.spring.boot.model.autoconfigure.conditions.ConditionalContributor`.
+### 自动配置支持 {id="auto-configuration-support"}
+在 IDE 设计时，可通过 `com.intellij.spring.boot.model.autoconfigure.conditions.ConditionalContributor` 模拟现有的 `Condition` 实现。
 
-Custom `@ConditionalOn...` annotations implementing `com.intellij.spring.boot.model.autoconfigure.conditions.jam.ConditionalOnJamElement` will be added into evaluation automatically.
+实现 `com.intellij.spring.boot.model.autoconfigure.conditions.jam.ConditionalOnJamElement` 的自定义 `@ConditionalOn...` 注解将被自动加入评估过程。
 
 ### Spring Initializr
-`com.intellij.spring.boot.initializr.SpringInitializrModuleBuilderPostTask` allows performing custom setup steps after creation of the module (e.g., setup integration with a build system).
+`com.intellij.spring.boot.initializr.SpringInitializrModuleBuilderPostTask` 允许在模块创建后执行自定义设置步骤（例如与构建系统集成）。
 
-### Endpoint Tab
-Use <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spring.boot.run.endpoint"/></include> to add custom actuator endpoint tabs.
-Any settings should be exposed in the "Spring Boot" settings tab via <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spring.boot.run.endpointTabConfigurable"/></include>.
+### 端点选项卡 {id="endpoint-tab"}
+使用 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spring.boot.run.endpoint"/></include> 来添加自定义 Actuator 端点选项卡。
+所有设置都应通过 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.spring.boot.run.endpointTabConfigurable"/></include> 在“Spring Boot”设置选项卡中暴露。

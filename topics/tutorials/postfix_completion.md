@@ -1,22 +1,22 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Postfix Completion
+# 后缀补全
 
-<link-summary>Postfix completion allows generating or wrapping existing code into additional constructs without navigating the caret back.</link-summary>
+<link-summary>后缀补全允许在不将光标移回的情况下，生成或包装现有代码为额外的构造。</link-summary>
 
 <tldr>
 
-**Product Help**: [Postfix Completion](https://www.jetbrains.com/help/idea/auto-completing-code.html#postfix_completion)
+**产品帮助**：[后缀补全](https://www.jetbrains.com/help/idea/auto-completing-code.html#postfix_completion)
 
 </tldr>
 
-The Postfix Completion functionality allows developers to wrap a code fragment with a predefined template by typing a template abbreviation just after an expression meant to be wrapped, expanded, or modified.
-It relieves developers from typing repetitive or non-trivial code or helps to create the code faster, e.g., often it is convenient to write a code part and surround it with the required block without navigating the caret backward.
+后缀补全功能允许开发者在表达式后直接输入模板缩写，将代码片段包装进预定义的模板中，并展开或修改该片段。
+它使开发者无需手动输入重复或复杂的代码，或帮助更快地生成代码，例如通常在编写代码片段时，无需将光标向后移动，即可直接将其包裹在所需代码块中。
 
-Consider a situation where a developer is not very familiar with a current Java project API and doesn't know how to name a variable that will be a result of an expression they want to type.
-The postfix completion makes it possible to write an expression at first and create a variable assignment with suggested names by adding a postfix template abbreviation at the end of the expression.
+考虑一种情况，开发者对当前 Java 项目 API 不熟悉，不清楚如何为他们想要输入的表达式结果命名变量。
+后缀补全功能允许用户先编写表达式，然后通过在表达式末尾添加后缀模板缩写，生成带有建议名称的变量赋值。
 
-Assume that a user typed the following Java code:
+假设用户输入了以下 Java 代码：
 
 ```java
 void confirmOrder(Cart cart) {
@@ -24,7 +24,7 @@ void confirmOrder(Cart cart) {
 }
 ```
 
-To avoid moving the caret to the beginning of the line, the user can quickly create a variable assignment by adding the `.var` postfix abbreviation and expanding the template:
+为了避免将光标移动到行首，用户可以快速通过添加 `.var` 后缀缩写并展开模板来创建变量赋值：
 
 ```java
 void confirmOrder(Cart cart) {
@@ -32,7 +32,7 @@ void confirmOrder(Cart cart) {
 }
 ```
 
-When the template is applied, the above code is expanded to:
+当模板被应用时，上述代码会被展开为：
 
 ```java
 void confirmOrder(Cart cart) {
@@ -40,8 +40,8 @@ void confirmOrder(Cart cart) {
 }
 ```
 
-In addition, the user can choose the best matching variable name from the name suggestions popup.
+此外，用户可以从名称建议弹窗中选择最合适的变量名。
 
-These sections describe how to implement Postfix Templates, and their associated building blocks, to plugins:
+这些部分描述了如何在插件中实现后缀模板及其相关构建模块：
 - [](postfix_templates.md)
 - [](advanced_postfix_templates.md)

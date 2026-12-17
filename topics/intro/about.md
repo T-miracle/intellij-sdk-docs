@@ -10,10 +10,10 @@
 
 所有源链接和参考列表都针对 IntelliJ 平台 %ijPlatform%。
 
-> Some topics in this guide are greyed out.
+> 本指南中部分主题已灰显。
 > 不幸的是，该指南并不完整，并且包含特定专题的占位符。
-> JetBrains is working on increasing the coverage.
-> 我们正在努力扩大覆盖范围，但如果您因缺少内容而陷入困境，请参阅 [](getting_help.topic) 部分，了解如何重新开始的详细信息。
+> JetBrains 正在致力于提升覆盖率。
+> 我们正在努力扩大覆盖范围，但如果你因缺少内容而陷入困境，请参阅 [](getting_help.topic) 部分，了解如何重新开始的详细信息。
 >
 > 该指南也是 [GitHub 上的开源](https://github.com/JetBrains/intellij-sdk-docs)，并且我们始终会感激地收到新内容、更正或更新的 Pull 请求。
 > 有关详细信息，请参阅 [贡献](intellij-sdk-docs-original_CONTRIBUTING.md) 页面。
@@ -39,7 +39,7 @@
 
 #### PSI
 
-程序结构接口 (PSI) 为许多不同的文件类型构建语法和语义模型。
+程序结构接口（PSI） 为许多不同的文件类型构建语法和语义模型。
 本节介绍如何使用 PSI，导航和操作语法树，并介绍强大的引用系统，该系统允许语法树节点引用语义模型中的项目。
 它还详细介绍了 PSI 如何创建和使用索引。
 
@@ -74,15 +74,15 @@ IntelliJ 平台中的许多功能与语言和产品无关。
 
 #### 资源 {id="resources"}
 
-Links to [useful resources](useful_links.md), a [](glossary.md), [](intellij_platform_extension_point_list.md), tips on how to [](explore_api.md) and [](learning_resources.md).
+[有用的资源](useful_links.md) 的链接、一个 [](glossary.md)、[](intellij_platform_extension_point_list.md)、关于如何 [](explore_api.md) 和 [](learning_resources.md) 的提示。
 
 #### API 和兼容性 {id="api-and-compatibility"}
 
 有关 IntelliJ 平台每个主要版本中的 [](verifying_plugin_compatibility.md) 和 [向后不兼容](api_changes_list.md) API 更改列表以及[显着更改和新功能](api_notable.md) 的信息。
 
-#### Tooling
+#### 工具 {id="tooling"}
 
-Reference and usage guides for commonly used tools like the [](tools_intellij_platform_gradle_plugin.md).
+常用工具（如 [](tools_intellij_platform_gradle_plugin.md)）的参考和使用指南。
 
 #### 用户界面指南 {id="ui-guidelines"}
 

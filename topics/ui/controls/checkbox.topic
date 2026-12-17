@@ -2,13 +2,13 @@
 <!DOCTYPE topic SYSTEM "https://resources.jetbrains.com/writerside/1.0/xhtml-entities.dtd">
 <topic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
-       id="checkbox" title="Checkbox">
+       id="checkbox" title="复选框">
 
     <!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
     <title>
-        Checkbox
+        复选框
     </title>
-    <link-summary>UI guidelines on using checkboxes.</link-summary>
+    <link-summary>使用复选框的用户界面指南。</link-summary>
     <tldr>
         <p>
             <control>Implementation:</control>
@@ -16,71 +16,71 @@
             <a href="%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBCheckBox.java"><code>JBCheckBox</code></a>
         </p>
     </tldr>
-    <img src="checkbox.png" alt="A preview of checkboxes in different states" width="706"/>
-    <chapter title="When to use" id="when-to-use">
-        <p>Use checkboxes for yes/no choices or for selecting several items in a group:</p>
-        <img src="checkbox_when_to_use.png" alt="An example of a checkbox group with two selected options" width="706"/>
+    <img src="checkbox.png" alt="不同状态下的复选框预览" width="706"/>
+    <chapter title="何时使用" id="when-to-use">
+        <p>使用复选框用于是/否选择，或在一组项目中选择多个项目：</p>
+        <img src="checkbox_when_to_use.png" alt="一个包含两个选中选项的复选框组示例" width="706"/>
     </chapter>
-    <chapter title="When not to use" id="when-not-to-use">
-        <p>If only one option in a group can be selected, use <a href="radio_button.md">radio button</a>:</p>
+    <chapter title="不适用的情况" id="when-not-to-use">
+        <p>如果一组中只能选择一个选项，请使用 <a href="radio_button.md"> 单选按钮 </a>：</p>
         <table style="none" border="false">
             <tr>
                 <td>
-                    <format style="bold" color="E55765">Incorrect</format>
-                    <img src="checkbox_when_not_to_use_1_incorrect.png" width="378" alt="A radio button group with only one selected option possible"/>
+                    <format style="bold" color="E55765">错误</format>
+                    <img src="checkbox_when_not_to_use_1_incorrect.png" width="378" alt="一个单选按钮组，仅允许一个选项被选中"/>
                 </td>
                 <td>
-                    <format style="bold" color="369650">Correct</format>
-                    <img src="checkbox_when_not_to_use_1_correct.png" width="378" alt="Two radio buttons with clear labels"/>
+                    <format style="bold" color="369650">正确</format>
+                    <img src="checkbox_when_not_to_use_1_correct.png" width="378" alt="两个带有清晰标签的单选按钮"/>
                 </td>
             </tr>
         </table>
-        <p>If the behavior in the "off" state is unclear from the checkbox label, use two <a href="radio_button.md">radio buttons</a> instead
-            and label them accordingly:</p>
+        <p>如果复选框标签无法明确表达“关闭”状态的行为，请改用两个 <a href="radio_button.md"> 单选按钮 </a>
+            并相应地标注它们：</p>
         <table style="none" border="false">
             <tr>
                 <td>
-                    <format style="bold" color="E55765">Incorrect</format>
-                    <img src="checkbox_when_not_to_use_2_incorrect.png" width="378" alt="A radio button group with only one selected option possible"/>
+                    <format style="bold" color="E55765">错误</format>
+                    <img src="checkbox_when_not_to_use_2_incorrect.png" width="378" alt="一个单选按钮组，仅允许一个选项被选中"/>
                 </td>
                 <td>
-                    <format style="bold" color="369650">Correct</format>
-                    <img src="checkbox_when_not_to_use_2_correct.png" width="378" alt="Two radio buttons with clear labels"/>
+                    <format style="bold" color="369650">正确</format>
+                    <img src="checkbox_when_not_to_use_2_correct.png" width="378" alt="两个带有清晰标签的单选按钮"/>
                 </td>
             </tr>
         </table>
     </chapter>
-    <chapter title="How to use" id="how-to-use">
-        <chapter title="Label on the right" id="label-on-the-right">
-            <p>A label accompanies each checkbox and is placed on the right side.</p>
+    <chapter title="使用方法" id="how-to-use">
+        <chapter title="右侧的标签" id="label-on-the-right">
+            <p>每个复选框都配有标签，位于其右侧。</p>
                 <table style="none" border="false">
                     <tr>
                         <td>
-                                <format color="369650" style="bold">Correct</format><img src="checkbox_label_right_correct.png" width="378"
-                                                                                         alt="A correct checkbox with the label on the right"/>
+                                <format color="369650" style="bold">修正 </format><img src="checkbox_label_right_correct.png" width="378"
+                                                                                         alt="错误的复选框，标签在左侧"/>
                         </td>
                         <td>
-                                <format color="E55765" style="bold">Incorrect</format><img src="checkbox_label_right_incorrect.png" width="378"
-                                                                                           alt="An incorrect checkbox with the label on the left"/>
+                                <format color="E55765" style="bold">错误 </format><img src="checkbox_label_right_incorrect.png" width="378"
+                                                                                           alt="一个错误的复选框，标签位于左侧"/>
                         </td>
                     </tr>
                 </table>
             </chapter>
-        <chapter title="Long labels" id="long-labeles">
-            <p>If a label is long, split it into two lines. Use HTML formatting for that. Avoid labels that take more than two lines. See recommendations on <a anchor="writing-guidelines">writing concise labels</a> below.</p>
+        <chapter title="长标签" id="long-labeles">
+            <p>如果标签较长，请将其拆分为两行。使用 HTML 格式实现。避免标签占用超过两行。请参阅 <a anchor="writing-guidelines"> 关于编写简洁标签的建议 </a>。</p>
             <table style="none" border="false">
                 <tr>
                     <td>
-                        <format color="369650" style="bold">Correct</format><img src="checkbox_label_long_correct.png" width="378"
-                                                                                 alt="A correct checkbox with the label on the right"/>
+                        <format color="369650" style="bold">修正 </format><img src="checkbox_label_long_correct.png" width="378"
+                                                                                 alt="错误的复选框，标签在左侧"/>
                     </td>
                     <td>
-                            <format color="E55765" style="bold">Incorrect</format><img src="checkbox_label_long_incorrect.png" width="378"
-                                                                                       alt="An incorrect checkbox with the label on the left"/>
+                            <format color="E55765" style="bold">错误 </format><img src="checkbox_label_long_incorrect.png" width="378"
+                                                                                       alt="一个错误的复选框，标签位于左侧"/>
                     </td>
                 </tr>
             </table>
-            <chapter title="Implementation" collapsible="true" id="implementation-of-long-labels">
+            <chapter title="实现" collapsible="true" id="implementation-of-long-labels">
             <tabs group="languages">
                     <tab title="Kotlin UI DSL" group-key="kotlin">
                         <code-block lang="kotlin">
@@ -99,18 +99,18 @@
                 </tabs>
             </chapter>
         </chapter>
-        <chapter title="Checkboxes in a table">
-            <p>If a checkbox appears in a table, place the label into the column header and do not repeat it on every
-                row:</p>
+        <chapter title="表格中的复选框">
+            <p>如果表格中出现复选框，请将标签放入列标题中，并在每一行中不再重复：
+                行：</p>
             <img src="checkbox_when_to_use_3.png"
-                 alt="A table with checkboxes where the label is placed into the column header" width="706"/>
-                <chapter title="Implementation" collapsible="true" id="checkbox-table-implementation">
-                Checkboxes are rendered in tables with <a
+                 alt="一个带有复选框的表格，其中标签放置在列标题中" width="706"/>
+                <chapter title="实现" collapsible="true" id="checkbox-table-implementation">
+                复选框在表格中使用 <a
                     href="%gh-ic%/platform/core-ui/src/ui/BooleanTableCellRenderer.java"><code>BooleanTableCellRenderer</code></a>
-                and edited with <code>DefaultCellEditor(JCheckBox)</code> implementation.
-                For any column that should be rendered as a checkbox, set both a renderer and editor for consistency.
-                The type of data in the correspondent column of the <code>Table</code> model should either be <code>Boolean</code>
-                or <code>String</code> containing <code>true</code> or <code>false</code>.
+                并通过 <code>DefaultCellEditor(JCheckBox)</code> 实现进行编辑。
+                对于任何应以复选框形式渲染的列，请同时设置渲染器和编辑器以保持一致性。
+                <code>Table</code> 模型对应列中的数据类型应为 <code>Boolean</code>
+                或为包含 <code>true</code> 或 <code>false</code> 的 <code>String</code>。
             <code-block lang="java">
                 TableColumn column = table.getColumnModel().getColumn(COLUMN_INDEX);
                 column.setCellEditor(JBTable.createBooleanEditor());
@@ -118,92 +118,92 @@
             </code-block>
                 </chapter>
         </chapter>
-            <chapter title="Three-state checkbox" id="three-state-checkbox">
-                <chapter title="Status of children">
-                <p>In a group of options, use the parent checkbox to show the status of its children. The state of the parent checkbox can be checked, indeterminate or unchecked. When a user clicks an indeterminate checkbox for the first time, the whole group becomes checked. The second click unchecks the whole group.
+            <chapter title="三态复选框" id="three-state-checkbox">
+                <chapter title="子项状态">
+                <p>在一组选项中，使用父级复选框来显示其子项的状态。父级复选框的状态可以是已勾选、不确定或未勾选。当用户首次点击一个不确定状态的复选框时，整个组将被标记为已勾选；第二次点击则会取消整个组的勾选。
                 </p>
                 <img src="checkbox_three_state.png"
-                     alt="Different states for a parent checkbox: checked, indeterminate, and unchecked" width="706"/>
-                    <chapter title="Implementation" collapsible="true">
-                    The three-state checkbox is represented by the <a
-                            href="%gh-ic%/platform/util/ui/src/com/intellij/util/ui/ThreeStateCheckBox.java"><code>ThreeStateCheckBox</code></a>
-                    class which represents its state with the <code>ThreeStateCheckBox.State</code> enum containing <code>SELECTED,
-                        NOT_SELECTED, DONT_CARE</code> states.</chapter>
+                     alt="一个父级复选框的不同状态：已勾选、部分勾选和未勾选" width="706"/>
+                    <chapter title="实现" collapsible="true">
+                    三态复选框由 <a
+                            href="%gh-ic%/platform/util/ui/src/com/intellij/util/ui/ThreeStateCheckBox.java"><code>ThreeStateCheckBox</code> 表示</a>
+                    class 使用 <code>ThreeStateCheckBox.State</code> 枚举包含 <code>SELECTED,
+                        NOT_SELECTED, DONT_CARE</code> 种状态来表示其状态。</chapter>
                 </chapter>
-                <chapter title="Download status">
-                <p>An indeterminate checkbox can also show the download status. In the example below, a remote repository with Repositories &quot;tools-base&quot; and &quot;contrib&quot; are being loaded. When loading is finished, the indeterminate checkbox will be replaced with the checked checkbox if there are commits, or an unchecked checkbox if there are no commits.</p>
-                <img src="checkbox_download_status.png" alt="Indeterminate checkboxes showing download status" width="706"/>
-                <chapter title="Implementation" collapsible="true">
-                    <p>In a table, the three-state checkbox is represented by <a href="%gh-ic%/platform/lang-impl/src/com/intellij/profile/codeInspection/ui/table/ThreeStateCheckBoxRenderer.java"><code>ThreeStateCheckBoxRenderer</code></a>
-                        that provides both <code>TableCellRenderer</code> and <code>TableEditor</code>.
-                        It accepts <code>Boolean</code> type in the column being supplied by the <code>TableModel</code> and
-                        becomes <code>DONT_CARE</code> when the value in the cell is null.
-                        Otherwise, it becomes <code>SELECTED</code> for <code>Boolean.TRUE</code>, and <code>NOT_SELECTED</code>
+                <chapter title="下载状态">
+                <p>不确定状态的复选框也可以显示下载状态。在下面的例子中，正在加载远程仓库中的 Repositories &quot;tools-base&quot; 和 &quot;contrib&quot;。当加载完成时，如果存在提交，则不确定复选框将被替换为已勾选状态，否则替换为未勾选状态。</p>
+                <img src="checkbox_download_status.png" alt="部分勾选的复选框显示下载状态" width="706"/>
+                <chapter title="实现" collapsible="true">
+                    <p>在表格中，三态复选框由 <a href="%gh-ic%/platform/lang-impl/src/com/intellij/profile/codeInspection/ui/table/ThreeStateCheckBoxRenderer.java"><code>ThreeStateCheckBoxRenderer</code> 表示</a>
+                        提供了 <code>TableCellRenderer</code> 和 <code>TableEditor</code>。
+                        它接受 <code>Boolean</code> 类型，由 <code>TableModel</code> 提供的列中传入。
+                        当单元格中的值为 null 时，它变为 <code>DONT_CARE</code>。
+                        否则，它将成为 <code>SELECTED</code> 用于 <code>Boolean.TRUE</code>，以及 <code>NOT_SELECTED</code>
                         for <code>Boolean.FALSE</code>.</p>
                 </chapter>
             </chapter>
             </chapter>
     </chapter>
-        <chapter title="Writing guidelines" id="writing-guidelines">
-            Use sentence-style capitalization:
+        <chapter title="编写指南" id="writing-guidelines">
+            使用句子式大写格式：
                         <table style="none" border="false">
                             <tr>
                                 <td width="50%">
-                                        <format color="369650" style="bold">Correct</format><img src="checkbox_writing_1_correct.png"
-                                                                                                 alt="A correct checkbox with the imperative form of the verb" width="378"/>
+                                        <format color="369650" style="bold">修正 </format><img src="checkbox_writing_1_correct.png"
+                                                                                                 alt="正确的复选框使用动词的祈使形式" width="378"/>
                                 </td>
                                 <td width="50%">
-                                        <format color="E55765" style="bold">Incorrect</format><img src="checkbox_writing_1_incorrect.png"
-                                                                                                   alt="An incorrect checkbox with the declarative form of the verb" width="378"/>
+                                        <format color="E55765" style="bold">错误 </format><img src="checkbox_writing_1_incorrect.png"
+                                                                                                   alt="错误的复选框使用动词的陈述形式" width="378"/>
                                 </td>
                             </tr>
                         </table>
-                Do not use ending punctuation:
+                不要使用结束标点：
                         <table style="none" border="false">
                             <tr>
                                 <td width="50%">
-                                        <format color="369650" style="bold">Correct</format><img src="checkbox_writing_2_correct.png"
-                                                                                                 alt="A correct checkbox with the imperative form of the verb" width="378"/>
+                                        <format color="369650" style="bold">修正 </format><img src="checkbox_writing_2_correct.png"
+                                                                                                 alt="正确的复选框使用动词的祈使形式" width="378"/>
                                 </td>
                                 <td width="50%">
-                                        <format color="E55765" style="bold">Incorrect</format><img src="checkbox_writing_2_incorrect.png"
-                                                                                                   alt="An incorrect checkbox with the declarative form of the verb" width="378"/>
+                                        <format color="E55765" style="bold">错误 </format><img src="checkbox_writing_2_incorrect.png"
+                                                                                                   alt="错误的复选框使用动词的陈述形式" width="378"/>
                                 </td>
                             </tr>
                         </table>
-                Use the imperative form of verbs:
+                使用动词的祈使句形式：
                         <table style="none" border="false">
                             <tr>
                                 <td width="50%">
-                                        <format color="369650" style="bold">Correct</format><img src="checkbox_writing_3_correct.png"
-                                                                                                 alt="A correct checkbox with the imperative form of the verb" width="378"/>
+                                        <format color="369650" style="bold">修正 </format><img src="checkbox_writing_3_correct.png"
+                                                                                                 alt="正确的复选框使用动词的祈使形式" width="378"/>
                                 </td>
                                 <td width="50%">
-                                        <format color="E55765" style="bold">Incorrect</format><img src="checkbox_writing_3_incorrect.png"
-                                                                                                   alt="An incorrect checkbox with the declarative form of the verb" width="378"/>
+                                        <format color="E55765" style="bold">错误 </format><img src="checkbox_writing_3_incorrect.png"
+                                                                                                   alt="错误的复选框使用动词的陈述形式" width="378"/>
                                 </td>
                             </tr>
                         </table>
-                Do not use negation in labels as it complicates understanding:
+                不要在标签中使用否定词，因为它会增加理解难度：
                         <table style="none" border="false">
                             <tr>
                                 <td width="50%">
-                                        <format color="369650" style="bold">Correct</format><img src="checkbox_writing_4_correct.png"
-                                                                                                 alt="A correct checkbox with the imperative form of the verb" width="378"/>
+                                        <format color="369650" style="bold">修正 </format><img src="checkbox_writing_4_correct.png"
+                                                                                                 alt="正确的复选框使用动词的祈使形式" width="378"/>
                                 </td>
                                 <td width="50%">
-                                        <format color="E55765" style="bold">Incorrect</format><img src="checkbox_writing_4_incorrect.png"
-                                                                                                   alt="An incorrect checkbox with the declarative form of the verb" width="378"/>
+                                        <format color="E55765" style="bold">错误 </format><img src="checkbox_writing_4_incorrect.png"
+                                                                                                   alt="错误的复选框使用动词的陈述形式" width="378"/>
                                 </td>
                             </tr>
                         </table>
-                        <note>Exception: <control>Do not show again</control> checkbox.</note>
+                        <note>例外：<control>Do not show again</control> 复选框。</note>
 
-                Make labels short and intelligible. See <a href="writing_short.md">Writing short and clear</a>.
+                使标签简短且易于理解。请参阅 <a href="writing_short.md"> 编写简短清晰的 </a>。
         </chapter>
-    <chapter title="How to layout" id="how-to-layout">
+    <chapter title="布局方式" id="how-to-layout">
         <p>
-            Follow the guidelines for <a href="layout.md" anchor="checkboxes-and-radio-buttons">checkboxes and radio buttons</a> layout.
+            请遵循 <a href="layout.md" anchor="checkboxes-and-radio-buttons"> 复选框和单选按钮 </a> 布局的指南。
         </p>
     </chapter>
 </topic>

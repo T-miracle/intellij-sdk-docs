@@ -1,23 +1,23 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Settings
+# 设置
 
 <web-summary>
-Configure and persist preferences of IntelliJ Platform plugins with the settings mechanism.
+使用设置机制配置和持久化 IntelliJ 平台插件的偏好设置。
 </web-summary>
 
-<link-summary>Settings mechanism allows users to configure and persist application- or project-level plugin preferences.</link-summary>
+<link-summary>设置机制允许用户配置和持久化应用级或项目级插件偏好设置。</link-summary>
 
 <tldr>
 
-**Product Help**: [Settings](https://www.jetbrains.com/help/idea/settings-preferences-dialog.html), [Configuring the IDE](https://www.jetbrains.com/help/idea/configuring-project-and-ide-settings.html)
+**产品帮助**：[设置](https://www.jetbrains.com/help/idea/settings-preferences-dialog.html)，[配置 IDE](https://www.jetbrains.com/help/idea/configuring-project-and-ide-settings.html)
 
 </tldr>
 
-Settings are one of the applications of the IntelliJ Platform's [Persistence Model](persistence.md).
+设置是 IntelliJ 平台 [持久化模型](persistence.md) 的一个应用实例。
 
-* [](settings_guide.md) for information about Settings Extension Points and implementations.
-* [](settings_groups.md) for information about creating custom Settings groups and parent-child relationships.
-* [](settings_tutorial.md) for step-by-step instructions for creating a simple set of custom Settings.
+* [](settings_guide.md) 关于 Settings 扩展点及其实现的说明。
+* [](settings_groups.md) 关于创建自定义 Settings 组及父子关系的说明。
+* [](settings_tutorial.md) 关于创建简单自定义 Settings 的逐步说明。
 
 <include from="snippets.topic" element-id="missingContent"/>

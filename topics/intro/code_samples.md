@@ -4,7 +4,7 @@
 
 <link-summary>访问 SDK 文档代码示例。</link-summary>
 
-本指南附带了许多示例插件，可从专用的 [intellij-sdk-code-samples](%gh-sdk-samples-master%/) GitHub 存储库中获取。
+本指南附带了许多示例插件，可从专用的 [intellij-sdk-code-samples](%gh-sdk-samples-master%/) GitHub 仓库中获取。
 
 请参阅 <path>README.md</path>，其中列出了所有可用的代码示例以及简短说明。
 
@@ -39,4 +39,4 @@
 
 ## 运行代码示例 {id="running-code-samples"}
 
-See [](creating_plugin_project.md#running-the-plugin).
+请参阅 [](creating_plugin_project.md#running-the-plugin)。

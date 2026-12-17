@@ -1,27 +1,27 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Custom Language Support Tutorial
+# 自定义语言支持教程
 
-<link-summary>Tutorial for creating a .properties-like custom language.</link-summary>
+<link-summary>创建类似 .properties 的自定义语言的教程。</link-summary>
 
-This tutorial adds support for a [.properties](https://en.wikipedia.org/wiki/.properties) language and its usages within Java code.
+本教程为 [.properties](https://en.wikipedia.org/wiki/.properties) 语言及其在 Java 代码中的使用添加支持。
 
-> IntelliJ Platform support for custom languages is discussed in more depth in the [Custom Language Support](custom_language_support.md) section.
-> Corresponding parts are linked under **Reference** on top of each page in this tutorial.
+> IntelliJ 平台对自定义语言的支持在 [自定义语言支持](custom_language_support.md) 部分中有更深入的讨论。
+> 本教程每页顶部的 **参考资料** 部分都提供了相关章节的链接。
 >
-> All relevant code added or changed on a page is linked in **Code**.
+> **代码** 部分列出本页新增或修改的所有相关代码的链接。
 >
-> The accompanying [](writing_tests_for_plugins.md) tutorial covers testing the functionality; corresponding parts are linked under **Testing**.
+> 配套的 [](writing_tests_for_plugins.md) 教程介绍如何测试这些功能。请在 **测试** 部分查看对应章节。
 >
-{title="Navigating this tutorial"}
+{title="如何阅读本教程"}
 
-> The complete and fully working example plugin used in this tutorial is the [`simple_language_plugin`](%gh-sdk-samples-master%/simple_language_plugin) code sample.
+> 本教程中使用的完整且可运行的示例插件是 [`simple_language_plugin`](%gh-sdk-samples-master%/simple_language_plugin) 代码示例。
 >
-> See [](code_samples.md) on how to build and run it.
+> 请参阅 [](code_samples.md) 了解如何构建和运行它。
 >
-{title="Accessing the code" style="note"}
+{title="获取示例代码" style="note"}
 
-This is a step-by-step tutorial, and it requires completing each step, in order:
+这是一个逐步教程，必须按顺序完成每一步：
 
 * [](prerequisites.md)
 * [](folding_builder.md)

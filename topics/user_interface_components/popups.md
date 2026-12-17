@@ -1,60 +1,60 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Popups
+# 弹出窗口
 
-<link-summary>Creating different kinds of popups.</link-summary>
+<link-summary>创建不同类型的弹出窗口。</link-summary>
 
-The IntelliJ Platform user interface makes extensive use of popups - semi-modal windows that have no chrome (explicit closing buttons) and disappear automatically on focus loss.
-Making use of these controls in a plugin ensures a consistent user experience between the plugin and the rest of the IDE.
+IntelliJ 平台用户界面广泛使用弹出窗口——即没有边框（无显式关闭按钮）且在失去焦点时自动消失的半模态窗口。
+在插件中使用这些控件可确保插件与 IDE 其他部分之间拥有一致的用户体验。
 
-Popups can optionally display a title, are optionally movable and resizable (and support remembering their size), and can be nested (show another popup when an item is selected).
+提示框可选地显示标题，可选地移动和调整大小（并支持记住其大小），并且可以嵌套（当选择一个项目时显示另一个提示框）。
 
-[`JBPopupFactory`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/popup/JBPopupFactory.java) creates popups that display different kinds of components, depending on specific needs.
-The most commonly used methods are:
+[`JBPopupFactory`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/popup/JBPopupFactory.java) 创建显示不同类型组件的提示框，具体取决于实际需求。
+最常用的几种方法是：
 
-| Method                          | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 方法                          | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |---------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `createComponentPopupBuilder()` | <p>Generic, allows showing any [Swing](https://docs.oracle.com/javase/tutorial/uiswing/) component.</p><p>See [`ComponentPopupBuilder`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/popup/ComponentPopupBuilder.java)'s methods for possible options.</p><p>**Example:** [`IntentionPreviewPopupUpdateProcessor`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/intention/impl/preview/IntentionPreviewPopupUpdateProcessor.kt) creating a popup rendering the intention preview.</p> |
-| `createPopupChooserBuilder()`   | <p>For choosing one or more items from a plain `java.util.List`.</p><p>See [`PopupChooserBuilder`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/popup/PopupChooserBuilder.java)'s methods for possible options.</p><p>**Example:** [`ShowMessageHistoryAction`](%gh-ic%/platform/vcs-impl/src/com/intellij/openapi/vcs/actions/ShowMessageHistoryAction.kt) creating a popup with recent commit messages history in the commit message text area.</p>                                            |
-| `createConfirmation()`          | <p>For choosing between two options, and performing different actions depending on which option is selected.</p><p>**Example:** [`VariableInplaceRenamer`](%gh-ic%/platform/lang-impl/src/com/intellij/refactoring/rename/inplace/VariableInplaceRenamer.java) creating confirmation popup after invalid variable name is provided in the inplace rename action.</p>                                                                                                                                          |
-| `createActionGroupPopup()`      | <p>Show actions from an [Action Group](grouping_actions_tutorial.md) and executes the action selected by the user.</p><p>**Example:** [`ShowRecentFindUsagesGroup`](%gh-ic%/platform/lang-impl/src/com/intellij/find/impl/ShowRecentFindUsagesGroup.java) invoked via <ui-path>Edit / Find Usages / Recent Find Usages</ui-path> and showing recent find usages group popup.</p>                                                                                                                              |
+| `createComponentPopupBuilder()` | <p>通用方法，允许显示任意 [Swing](https://docs.oracle.com/javase/tutorial/uiswing/) 组件。</p><p> 参阅 [`ComponentPopupBuilder`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/popup/ComponentPopupBuilder.java) 的方法以获取可能的选项。</p><p>**示例：** [`IntentionPreviewPopupUpdateProcessor`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/intention/impl/preview/IntentionPreviewPopupUpdateProcessor.kt) 创建一个显示意图预览的提示框。</p> |
+| `createPopupChooserBuilder()`   | <p>用于从一个简单的 `java.util.List` 中选择一个或多个项目。</p><p> 参阅 [`PopupChooserBuilder`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/popup/PopupChooserBuilder.java) 的方法以获取可能的选项。</p><p>**示例：** [`ShowMessageHistoryAction`](%gh-ic%/platform/vcs-impl/src/com/intellij/openapi/vcs/actions/ShowMessageHistoryAction.kt) 创建一个在提交信息文本区域中显示最近提交消息历史的提示框。</p>                                            |
+| `createConfirmation()`          | <p>用于在两个选项之间进行选择，并根据所选选项执行不同的操作。</p><p>**示例：** [`VariableInplaceRenamer`](%gh-ic%/platform/lang-impl/src/com/intellij/refactoring/rename/inplace/VariableInplaceRenamer.java) 在原地重命名操作中提供无效变量名后显示确认弹窗。</p>                                                                                                                                          |
+| `createActionGroupPopup()`      | <p>显示来自一个 [操作组](grouping_actions_tutorial.md) 的操作，并执行用户选择的操作。</p><p>**示例：** [`ShowRecentFindUsagesGroup`](%gh-ic%/platform/lang-impl/src/com/intellij/find/impl/ShowRecentFindUsagesGroup.java) 通过 <ui-path>Edit / Find Usages / Recent Find Usages</ui-path> 调用，并显示最近的“查找使用”分组弹窗。</p>                                                                                                                              |
 
-### Action Groups
+### 操作组 {id="action-groups"}
 
-Action group popups support different ways of choosing an action from the keyboard, in addition to the normal arrow keys.
-Pass one of the constants in the [`JBPopupFactory.ActionSelectionAid`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/popup/JBPopupFactory.java) enumeration to choose whether an action can be selected by
-- pressing a key corresponding to its sequential number
-- typing part of its text (speed search)
-- pressing a mnemonic character
+操作组弹窗除了支持常规的箭头键外，还支持通过键盘以多种方式选择操作。
+传递 [`JBPopupFactory.ActionSelectionAid`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/popup/JBPopupFactory.java) 枚举中的一个常量，以决定操作是否可以通过其序号对应的键进行选择
+- 按下对应序号的键
+- 输入其部分文本（快速搜索）
+- 按下其快捷键字符
 
-For popups with a fixed set of items, the recommended selection method is sequential numbering.
-For popups with a variable and potentially large number of items, speed search typically works best.
+对于项目集合固定的弹出菜单，推荐的选中方式是顺序编号。
+对于项目数量可变且可能很大的弹出菜单，快速搜索通常效果最佳。
 
-### List Popups
+### 列表弹出菜单 {id="list-popups"}
 
-To create a list-like popup which is more flexible than a simple
+要创建一个比简单
 [`JList`](https://docs.oracle.com/en/java/javase/24/docs/api/java.desktop/javax/swing/JList.html)
-and doesn't represent the possible choices as actions in an action group, use
+更灵活的列表式弹出菜单，并且不将可能的选择项作为操作组中的操作表示，应使用
 [`JBPopupFactory.createListPopup()`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/popup/JBPopupFactory.java)
-with a
+并配合一个
 [`ListPopupStep`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/ui/popup/ListPopupStep.java)
-implementation (usually, [`BaseListPopupStep`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/popup/util/BaseListPopupStep.java) is used as a base).
-The key methods to override are:
-- `getTextFor()` - returning the text to display for an item
-- `onChosen()` - called when an item is selected
+实现（通常使用 [`BaseListPopupStep`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/popup/util/BaseListPopupStep.java) 作为基础）。
+需要重写的关键方法有：
+- `getTextFor()` - 返回项目显示的文本
+- `onChosen()` - 当项目被选中时被调用
 
-Return a new popup step from the `onChosen()` method to implement hierarchical (nested) popups.
+在 `onChosen()` 方法中返回一个新的弹出步骤以实现分层（嵌套）弹出菜单。
 
-### Showing Popup
+### 显示弹出菜单 {id="showing-popup"}
 
-Once the popup is created, display it by calling one of the `show()` methods.
-Let the IntelliJ Platform automatically choose the position based on the context, by calling `showInBestPositionFor()`, or specify the position explicitly through methods like `showUnderneathOf()` and `showInCenterOf()`.
+一旦创建了弹出菜单，可通过调用其中一个 `show()` 方法来显示它。
+让 IntelliJ 平台根据上下文自动选择位置，通过调用 `showInBestPositionFor()`，或者通过像 `showUnderneathOf()` 和 `showInCenterOf()` 这样的方法显式指定位置。
 
-> The `show()` methods return immediately and do not wait for the popup to be closed.
+> `show()` 方法会立即返回，并不会等待弹出框关闭。
 >
 {style="note"}
 
-To perform some action when the popup is closed, use one of the following approaches:
-- attach a listener to it using the `addListener()` method
-- override a method of the popup contents such as [`PopupStep.onChosen()`](%gh-ic%/platform/core-ui/src/openapi/ui/popup/PopupStep.java)
-- attach an event handler to a custom component within the popup
+当弹出框关闭时执行某些操作，可以使用以下方法之一：
+- 使用 `addListener()` 方法将其附加一个监听器
+- 重写弹出内容中的某个方法，例如 [`PopupStep.onChosen()`](%gh-ic%/platform/core-ui/src/openapi/ui/popup/PopupStep.java)
+- 为弹出框内的自定义组件附加事件处理器

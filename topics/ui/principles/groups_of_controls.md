@@ -1,42 +1,42 @@
 <!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Groups of Controls
+# 控件组
 
-<link-summary>Grouping content to help users locate the necessary controls faster.</link-summary>
+<link-summary>对内容进行分组，以帮助用户更快地找到所需控件。</link-summary>
 
-Group controls to organize content on a screen and help people locate the necessary controls faster.
+将控件分组以组织屏幕内容，并帮助用户更快地找到所需控件。
 
-Use the following controls or layouts:
+使用以下控件或布局：
 
-* [Group headers](group_header.md)
-* [Tabs](tabs.md)
-* Master-detail layout
+* [分组标题](group_header.md)
+* [选项卡](tabs.md)
+* 主-详情布局
 
-## What grouping to choose
+## 如何选择分组方式 {id="what-grouping-to-choose"}
 
-Use **group headers** if all rules apply:
+如果所有规则都适用，请使用 **分组标题**：
 
-> If there are less than 3 controls in all groups, consider separating with [vertical insets](group_header.md#how-to-use).
+> 如果所有组中的控件均少于 3 个，请考虑使用 [垂直内边距](group_header.md#how-to-use) 进行分隔。
 >
 {style="note"}
 
-* Each group contains **no** more than 10 controls
+* 每个组包含 **不超过** 10 个控件
 
-* All groups occupy no more than 2 heights of the dialog in its default size
+* 所有组在默认大小下占用不超过对话框高度的 2 倍
 
 ![](6_01_group_headers.png){width=396}
 
-Use **tabs** if all rules apply:
+如果所有规则都适用，请使用 **选项卡**：
 
-* One of the groups contains more than 10 controls, or groups occupy more than 2 heights of a dialog
-* There are **no** more than 8 groups
+* 其中一个组包含超过 10 个控件，或组占用对话框高度超过 2 倍
+* 组的数量 **不超过** 8 个
 
 ![](01_use_tabs.png){width=565}
 
-Use the **master-detail layout** if either of the rules applies:
+如果任一规则适用，请使用 **主-详情布局**：
 
-* There are more than 8 groups
-* The number of groups can change
+* 组的数量超过 8 个
+* 组的数量可以变化
 
 ![](02_use_master_detail.png){width=565}
 

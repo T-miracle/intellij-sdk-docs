@@ -1,41 +1,41 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Settings Tutorial
+# 设置教程
 
-<link-summary>Implementing custom settings tutorial.</link-summary>
+<link-summary>实现自定义设置教程。</link-summary>
 
-As discussed in the [](settings_guide.md), plugins can add Settings to IntelliJ Platform-based IDEs.
-The IDE displays the Settings in response to a user choosing <ui-path>Settings</ui-path>.
-Custom Settings are displayed and function like those native to the IDE.
+如 [](settings_guide.md) 中所述，插件可以为基于 IntelliJ 平台的 IDE 添加设置。
+IDE 在用户选择 <ui-path>Settings</ui-path> 时显示设置。
+自定义设置被显示，并与 IDE 原生设置功能类似。
 
-## Overview of Custom Settings Implementation
+## 自定义设置实现概览 {id="overview-of-custom-settings-implementation"}
 
-Using the SDK code sample [`settings`](%gh-sdk-samples-master%/settings), this tutorial illustrates the steps to creating custom application-level settings.
-Many IntelliJ Platform Settings implementations use fewer classes, but the `settings` code sample factors the functionality into three classes for clarity:
-* The [`AppSettingsConfigurable`](%gh-sdk-samples-master%/settings/src/main/java/org/intellij/sdk/settings/AppSettingsConfigurable.java) is analogous to a Controller in the MVC model – it interacts with the other two Settings classes and the IntelliJ Platform,
-* The [`AppSettings`](%gh-sdk-samples-master%/settings/src/main/java/org/intellij/sdk/settings/AppSettings.java) is like a Model because it stores the Settings persistently,
-* The [`AppSettingsComponent`](%gh-sdk-samples-master%/settings/src/main/java/org/intellij/sdk/settings/AppSettingsComponent.java) is similar to a View because it displays and captures edits to the values of the Settings.
+通过使用 SDK 示例代码 [`settings`](%gh-sdk-samples-master%/settings)，本教程展示了创建自定义应用级设置的步骤。
+许多 IntelliJ 平台设置实现使用较少的类，但 `settings` 代码示例将功能分解为三个类以增强可读性：
+* [`AppSettingsConfigurable`](%gh-sdk-samples-master%/settings/src/main/java/org/intellij/sdk/settings/AppSettingsConfigurable.java) 类似于 MVC 模型中的控制器——它与另外两个设置类以及 IntelliJ 平台进行交互，
+* [`AppSettings`](%gh-sdk-samples-master%/settings/src/main/java/org/intellij/sdk/settings/AppSettings.java) 类似于模型，因为它持久化存储设置，
+* [`AppSettingsComponent`](%gh-sdk-samples-master%/settings/src/main/java/org/intellij/sdk/settings/AppSettingsComponent.java) 类似于视图，因为它显示并捕获设置值的编辑。
 
-The structure of the implementation is the same for Project Settings, but there are minor differences in the [`Configurable` implementation](settings_guide.md#constructors) and [extension point (EP) declaration](settings_guide.md#declaring-project-settings).
+实现结构在项目设置中相同，但在 [`Configurable` implementation](settings_guide.md#constructors) 和 [扩展点（EP）声明](settings_guide.md#declaring-project-settings) 处存在细微差异。
 
-> See
+> 参阅
 > [`MarkdownSettings`](%gh-ic%/plugins/markdown/core/src/org/intellij/plugins/markdown/settings/MarkdownSettings.kt)
-> and
+> 以及
 > [`MarkdownSettingsConfigurable`](%gh-ic%/plugins/markdown/core/src/org/intellij/plugins/markdown/settings/MarkdownSettingsConfigurable.kt)
-> classes for the settings example implemented in Kotlin with usage of [Kotlin UI DSL](kotlin_ui_dsl.md).
+> 使用 [Kotlin UI DSL](kotlin_ui_dsl.md) 编写的 Kotlin 设置示例类。
 >
 {style="note"}
 
-## The `AppSettings` Class
+## `AppSettings` 类 {id="the-appsettings-class"}
 
-`AppSettings` persistently stores the custom Settings.
-It is based on the [IntelliJ Platform Persistence Model](persisting_state_of_components.md#using-persistentstatecomponent).
+`AppSettings` 持久化存储自定义设置。
+它基于 [IntelliJ 平台持久化模型](persisting_state_of_components.md#using-persistentstatecomponent)。
 
-### Declaring `AppSettings`
+### 声明 `AppSettings` {id="declaring-appsettings"}
 
-Given a [Light Service](plugin_services.md#light-services) is not used, the persistent data class must be declared as a [Service](plugin_services.md#declaring-a-service) EP in the <path>[plugin.xml](plugin_configuration_file.md)</path> file.
-If these were Project Settings, the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectService"/></include> would be used.
-However, because these are Application Settings, the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationService"/></include> is used with the fully qualified name (FQN) of the implementation class:
+若未使用 [轻量级服务](plugin_services.md#light-services)，则持久化数据类必须在 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件中声明为 [服务](plugin_services.md#declaring-a-service) 扩展点。
+如果这些是项目设置，则会使用 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectService"/></include>。
+然而，由于这些是应用设置，<include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationService"/></include> 将使用实现类的全限定名（FQN）：
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -44,64 +44,64 @@ However, because these are Application Settings, the <include from="snippets.top
 </extensions>
 ```
 
-### Creating the `AppSettings` Implementation
+### 创建 `AppSettings` 实现 {id="creating-the-appsettings-implementation"}
 
-As discussed in [Implementing the PersistentStateComponent Interface](persisting_state_of_components.md#implementing-the-persistentstatecomponent-interface), `AppSettings` uses the pattern of implementing [`PersistentStateComponent`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/PersistentStateComponent.java) parameterized by a separate state class:
+如 [实现 PersistentStateComponent 接口](persisting_state_of_components.md#implementing-the-persistentstatecomponent-interface) 所述，`AppSettings` 采用通过独立状态类参数化的 [`PersistentStateComponent`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/PersistentStateComponent.java) 模式：
 
 ```java
 ```
 {src="settings/src/main/java/org/intellij/sdk/settings/AppSettings.java" include-symbol="AppSettings"}
 
-#### `@Storage` Annotation
+#### `@Storage` 注解 {id="storage-annotation"}
 
-The [`@State`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/State.java) annotation, located above the class declaration, [defines the data storage location](persisting_state_of_components.md#defining-the-storage-location).
-For `AppSettings`, the data `name` parameter is the FQN of the class.
-Using FQN is the best practice to follow and is required if custom data gets stored in the standard project or workspace files.
+位于类声明上方的 [`@State`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/State.java) 注解，[定义数据存储位置](persisting_state_of_components.md#defining-the-storage-location)。
+对于 `AppSettings`，数据 `name` 参数是类的全限定名（FQN）。
+使用全限定名（FQN）是最佳实践，如果自定义数据需要存储在标准项目或工作区文件中，则必须使用。
 
-The `storages` parameter uses the [`@Storage`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/Storage.java) annotation to define a custom filename for the `AppSettings` data.
-In this case, the file is located in the `options` directory of the [configuration directory](https://www.jetbrains.com/help/idea/tuning-the-ide.html#config-directory) for the IDE.
+`storages` 参数使用 [`@Storage`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/Storage.java) 注解来为 `AppSettings` 数据定义一个自定义文件名。
+在这种情况下，文件位于 IDE 的 `options` 目录下的 [配置目录](https://www.jetbrains.com/help/idea/tuning-the-ide.html#config-directory) 中。
 
-#### Persistent State Class
+#### 持久化状态类 {id="persistent-state-class"}
 
-The `AppSettings` implementation contains an inner state class with two public fields: a `String` and a `boolean`.
-Conceptually, these fields hold the name of a user and whether that person is an IntelliJ IDEA user, respectively.
-See [Implementing the State Class](persisting_state_of_components.md#implementing-the-state-class) for more information about how `PersistentStateComponent` serializes public fields.
+`AppSettings` 的实现包含一个内部状态类，具有两个公共字段：一个 `String` 和一个 `boolean`。
+概念上，这两个字段分别存储用户的名称以及该用户是否为 IntelliJ IDEA 用户。
+请参阅 [实现状态类](persisting_state_of_components.md#implementing-the-state-class) 以了解 `PersistentStateComponent` 如何序列化公共字段。
 
-#### `AppSettings` Methods
+#### `AppSettings` 方法 {id="appsettings-methods"}
 
-The fields are so limited and straightforward for this class that encapsulation is not used for simplicity.
-All that is needed for functionality is to override the two methods called by the IntelliJ Platform when a new component state is loaded (`PersistentStateComponent.loadState()`), and when a state is saved (`PersistentStateComponent.getState()`).
-See [`PersistentStateComponent`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/PersistentStateComponent.java) for more information about these methods.
+由于该类的字段非常有限且简单，因此未使用封装机制。
+实现功能所需仅是重写 IntelliJ 平台在加载新组件状态时（`PersistentStateComponent.loadState()`）和保存状态时（`PersistentStateComponent.getState()`）调用的两个方法。
+有关这些方法的更多信息，请参阅 [`PersistentStateComponent`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/PersistentStateComponent.java)。
 
-One static convenience method has been added – `AppSettings.getInstance()` – which allows `AppSettingsConfigurable` to easily acquire a reference to `AppSetting`.
+已添加一个静态便捷方法 – `AppSettings.getInstance()` – 可以让 `AppSettingsConfigurable` 轻松获取到 `AppSetting` 的引用。
 
-## The `AppSettingsComponent` Class
+## `AppSettingsComponent` 类 {id="the-appsettingscomponent-class"}
 
-The role of the [`AppSettingsComponent`](%gh-sdk-samples-master%/settings/src/main/java/org/intellij/sdk/settings/AppSettingsComponent.java) is to provide a `JPanel` for the custom Settings to the IDE Settings Dialog.
-The `AppSettingsComponent` has-a `JPanel`, and is responsible for its lifetime.
-The `AppSettingsComponent` is instantiated by `AppSettingsConfigurable`.
+[`AppSettingsComponent`](%gh-sdk-samples-master%/settings/src/main/java/org/intellij/sdk/settings/AppSettingsComponent.java) 的作用是为自定义设置向 IDE 设置对话框提供一个 `JPanel`。
+`AppSettingsComponent` 包含一个 `JPanel`，并负责其生命周期。
+`AppSettingsComponent` 由 `AppSettingsConfigurable` 实例化。
 
-### Creating the `AppSettingsComponent` Implementation
+### 创建 `AppSettingsComponent` 实现 {id="creating-the-appsettingscomponent-implementation"}
 
-The `AppSettingsComponent` defines a `JPanel` containing a [`JBTextField`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBTextField.java) and a [`JBCheckBox`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBCheckBox.java) to hold and display the data that maps to the [data fields of `AppSettings.State`](#persistent-state-class):
+`AppSettingsComponent` 定义了一个 `JPanel`，其中包含一个 [`JBTextField`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBTextField.java) 和一个 [`JBCheckBox`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBCheckBox.java)，用于存储并显示与 [`AppSettings.State` 的数据字段](#persistent-state-class) 相关联的数据：
 
 ```java
 ```
 {src="settings/src/main/java/org/intellij/sdk/settings/AppSettingsComponent.java" include-symbol="AppSettingsComponent"}
 
-#### `AppSettingsComponent` Methods
+#### `AppSettingsComponent` 方法 {id="appsettingscomponent-methods"}
 
-The constructor builds the `JPanel` using the convenient [`FormBuilder`](%gh-ic%/platform/platform-api/src/com/intellij/util/ui/FormBuilder.java) and saves a reference to the `JPanel`.
-The rest of the class are simple accessors and mutators to encapsulate the UI components used on the `JPanel`.
+构造函数使用便捷的 [`FormBuilder`](%gh-ic%/platform/platform-api/src/com/intellij/util/ui/FormBuilder.java) 构建 `JPanel`，并保存对 `JPanel` 的引用。
+类的其余部分是简单的访问器和修改器，用于封装在 `JPanel` 上使用的 UI 组件。
 
-## The `AppSettingsConfigurable` Class
+## `AppSettingsConfigurable` 类 {id="the-appsettingsconfigurable-class"}
 
-The methods of [`AppSettingsConfigurable`](%gh-sdk-samples-master%/settings/src/main/java/org/intellij/sdk/settings/AppSettingsConfigurable.java) are called by the IntelliJ Platform, and `AppSettingsConfigurable` in turn interacts with `AppSettingsComponent` and `AppSettings`.
+[`AppSettingsConfigurable`](%gh-sdk-samples-master%/settings/src/main/java/org/intellij/sdk/settings/AppSettingsConfigurable.java) 的方法由 IntelliJ 平台调用，而 `AppSettingsConfigurable` 会与 `AppSettingsComponent` 和 `AppSettings` 交互。
 
-### Declaring the `AppSettingsConfigurable`
+### 声明 `AppSettingsConfigurable` {id="declaring-the-appsettingsconfigurable"}
 
-As described in [Declaring Application Settings](settings_guide.md#declaring-application-settings), the `com.intellij.applicationConfigurable` is used as the EP.
-An explanation of this declaration can be found in [Declaring Application Settings](settings_guide.md#declaring-application-settings):
+如 [声明应用程序设置](settings_guide.md#declaring-application-settings) 所述，`com.intellij.applicationConfigurable` 作为扩展点（EP）使用。
+关于此声明的详细说明可在 [声明应用程序设置](settings_guide.md#declaring-application-settings) 中找到：
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -113,34 +113,34 @@ An explanation of this declaration can be found in [Declaring Application Settin
 </extensions>
 ```
 
-### Creating the `AppSettingsConfigurable` Implementation
+### 创建 `AppSettingsConfigurable` 实现 {id="creating-the-appsettingsconfigurable-implementation"}
 
-`AppSettingsConfigurable` implements [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java).
-The class has one field to hold a reference to the `AppSettingsComponent`.
+`AppSettingsConfigurable` 实现了 [`Configurable`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/options/Configurable.java)。
+该类有一个字段用于持有对 `AppSettingsComponent` 的引用。
 
 ```java
 ```
 {src="settings/src/main/java/org/intellij/sdk/settings/AppSettingsConfigurable.java" include-symbol="AppSettingsConfigurable"}
 
-#### `AppSettingsConfigurable` Methods
+#### `AppSettingsConfigurable` 方法 {id="appsettingsconfigurable-methods"}
 
-All the methods in this class are overrides of the methods in `Configurable`.
-Readers are encouraged to review the Javadoc comments for the `Configurable` methods.
-Also, review notes about [IntelliJ Platform Interactions](settings_guide.md#intellij-platform-interactions-with-configurable) with `Configurable` methods.
+本类中的所有方法都是对 `Configurable` 中方法的重写。
+阅读 `Configurable` 方法的 Javadoc 注释是被鼓励的。
+同时，请查阅关于 [IntelliJ 平台交互](settings_guide.md#intellij-platform-interactions-with-configurable) 与 `Configurable` 方法的说明笔记。
 
-## Testing the Custom Settings Plugin
+## 测试自定义设置插件 {id="testing-the-custom-settings-plugin"}
 
-After performing the steps described above, compile and run the plugin in a Development Instance to see the custom Settings available in the Settings Dialog.
-Open the IDE Settings by selecting <ui-path>Settings | Tools | SDK: Application Settings Example</ui-path>.
-The settings are preloaded with the default values:
+在执行上述步骤后，编译并运行插件于开发实例中，以查看设置对话框中的自定义设置。
+通过选择 <ui-path>Settings | Tools | SDK: Application Settings Example</ui-path> 打开 IDE 设置。
+设置已预加载默认值：
 
-!["Settings Defaults"](settings_defaults.png){width="700"}
+![“设置默认值”](settings_defaults.png){width="700"}
 
-Now edit the settings values to "John Doe" and click the checkbox.
-Click the <control>OK</control> button to close the Settings dialog and save the changes.
-Exit the Development Instance.
+现在将设置值修改为 "John Doe"，并点击复选框。
+点击 <control>OK</control> 按钮关闭设置对话框并保存更改。
+退出开发实例。
 
-Open the file <path>code_samples/settings/build/idea-sandbox/config/options/SdkSettingsPlugin.xml</path> to see the Settings persistently stored.
+打开文件 <path>code_samples/settings/build/idea-sandbox/config/options/SdkSettingsPlugin.xml</path> 以查看设置是否持久存储。
 
-> In this demonstration the file resides in <path>code_samples/settings/build/idea-sandbox/config/options/</path>.
-> See [IDE Development Instances](ide_development_instance.md) for the general Development Instance case or [Default IDE directories](https://www.jetbrains.com/help/idea/tuning-the-ide.html#default-dirs) if the **settings** plugin is installed directly in the IDE.
+> 在本演示中，该文件位于 <path>code_samples/settings/build/idea-sandbox/config/options/</path>。
+> 请参阅 [IDE 开发实例](ide_development_instance.md) 了解开发实例的一般情况，或参阅 [默认 IDE 目录](https://www.jetbrains.com/help/idea/tuning-the-ide.html#default-dirs) 如果 **settings** 插件直接安装在 IDE 中。

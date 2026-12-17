@@ -1,21 +1,21 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Open Source Plugins Extension Point and Listener List
+# 开源插件扩展点和监听器列表
 
-<link-summary>Overview of Extension Points and Listeners for OSS plugins bundled with IntelliJ IDEA and other IDEs.</link-summary>
+<link-summary>针对 IntelliJ IDEA 及其它 IDE 中内置的开源插件的扩展点和监听器概览。</link-summary>
 
 <tldr>
 
-**Repository**: [intellij-plugins](%gh-ij-plugins%/)
+**仓库**：[intellij-plugins](%gh-ij-plugins%/)
 
 <include from="intellij_platform_extension_point_list.md" element-id="extensions_and_listeners"/>
 
 </tldr>
 
-Overview of Extension Points and Listeners for open source plugins available in [IntelliJ IDEA](idea.md) and other IDEs.
+针对 [IntelliJ IDEA](idea.md) 及其它 IDE 中可用的开源插件的扩展点和监听器概览。
 
-> See [](intellij_platform_extension_point_list.md) for IntelliJ Platform.
+> 请参阅 [](intellij_platform_extension_point_list.md) 中的 IntelliJ 平台说明。
 
-IntelliJ Platform version: %ijPlatform%.
+IntelliJ 平台版本：%ijPlatform%。
 
 <include from="generated_oss_plugins_extension_point_list.md" element-id="content"/>

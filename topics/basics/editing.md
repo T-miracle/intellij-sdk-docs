@@ -1,10 +1,10 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Editing
+# 编辑
 
-<link-summary>The Editing section overview.</link-summary>
+<link-summary>编辑部分概述。</link-summary>
 
-* Code Completion (see [Code Completion in Custom Languages](code_completion.md))
+* 代码补全（参阅 [自定义语言中的代码补全](code_completion.md)）
 * [](postfix_completion.md)
 * [](live_templates.md)
 * [](file_and_code_templates.md)

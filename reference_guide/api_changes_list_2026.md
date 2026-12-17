@@ -1,6 +1,6 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Incompatible Changes in IntelliJ Platform and Plugins API 2026.*
+# IntelliJ 平台和插件 API 2026.* 中的不兼容变更
 
 <!--
 Before documenting a breaking API change, please make sure that the change cannot be avoided in an alternative way.
@@ -61,7 +61,7 @@ NOTE: You are allowed to prettify the pattern using links: [`org.example.Foo`](h
 NOTE: Entries not starting with code quotes (`name`) can be added to document non-code changes and will be skipped in API verification.
 -->
 
-<link-summary>List of known Breaking API Changes in 2026.*</link-summary>
+<link-summary>2026.* 版本中已知的不兼容 API 变更列表</link-summary>
 
 <include from="snippets.topic" element-id="apiChangesHeader"/>
 
@@ -71,57 +71,57 @@ NOTE: Entries not starting with code quotes (`name`) can be added to document no
 
 ## 2026.3
 
-### IntelliJ Platform 2026.3
+### IntelliJ 平台 2026.3 {id="intellij-platform-20263"}
 
-Several modules were extracted from the core plugin to separate modules with their own classloaders.
-This shouldn't affect binary compatibility, but an explicit dependency should be added in `build.gradle.kts` using `bundledModule(<moduleName>)` if a plugin uses API from these modules:
+几个模块从核心插件中提取出来，形成独立模块并拥有各自类加载器。
+这不应影响二进制兼容性，但如果插件使用了这些模块的 API，应在 `build.gradle.kts` 中显式添加依赖项，使用 `bundledModule(<moduleName>)`：
 * `intellij.platform.debugger`
 * `intellij.platform.externalSystem`
 * `intellij.platform.remoteServers`
 * `intellij.platform.webide.impl`
 
-Several modules were moved from the core plugin to separate bundled plugins.
-This shouldn't affect binary compatibility, but an explicit dependency should be added in `build.gradle.kts` using `bundledPlugin(<pluginId>)` if a plugin uses API from these modules:
-* `com.intellij.platform.vcs` (*Version Control*): `intellij.platform.vcs`, `intellij.platform.vcs.impl`, `intellij.platform.vcs.log`, `intellij.platform.vcs.log.impl`, `intellij.platform.vcs.log.graph`, `intellij.platform.vcs.dvcs`, `intellij.platform.vcs.dvcs.impl`.
-  A dependency on the `com.intellij.modules.vcs` plugin alias is sufficient, see [](plugin_compatibility.md#modules-available-in-all-products).
-* `com.intellij.xml` (*XML and HTML*): `intellij.xml.parser`, `intellij.xml.syntax`, `intellij.xml.psi`, `intellij.xml.psi.impl`, `intellij.xml.dom`, `intellij.xml.dom.impl`, `intellij.xml.analysis`, `intellij.xml.analysis.impl`, `intellij.xml.impl`, `intellij.xml.ui.common`, `intellij.xml.structureView`, `intellij.xml.structureView.impl`, `intellij.xml.emmet`, `intellij.xml.emmet.frontend`, `intellij.relaxng`.
-  A dependency on the `com.intellij.modules.xml` plugin alias is sufficient, see [](plugin_compatibility.md#modules-available-in-all-products).
-* `com.intellij.platform.tasks` (*Tasks and Contexts*): `intellij.platform.tasks`, `intellij.platform.tasks.impl`.
-  Not to be confused with the `com.intellij.tasks` (*Issue Trackers*) plugin.
-* `com.intellij.problemsView` (*Problems View*): `intellij.platform.problemsView.shared`, which was renamed to `intellij.platform.problemView.shared`.
+几个模块已从核心插件迁移到独立的内置插件中。
+这不应影响二进制兼容性，但如果插件使用了这些模块的 API，应在 `build.gradle.kts` 中显式添加依赖项，使用 `bundledPlugin(<pluginId>)`：
+* `com.intellij.platform.vcs`（*版本控制*）：`intellij.platform.vcs`, `intellij.platform.vcs.impl`, `intellij.platform.vcs.log`, `intellij.platform.vcs.log.impl`, `intellij.platform.vcs.log.graph`, `intellij.platform.vcs.dvcs`, `intellij.platform.vcs.dvcs.impl`。
+  依赖于 `com.intellij.modules.vcs` 插件别名已足够，参阅 [](plugin_compatibility.md#modules-available-in-all-products)。
+* `com.intellij.xml`（*XML 和 HTML*）：`intellij.xml.parser`, `intellij.xml.syntax`, `intellij.xml.psi`, `intellij.xml.psi.impl`, `intellij.xml.dom`, `intellij.xml.dom.impl`, `intellij.xml.analysis`, `intellij.xml.analysis.impl`, `intellij.xml.impl`, `intellij.xml.ui.common`, `intellij.xml.structureView`, `intellij.xml.structureView.impl`, `intellij.xml.emmet`, `intellij.xml.emmet.frontend`, `intellij.relaxng`。
+  依赖于 `com.intellij.modules.xml` 插件别名已足够，参阅 [](plugin_compatibility.md#modules-available-in-all-products)。
+* `com.intellij.platform.tasks`（*任务和上下文*）：`intellij.platform.tasks`, `intellij.platform.tasks.impl`。
+  不要与 `com.intellij.tasks`（*问题跟踪器*）插件混淆。
+* `com.intellij.problemsView`（*问题视图*）：`intellij.platform.problemsView.shared`，该名称已更改为 `intellij.platform.problemView.shared`。
 
 
 `com.intellij.openapi.projectRoots.Sdk` interface now extends `com.intellij.openapi.util.UserDataHolderEx` and inherits its abstract method `putUserDataIfAbsent(@NotNull Key<T> key, @NotNull T value)`
-: Do not implement `Sdk`: it is a non-extendable interface.
+: 不要实现 `Sdk`：这是一个不可扩展的接口.
 
 `com.intellij.openapi.projectRoots.Sdk` interface now extends `com.intellij.openapi.util.UserDataHolderEx` and inherits its abstract method `replace(@NotNull Key<T> key, @Nullable T oldValue, @Nullable T newValue)`
-: Do not implement `Sdk`: it is a non-extendable interface.
+: 不要实现 `Sdk`：这是一个不可扩展的接口.
 
 `com.intellij.openapi.actionSystem.LangDataKeys.RUN_PROFILE` field type changed from `DataKey<RunProfile>` to `DataKey<?>`
-: Use `com.intellij.openapi.actionSystem.ExecutionDataKeys.RUN_PROFILE` or add an explicit cast.
+: 使用 `com.intellij.openapi.actionSystem.ExecutionDataKeys.RUN_PROFILE` 或显式进行类型转换.
 
 `com.intellij.openapi.actionSystem.LangDataKeys.CONSOLE_VIEW` field type changed from `DataKey<ConsoleView>` to `DataKey<?>`
-: Use `com.intellij.openapi.actionSystem.ExecutionDataKeys.CONSOLE_VIEW` or add an explicit cast.
+: 使用 `com.intellij.openapi.actionSystem.ExecutionDataKeys.CONSOLE_VIEW` 或显式进行类型转换.
 
 `com.intellij.openapi.actionSystem.LangDataKeys.EXECUTION_ENVIRONMENT` field type changed from `DataKey<ExecutionEnvironment>` to `DataKey<?>`
-: Use `com.intellij.openapi.actionSystem.ExecutionDataKeys.EXECUTION_ENVIRONMENT` or add an explicit cast.
+: 使用 `com.intellij.openapi.actionSystem.ExecutionDataKeys.EXECUTION_ENVIRONMENT` 或显式进行类型转换.
 
 `com.intellij.openapi.actionSystem.LangDataKeys.RUN_CONTENT_DESCRIPTOR` field type changed from `DataKey<RunContentDescriptor>` to `DataKey<?>`
-: Use `com.intellij.openapi.actionSystem.ExecutionDataKeys.RUN_CONTENT_DESCRIPTOR` or add an explicit cast.
+: 使用 `com.intellij.openapi.actionSystem.ExecutionDataKeys.RUN_CONTENT_DESCRIPTOR` 或显式进行类型转换.
 
 `com.intellij.ide.ApplicationLoadListener` class removed
-: The interface and its `com.intellij.ApplicationLoadListener` extension point were internal API and are not available to plugins anymore, even if a plugin used them before.
-Plugins may not run code at early application startup.
-Use [`ProjectActivity`](%gh-ic%/platform/core-api/src/com/intellij/openapi/startup/StartupActivity.kt) instead, see [](plugin_components.md#project-open).
+: 接口及其 `com.intellij.ApplicationLoadListener` 扩展点是内部 API，不再向插件开放，即使插件之前使用过它们.
+插件可能无法在应用启动早期执行代码。
+请使用 [`ProjectActivity`](%gh-ic%/platform/core-api/src/com/intellij/openapi/startup/StartupActivity.kt)，参阅 [](plugin_components.md#project-open)。
 
-#### JNA Library 2026.3
+#### JNA 库 2026.3 {id="jna-library-20263"}
 
-The [JNA](https://github.com/java-native-access/jna) library is no longer loaded by the core classloader.
-It stays bundled as the content module `intellij.libraries.jna`, but a plugin does not see it implicitly anymore.
-A plugin that uses `com.sun.jna.*` classes or `com.intellij.jna.JnaLoader` must declare an explicit dependency.
-Without it, the plugin fails at runtime with `NoClassDefFoundError`.
+[JNA](https://github.com/java-native-access/jna) 库不再由核心类加载器加载。
+它仍作为内容模块 `intellij.libraries.jna` 内置存在，但插件不再隐式地看到它。
+使用 `com.sun.jna.*` 类或 `com.intellij.jna.JnaLoader` 的插件必须显式声明依赖关系。
+缺少该依赖，插件在运行时会抛出 `NoClassDefFoundError`。
 
-Add the module dependency to <path>plugin.xml</path>:
+在 <path>plugin.xml</path> 中添加模块依赖：
 
 ```xml
 <dependencies>
@@ -129,411 +129,411 @@ Add the module dependency to <path>plugin.xml</path>:
 </dependencies>
 ```
 
-and to <path>build.gradle.kts</path>: `bundledModule("intellij.libraries.jna")`.
-A plugin that ships its own JNA jars is not affected.
+并在 <path>build.gradle.kts</path> 中添加依赖：`bundledModule("intellij.libraries.jna")`。
+那些自带 JNA JAR 文件的插件不受影响。
 
-Consider this a chance to stop using JNA.
-Plugins for 2026.2 and later target Java 25, where the [Foreign Function and Memory API](https://docs.oracle.com/en/java/javase/25/core/foreign-function-and-memory-api.html) (`java.lang.foreign`) is final.
-The IDE runs with `--enable-native-access=ALL-UNNAMED`, so plugin code can call native functions through FFM without a warning.
-The platform itself migrated its native bindings from JNA to FFM in 2026.3.
+这是一个停止使用 JNA 的机会。
+针对 2026.2 及以后版本的插件目标 Java 25，其中 [外部函数和内存 API](https://docs.oracle.com/en/java/javase/25/core/foreign-function-and-memory-api.html)（`java.lang.foreign`）为最终常量。
+IDE 以 `--enable-native-access=ALL-UNNAMED` 运行，因此插件代码可通过 FFM 调用原生函数而无需警告。
+平台本身在 2026.3 版本中将原生绑定从 JNA 迁移至 FFM。
 
-`com.intellij.jna.JnaLoader` moved from `intellij.platform.util` to the `intellij.libraries.jna` module, so it also needs the dependency described above.
-`JnaLoader.load(Logger)` is deprecated and scheduled for removal; call `JnaLoader.isLoaded()` instead.
+`com.intellij.jna.JnaLoader` 从 `intellij.platform.util` 移动到 `intellij.libraries.jna` 模块，因此也需要上述依赖。
+`JnaLoader.load(Logger)` 已被弃用并计划移除；请改用 `JnaLoader.isLoaded()`。
 
-#### OkHttp Library Unbundling
+#### OkHttp 库的解包 {id="okhttp-library-unbundling"}
 
-The [OkHttp](https://square.github.io/okhttp/) library is no longer bundled with the IDE.
-The content module `intellij.libraries.okhttp` and its `okhttp3` classes are gone from every product.
-A plugin that used the bundled library fails at runtime with `NoClassDefFoundError`.
+[OkHttp](https://square.github.io/okhttp/) 库不再随 IDE 内置。
+内容模块 `intellij.libraries.okhttp` 及其 `okhttp3` 类已从每个产品中移除。
+使用内置库的插件在运行时会因 `NoClassDefFoundError` 而失败。
 
-Bundle `com.squareup.okhttp3:okhttp` in the plugin, or switch to `java.net.http.HttpClient`.
-`com.intellij.util.net.PlatformHttpClient` returns a JDK client that follows the IDE proxy, certificate and user agent settings.
-The platform itself migrated all its OkHttp usages to the JDK client in 2026.3.
-The Okio library (`intellij.libraries.squareup.okio.jvm`) stays bundled.
+在插件中打包 `com.squareup.okhttp3:okhttp`，或切换至 `java.net.http.HttpClient`。
+`com.intellij.util.net.PlatformHttpClient` 返回一个遵循 IDE 代理、证书和用户代理设置的 JDK 客户端。
+平台本身在 2026.3 版本中已将所有 OkHttp 用法迁移至 JDK 客户端。
+Okio 库（`intellij.libraries.squareup.okio.jvm`）仍保持内置。
 
 `okhttp3` package removed
-: Bundle `com.squareup.okhttp3:okhttp` in the plugin, or use `java.net.http.HttpClient` through `com.intellij.util.net.PlatformHttpClient`.
+: 插件中包含 `com.squareup.okhttp3:okhttp`，或通过 `java.net.http.HttpClient` 使用 `com.intellij.util.net.PlatformHttpClient`.
 
-#### Old Kotlin UI DSL Removal
+#### 旧版 Kotlin UI DSL 移除 {id="old-kotlin-ui-dsl-removal"}
 
-The old version of Kotlin UI DSL (the `com.intellij.ui.layout` DSL entry points) has been completely removed.
-Any access to the removed classes will lead to compilation or runtime errors.
-Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+旧版 Kotlin UI DSL（`com.intellij.ui.layout` DSL 扩展点）已完全移除。
+对已移除类的任何访问都将导致编译或运行时错误。
+迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md)。
 
 `com.intellij.ui.layout.BaseBuilder` class removed
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
 `com.intellij.ui.layout.CCFlags` class removed
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
 `com.intellij.ui.layout.Cell` class removed
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
 `com.intellij.ui.layout.CellBuilder` class removed
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
 `com.intellij.ui.layout.CellMarker` class removed
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
 `com.intellij.ui.layout.LCFlags` class removed
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
 `com.intellij.ui.layout.LayoutBuilder` class removed
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
 `com.intellij.ui.layout.LayoutBuilderImpl` class removed
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
 `com.intellij.ui.layout.LayoutImplKt` class removed
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
 `com.intellij.ui.layout.LayoutKt` class removed
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
 `com.intellij.ui.layout.Row` class removed
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
 `com.intellij.ui.layout.RowBuilder` class removed
-: Migrate to [Kotlin UI DSL](kotlin_ui_dsl.md).
+: 迁移到 [Kotlin UI DSL](kotlin_ui_dsl.md).
 
-### Java Plugin 2026.3
+### Java 插件 2026.3 {id="java-plugin-20263"}
 
 `com.intellij.openapi.module.StdModuleTypes` class removed
-: Use `com.intellij.openapi.module.JavaModuleType.getModuleType()` instead.
-  Avoid a check of the module type if possible.
-  See `com.intellij.openapi.module.ModuleType` for details.
+: 请使用 `com.intellij.openapi.module.JavaModuleType.getModuleType()` 代替.
+  尽可能避免对模块类型进行检查。
+  详情请参阅 `com.intellij.openapi.module.ModuleType`。
 
-### GitHub plugin 2026.3
+### GitHub 插件 2026.3 {id="github-plugin-20263"}
 
-The ability to directly access account credentials (API access tokens) was removed to improve security:  `org.jetbrains.plugins.github.authentication.accounts.GHAccountManager` and `org.jetbrains.plugins.github.util.GHCompatibilityUtil` were marked as internal APIs.
+为提升安全性，移除了直接访问账户凭证（API 访问令牌）的功能：`org.jetbrains.plugins.github.authentication.accounts.GHAccountManager` 和 `org.jetbrains.plugins.github.util.GHCompatibilityUtil` 被标记为内部 API。
 
-Going forward, `org.jetbrains.plugins.github.authentication.GHAccountsUtil` should be used to handle the accounts, and `org.jetbrains.plugins.github.api.GithubApiRequestExecutor.Factory#create(GithubAccount)` - to execute the API calls.
+今后，应使用 `org.jetbrains.plugins.github.authentication.GHAccountsUtil` 来处理账户，使用 `org.jetbrains.plugins.github.api.GithubApiRequestExecutor.Factory#create(GithubAccount)` 执行 API 调用。
 
 ## 2026.2
 
-### IntelliJ Platform 2026.2
+### IntelliJ 平台 2026.2 {id="intellij-platform-20262"}
 
-Several modules were extracted from the core plugin to separate modules with their own classloaders.
-This shouldn't affect binary compatibility, but an explicit dependency should be added in `build.gradle.kts` using `bundledModule(<moduleName>)` if a plugin uses API from these modules:
+几个模块从核心插件中提取出来，形成独立模块并拥有各自类加载器。
+这不应影响二进制兼容性，但如果插件使用了这些模块的 API，应在 `build.gradle.kts` 中显式添加依赖项，使用 `bundledModule(<moduleName>)`：
 * `intellij.xml.emmet`
 * `intellij.xml.structureView`
 
-Several modules were moved from the core plugin to separate bundled plugins.
-This shouldn't affect binary compatibility, but an explicit dependency should be added in `build.gradle.kts` using `bundledPlugin(<pluginId>)` if a plugin uses API from these modules:
-* `com.intellij.bookmarks` (*Bookmarks Manager*): `intellij.platform.bookmarks`
-* `com.intellij.platform.serviceView` (*Services View*): `intellij.platform.execution.dashboard`
-* `com.intellij.modules.jcef` (*Web Browser (JCEF)*): `intellij.platform.ui.jcef`
-* `com.intellij.navbar` (*Navbar*): `intellij.platform.navbar`
+几个模块已从核心插件迁移到独立的内置插件中。
+这不应影响二进制兼容性，但如果插件使用了这些模块的 API，应在 `build.gradle.kts` 中显式添加依赖项，使用 `bundledPlugin(<pluginId>)`：
+* `com.intellij.bookmarks`（*书签管理器*）：`intellij.platform.bookmarks`
+* `com.intellij.platform.serviceView`（*服务视图*）：`intellij.platform.execution.dashboard`
+* `com.intellij.modules.jcef`（*Web 浏览器（JCEF）*）：`intellij.platform.ui.jcef`
+* `com.intellij.navbar`（*导航栏*）：`intellij.platform.navbar`
 * `com.intellij.platform.ssh` (*SSH*): `intellij.platform.ssh.core`, `intellij.platform.ssh`, `intellij.platform.ssh.ui`, `intellij.platform.ssh.attach`
-* `com.intellij.structuralSearch` (*Structural Search*): `intellij.platform.structuralSearch`
-* `com.intellij.structureView` (*Structure View*): `intellij.platform.structureView`
-* `com.intellij.platform.testRunner` (*Test Runner*): `intellij.platform.testRunner`, `intellij.platform.smRunner`
-* `com.intellij.todo` (*TODO Comments*): `intellij.platform.todo`
+* `com.intellij.structuralSearch`（结构搜索）：`intellij.platform.structuralSearch`
+* `com.intellij.structureView`（结构视图）：`intellij.platform.structureView`
+* `com.intellij.platform.testRunner`（测试运行器）：`intellij.platform.testRunner`，`intellij.platform.smRunner`
+* `com.intellij.todo`（TODO 注释）：`intellij.platform.todo`
 
-In 2026.2, these plugins were shipped with IDs following the `intellij.<name>.plugin` scheme (for example, `intellij.bookmarks.plugin`).
-Starting from 2026.3, the plugins use the IDs listed above, and the old IDs are kept as plugin aliases for backward compatibility.
+在 2026.2 版本中，这些插件使用遵循 `intellij.<name>.plugin` 方案的 ID（例如，`intellij.bookmarks.plugin`）。
+从 2026.3 版本开始，插件使用上述 ID，旧 ID 作为插件别名保留以保证向后兼容性。
 
 `com.intellij.codeInspection.LocalQuickFix.from(ModCommandAction, boolean)` method removed
-: Override `ModCommandAction.availableInBatchMode()` to exclude the action from batch mode and use `LocalQuickFix.from(ModCommandAction)` instead.
-See [](mod_command.md#batch-mode) for details.
+: 重写 `ModCommandAction.availableInBatchMode()` 以排除该操作在批量模式中的执行，并使用 `LocalQuickFix.from(ModCommandAction)` 代替.
+详情请参阅 [](mod_command.md#batch-mode)。
 
 #### JCEF 2026.2
 
-A plugin that uses the [embedded browser (JCEF)](embedded_browser_jcef.md) API must now declare an explicit dependency on the bundled *Web Browser (JCEF)* plugin.
-See [](embedded_browser_jcef.md#plugin-dependency) for the required <path>plugin.xml</path> and <path>build.gradle.kts</path> changes and the compatibility notes for older IDE versions.
-#### Error Reporting 2026.2
+使用 [内嵌浏览器（JCEF）](embedded_browser_jcef.md) API 的插件现在必须显式声明对内置 *Web 浏览器（JCEF）* 插件的依赖。
+请参阅 [](embedded_browser_jcef.md#plugin-dependency) 以获取所需的 <path>plugin.xml</path> 和 <path>build.gradle.kts</path> 变更以及针对旧版 IDE 的兼容性说明。
+#### 错误报告 2026.2 {id="error-reporting-20262"}
 
-[`MessagePool`](%gh-ic%/platform/platform-impl/src/com/intellij/diagnostic/MessagePool.kt) and [`MessagePoolListener`](%gh-ic%/platform/platform-impl/src/com/intellij/diagnostic/MessagePoolListener.java) are now internal API and are not available to plugins.
-Plugins must not observe all IDE exceptions and diagnostics.
+[`MessagePool`](%gh-ic%/platform/platform-impl/src/com/intellij/diagnostic/MessagePool.kt) 和 [`MessagePoolListener`](%gh-ic%/platform/platform-impl/src/com/intellij/diagnostic/MessagePoolListener.java) 现在是内部 API，不可供插件使用。
+插件不得观察 IDE 中的所有异常和诊断信息。
 
-To observe plugin's own exceptions and freezes, use [`error report sink`](error_reporting.md#automatic-reporting-with-errorreportsink).
+为了观察插件自身的异常和卡死情况，请使用 [`error report sink`](error_reporting.md#automatic-reporting-with-errorreportsink)。
 
-#### Plugin Management 2026.2
+#### 插件管理 2026.2 {id="plugin-management-20262"}
 
-`PluginManagerCore.enablePlugin()`, `PluginManagerCore.disablePlugin()`, and `PluginManagerCore.getPlugins()` are now internal API and are not available to plugins.
-Plugins must not manage other plugins.
+`PluginManagerCore.enablePlugin()`、`PluginManagerCore.disablePlugin()` 和 `PluginManagerCore.getPlugins()` 现在是内部 API，对插件不可用。
+插件不得管理其他插件。
 
-A plugin that only needs information about other plugins, such as IDs, versions, vendors, license, modules, or dependencies, should use [`PluginDetailsService`](%gh-ic%/platform/core-impl/src/com/intellij/ide/plugins/PluginDetails.kt).
+如果插件仅需要了解其他插件的信息，例如 ID、版本、厂商、许可证、模块或依赖项，应使用 [`PluginDetailsService`](%gh-ic%/platform/core-impl/src/com/intellij/ide/plugins/PluginDetails.kt)。
 
 #### PolySymbols 2026.2
 
 `com.intellij.polySymbols.search.PsiSourcedPolySymbol` class renamed to `com.intellij.polySymbols.search.PsiLinkedPolySymbol`
-: Use [`PsiLinkedPolySymbol`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/search/PsiLinkedPolySymbol.kt) instead.
-Additionally, the `source` property was renamed to `linkedElement`.
+: 请使用 [`PsiLinkedPolySymbol`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/search/PsiLinkedPolySymbol.kt) 代替.
+此外，`source` 属性已更名为 `linkedElement`。
 
 `com.intellij.polySymbols.utils.PsiSourcedPolySymbolDelegate` class renamed to `com.intellij.polySymbols.utils.PsiLinkedPolySymbolDelegate`
-: Use [`PsiLinkedPolySymbolDelegate`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/utils/PsiLinkedPolySymbolDelegate.kt) instead.
+: 请使用 [`PsiLinkedPolySymbolDelegate`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/utils/PsiLinkedPolySymbolDelegate.kt) 代替.
 
 `com.intellij.polySymbols.refactoring.PsiSourcedPolySymbolRefactoringHelper` class renamed to `com.intellij.polySymbols.refactoring.PsiLinkedPolySymbolRefactoringHelper`
-: Use [`PsiLinkedPolySymbolRefactoringHelper`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/refactoring/PsiLinkedPolySymbolRefactoringHelper.kt) instead.
+: 请使用 [`PsiLinkedPolySymbolRefactoringHelper`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/refactoring/PsiLinkedPolySymbolRefactoringHelper.kt) 代替.
 
 `com.intellij.polySymbols.refactoring.PsiSourcedPolySymbolRenameHandler` class renamed to `com.intellij.polySymbols.refactoring.PsiLinkedPolySymbolRenameHandler`
-: Use [`PsiLinkedPolySymbolRenameHandler`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/refactoring/PsiLinkedPolySymbolRenameHandler.kt) instead.
+: 请使用 [`PsiLinkedPolySymbolRenameHandler`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/refactoring/PsiLinkedPolySymbolRenameHandler.kt) 代替.
 
 `com.intellij.polySymbols.search.PsiSourcedPolySymbolProvider` class renamed to `com.intellij.polySymbols.search.PsiLinkedPolySymbolProvider`
-: Use [`PsiLinkedPolySymbolProvider`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/search/PsiLinkedPolySymbolProvider.kt) instead.
+: 请使用 [`PsiLinkedPolySymbolProvider`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/search/PsiLinkedPolySymbolProvider.kt) 代替.
 
 `com.intellij.polySymbols.search.PsiSourcedPolySymbolReference` class renamed to `com.intellij.polySymbols.search.PsiLinkedPolySymbolReference`
-: Use [`PsiLinkedPolySymbolReference`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/search/PsiLinkedPolySymbolReference.kt) instead.
+: 请使用 [`PsiLinkedPolySymbolReference`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/search/PsiLinkedPolySymbolReference.kt) 代替.
 
 `com.intellij.polySymbols.search.PsiSourcedPolySymbolReferenceSearcher` class renamed to `com.intellij.polySymbols.search.PsiLinkedPolySymbolReferenceSearcher`
-: Use [`PsiLinkedPolySymbolReferenceSearcher`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/search/PsiLinkedPolySymbolReferenceSearcher.kt) instead.
+: 请使用 [`PsiLinkedPolySymbolReferenceSearcher`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/search/PsiLinkedPolySymbolReferenceSearcher.kt) 代替.
 
 `com.intellij.polySymbols.search.PsiSourcedPolySymbolRequestResultProcessor` class renamed to `com.intellij.polySymbols.search.PsiLinkedPolySymbolRequestResultProcessor`
-: Use [`PsiLinkedPolySymbolRequestResultProcessor`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/search/PsiLinkedPolySymbolRequestResultProcessor.kt) instead.
+: 请使用 [`PsiLinkedPolySymbolRequestResultProcessor`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/search/PsiLinkedPolySymbolRequestResultProcessor.kt) 代替.
 
-### Kotlin Plugin 2026.2
+### Kotlin 插件 2026.2 {id="kotlin-plugin-20262"}
 
-#### K1 Plugin Removal
+#### K1 插件移除 {id="k1-plugin-removal"}
 
-K1 Plugin was completely removed from the distribution.
-Any access to its classes or to the classes of the K1 Compiler Frontend would lead to runtime errors.
-The migration should be done according to the [migration guide](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+K1 插件已从分发包中完全移除。
+任何对其类或 K1 编译器前端类的访问都将导致运行时错误。
+迁移应按照 [迁移指南](https://kotlin.github.io/analysis-api/migrating-from-k1.html) 进行。
 
 `org.jetbrains.kotlin.asJava.classes.KtLightClassForSourceDeclaration` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.asJava.classes.KtLightClassImpl` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.asJava.classes.KtUltraLightClass` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.asJava.elements.KtLightMemberImpl` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.asJava.elements.KtLightPsiLiteral` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.actions.generate.KotlinGenerateMemberActionBase` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.base.projectStructure.moduleInfo.ModuleSourceInfo` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.base.utils.fqname.FqNameUtilKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.caches.project.MultiplatformUtilKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.caches.resolve.util.JavaResolutionUtils` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.codeInsight.DescriptorToSourceUtilsIde` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.codeInsight.KtFunctionPsiElementCellRenderer` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.codeInsight.ReferenceVariantsHelper` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.codeInsight.postfix.KtPostfixTemplateProviderKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.core.ShortenReferences` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.core.UtilsKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.core.overrideImplement.GenerateMembersHandler` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.core.overrideImplement.GenerateMembersHandler.Companion` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.core.overrideImplement.ImplementMembersHandler` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.core.overrideImplement.OverrideMemberChooserObject` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.gradleJava.compilerPlugin.AbstractCompilerPluginGradleImportHandler` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.imports.ImportsUtils` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.inspections.IntentionBasedInspectionKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.quickfix.KotlinIntentionActionsFactory` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.quickfix.KotlinQuickFixAction` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.quickfix.KotlinSingleIntentionActionFactory` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.quickfix.QuickFixContributor` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.quickfix.QuickFixes` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.quickfix.createFromUsage.CreateFromUsageFixBase` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.refactoring.KotlinRefactoringUtilKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.refactoring.changeSignature.ChangeSignatureUtilsKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.refactoring.changeSignature.KotlinChangeInfo` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.refactoring.changeSignature.KotlinChangeSignatureData` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.refactoring.changeSignature.KotlinMethodDescriptor` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.refactoring.memberInfo.MemberInfoUtilsKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.refactoring.safeDelete.KotlinSafeDeleteProcessor` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.search.usagesSearch.SearchHelpersKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.search.usagesSearch.UtilsKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.util.CallTypeAndReceiver` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.util.IdeDescriptorRenderers` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.util.ImportInsertHelper` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.util.ImportInsertHelper.Companion` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.util.ModifierListModifactorKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.util.TypeUtils` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.j2k.UtilsKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.resolve.lazy.BodyResolveMode` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.util.DescriptorUtilsKt` class removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.asJava.KotlinAsJavaSupport.getLightClass(KtClassOrObject)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.caches.resolve.ResolutionUtils.analyze$default(KtElement, BodyResolveMode, int, Object)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.caches.resolve.ResolutionUtils.analyze(KtElement, BodyResolveMode)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.caches.resolve.ResolutionUtils.getResolutionFacade(KtElement)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.caches.resolve.ResolutionUtils.resolveImportReference(KtFile, FqName)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.caches.resolve.ResolutionUtils.resolveToCall$default(KtElement, BodyResolveMode, int, Object)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.caches.resolve.ResolutionUtils.resolveToDescriptorIfAny$default(KtClassOrObject, BodyResolveMode, int, Object)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.caches.resolve.ResolutionUtils.resolveToDescriptorIfAny$default(KtDeclaration, BodyResolveMode, int, Object)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.caches.resolve.ResolutionUtils.resolveToDescriptorIfAny$default(KtNamedFunction, BodyResolveMode, int, Object)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.caches.resolve.ResolutionUtils.resolveToDescriptorIfAny$default(KtProperty, BodyResolveMode, int, Object)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.caches.resolve.ResolutionUtils.resolveToDescriptorIfAny(KtDeclaration, BodyResolveMode)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.idea.util.CommentSaver.restore$default(CommentSaver, PsiElement, boolean, int, Object)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.js.descriptorUtils.DescriptorUtilsKt.getJetTypeFqName(KotlinType, boolean)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 `org.jetbrains.kotlin.js.descriptorUtils.DescriptorUtilsKt.getNameIfStandardType(KotlinType)` method removed
-: [Migrate to K2 (Analysis API)](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+: [迁移到 K2（分析 API）](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
 
 ### CLion 2026.2
 
-The C/C++ language engine based on `com.intellij.cidr.lang` (CLion Classic) is no longer bundled with CLion.
-CLion Nova, based on the ReSharper C++ engine, is now the default and the only bundled C/C++ engine.
-The classic APIs remain available via the [C/C++ Language Support via Classic Engine](https://plugins.jetbrains.com/plugin/32355-c-c--language-support-via-classic-engine) plugin (ID `com.intellij.cidr.lang`).
-Plugins depending on these APIs must declare a dependency on the Marketplace plugin using [`plugin("com.intellij.cidr.lang", "<version>")`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#non-bundled-plugin).
-See [C/C++ Language Engine: Nova and Classic](clion.md#language-engine) for setup details and CLion Nova API replacements.
+基于 `com.intellij.cidr.lang`（CLion Classic）的 C/C++ 语言引擎已不再内置 CLion。
+基于 ReSharperC++ 引擎的 CLion Nova 现已成为默认且唯一的内置 C/C++ 引擎。
+经典 API 仍可通过 [通过经典引擎实现 C/C++ 语言支持](https://plugins.jetbrains.com/plugin/32355-c-c--language-support-via-classic-engine) 插件（ID `com.intellij.cidr.lang`）访问。
+依赖这些 API 的插件必须声明对市场插件中使用 [`plugin("com.intellij.cidr.lang", "<version>")`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#non-bundled-plugin) 的依赖。
+请参阅 [C/C++ 语言引擎：Nova 和经典引擎](clion.md#language-engine) 获取设置详情以及 CLion Nova API 的替代方案。
 
 `com.jetbrains.cidr.lang.OCFileType` class removed
-: The Classic C/C++ engine is no longer bundled.
-  Depend on the [C/C++ Language Support via Classic Engine](https://plugins.jetbrains.com/plugin/32355-c-c--language-support-via-classic-engine) plugin to keep using it, or migrate to `com.jetbrains.rider.cpp.fileType.CppFileType` (CLion Nova).
+: 经典 C/C++ 引擎已不再内置.
+  依赖 [通过经典引擎实现 C/C++ 语言支持](https://plugins.jetbrains.com/plugin/32355-c-c--language-support-via-classic-engine) 插件以继续使用它，或迁移到 `com.jetbrains.rider.cpp.fileType.CppFileType`（CLion Nova）。
 
 `com.jetbrains.cidr.lang.OCLanguage` class removed
-: The Classic C/C++ engine is no longer bundled.
-  Depend on the [C/C++ Language Support via Classic Engine](https://plugins.jetbrains.com/plugin/32355-c-c--language-support-via-classic-engine) plugin to keep using it, or migrate to `com.jetbrains.rider.cpp.fileType.CppLanguage` (CLion Nova).
+: 经典 C/C++ 引擎已不再内置.
+  依赖 [通过经典引擎实现 C/C++ 语言支持](https://plugins.jetbrains.com/plugin/32355-c-c--language-support-via-classic-engine) 插件以继续使用它，或迁移到 `com.jetbrains.rider.cpp.fileType.CppLanguage`（CLion Nova）。
 
 `com.jetbrains.cidr.lang.psi.OCFile` class removed
-: Depend on the [C/C++ Language Support via Classic Engine](https://plugins.jetbrains.com/plugin/32355-c-c--language-support-via-classic-engine) plugin to keep using it, or use `com.jetbrains.rider.cpp.fileType.psi.CppFile` (CLion Nova) for file-level access only.
+: 依赖 [通过经典引擎实现 C/C++ 语言支持](https://plugins.jetbrains.com/plugin/32355-c-c--language-support-via-classic-engine) 插件以继续使用它，或仅在文件级别使用 `com.jetbrains.rider.cpp.fileType.psi.CppFile`（CLion Nova）.
 
-CLion Nova has no frontend PSI, so the remaining `com.jetbrains.cidr.lang` classes — PSI, symbols, types, and resolve/references — have no replacement; depend on the Classic Engine plugin to keep using them.
+CLion Nova 无前端 PSI，因此剩余的 `com.jetbrains.cidr.lang` 类 —— PSI、符号、类型以及解析/引用 —— 无替代方案；需依赖经典引擎插件以继续使用这些类。
 
 ## 2026.1
 
-### IntelliJ Platform 2026.1
+### IntelliJ 平台 2026.1 {id="intellij-platform-20261"}
 
-AWT input event handlers no longer run under write-intent lock
+AWT 输入事件处理器不再在写意图锁下运行
 :
-Custom input handlers (`KeyListener`, `MouseAdapter`, etc.) no longer execute under the [write-intent lock](threading_model.md#read-write-lock).
-If PSI or other write-intent-protected data needs to be accessed in these handlers, explicitly acquire a read action using [`ReadAction.nonBlocking().submit()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/ReadAction.java) or coroutine-based equivalents such as [`readAction {}`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/coroutines.kt).
+自定义输入处理器（`KeyListener`，`MouseAdapter` 等）不再在 [写意图锁](threading_model.md#read-write-lock) 下执行。
+如果 PSI 或其他受写意图保护的数据需要在这些处理器中被访问，请显式使用 [`ReadAction.nonBlocking().submit()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/ReadAction.java) 或基于协程的等价方法如 [`readAction {}`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/coroutines.kt) 获取读操作。
 
-#### Language Server Protocol (LSP) 2026.1.4
+#### 语言服务器协议（LSP）2026.1.4 {id="language-server-protocol-lsp-202614"}
 
-In 2026.1.4, key LSP classes were [renamed](language_server_protocol.md#lsp-api-refactoring).
-`LspServerManager` was renamed to `LspClientManager` and the service is registered only under the new interface.
-Plugins retrieving `LspServerManager` via `project.service<LspServerManager>()` or similar methods will get null.
-Use `LspClientManager.getInstance(project)` instead, or `LspServerManager.getInstance(project)` to support versions before 2026.4.1.
+在 2026.1.4 版本中，关键的 LSP 类被 [重命名](language_server_protocol.md#lsp-api-refactoring)。
+`LspServerManager` 被重命名为 `LspClientManager`，服务仅在新接口下注册。
+通过 `project.service<LspServerManager>()` 或类似方法获取 `LspServerManager` 的插件将获得 null。
+请使用 `LspClientManager.getInstance(project)`，或使用 `LspServerManager.getInstance(project)` 以支持 2026.4.1 之前的版本。
 
 #### PolySymbols 2026.1
 
 `com.intellij.polySymbols.PolySymbol.getOrigin()` method removed
-: The property was confusing and in many cases was not used.
+: 该属性令人困惑，且在许多情况下未被使用.
   Its functionality is replaced by:
 : - `framework` property - provide `com.intellij.polySymbols.html.HtmlFrameworkSymbolsSupport.HtmlFrameworkIdProperty` value through `PolySymbol.Property` mechanism
 : - `defaultIcon` property - implement `icon` property and return `true` for `PolySymbol.DocHideIconProperty` through `PolySymbol.Property` mechanism
-: - `typeSupport` property - provide `com.intellij.polySymbols.utils.PolySymbolTypeSupport.TypeSupportProperty` value through `PolySymbol.Property` mechanism
+: - `typeSupport` 属性 - 通过 `PolySymbol.Property` 机制提供 `com.intellij.polySymbols.utils.PolySymbolTypeSupport.TypeSupportProperty` 值
 
 `com.intellij.polySymbols.PolySymbolQualifiedKind` class renamed to `com.intellij.polySymbols.PolySymbolKind`
-: additionally `name` property was renamed to `kindName` and `qualifiedKind` properties and parameters across the package were renamed to `kind`
+: 此外，`name` 属性已重命名为 `kindName`，并且包内所有 `qualifiedKind` 属性和参数也已重命名为 `kind`
 
-The following classes no longer implement [`PsiModificationTracker`](%gh-ic%/platform/core-api/src/com/intellij/psi/util/PsiModificationTracker.java) (this requirement was confusing):
+以下类不再实现 [`PsiModificationTracker`](%gh-ic%/platform/core-api/src/com/intellij/psi/util/PsiModificationTracker.java)（此要求令人困惑）：
 - [`PolySymbolScope`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolScope.kt)
 - [`PolySymbolQueryExecutor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryExecutor.kt)
 - [`PolySymbolQueryResultsCustomizer`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryResultsCustomizer.kt)
 
-Implementing `PsiModificationTracker` was replaced by `modificationTracker` property for the following classes:
+实现 `PsiModificationTracker` 已被 `modificationTracker` 属性替代，适用于以下类：
 - [`PolyContextRulesProvider`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/context/PolyContextRulesProvider.kt)
 - [`PolySymbolNamesProvider`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolNamesProvider.kt)
 - [`PolySymbolNameConversionRulesProvider`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolNameConversionRulesProvider.kt)
 
-### Java Plugin 2026.1
+### Java 插件 2026.1 {id="java-plugin-20261"}
 
-The Java plugin has been split into several modules with their own classloaders.
-This shouldn't affect plugins that use standard `<depends>com.intellij.java</depends>` dependency.
-If a plugin depends on specific Java plugin modules directly, the dependencies should be updated to reference the new module names.
+Java 插件已拆分为多个模块，每个模块拥有独立的类加载器。
+这不应影响使用标准 `<depends>com.intellij.java</depends>` 依赖的插件。
+如果插件直接依赖于特定的 Java 插件模块，则应更新依赖项以引用新的模块名称。

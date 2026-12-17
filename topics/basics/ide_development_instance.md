@@ -5,7 +5,7 @@
 <link-summary>概述在开发过程中用于运行和调试插件的IDE实例。</link-summary>
 
 插件项目可以从 IntelliJ IDEA 的开发实例中运行或调试。  
-选择 Gradle 项目的 `runIde` 任务（或基于 _Plugin DevKit_ 的项目选择 [Run](running_and_debugging_a_theme.md) 菜单）  
+选择 Gradle 项目的 `runIde` 任务（或基于 _Plugin DevKit_ 的项目选择 [运行](running_and_debugging_a_theme.md) 菜单）<br/>
 将启动目标 IDE 的 _开发实例_，并启用当前开发版本的插件。
 
 本页描述了如何控制开发实例的一些设置。
@@ -20,7 +20,7 @@
 {title="IntelliJ Platform Gradle Plugin (2.x)"}
 
 一个常见的使用场景是针对 JDK（例如 Java 17）开发（构建）一个插件项目，然后在 IDE 的开发实例中运行或调试该插件。  
-在这种情况下，开发实例必须使用 [JetBrains Runtime (JBR)](https://www.jetbrains.com/jetbrains-runtime)，而不是用于构建插件项目的 JDK。
+在这种情况下，开发实例必须使用 [JetBrains 运行时（JBR）](https://www.jetbrains.com/jetbrains-runtime)，而不是用于构建插件项目的 JDK。
 
 JetBrains Runtime 是一个用于在 Windows、macOS 和 Linux 上运行基于 IntelliJ 平台的 IDE 环境。
 它经过 JetBrains 的一些修改，例如修复了官方 JDK 构建中不存在的本机崩溃问题。
@@ -31,7 +31,7 @@ JetBrains Runtime 的一个版本与所有基于 IntelliJ 平台的 IDE 捆绑�
 
 <tabs group="project-type">
 
-<tab title="Gradle IntelliJ Plugin (1.x)" group-key="gradle">
+<tab title="Gradle IntelliJ Plugin（1.x）" group-key="gradle">
 
 默认情况下，Gradle 插件会获取并使用与构建插件项目所使用的 IntelliJ 平台版本对应的开发实例的 JetBrains Runtime 版本。
 如果需要，可以使用 [`runIde.jbrVersion`](tools_gradle_intellij_plugin.md#tasks-runide-jbrversion) 任务属性来指定替代版本。
@@ -56,8 +56,8 @@ JetBrains Runtime 是由用于构建插件项目的 JDK 版本确定的，无论
 
 如果插件是针对 macOS 上的 Java 8 SE Development Kit 8（<path>jdk-8u212-macosx-x64.dmg</path>）开发的，为获取兼容的 JetBrains Runtime 应该进行以下步骤：
 
-1. 前往 [GitHub JetBrains Runtime Releases](https://github.com/JetBrains/JetBrainsRuntime) 获取一般信息和最新构建版本。
-2. 打开 [Releases](https://github.com/JetBrains/JetBrainsRuntime/releases) 页面以查看所有发布版本。
+1. 前往 [GitHub JetBrains 运行时发布页面](https://github.com/JetBrains/JetBrainsRuntime) 获取一般信息和最新构建版本。
+2. 打开 [发布版本](https://github.com/JetBrains/JetBrainsRuntime/releases) 页面以查看所有发布版本。
 3. 选择与平台和SDK版本相对应的包名称。
    在这种情况下，包名称为 `jbrsdk8-osx-x64` 是适用于 **J**et**B**rains **R**untime 的 _SDK_ 版本 8，macOS x64 的硬件。
 4. 在文件列表中，找到满足以下条件的名称：
@@ -96,14 +96,14 @@ JetBrains Runtime 以不同的版本发布，用于不同的目的，如调试�
 
 > 当沙盒 IDE 实例在调试器下运行时，自动重载功能不会起作用。
 >
-{style="warning" title="Debugging"}
+{style="warning" title="调试"}
 
 ### IntelliJ Platform Gradle Plugin (2.x) {id=intellij-platform-gradle-plugin-2x}
 
 自动重载默认启用。
 
 将属性 [`intellijPlatform.autoReload`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-autoReload) 设置为 `false` 以显式禁用它，  
-详细信息请参见 [](tools_intellij_platform_gradle_plugin_faq.md#how-to-disable-the-automatic-reload-of-dynamic-plugins)。
+详细信息请参阅 [](tools_intellij_platform_gradle_plugin_faq.md#how-to-disable-the-automatic-reload-of-dynamic-plugins)。
 
 启动沙盒 IDE 实例后，在插件项目修改后运行 [`buildPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#buildPlugin) 任务，然后切换回沙盒实例以触发重载。
 
@@ -174,7 +174,7 @@ _沙盒主目录_ 包含 IDE 开发实例的 [设置、缓存、日志和插件]
 {collapsible="true" default-state="collapsed"}
 
 对于基于 _Plugin DevKit_ 的插件，默认的 <control>沙盒主目录</control> 位置是在 IntelliJ 平台插件 SDK 中定义的。  
-有关如何在 IntelliJ 平台 SDK 中设置沙盒主目录的信息，请参见 [设置主题开发环境](setting_up_theme_environment.md#add-intellij-platform-plugin-sdk)。
+有关如何在 IntelliJ 平台 SDK 中设置沙盒主目录的信息，请参阅 [设置主题开发环境](setting_up_theme_environment.md#add-intellij-platform-plugin-sdk)。
 
 默认的沙盒主目录位置是：
 

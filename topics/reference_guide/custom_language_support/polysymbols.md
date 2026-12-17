@@ -1,87 +1,87 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Poly Symbols
+# Poly Symbols 框架
 <primary-label ref="2025.2"/>
 
 <link-summary>
-Poly Symbols framework provides a layer over Symbol API, which facilitates Symbols sharing between various languages and technologies.
+Poly Symbols 在符号 API 之上提供了一层抽象，使不同语言和技术可以共享符号。
 </link-summary>
 
-> This API is available starting from 2025.2 and is currently in development and thus in an experimental state.
+> 此 API 从 2025.2 起可用，仍在开发中，属于实验性 API。
 >
 {style="warning"}
 
-> In versions 2022.3 – 2025.1, this API was known as Web Symbols.
+> 在 2022.3 至 2025.1 版本中，此 API 称为 Web Symbols。
 >
 {style="note"}
 
-Poly Symbols is a framework built on top of the platform's [Symbol API](symbols.md).
-It provides a generic layer, which allows sharing of Symbols between different languages and technologies.
+Poly Symbols 是基于平台 [符号 API](symbols.md) 构建的框架。
+它为不同语言和技术提供了共享符号的通用机制。
 
-It reduces work needed to implement a new language or framework support with [Symbol API](symbols.md).
-In many cases, only declarations, references, and code completion providers need to be implemented on the platform side and symbol contributors on the Poly Symbol framework side.
-After that most of the aspects of support based on reference resolution, like find usages, documentation, or rename refactoring, will work out-of-the-box.
+借助 [符号 API](symbols.md)，可以简化对新语言或框架的支持。
+在许多情况下，仅需在平台侧实现声明、引用和代码补全提供者，而符号贡献者则在 Poly Symbols 框架侧实现。
+此后，查找用法、显示文档、重命名重构等依赖引用解析的功能就可以直接使用。
 
-## Poly Symbol Query Executor
+## Poly Symbol 查询执行器 {id="poly-symbol-query-executor"}
 
-The main part of the framework is [`PolySymbolQueryExecutor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryExecutor.kt),
-which supports three simple queries:
-- list symbols
-- get code completions
-- match symbols with a name
+框架的主要部分是 [`PolySymbolQueryExecutor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryExecutor.kt)，
+它支持三种简单的查询：
+- 列出符号
+- 获取代码补全
+- 根据名称匹配符号
 
-It uses symbols from scopes provided through [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt).
+它使用通过 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt) 提供的范围内的符号。
 
-The list of scopes is built similarly to how code completion works.
-Various contributors define patterns for `PsiElement`s for which they provide symbol scopes.
-For each instance of `PolySymbolQueryExecutor`, the list of scopes is built anew depending on the provided PSI location.
+范围列表的构建方式与代码补全的工作方式类似。
+各种贡献者为它们提供的符号范围定义了模式 `PsiElement`。
+对于每个 `PolySymbolQueryExecutor` 实例，其作用域列表会根据提供的 PSI 位置重新构建。
 
-During query execution, the executor gets symbols or completion items from each scope on the list to build the query results.
-The results of the queries may be customized by [`PolySymbolQueryResultsCustomizer`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryResultsCustomizer.kt) allowing for a very robust way to filter or alter the results of any query.
+在查询执行期间，执行器会从列表中的每个作用域获取符号或补全项，以构建查询结果。
+通过 [`PolySymbolQueryResultsCustomizer`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryResultsCustomizer.kt) 可以自定义查询结果，从而以非常稳健的方式过滤或修改任何查询的结果。
 
-The `PolySymbolQueryExecutor` can be used in many places to provide symbols, but the main consumers of the API are reference and code completion providers.
-The `PolySymbolQueryExecutor` simplifies reference and code completion providers by delegating the actual symbol resolution to [`PolySymbolScope`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolScope.kt).
-The executor provides a customization layer as well and abstracts language integration from symbol sources allowing for symbols to be provided from various sources (e.g. source code, library code, or static symbol definitions, like Web Types).
+`PolySymbolQueryExecutor` 可用于多个位置以提供符号，但该 API 的主要消费者是引用和代码补全提供者。
+`PolySymbolQueryExecutor` 通过将实际的符号解析工作委托给 [`PolySymbolScope`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolScope.kt)，简化了引用和代码补全提供者的实现。
+执行器还提供了定制化层，并将语言集成与符号源解耦，使得符号可以从多种来源提供（例如 源代码、库代码，或静态符号定义，如 Web Types）。
 
-## Symbol Patterns
+## 符号模式 {id="symbol-patterns"}
 
-`PolySymbolQueryExecutor`'s main advantage is the ability to evaluate symbol patterns.
+`PolySymbolQueryExecutor` 的主要优势是能够评估符号模式。
 
-Many frameworks or libraries have custom syntaxes as a meta-language over regular language syntax.
-Examples for this are various web frameworks (e.g. HTML attribute name microsyntax - see [Model Queries example](polysymbols_implementation.md#model-queries-example) for Vue directive syntax), but also message bundle keys, or plugin extension points defined in XML.
-Using symbol patterns, it is relatively easy to define that micro syntax.
-The pattern evaluator based on that information is able to recognize symbols making up a name of another symbol.
+许多框架或库都使用自定义语法作为常规语言语法的元语言。
+这些例子包括各种 Web 框架（例如 HTML 属性名微语法 - 参阅 [模型查询示例](polysymbols_implementation.md#model-queries-example) 中的Vue指令语法），以及消息包键或在 XML 中定义的插件扩展点。
+使用符号模式，相对容易定义这种微语法。
+基于该信息的模式评估器能够识别构成另一个符号名称的符号。
 
-With none or minimal customizations required, for such symbols, the Poly Symbols framework provides:
-- code completion
-- reference resolution
-- documentation
-- navigation
-- semantic highlighting
-- occurrences highlighting
-- find usages
-- rename refactoring
+对于此类符号，无需或仅需极少自定义，Poly Symbols 框架提供了：
+- 代码补全
+- 引用解析
+- 文档
+- 导航
+- 语义高亮
+- 发现出现位置的高亮
+- 查找使用
+- 重命名重构
 
-This is possible because neither reference nor completion providers use `PolySymbolScope`s directly, but instead they depend on the query results from the `PolySymbolQueryExecutor`.
-The executor can return a composite symbol for a reference provider, which then is split into name segments, and each of the recognized symbols has its own reference range.
+这是可能的，因为引用提供者和补全提供者并不直接使用 `PolySymbolScope`，而是依赖于 `PolySymbolQueryExecutor` 的查询结果。
+执行器可以为引用提供者返回一个复合符号，该符号随后被拆分为名称段，每个被识别的符号都有其独立的引用范围。
 
-For a code completion provider, on the other hand, it can provide a set of completion items, which are results of evaluating all possible symbol names for the given patterns.
-Pattern evaluator supports also multistaged completion, so it's possible to first complete a name prefix and then continue with completion of the rest of the pattern.
+对于代码补全提供者而言，它可以提供一组补全项，这些补全项是针对给定模式评估所有可能符号名称的结果。
+模式评估器也支持多阶段补全，因此可以先补全名称前缀，然后继续补全模式的其余部分。
 
-## Summary
+## 总结 {id="summary"}
 
-Overall, the Poly Symbols framework can serve as a base for a language support, or can work on a meta-level,
-to support frameworks or libraries, which are giving additional meaning to the existing language features.
+总体而言，Poly Symbols 框架可以作为语言支持的基础，也可以在元级别上运行。
+为了支持框架或库，这些框架或库为现有语言特性赋予了额外的含义。
 
-Currently, IDEs provide built-in integration for the following language features (see [](polysymbols_integration.md)):
-- HTML: elements, attributes, and attribute values
-- CSS: properties, custom properties, functions, classes, pseudo-elements, pseudo-classes, and parts
-- JavaScript: string-literals, object properties, object literals, and symbols (in JavaScript and TypeScript)
+目前，IDEs 为以下语言特性提供了内置集成（参阅 [](polysymbols_integration.md)）：
+- HTML：元素、属性和属性值
+- CSS：属性、自定义属性、函数、类、伪元素、伪类和部分
+- JavaScript：字符串字面量、对象属性、对象字面量和符号（在 JavaScript 和 TypeScript 中）
 
-The following sections provide information on how to implement Poly Symbols for plugins and how to define them statically through JSON schemas:
+以下章节提供了关于如何为插件实现 Poly Symbols 以及如何通过 JSON 模式静态定义它们的信息：
 - [](polysymbols_implementation.md)
 - [](polysymbols_web_types.md)
 
 ## PolyContext
 
-Poly Symbols framework provides a convenient way to manage enablement of features through [`PolyContext` API](polysymbols_context.md).
+Poly Symbols 框架提供了一种方便的方式来通过 [`PolyContext` API](polysymbols_context.md) 管理功能的启用。

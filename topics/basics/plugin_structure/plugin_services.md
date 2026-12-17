@@ -4,19 +4,19 @@
 
 <link-summary>注册和使用按需服务，以封装插件功能。</link-summary>
 
-**服务**是插件的一种组件，当插件调用相应 [`ComponentManager`](%gh-ic%/platform/extensions/src/com/intellij/openapi/components/ComponentManager.java) 实例的 `getService()` 方法时按需加载（参见 [Types](#types)）。
+**服务**是插件的一种组件，当插件调用相应 [`ComponentManager`](%gh-ic%/platform/extensions/src/com/intellij/openapi/components/ComponentManager.java) 实例的 `getService()` 方法时按需加载（参见 [类型](#types)）。
 IntelliJ 平台确保即使多次调用，也只加载一个服务实例。
-服务用于封装操作一组相关类或提供可在插件项目中重复使用的功能逻辑。
-从概念上讲，它们与其他语言或框架中的服务类别无异。
+服务可以封装对一组相关类的操作，也可以提供插件项目中可复用的功能。
+这与其他语言或框架中的服务类概念相同。
 
-服务必须有一个用于实例化服务的实现类。
+每个服务都必须有一个实现类，平台通过它创建服务实例。
 服务还可以有一个接口类，用于获取服务实例并提供服务的 API。
 
-如果一个 service 需要关机钩子或清理例程，可以实现 [`Disposable`](%gh-ic%/platform/util/src/com/intellij/openapi/Disposable.java)，并在 `dispose()` 方法中执行必要的工作（参见 [](disposers.md#automatically-disposed-objects)）。
+如果服务需要在关闭时执行清理操作，可以实现 [`Disposable`](%gh-ic%/platform/util/src/com/intellij/openapi/Disposable.java)，并在 `dispose()` 方法中执行必要的工作（参见 [](disposers.md#automatically-disposed-objects)）。
 
-> 如果声明的服务打算被依赖你的插件的其他插件使用，请考虑在插件分发中 [捆绑它们的源代码](bundling_plugin_openapi_sources.md)。
+> 如果要向依赖本插件的其他插件公开服务，请考虑随插件 [分发服务的源代码](bundling_plugin_openapi_sources.md)。
 >
-{style="note" title="作为 API 的 Services"}
+{style="note" title="作为 API 的服务"}
 
 #### 类型 {id=types}
 
@@ -37,7 +37,7 @@ IntelliJ 平台提供三种类型的服务：_应用级_ 服务（全局单例�
 
 > 出于性能原因，不推荐使用依赖服务的构造函数注入（并且在 [](#light-services) 中不支持）。
 >
-> 其他服务依赖项必须在所有相应的方法中[仅在需要时获取](#retrieving-a-service)，例如，如果您需要一个服务来获取一些数据或执行一个任务，请在调用其方法之前检索该服务。
+> 其他服务依赖项必须在所有相应的方法中[仅在需要时获取](#retrieving-a-service)，例如，如果你需要一个服务来获取一些数据或执行一个任务，请在调用其方法之前检索该服务。
 > 不要在构造函数中检索服务以将其存储在类字段中。
 >
 > 使用检查 <control>Plugin DevKit | Code | Non-default constructors for service and extension class</control> 来验证代码。
@@ -62,14 +62,14 @@ IntelliJ 平台提供三种类型的服务：_应用级_ 服务（全局单例�
 * 不需要单独的无头/测试实现。
 * 服务类必须是 `final`。
 * 不支持 [构造函数注入](#ctor) 依赖服务。
-* [Roaming](roaming_settings.md#requirements-for-roamable-components) is not supported for application-level light services that implement [`PersistentStateComponent`](persisting_state_of_components.md).
-  Setting `roamingType = RoamingType.DISABLED` is recommended to make it explicit that the service’s state should not roam.
+* [跨设备同步](roaming_settings.md#requirements-for-roamable-components) 不适用于实现 [`PersistentStateComponent`](persisting_state_of_components.md) 的应用级轻量级服务。
+  建议设置 `roamingType = RoamingType.DISABLED` 以明确表明服务的状态不应跨进程传播。
 
 使用以下检查来验证上述限制，并突出显示可以转换为轻量级服务的非轻量级服务（2023.3）：
 
-- <control>Plugin DevKit | Code | 轻量服务必须是 final 的</control>
-- <control>Plugin DevKit | Code | 轻量服务级别与其构造函数不匹配</control>
-- <control>Plugin DevKit | Code | 服务可以转换为轻量服务</control> 和相应的 <control>Plugin DevKit | Plugin descriptor | 服务可以转换为轻量服务</control> 用于 <path>plugin.xml</path>
+- <control>Plugin DevKit | Code | 轻量级服务必须是 final 的</control>
+- <control>Plugin DevKit | Code | 轻量级服务级别与其构造函数不匹配</control>
+- <control>Plugin DevKit | Code | 服务可以转换为轻量级服务</control> 和相应的 <control>Plugin DevKit | Plugin descriptor | 服务可以转换为轻量级服务</control> 用于 <path>plugin.xml</path>
 
 ### 轻量级服务示例 {id="lightServiceExamples"}
 
@@ -292,7 +292,7 @@ class MyProjectService(private val project: Project) {
 > **永远不要** 提前获取服务实例或将它们存储在字段中以供以后使用。
 > 相反，**始终** 在需要的地方直接获取服务实例。
 > 否则，会导致意外异常和插件功能的严重后果。
-> See [](component_model.md#getting-objects-on-demand) for the reasons.
+> 请参阅 [](component_model.md#getting-objects-on-demand) 了解具体原因。
 >
 > 此类问题通过检查（2023.3）突出显示：
 > - <control>Plugin DevKit | Code | Application service assigned to a static final field or immutable property</control>
@@ -423,7 +423,7 @@ endif
 
 为了说明如何使用服务，请参考 [代码示例](%gh-sdk-samples-master%/max_opened_projects) 中提供的 **maxOpenProjects** 示例插件。
 
-该插件有一个应用级服务，用于计算当前在IDE中打开的项目数。
+该插件有一个应用级服务，用于计算当前在 IDE 中打开的项目数。
 如果此数字超过插件允许的同时打开的项目的最大数量（3），则显示信息消息。
 
 请参阅 [代码示例](code_samples.md) 了解如何设置和运行该插件。

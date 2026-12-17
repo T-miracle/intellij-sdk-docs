@@ -1,31 +1,31 @@
 <!-- Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 1. Prerequisites
+# 1. 前提条件
 
-<link-summary>Steps required before starting implementation of a sample custom language support.</link-summary>
+<link-summary>在实现示例自定义语言支持之前需要完成的步骤。</link-summary>
 
 <include from="language_and_filetype.md" element-id="custom_language_tutorial_header"></include>
 
-## Download and Install IntelliJ IDEA
+## 下载并安装 IntelliJ IDEA {id="download-and-install-intellij-idea"}
 
-Download and install IntelliJ IDEA from [here](https://www.jetbrains.com/idea/download/).
+从 [此处](https://www.jetbrains.com/idea/download/) 下载并安装 IntelliJ IDEA。
 
-## Check out IntelliJ Platform Source Files
+## 检出 IntelliJ 平台源代码文件 {id="check-out-intellij-platform-source-files"}
 
-> While not required, having the full sources of the platform and all bundled plugins available for browsing allows finding related implementations.
+> 虽然不是必需的，但拥有 IntelliJ 平台及所有内置插件的完整源码以便浏览，有助于找到相关实现。
 >
 {style="note"}
 
-Download the IntelliJ Platform source files as described in the IntelliJ IDEA [README](%gh-ic%/README.md) file.
+如 IntelliJ IDEA[README](%gh-ic%/README.md) 文件所述下载 IntelliJ 平台源文件。
 
-## Install Required Plugins
+## 安装必需插件 {id="install-required-plugins"}
 
-Make sure that the _Plugin DevKit_ and _Gradle_ plugins are enabled.
+确保启用了 _Plugin DevKit__ 和 _Gradle_ 插件。
 
 <include from="snippets.topic" element-id="pluginDevKitAvailability"/>
 
-Install and enable [Grammar-Kit](https://plugins.jetbrains.com/plugin/6606-grammar-kit) and [PsiViewer](https://plugins.jetbrains.com/plugin/227-psiviewer) (optionally) plugins.
+安装并启用 [语法工具包](https://plugins.jetbrains.com/plugin/6606-grammar-kit) 和 [PsiViewer](https://plugins.jetbrains.com/plugin/227-psiviewer)（可选）插件。
 
-## Create a Project
+## 创建项目 {id="create-a-project"}
 
-Create an empty [IntelliJ Platform Plugin project](creating_plugin_project.md).
+创建一个空的 [IntelliJ 平台插件项目](creating_plugin_project.md)。

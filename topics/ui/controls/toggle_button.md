@@ -1,78 +1,78 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Toggle Button
+# 切换按钮
 
-<link-summary>UI guidelines on using toggle buttons.</link-summary>
+<link-summary>使用切换按钮的 UI 指南。</link-summary>
 
 <tldr>
 
-**Implementation**: see [](#control)
+**实现**：参阅 [](#control)
 
 </tldr>
 
-The toggle button is used to switch between On and Off states.
+切换按钮用于在“开启”和“关闭”状态之间切换。
 
 ![](toggle_button_example.png){width=53}
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-Use the toggle button to switch the state of an item in search results:
+在搜索结果中使用切换按钮来切换项目状态：
 
 ![](example_se.png){width=676}
 
-Do not use the toggle button for items in dialogs and menus.
-Instead, use a checkbox in dialogs and a checkmark in menus:
+不要在对话框和菜单中的项目上使用切换按钮。
+取而代之，在对话框中使用复选框，在菜单中使用勾选标记：
 
 ![](when_to_use_dialog_or_menu.png){width=400}
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-### Label
+### 标签 {id="label"}
 
-The toggle button in search results should duplicate the option from the settings or the menu.
-Label and capitalization should be the same as on the option label:
+搜索结果中的切换按钮应与设置或菜单中的选项保持一致。
+标签和大小写应与选项标签保持一致：
 
 ![](label_checkbox.png){width=228 style=block}
-*Setting in the preferences*
+*偏好设置中的设置*
 
 ![](label_checkbox_se.png){width=676 style=block}
-*The same setting in search results*
+*搜索结果中的相同设置*
 
-Do not make a setting available only from search results.
+不要在搜索结果中仅提供设置项。
 
 [//]: # (TODO: See [discoverability]&#40;discoverability.md&#41; for details.)
 
-If the setting is in a tree or menu, use the toggle button label to specify where the setting is located:
+如果设置项位于树形结构或菜单中，请使用切换按钮的标签说明其所在位置：
 
 ![](label_tree.png){width=387 style=block}
-*Setting in a tree*
+*树形结构中的设置*
 
 ![](label_tree_se.png){width=676 style=block}
-*The same setting in search results; separate tree levels with a colon*
+*在搜索结果中相同的设置；不同树层级之间用冒号分隔*
 
 ![](label_menu.png){width=497 style=block}
-*Setting in the main menu*
+*在主菜单中的设置*
 
 ![](label_menu_se.png){width=676 style=block}
-*The same setting in search results; separate the first menu level with a vertical bar, and separate others with a colon*
+*在搜索结果中相同的设置；第一个菜单层级用竖线分隔，其余层级用冒号分隔*
 
-Refer to [checkbox](checkbox.topic) for writing checkbox labels and menu labels.
+请参阅 [复选框](checkbox.topic) 以编写复选框标签和菜单标签。
 
 [//]: # (TODO: and [menu]&#40;menu_list.md&#41;)
 
-Do not add the word "On" or "Off" to the item name, since the state description is already in the toggle button.
+不要在项目名称中添加“On”或“Off”字样，因为状态描述已包含在切换按钮中。
 
-### Control
+### 控制 {id="control"}
 
-A toggle button is implemented with [`OnOffButton`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/OnOffButton.java).
-But generally, do not use the class directly.
-The IDE automatically places the buttons in the search feed if one of the patterns described below is followed:
+切换按钮通过 [`OnOffButton`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/OnOffButton.java) 实现。
+但通常不要直接使用该类。
+如果满足以下任一模式，IDE 会自动将按钮放入搜索结果中：
 
-1. If this is a system or editor or another kind of settings, register the corresponding [`BooleanOptionDescription`](%gh-ic%/platform/platform-api/src/com/intellij/ide/ui/search/BooleanOptionDescription.java) for the option.
-   The options can be bound (but not limited) to a [`SearchTopHitProvider`](%gh-ic%/platform/platform-api/src/com/intellij/ide/SearchTopHitProvider.kt) instance which is registered in <path>plugin.xml</path> with the `<search.topHitProvider implementation="fq.class.name"/>` tag.
+1. 如果这是系统、编辑器或其他类型的设置，请为该选项注册相应的 [`BooleanOptionDescription`](%gh-ic%/platform/platform-api/src/com/intellij/ide/ui/search/BooleanOptionDescription.java)。
+   选项可以绑定（但不局限于）到在 <path>plugin.xml</path> 中注册的 [`SearchTopHitProvider`](%gh-ic%/platform/platform-api/src/com/intellij/ide/SearchTopHitProvider.kt) 实例，并使用 `<search.topHitProvider implementation="fq.class.name"/>` 标签进行配置。
 
-   For example, see [`SystemOptionsTopHitProvider`](%gh-ic%/platform/platform-impl/src/com/intellij/ide/ui/SystemOptionsTopHitProvider.java) that represents matching of <control>Reopen last project on startup</control> checkbox to `BooleanOptionDescription`.
+   例如，请参阅 [`SystemOptionsTopHitProvider`](%gh-ic%/platform/platform-impl/src/com/intellij/ide/ui/SystemOptionsTopHitProvider.java)，它表示 <control>Reopen last project on startup</control> 复选框与 `BooleanOptionDescription` 的匹配关系。
 
-2. Implement a custom action that is inherited from [`ToggleAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/ToggleAction.java) and registered in <path>plugin.xml</path>.
+2. 实现一个继承自 [`ToggleAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/ToggleAction.java) 的自定义操作，并在 <path>plugin.xml</path> 中注册该操作。
 
-The toggle button changes state when it is clicked with the mouse or when <shortcut>Enter</shortcut> is pressed on the item line.
+切换按钮在被鼠标点击或在项目行上按下 <shortcut>Enter</shortcut> 时会改变状态。

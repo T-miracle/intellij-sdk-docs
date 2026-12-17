@@ -3,18 +3,18 @@
 # 扩展点
 
 <web-summary>
-Extend a plugin's functionality by defining extension points for other plugins.
+通过为其他插件定义扩展点来扩展插件的功能。
 </web-summary>
 
-<link-summary>Allowing extending a plugin's functionality by other plugins.</link-summary>
+<link-summary>允许其他插件扩展插件的功能。</link-summary>
 
-> See [Plugin Extensions](plugin_extensions.md) for _using_ extension points in a plugin.
+> 请参阅 [插件扩展](plugin_extensions.md) 了解如何在插件中使用扩展点。
 >
 {style="note"}
 
-通过在插件中定义 _扩展点_，你可以允许其他插件扩展你的插件功能。扩展点有两种类型：
+通过在插件中定义 _扩展点_，你可以允许其他插件扩展插件功能。扩展点有两种类型：
 
-* _接口_ 扩展点允许其他插件用 _代码_ 扩展你的插件。
+* _接口_ 扩展点允许其他插件用 _代码_ 扩展插件。
   定义接口扩展点时，指定一个接口，其他插件将提供实现该接口的类。
   提供插件随后可以调用该接口上的方法。
   在大多数情况下，接口可以使用 `@ApiStatus.OverrideOnly` 注解（见 [](verifying_plugin_compatibility.md#override-only-api)）。
@@ -73,7 +73,7 @@ Extend a plugin's functionality by defining extension points for other plugins.
 </idea-plugin>
 ```
 
-The `com.example.MyBeanClass` bean class used in the above `plugin.xml` file is implemented as follows:
+上述 `plugin.xml` 文件中使用的 `com.example.MyBeanClass` 组件类的实现如下：
 
 <path>myPlugin/src/com/myplugin/MyBeanClass.java</path>
 
@@ -97,7 +97,7 @@ public final class MyBeanClass extends AbstractExtensionPointBean {
 }
 ```
 
-> 请参见 [扩展属性代码洞察](plugin_extensions.md#extension-properties-code-insight)，了解如何提供智能补全/验证。
+> 请参阅 [扩展属性代码洞察](plugin_extensions.md#extension-properties-code-insight)，了解如何提供智能补全/验证。
 >
 
 对于上述扩展点，在 _anotherPlugin_ 中的使用方式如下（另见 [声明扩展](plugin_extensions.md#declaring-extensions)）：

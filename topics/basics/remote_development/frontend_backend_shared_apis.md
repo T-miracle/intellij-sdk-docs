@@ -1,27 +1,27 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Frontend, Backend, and Shared APIs
+# 前端、后端和共享 API
 
 <primary-label ref="2026.1"/>
 
-<link-summary>Common IntelliJ Platform APIs that usually belong on the frontend, backend, or shared side of a split plugin.</link-summary>
+<link-summary>IntelliJ 平台常见的 API，通常属于拆分插件的前端、后端或共享部分。</link-summary>
 
-This page lists APIs that commonly indicate where plugin code should live in a split architecture:
-- [Frontend APIs](#frontend-apis)
-- [Backend APIs](#backend-apis)
-- [Shared APIs](#shared-apis)
+本页列出通常指示插件代码在分离架构中应放置位置的API：
+- [前端API](#frontend-apis)
+- [后端API](#backend-apis)
+- [共享API](#shared-apis)
 
-The lists are intentionally conservative.
-Treat them as placement defaults rather than an exhaustive type system.
-If a feature needs a different placement, review the specific API behavior and validate the result in [Split Mode](split_mode_and_remote_development.md).
+列表是故意保守的。
+将它们视为布局默认值，而非完整的类型系统。
+如果某个功能需要不同的布局，请检查特定 API 的行为，并在 [分离模式](split_mode_and_remote_development.md) 中验证结果。
 
-Inspection <ui-path>Plugin DevKit | Code | Inappropriate Frontend/Backend API usage in module</ui-path> highlights inappropriate API usage.
+检查 <ui-path>Plugin DevKit | Code | Inappropriate Frontend/Backend API usage in module</ui-path> 会突出显示不当的 API 使用。
 
-See also [Modular Plugins](modular_plugins.md) and [Split Mode Feature Development Guideline](split_mode_feature_development.md).
+参阅 [模块化插件](modular_plugins.md) 和 [分离模式插件开发指南](split_mode_feature_development.md)。
 
-## Frontend APIs
+## 前端API {id="frontend-apis"}
 
-The following APIs usually belong in the frontend module:
+以下 API 通常属于前端模块：
 
 - [`com.intellij.openapi.wm.ToolWindowFactory`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/wm/ToolWindowFactory.kt)
 - [`com.intellij.openapi.wm.ToolWindow`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/wm/ToolWindow.java)
@@ -55,9 +55,9 @@ The following APIs usually belong in the frontend module:
 - [`com.intellij.openapi.actionSystem.PlatformCoreDataKeys.SELECTED_ITEMS`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/actionSystem/PlatformCoreDataKeys.java)
 - [`com.intellij.openapi.actionSystem.PlatformCoreDataKeys.CONTEXT_COMPONENT`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/actionSystem/PlatformCoreDataKeys.java)
 
-## Backend APIs
+## 后端API {id="backend-apis"}
 
-The following APIs usually belong in the backend module:
+以下 API 通常属于后端模块：
 
 - [`com.intellij.openapi.vfs.VirtualFileManager`](%gh-ic%/platform/core-api/src/com/intellij/openapi/vfs/VirtualFileManager.java)
 - [`com.intellij.openapi.vfs.VfsUtil`](%gh-ic%/platform/analysis-api/src/com/intellij/openapi/vfs/VfsUtil.java)
@@ -87,25 +87,25 @@ The following APIs usually belong in the backend module:
 - [`com.intellij.openapi.actionSystem.LangDataKeys.MODULE_CONTEXT`](%gh-ic%/platform/lang-core/src/com/intellij/openapi/actionSystem/LangDataKeys.java)
 - [`com.intellij.openapi.actionSystem.LangDataKeys.MODIFIABLE_MODULE_MODEL`](%gh-ic%/platform/lang-core/src/com/intellij/openapi/actionSystem/LangDataKeys.java)
 
-## Shared APIs
+## 共享API {id="shared-apis"}
 
 
-The following APIs **can** be used in both frontend and backend modules.
+以下 API **可以** 在前端和后端模块中使用。
 
-This list currently includes two categories of APIs:
-- language support–related extensions
-- project/application lifecycle listeners
+本列表目前包含两类 API：
+- 与语言支持相关的扩展
+- 项目/应用生命周期监听器
 
-Language support should be implemented in the shared module so that PSI can be used on both sides.
-The frontend benefits from language support extensions because they enable a fast local editing experience and make it possible to build features on top of them.
-For example, a typing handler naturally belongs in the frontend, and it requires PSI for the file type it supports.
-The backend also benefits from language support because backend-specific extensions depend on it as well.
-For example, an inspection that naturally belongs in the backend requires PSI to traverse the file.
+语言支持应实现于共享模块，以便 PSI 可在两边使用。
+前端从语言支持扩展中受益，因为它们能够提供快速的本地编辑体验，并使在这些基础上构建功能成为可能。
+例如，一个输入处理程序自然属于前端，且需要 PSI 来支持其文件类型。
+后端同样从语言支持中受益，因为后端特定的扩展也依赖于它。
+例如，一个自然属于后端的检查需要 PSI 来遍历文件。
 
-The other category consists of application and project lifecycle listeners.
-Since their implementations may produce arbitrary side effects, it is up to the plugin developer to decide whether those effects should run in the backend or the frontend.
-For example, if a plugin needs to install and run an external tool after a project is loaded, it should be registered in the backend.
-If it needs to display a survey UI with a feedback form after a user changes a registry key, it should run in the frontend.
+另一类是应用和项目生命周期监听器。
+由于其实现可能产生任意副作用，是否将这些效果运行在后端或前端，由插件开发者自行决定。
+例如，如果一个插件需要在项目加载后安装并运行外部工具，它应该在后端注册。
+如果需要在用户更改注册表键后显示一个调查 UI 以及反馈表单，它应该在前端运行。
 
 - [`com.intellij.lang.ParserDefinition`](%gh-ic%/platform/core-api/src/com/intellij/lang/ParserDefinition.java)
 - [`com.intellij.openapi.util.registry.RegistryValueListener`](%gh-ic%/platform/util/src/com/intellij/openapi/util/registry/RegistryValueListener.java)
@@ -117,7 +117,7 @@ If it needs to display a survey UI with a feedback form after a user changes a r
 - [`com.intellij.openapi.fileEditor.FileEditorManagerListener`](%gh-ic%/platform/analysis-api/src/com/intellij/openapi/fileEditor/FileEditorManagerListener.java)
 - [`com.intellij.openapi.editor.event.DocumentListener`](%gh-ic%/platform/core-api/src/com/intellij/openapi/editor/event/DocumentListener.java)
 
-Shared code should stay lightweight.
-If shared logic starts depending on frontend-only or backend-only APIs, it usually belongs in a dedicated content module instead.
+共享代码应保持轻量级。
+如果共享逻辑开始依赖前端专用或后端专用 API，通常应属于一个专门的内容模块。
 
 <include from="snippets.topic" element-id="missingContent"/>

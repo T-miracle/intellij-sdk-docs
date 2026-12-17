@@ -1,13 +1,13 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-#  嵌入式浏览器 (JCEF)
+# 嵌入式浏览器（JCEF）
 
 <primary-label ref="2020.2"/>
 
 <link-summary>在 IDE 中嵌入基于 Chromium 的浏览器。</link-summary>
 
 <web-summary>
-Embededding a Chromium-based browser in IntelliJ IDEA using JCEF for rendering HTML, previewing content, and creating custom web-based components.
+将 Chromium 基础浏览器嵌入 IntelliJ IDEA 中，使用 JCEF 进行 HTML 渲染、内容预览以及创建自定义基于网页的组件。
 </web-summary>
 
 JCEF（Java Chromium Embedded Framework）是 [CEF](https://bitbucket.org/chromiumembedded/cef/wiki/Home) 的 Java 版本。
@@ -19,7 +19,7 @@ JCEF（Java Chromium Embedded Framework）是 [CEF](https://bitbucket.org/chromi
 - 预览生成的 HTML（例如，来自 Markdown）
 - 创建自定义基于 Web 的组件（例如，图表预览、图片浏览器等）
 
-It is recommended to implement UI in the default IntelliJ Platform [UI framework](user_interface_components.md), which is Swing.
+建议在默认的 IntelliJ 平台 [UI 框架](user_interface_components.md) 中实现 UI，即 Swing。
 只有在插件需要显示 HTML 文档，或者标准的 UI 创建方式无法满足需求时，才考虑使用 JCEF 方法。
 
 ## JavaFX
@@ -30,33 +30,33 @@ It is recommended to implement UI in the default IntelliJ Platform [UI framework
 JCEF 替代了过去在 IDE 中用来渲染 web 内容的 JavaFX。
 
 > 从 2020.2 开始，使用 JavaFX 的第三方插件已被弃用。
-> 要在 2020.2 或更高版本中继续使用 JavaFX，请添加对 [JavaFX Runtime for Plugins](https://plugins.jetbrains.com/plugin/14250-javafx-runtime-for-plugins) 的显式 [依赖](plugin_dependencies.md)（不推荐）。
+> 要在 2020.2 或更高版本中继续使用 JavaFX，请添加对 [插件的 JavaFX 运行时](https://plugins.jetbrains.com/plugin/14250-javafx-runtime-for-plugins) 的显式 [依赖](plugin_dependencies.md)（不推荐）。
 > 请参阅 [IntelliJ Platform 中的 JavaFX 和 JCEF](https://blog.jetbrains.com/platform/2020/07/javafx-and-jcef-in-the-intellij-platform/) 博客文章了解详细信息。
 
-> This plugin is no longer available starting with 2025.1, see this [announcement](https://platform.jetbrains.com/t/javafx-runtime-for-plugins-is-deprecated-in-2025-1/944).
+> 从 2025.1 版本开始，该插件不再可用，详情参阅 [公告](https://platform.jetbrains.com/t/javafx-runtime-for-plugins-is-deprecated-in-2025-1/944)。
 >
 {style="warning"}
 
 ## 插件依赖 {id="plugin-dependency"}
 <primary-label ref="2026.2"/>
 
-Starting with 2026.2, JCEF is provided by the bundled *Web Browser (JCEF)* plugin.
-A plugin using JCEF API must declare an explicit [dependency](plugin_dependencies.md) on it in <path>plugin.xml</path>:
+从 2026.2 版本开始，JCEF 由内置的 *Web Browser (JCEF)* 插件提供。
+使用 JCEF API 的插件必须在 <path>plugin.xml</path> 中显式声明一个 [依赖](plugin_dependencies.md)：
 
 <tabs>
-<tab title="Classic plugin">
+<tab title="经典插件">
 
 ```xml
 <depends>com.intellij.modules.jcef</depends>
 ```
 
-> The `com.intellij.modules.jcef` alias is available since 2025.3.1, so a plugin declaring this dependency remains compatible with 2025.3.1 and later.
-> It is not available in earlier versions.
-> To support pre-2025.3 releases, publish separate plugin versions for releases before and after this change.
+> `com.intellij.modules.jcef` 别名自 2025.3.1 版本起可用，因此声明此依赖的插件仍与 2025.3.1 及后续版本兼容。
+> 早期版本中不可用。
+> 为支持 2025.3 之前的版本，需为该变更前后的版本分别发布独立的插件版本。
 >
 {style="warning"}
 </tab>
-<tab title="Modular plugin">
+<tab title="模块化插件">
 
 ```xml
 <dependencies>
@@ -67,7 +67,7 @@ A plugin using JCEF API must declare an explicit [dependency](plugin_dependencie
 </tab>
 </tabs>
 
-Add the corresponding build dependency in <path>build.gradle.kts</path> using the [IntelliJ Platform Gradle Plugin](tools_intellij_platform_gradle_plugin.md):
+使用 [IntelliJ Platform Gradle Plugin](tools_intellij_platform_gradle_plugin.md) 在 <path>build.gradle.kts</path> 中添加相应的构建依赖：
 
 ```kotlin
 dependencies {
@@ -77,20 +77,20 @@ dependencies {
 }
 ```
 
-> **Known issue:** JCEF does not load when the IDE dependency is configured with `useInstaller = false`, as such builds use the SDK archive without native components.
+> **已知问题**：当 IDE 依赖配置为 `useInstaller = false` 时，JCEF 无法加载，此类构建使用不含原生组件的 SDK 归档文件。
 >
 {style="note"}
 
 ## 在插件中使用 JCEF {id=using-jcef-in-a-plugin}
 
-IntelliJ Platform API 暴露的核心 JCEF 类是 [`JBCefApp`](%gh-ic%/platform/ui.jcef/jcef/JBCefApp.java)。
+IntelliJ 平台 API 提供的核心 JCEF 类是 [`JBCefApp`](%gh-ic%/platform/ui.jcef/jcef/JBCefApp.java)。
 它负责初始化 JCEF 上下文并管理其生命周期。
 
 无需显式初始化 `JBCefApp`。
 在调用 `JBCefApp.getInstance()` 时或创建[浏览器](#browser)或[客户端](#browser-client)对象时，它会自动初始化。
 
 在使用 JCEF API 之前，需要检查当前运行的 IDE 是否支持 JCEF。
-可以通过调用 `JBCefApp.isSupported()` 来完成此操作：
+通过调用 `JBCefApp.isSupported()` 来完成：
 
 ```java
 if (JBCefApp.isSupported()) {
@@ -257,10 +257,10 @@ browser.getCefBrowser().executeJavaScript( // 6
 
 #### 处理查询响应 {id="handling-query-response"}
 
-In the example above, there is no need to return the response value to the browser from a query handler.
-If it is required to handle response:
-1. Instead of returning `null` as in 3., return a `JBCefJSQuery.Response` instance, for example, `new JBCefJSQuery.Response("OK")`.
-2. Instead of injecting code without callbacks with `JBCefJSQuery.inject("link")` as in 5., use `JBCefJSQuery.inject(queryResult, onSuccessCallback, onFailureCallback)`, for example:
+在上述示例中，查询处理器无需将响应值返回给浏览器。
+若需要处理响应：
+1. 与第 3 条中的 `null` 返回方式不同，应返回一个 `JBCefJSQuery.Response` 实例，例如 `new JBCefJSQuery.Response("OK")`。
+2. 与第 5 条中使用 `JBCefJSQuery.inject("link")` 注入无回调的代码不同，应使用 `JBCefJSQuery.inject(queryResult, onSuccessCallback, onFailureCallback)`，例如：
    ```java
    openLinkQuery.inject(
      "link",
@@ -277,8 +277,8 @@ If it is required to handle response:
 
 这种方法需要实现 [`CefRequestHandler`](%gh-jcef-master%/org/cef/handler/CefRequestHandler.java) 和 [`CefResourceRequestHandler`](%gh-jcef-master%/org/cef/handler/CefResourceRequestHandler.java)，这些处理器将资源路径映射到资源提供者。
 
-这类资源的服务由负责在 IntelliJ Platform 基于 IDE 中显示 SVG 文件的 Image Viewer 组件实现。
-有关实现细节，请参见 [`JCefImageViewer`](%gh-ic%/images/jcef/src/com/intellij/platform/images/jcef/JCefImageViewer.kt) 和相关类。
+这类资源的服务由负责在 基于 IntelliJ 平台的 IDE 中显示 SVG 文件的 Image Viewer 组件实现。
+有关实现细节，请参阅 [`JCefImageViewer`](%gh-ic%/images/jcef/src/com/intellij/platform/images/jcef/JCefImageViewer.kt) 和相关类。
 
 ### 滚动条外观 {id=scrollbars-look-and-feel}
 
@@ -294,7 +294,7 @@ IntelliJ 平台提供了 [`JBCefScrollbarsHelper`](%gh-ic%/platform/ui.jcef/jcef
 ### 释放资源 {id=disposing-resources}
 
 `JBCefBrowser`、`JBCefClient` 和 `JBCefJSQuery` 类实现了 [`JBCefDisposable`](%gh-ic%/platform/ui.jcef/jcef/JBCefDisposable.java)，该接口扩展了 [`Disposable`](%gh-ic%/platform/util/src/com/intellij/openapi/Disposable.java)。
-这意味着这些类应按照 [disposers.md](disposers.md) 页面上描述的规则清理其资源。
+这意味着这些类应根据 [](disposers.md) 页面上描述的规则来清理其资源。
 
 例如，自定义的 `JBCefClient` 如果注册了处理器，应该在 `dispose()` 方法的实现中移除它们。
 

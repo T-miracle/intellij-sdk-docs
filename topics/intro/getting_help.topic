@@ -15,14 +15,14 @@
     <p>中文版的翻译问题请提交至 <a href="https://github.com/T-miracle/intellij-sdk-docs/issues">中文仓库</a>。以下渠道用于反馈官方文档和插件开发问题。</p>
 
     <note switcher-key="English">
-        <p>This page is also available in Chinese (switch Language in the top bar).</p>
+        <p>本页面也提供中文版本（在顶部栏切换语言）。</p>
         <p>本页面也提供简体中文版本，请在页面右上方切换 Language 为简体中文。</p>
     </note>
 
 
-    <p switcher-key="English">Missing some documentation? Or got stuck developing your plugin?
-        See all the ways of obtaining support below for each case.</p>
-    <p switcher-key="English">Please use English in all communication.</p>
+    <p switcher-key="English">缺少文档？或在开发插件时卡住了？
+        请参阅下文针对每种情况的所有支持方式。</p>
+    <p switcher-key="English">所有沟通请使用英文。</p>
 
     <chapter title="获取帮助" id="getting-help-CN" switcher-key="Chinese">
         <p>
@@ -34,21 +34,21 @@
     </chapter>
 
 
-    <chapter title="Problems with Code - Support Issues" id="problems-with-code-support-issues" switcher-key="English">
+    <chapter title="代码问题 - 支持问题" id="problems-with-code-support-issues" switcher-key="English">
         <tip>
-            <p>Please see <a href="explore_api.md"/> for tips &amp; tricks.</p>
+            <p>请参阅 <a href="explore_api.md"/> 获取技巧 &amp; 小贴士。</p>
         </tip>
-        <p>For questions, problems, or other discussions about plugin development itself
-            (rather than the content of this guide),
-            use our <a href="https://platform.jetbrains.com">JetBrains Platform</a> community Discourse forum.
-            The forum is monitored by JetBrains team members.</p>
-        <p>Of course, all raised questions will be used to try and improve this guide.</p>
+        <p>关于插件开发本身的问题、问题或其它讨论
+            （而非本指南的内容）
+            请使用我们的 <a href="https://platform.jetbrains.com">JetBrains 平台 </a> 社区 Discourse 论坛。
+            该论坛由 JetBrains 团队成员进行监控。</p>
+        <p>当然，所有提出的问题都将用于改进本指南。</p>
     </chapter>
 
     <chapter title="代码方面的问题-支持问题" id="problems-with-code-support-issues-CN" switcher-key="Chinese">
 
         <tip>
-            <p>请参考 <a href="faq.md">插件开发常见问题问答</a> 和 <a href="explore_api.md">探索 IntelliJ Platform API</a>
+            <p>请参考 <a href="faq.md">插件开发常见问题解答</a> 和 <a href="explore_api.md">探索 IntelliJ 平台 API</a>
                 来获取相关技巧和窍门。</p>
         </tip>
 
@@ -61,37 +61,37 @@
     </chapter>
 
 
-    <chapter title="Problems with the Guide" id="problems-with-the-guide" switcher-key="English">
+    <chapter title="指南问题" id="problems-with-the-guide" switcher-key="English">
         <p>
-            If you're having problems with the guide itself, such as missing, incorrect, or confusing content, please
+            如果你在指南本身遇到问题，例如内容缺失、错误或混乱，请
             <a href="https://youtrack.jetbrains.com/newIssue?project=IJSDK&amp;clearDraft=true&amp;c=">
-                raise an issue on YouTrack</a>.
-            If the problem is easily solved, you can also submit a
-            <a href="intellij-sdk-docs-original_CONTRIBUTING.md">Pull Request</a>.
+                在 YouTrack</a> 上提交一个问题。
+            如果问题可以轻松解决，你也可以提交一个
+            <a href="intellij-sdk-docs-original_CONTRIBUTING.md"> 拉取请求 </a>。
         </p>
         <p>
-            If you want to report (smaller) issues for a
-            <emphasis>specific</emphasis>
-            page, you can also use the
+            如果你想报告（较小的）特定
+            <emphasis>特定的</emphasis>
+            页面中，你也可以使用
             <control>Feedback</control>
-            widget (visible on the right) by providing more details after clicking the
+            通过在点击后提供更多信息来显示小部件（位于右侧）
             <control>No</control>
-            button.
-            Please try to be as specific as possible and provide your e-mail address for further questions and getting
-            notified of updates.
+            按钮。
+            请尽可能具体，并提供你的电子邮件地址以便进一步提问和获取
+            收到更新通知。
         </p>
         <p>
-            If you just want to share feedback on the guide, again,
+            如果你只是想对指南提供反馈，再次，
             <a href="https://youtrack.jetbrains.com/newIssue?project=IJSDK&amp;clearDraft=true&amp;c=">
-                raise an issue
-            </a>, even if it's for a discussion, ideas on improvements or suggestions.
+                提交一个问题
+            </a>，即使只是讨论，关于改进的想法或建议。
         </p>
         <note>
             <p>
-                Please don't use the
+                请不要使用
                 <control>IJSDK</control>
-                YouTrack project for plugin development or <a anchor="problems-with-products">product support</a>
-                requests – it's intended for the SDK and the documentation.
+                YouTrack 项目进行插件开发或 <a anchor="problems-with-products"> 产品支持</a>
+                请求——它仅用于 SDK 和文档。
             </p>
         </note>
     </chapter>
@@ -104,7 +104,7 @@
 
         <p>
             如果你想报告特定页面的（小）问题，你还可以使用页面右侧的 <control>Feedback</control>
-                小组件，方法是点击 <control>No</control> 按钮后提供更多详细信息。请尽量具体的描述您的问题并提供您的电子邮件地址，以便于后续问题沟通并在更新时获取通知。
+                小组件，方法是点击 <control>No</control> 按钮后提供更多详细信息。请尽量具体的描述你的问题并提供你的电子邮件地址，以便于后续问题沟通并在更新时获取通知。
         </p>
 
         <p>
@@ -113,14 +113,14 @@
         </p>
         <note>
             请不要使用 IJSDK YouTrack 项目来发起插件开发或者<a anchor="problems-with-products-CN">产品支持</a>请求
-            — 这个项目的本意是关于SDK和文档的。如果使用下列方式之一，你会更好的得到响应。
+            — 这个项目的本意是关于 SDK 和文档的。如果使用下列方式之一，你会更好的得到响应。
         </note>
     </chapter>
 
 
-    <chapter title="Problems with Products" id="problems-with-products" switcher-key="English">
-        <p>If you have a problem with an IntelliJ Platform-based product, such as IntelliJ IDEA, WebStorm, Rider, etc.,
-            please use any of the regular <a href="https://www.jetbrains.com/support/">Product Support</a> channels.</p>
+    <chapter title="产品问题" id="problems-with-products" switcher-key="English">
+        <p>如果你在基于 IntelliJ 平台的产品（如 IntelliJ IDEA、WebStorm、Rider 等）中遇到问题，
+            请使用任何常规的 <a href="https://www.jetbrains.com/support/"> 产品支持 </a> 渠道。</p>
     </chapter>
 
     <chapter title="产品问题" id="problems-with-products-CN" switcher-key="Chinese">

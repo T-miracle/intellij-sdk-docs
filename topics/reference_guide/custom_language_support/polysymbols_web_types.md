@@ -3,18 +3,18 @@
 # Web Types
 <primary-label ref="2025.2"/>
 
-<link-summary>Web Types - contributing statically defined Poly Symbols through JSONs.</link-summary>
+<link-summary>通过 Web Types JSON 文件提供静态定义的 Poly Symbol。</link-summary>
 
-Web Types is a JSON metadata format, which provides an easy way to contribute statically defined Poly Symbols.
-The JSON Web Types detailed schema can be accessed by
-[following this link](https://github.com/JetBrains/web-types/blob/master/schema/web-types.json).
-The format is open source and IDE-agnostic by itself.
-However, currently it is being actively used mostly by JetBrains IDEs.
+Web Types 是一种 JSON 元数据格式，可方便地贡献静态定义的 Poly Symbol。
+JSON Web Types 详细模式可访问
+[请参阅此链接](https://github.com/JetBrains/web-types/blob/master/schema/web-types.json).
+该格式本身是开源且与 IDE 无关的。
+然而，目前它主要被 JetBrains IDEs 积极使用。
 
-Originally, it was created to facilitate the contribution of statically defined symbols for the
-[Vue](https://vuejs.org/) framework, which may explain the presence of some deprecated properties in the schema.
+原本它是为了便于为静态定义的符号进行贡献而创建的
+[Vue](https://vuejs.org/) 框架，这可能解释了模式中某些已弃用属性的存在。
 
-A simple Web Types file looks as follows, where this file defines a `my-element` HTML element with a `foo` attribute:
+一个简单的 Web Types 文件如下所示，其中该文件定义了一个 `my-element` HTML 元素及其 `foo` 属性：
 
 ```JSON
 {
@@ -42,34 +42,34 @@ A simple Web Types file looks as follows, where this file defines a `my-element`
 }
 ```
 
-## File Structure
+## 文件结构 {id="file-structure"}
 
-The Web Types file should, at least, contain `name`, `version` and `contributions` properties.
-It should also include `$schema` property which can be either
+Web Types 文件至少应包含 `name`、`version` 和 `contributions` 属性。
+它还应包含 `$schema` 属性，该属性可以是
 `https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json`
-or
+或
 `http://json.schemastore.org/web-types`.
-The schema contains detailed documentation for all the JSON entities.
+模式中包含了所有 JSON 实体的详细文档。
 
-Directly under `contributions` property are listed namespaces with their contributions.
-Currently only `html`, `css` or `js` namespaces are allowed.
-However, in the future this limitation will be lifted to support Web Types for other technologies.
+在 `contributions` 属性直接下列出命名空间及其贡献内容。
+目前仅允许 `html`、`css` 或 `js` 命名空间。
+然而，未来将取消这一限制，以支持其他技术的 Web Types。
 
-The `namespace` object contains symbol kind names listed as properties.
-Some symbol kinds are predefined and directly supported by IDE (see [](#direct-support) for reference).
-The kind of symbol should be related to its role.
-For instance, a Vue directive should be of the kind `vue-directives`.
-Each framework should define a set of custom symbol kinds if needed.
-Reference for the most important symbol kinds defined by frameworks supported by IDEs is below.
+`namespace` 对象包含作为属性列出的符号类型名称。
+一些符号类型是预定义的，并由 IDE 直接支持（参阅 [](#direct-support) 获取参考）。
+符号的类型应与其作用相关联。
+例如，Vue 指令的类型应为 `vue-directives`。
+每个框架在需要时应定义一组自定义符号类型。
+下面列出了 IDE 所支持的框架中定义的最重要的符号类型参考。
 
-Each symbol kind name property of a namespace object is an array of symbol contributions.
-A symbol contribution should have at least a name.
-Contributions in addition to standard properties can define sub-contributions and custom properties.
-A custom property is a JSON property, whose value is of a simple type (string, number or boolean),
-or is an array of simple types.
-If a contribution’s JSON property’s value is an object value or an array of objects, it is treated as a list of sub-contributions.
-Such contributions will be assigned to the same namespace as the parent contributions.
-To use a different namespace for sub-contributions, nest symbol kind JSON property name under a `js`, `css` or `html` property, e.g.:
+命名空间对象的每个符号类型名称属性是一个符号贡献数组。
+一个符号贡献至少应包含一个名称。
+除了标准属性外，贡献还可以定义子贡献和自定义属性。
+自定义属性是一个 JSON 属性，其值为简单类型（字符串、数字或布尔值），
+或是简单类型的数组。
+如果一个贡献的 JSON 属性值是对象值或对象数组，则被视为子贡献的列表。
+这样的贡献将被分配到与父贡献相同的命名空间中。
+若要为子贡献使用不同的命名空间，请在 `js`、`css` 或 `html` 属性下嵌套符号类型 JSON 属性名称，例如：
 
 ```JSON
 {
@@ -100,9 +100,9 @@ To use a different namespace for sub-contributions, nest symbol kind JSON proper
 }
 ```
 
-In the example below, Web Types contributes information that the `my-element` HTML element supports a custom CSS property `--bg-color`.
-The `attributes` are implicitly under the `html` namespace.
-To contribute a `foo` attribute, one could also write it in longer form:
+在下面的例子中，Web Types 提供了信息，即 `my-element` HTML 元素支持一个自定义的 CSS 属性 `--bg-color`。
+`attributes` 默认隐式位于 `html` 命名空间下。
+要贡献一个 `foo` 属性，也可以以更长的形式编写：
 
 ```JSON
 {
@@ -119,53 +119,53 @@ To contribute a `foo` attribute, one could also write it in longer form:
 }
 ```
 
-Each Web Types contribution is represented in the Poly Symbols framework by a
+每个 Web Types 贡献在 Poly Symbols 框架中由一个
 [`PsiLinkedPolySymbolProvider`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/search/PsiLinkedPolySymbolProvider.kt)
-object.
-All the Web Types contributions are mapped one-to-one, and custom properties are accessible through `properties` property.
+对象表示。
+所有 Web Types 贡献都是一对一映射的，自定义属性可通过 `properties` 属性访问。
 
-## Including Web Types
+## 包含 Web Types {id="including-web-types"}
 
-Web Types can currently be discovered by the IDE in the following ways:
+Web Types 目前可以通过以下方式被 IDE 发现：
 
 {style="full"}
 NPM
-: The IDE will automatically discover any Web Types shipped with the NPM library and specified in the
-`web-types` property of `package.json`.
-The property accepts a string or an array of strings with relative paths to Web Types files shipped with the package.
+: IDE 会自动发现 NPM 库中包含的 Web Types 以及在
+`web-types` 属性中指定的 `package.json`。
+该属性接受一个字符串或字符串数组，包含相对于 Web Types 文件的路径。
 
-Local Project
-: In JavaScript projects, specify the `web-types` property in `package.json` files similarly to the NPM package.
-The property accepts a string or an array of strings with relative paths to Web Types files within the project.
+本地项目
+: 在 JavaScript 项目中，类似 NPM 包的方式，在 `package.json` 文件中指定 `web-types` 属性。
+该属性接受一个字符串或包含项目内 Web Types 文件相对路径的字符串数组。
 
-IDE Plugin
-: Web Types JSON can be shipped with an IDE plugin.
-To point an IDE to its location, use <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.polySymbols.webTypes"/></include> and pass the file location in `source` attribute value.
-The `enableByDefault` attribute specifies whether the Web Types file should be contributed to Poly Symbols scope by default,
-or only if an NPM package with the same name is present in the project.
+IDE 插件
+: Web Types JSON 可以随 IDE 插件一起分发。
+为了使 IDE 指向其位置，使用 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.polySymbols.webTypes"/></include> 并把文件路径传递到 `source` 属性值中。
+`enableByDefault` 属性指定 Web Types 文件是否默认贡献到 Poly Symbols 作用域，
+或仅当项目中存在同名的 NPM 包时才贡献。
 
-## Special Properties
+## 特殊属性 {id="special-properties"}
 
 {style="full"}
 `inject-language`
-: Supported by `html/elements` and `html/attributes`, allows to inject the specified language into HTML element text or HTML attribute value.
+: 被 `html/elements` 和 `html/attributes` 支持，允许将指定的语言注入 HTML 元素的文本或 HTML 属性值中。
 
 `doc-hide-pattern`
-: If a symbol uses a RegEx pattern, usually it will be displayed in a documentation popup section "pattern".
-Setting this property to `true` hides that section.
+: 如果一个符号使用了 RegEx 模式，通常它会显示在文档弹出窗口的“pattern”部分。
+将此属性设置为 `true` 会隐藏该部分。
 
 `hide-from-completion`
-: By default, all symbols show up in code completion.
-Setting this property to `true` prevents a symbol from showing up in the code completion.
+: 默认情况下，所有符号都会出现在代码补全中。
+将此属性设置为 `true` 会阻止符号出现在代码补全中。
 
-## Symbol Kinds
+## 符号类型 {id="symbol-kinds"}
 
-Web Types files are used internally by IDEs and tools to define rules for frameworks.
-Following is the reference for symbol kinds used by framework support.
+Web Types 文件由 IDE 和工具内部使用，用于为框架定义规则。
+以下为框架支持所使用的符号类型的参考。
 
-### Direct Support
+### 直接支持 {id="direct-support"}
 
-IDEs provide direct support for the following symbol kinds:
+IDE 为以下符号类型提供直接支持：
 - `html/elements`
 - `html/attributes`
 - `css/properties`
@@ -173,17 +173,17 @@ IDEs provide direct support for the following symbol kinds:
 - `css/pseudo-elements`
 - `css/functions`
 - `css/classes`
-- `css/parts` (*since 2023.2*)
+- `css/parts` (*自 2023.2 版本起*)
 
-Prior to 2023.1, IDEs were required to have JavaScript plugin installed for the support to work.
+在 2023.1 版本之前，IDE 必须安装 JavaScript 插件才能使支持生效。
 
 ### Angular
 
-Angular plugin Web Types are available
-[here](%gh-ij-plugins%/Angular/angular-backend/resources/web-types)
-for reference.
-Any Web Types file targeting only Angular support should have `framework` property set to `angular`.
-Highlights: `js/ng-custom-events` contribute symbols with patterns for any custom events supported by Angular `EventManager`s, e.g.:
+Angular 插件的 Web Types 可供参考。
+[此处](%gh-ij-plugins%/Angular/angular-backend/resources/web-types)
+用于参考。
+任何仅针对 Angular 支持的 Web Types 文件都应将 `framework` 属性设置为 `angular`。
+亮点：`js/ng-custom-events` 为 Angular 支持的任何自定义事件贡献符号模式 `EventManager`，e.g：
 
 ```JSON
 {
@@ -228,19 +228,19 @@ Highlights: `js/ng-custom-events` contribute symbols with patterns for any custo
 
 ### Vue
 
-Vue plugin Web Types are available
-[here](%gh-ij-plugins%/vuejs/vuejs-backend/resources/web-types)
-for reference.
-Any Web Types file targeting only Vue support should have `framework` property set to `vue`.
-Highlights:
+Vue 插件 Web 类型已可用
+[此处](%gh-ij-plugins%/vuejs/vuejs-backend/resources/web-types)
+用于参考。
+任何仅针对 Vue 支持的 Web 类型文件应将 `framework` 属性设置为 `vue`。
+亮点：
 
 {style="full"}
 `/html/vue-components`
-: Use `/html/vue-components` to contribute Vue components.
+: 使用 `/html/vue-components` 来贡献 Vue 组件。
 
 `/html/vue-directives`
-: Use `/html/vue-directives` to contribute Vue directives.
-Use `attribute-value` property to specify the type of value expression.
+: 使用 `/html/vue-directives` 来贡献 Vue 指令。
+使用 `attribute-value` 属性来指定值表达式的类型。
 E.g.:
 
 ```JSON
@@ -253,13 +253,13 @@ E.g.:
 ```
 
 `/html/vue-file-top-elements`
-: Use `/html/vue-file-top-elements` to contribute any custom top-level elements available in Vue Single Component File
+: 使用 `/html/vue-file-top-elements` 来贡献 Vue 单文件中可用的任何自定义顶层元素。
 
-A Vue `/html/vue-components` contribution supports:
+Vue `/html/vue-components` 贡献支持：
 
 {style="full"}
 `/html/props`
-: Use `/html/props` to contribute Vue component props, e.g:
+: 使用 `/html/props` 来贡献 Vue 组件的 props，例如：
 ```JSON
 {
     "props": [{
@@ -272,9 +272,9 @@ A Vue `/html/vue-components` contribution supports:
 ```
 
 `/html/slots`
-: Use `/html/slots` to contribute Vue component slots.
-For scoped slots, use `vue-properties` to provide a list of scoped slot properties.
-Example:
+: 使用 `/html/slots` 来贡献 Vue 组件的 slots。
+对于作用域 slots，使用 `vue-properties` 来提供作用域 slot 属性的列表。
+示例：
 
 ```JSON
 {
@@ -293,7 +293,7 @@ Example:
 ```
 
 `/js/events`
-: Use `/js/events` to contribute Vue component events, e.g.:
+: 使用 `/js/events` 来贡献 Vue 组件的事件，例如：
 ```JSON
 {
     "js": {
@@ -308,7 +308,7 @@ Example:
 ```
 
 `html/vue-model`
-: Use `html/vue-model` to contribute settings for Vue model directive.
+: 使用 `html/vue-model` 来贡献 Vue model 指令的设置。
 E.g.:
 
 ```JSON
@@ -321,11 +321,11 @@ E.g.:
 ```
 
 
-A Vue `/html/vue-directives` contribution supports:
+Vue `/html/vue-directives` 贡献支持：
 
 {style="full"}
 `/html/argument`
-: Use `/html/argument` as a Vue directive argument.
+: 将 `/html/argument` 作为 Vue 指令的参数使用。
 E.g.:
 
 ```JSON
@@ -346,7 +346,7 @@ E.g.:
 ```
 
 `/html/modifiers`
-: Use `/html/modifiers` as a Vue directive modifier.
+: 将 `/html/modifiers` 作为 Vue 指令的修饰符使用。
 E.g.:
 
 ```JSON
@@ -366,20 +366,20 @@ E.g.:
 ```
 
 
-### Web Components
+### Web 组件 {id="web-components"}
 
-For Lit support, install it in the Node project as a `devDependency` `@web-types/lit`.
-Web Types are available
-[here](https://github.com/JetBrains/web-types/blob/master/packages/lit/lit%402.0.0/lit.web-types.json)
-for reference.
+为了支持 Lit，需在 Node 项目中将其安装为 `devDependency` `@web-types/lit`。
+Web 类型已可用
+[此处](https://github.com/JetBrains/web-types/blob/master/packages/lit/lit%402.0.0/lit.web-types.json)
+用于参考。
 
-Web Components should use:
+Web 组件应使用：
 
-- `/html/attributes`: for attributes available in HTML
-- `/js/properties`: for Web Component DOM class properties
-- `/js/events`: for Web Component events
+- `/html/attributes`：用于 HTML 中可用的属性
+- `/js/properties`：用于 Web 组件 DOM 类属性
+- `/js/events`：用于 Web 组件事件
 
-Example Web Component:
+示例 Web 组件：
 
 ```JSON
 {

@@ -2,22 +2,22 @@
 <!DOCTYPE topic SYSTEM "https://resources.jetbrains.com/writerside/1.0/xhtml-entities.dtd">
 <topic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
-       id="how_to_write_guidelines" title="How to Write Guidelines">
+       id="how_to_write_guidelines" title="如何撰写指南">
 
     <!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
     <title>
-        How to Write Guidelines
+        如何撰写指南
     </title>
-    <link-summary>Basic rules of writing articles for IntelliJ Platform UI Guidelines.</link-summary>
-    <p>This page describes basic rules of writing articles for IntelliJ Platform UI Guidelines.</p>
-    <tip>If you want to add new articles or edit existing ones, learn more about the contribution process in <a
-            href="intellij-sdk-docs-original_CONTRIBUTING.md"/>.
+    <link-summary>为 IntelliJ 平台 UI 指南撰写文章的基本规则。</link-summary>
+    <p>本页描述为 IntelliJ 平台 UI 指南撰写文章的基本规则。</p>
+    <tip>如果你想添加新文章或编辑现有文章，请参阅 <a
+            href="intellij-sdk-docs-original_CONTRIBUTING.md"/> 中的贡献流程。
     </tip>
-    <chapter title="Article structure" id="article-structure">
-    <p>The article structure can vary depending on whether a <a href="Components.topic">component</a> or a <a
-            href="Principles.md">principle</a> is described.
-        Most of the articles should include the structural elements listed below.</p>
-    <chapter title="Useful links" id="useful-links">
+    <chapter title="文章结构" id="article-structure">
+    <p>文章结构可能因描述的是 <a href="Components.topic"> 组件 </a> 还是 <a
+            href="Principles.md"> 原则 </a> 而有所不同。
+        大多数文章应包含以下结构元素。</p>
+    <chapter title="有用的链接" id="useful-links">
         <tldr>
             <p>
                 <control>Implementation</control>
@@ -26,130 +26,130 @@
             </p>
             <p>
                 <control>Specification</control>
-                : <a href="https://www.figma.com/design/w8GWsQsHF3XdjdcN1E3X3n/Int-UI-Kit?node-id=733-46953">Button</a>
+                : <a href="https://www.figma.com/design/w8GWsQsHF3XdjdcN1E3X3n/Int-UI-Kit?node-id=733-46953"> 按钮</a>
             </p>
         </tldr>
-        Add a block with useful links at the beginning of each article. If an article is about a component, add links to
-        the component implementation and design specification in the
-        <code>&lt;tldr&gt;&lt;/tldr&gt;</code> element.
-        You can add other useful links to this block if needed.
+        在每篇文章开头添加一个包含有用链接的区块。如果文章是关于某个组件的，请添加指向该组件的链接
+        组件的实现和设计规范在
+        <code>&lt;tldr&gt;&lt;/tldr&gt;</code> 元素。
+        如果需要，可以在此块中添加其他有用的链接。
     </chapter>
-    <chapter title="Introduction paragraph" id="introduction-paragraph">
-        <p>In the first paragraph, describe a component or a principle and provide an <a
-                anchor="images">illustration</a>.
+    <chapter title="引言段落" id="introduction-paragraph">
+        <p>在第一段中，描述一个组件或原则，并提供一个 <a
+                anchor="images"> 示例 </a>。
         </p>
     </chapter>
-    <chapter title="Anatomy" id="anatomy">
-        <p>Add this section if a component consists of several controls.
-            Provide an image that shows all parts of the component.
-            Use <a anchor="callouts">callouts</a> to label the component parts:</p>
-        <img src="Callouts.png" alt="Callouts" width="706"/>
-        If needed, describe all the parts in details below the image.
+    <chapter title="结构组成" id="anatomy">
+        <p>如果一个组件包含多个控件，请添加此部分。
+            提供一张显示组件所有部分的图片。
+            使用 <a anchor="callouts"> 标注 </a> 来标记组件的各个部分：</p>
+        <img src="Callouts.png" alt="提示框" width="706"/>
+        如有必要，在图像下方详细描述所有部分。
     </chapter>
-    <chapter title="When to use" id="when-to-use">
-        <p>Describe common use cases for the component and provide an <a anchor="images">image</a> for each use case.</p>
+    <chapter title="何时使用" id="when-to-use">
+        <p>描述该组件的常见使用场景，并为每个场景提供 <a anchor="images"> 图片 </a>。</p>
     </chapter>
-    <chapter title="When not to use" id="when-not-to-use">
-        <p>If the component is often misused, describe these cases.
-            If possible, write which components should be used
-            instead and provide <a anchor="images">images</a>.</p>
+    <chapter title="不适用的情况" id="when-not-to-use">
+        <p>如果该组件常被误用，描述这些错误用法。
+            如果可能，请说明应使用哪些组件
+            代替并提供 <a anchor="images"> 图片 </a>。</p>
     </chapter>
-    <chapter title="How to use" id="how-to-use">
-        <p>Provide guidelines on how to use a component, for example:</p>
+    <chapter title="使用方法" id="how-to-use">
+        <p>提供如何使用组件的指南，例如：</p>
         <list>
-            <li>Behavior details for a single component and for a group of such components if applicable.</li>
-            <li>Rules for writing labels, hints, empty state texts.</li>
-            <li>How to use this component with other components.</li>
-            <li>Any other recommendations specific to this component.</li>
+            <li>单个组件及适用情况下此类组件组的行为详情。</li>
+            <li>编写标签、提示和空状态文本的规则。</li>
+            <li>如何与其他组件一起使用该组件。</li>
+            <li>针对此组件是否有其他具体建议。</li>
         </list>
-        <chapter title="Each rule in a separate chapter" id="each-rule-in-a-separate-chapter">
-            <p>Try to put each rule or a group of rules into a separate subchapter and add a short and descriptive title.
-            This will allow the reader to scan the information on the page faster and copy the link to the rule if needed.</p>
+        <chapter title="每条规则单独成章" id="each-rule-in-a-separate-chapter">
+            <p>尝试将每个规则或一组规则放入单独的子章节，并添加简短且具有描述性的标题。
+            这将使读者能更快地浏览页面信息，并在需要时复制规则链接。</p>
         </chapter>
     </chapter>
-    <chapter title="Sizes, placement, and style details (obsolete)" id="sizes-placement-and-style-details">
-        <p>Do not describe the component appearance in a separate section. All the details are provided in the <a
-                href="https://www.figma.com/design/w8GWsQsHF3XdjdcN1E3X3n/Int-UI-Kit?node-id=6222-73687">Int UI Kit</a>
-            library in Figma.
-            Make sure that an actual link to Figma is added in the <a anchor="useful-links">useful links</a>.
+    <chapter title="尺寸、位置和样式细节（已过时）" id="sizes-placement-and-style-details">
+        <p>不要在单独部分描述组件的外观。所有细节均在 Figma 中的 <a
+                href="https://www.figma.com/design/w8GWsQsHF3XdjdcN1E3X3n/Int-UI-Kit?node-id=6222-73687">Int UI Kit 库中提供。</a>
+            Figma 中的库。
+            请确保在 <a anchor="useful-links"> 有用链接 </a> 中添加到 Figma 的实际链接。
         </p>
     </chapter>
     </chapter>
-<chapter title="Images" id="images">
-            <procedure title="Create an image" id="create-an-image">
-                <step><p><a href="https://www.figma.com/community/file/1227732692272811382/int-ui-kit">Get
-                    the Int UI kit</a> and enable it in Figma.</p>
+<chapter title="图片" id="images">
+            <procedure title="创建图片" id="create-an-image">
+                <step><p><a href="https://www.figma.com/community/file/1227732692272811382/int-ui-kit"> 获取
+                    Int UI kit</a> 并将其在 Figma 中启用。</p>
                 </step>
                 <step>
-                    Open the <a
-                        href="https://www.figma.com/design/PTDx2xYquL3GKommsG7cHn/Images?node-id=38-1284&amp;t=MdzqZgCYyGwdej3L-1">Images
-                    Figma file</a> and copy the
+                    打开 <a
+                        href="https://www.figma.com/design/PTDx2xYquL3GKommsG7cHn/Images?node-id=38-1284&amp;t=MdzqZgCYyGwdej3L-1"> 图片
+                    Figma 文件 </a> 并复制
                     <control>Image background</control>
-                    and
+                    以及
                     <control>Callout</control>
-                    components to your Figma file.
+                    组件到你的 Figma 文件中。
                 </step>
-                <step>Create an image by adding Int UI components to the image background. Create the
-                    same image for the Dark theme.
+                <step>通过将 IntelliJ UI 组件添加到图像背景中创建一个图像。创建
+                    暗色主题使用相同的图像。
                 </step>
-                <step>Export all images into the corresponding folder of the documentation project (../images/ui/&lt;component
-                    name&gt;) in PNG format and x2 scale. For images in Dark theme, add the <code>_dark</code> postfix
-                    to the filename.
+                <step>将所有图像导出到文档项目对应的文件夹中（../images/ui/&lt;component）
+                    名称 &gt; 以 PNG 格式保存，并按 x2 缩放。对于暗色主题中的图片，添加 <code>_dark</code> 后缀
+                    文件名后。
                 </step>
             </procedure>
-            <chapter title="Background" id="background">
-                <p>Use a gray rounded background for all images. Find details in the <a
-                        href="https://www.figma.com/design/PTDx2xYquL3GKommsG7cHn/Images?node-id=38-1284&amp;t=MdzqZgCYyGwdej3L-1">Figma
-                    file</a>.</p>
+            <chapter title="背景" id="background">
+                <p>所有图片使用灰色圆角背景。详情请参阅 <a
+                        href="https://www.figma.com/design/PTDx2xYquL3GKommsG7cHn/Images?node-id=38-1284&amp;t=MdzqZgCYyGwdej3L-1">Figma 文件
+                    文件 </a>。</p>
             </chapter>
-        <chapter title="Width" id="width">
-            <p>All images must be either 706 px or 378 px wide.</p>
+        <chapter title="宽度" id="width">
+            <p>所有图片的宽度必须为 706 像素或 378 像素。</p>
             <chapter title="706 px" id="706-px">
-                <p>Use 706 px width for images with wide content or for single images that are surrounded by text:</p>
-                <img src="button_example.png" alt="Cancel and Save buttons" width="706"/>
-                <p>If an image description appears above the image, end it with a colon.</p>
+                <p>对于内容较宽的图片或单独的图片，其周围有文本时，使用 706 像素宽度：</p>
+                <img src="button_example.png" alt="取消和保存按钮" width="706"/>
+                <p>如果图片说明出现在图片上方，请以冒号结尾。</p>
             </chapter>
             <chapter title="378 px" id="378-px">
-                <p>Use 378 px width for images in borderless tables. Use the <code>border="false"</code> attribute for
-                    creating borderless tables.</p>
-                <p>Put images into borderless tables when listing a set of smaller images with descriptions on the right
-                    or when adding correct/incorrect/acceptable examples.</p>
-                <p>Sets of smaller images:</p>
+                <p>边框less表格中的图片宽度为378px。小图片集合使用 <code>border="false"</code> 属性
+                    创建无边框表格。</p>
+                <p>在列出一组带有右侧描述的较小图片时，将图片放入无边框表格中
+                    或者在添加正确/错误/可接受的示例时。</p>
+                <p>图像集合：</p>
                 <table style="none" border="false">
                     <tr>
-                        <td width="378"><img src="split_button.png" alt="Using split buttons instead of buttons"
+                        <td width="378"><img src="split_button.png" alt="使用分段按钮替代按钮"
                                              width="378"/></td>
-                        <td>Use a <a href="split_button.md">split button</a> instead if there are more than two related
-                            actions.
+                        <td>使用一个 <a href="split_button.md"> 拆分按钮 </a> 代替，如果相关项超过两个
+                            操作。
                         </td>
                     </tr>
                     <tr>
                         <td width="378">
-                            <img src="button_built_in_button.png" alt="Using built-in buttons instead of buttons" width="378"/>
+                            <img src="button_built_in_button.png" alt="使用内置按钮替代按钮" width="378"/>
                         </td>
-                        <td>Use a built-in button instead if it's related to an input field, combo box,
-                            search field.
+                        <td>如果与输入字段、组合框相关，请使用内置按钮代替，
+                            搜索字段。
                         </td>
                     </tr>
                 </table>
-                <p>Correct/incorrect/acceptable examples:</p>
+                <p>正确/错误/可接受示例：</p>
                 <table style="none" border="false">
                     <tr>
                         <td>
                             <p>
-                                <format color="369650" style="bold">Correct</format>
+                                <format color="369650" style="bold">正确</format>
                             </p>
                         </td>
                         <td>
                             <p>
-                                <format color="E55765" style="bold">Incorrect</format>
+                                <format color="E55765" style="bold">错误</format>
                             </p>
                         </td>
                     </tr>
                     <tr>
-                        <td><img src="button_default_save.png" alt="A correct button with a clear 'Save' label"
+                        <td><img src="button_default_save.png" alt="一个正确的按钮，带有清晰的“保存”标签"
                                  width="378"/></td>
-                        <td><img src="button_default_OK.png" alt="An incorrect button with a generic 'OK' label" width="378"/>
+                        <td><img src="button_default_OK.png" alt="一个错误的按钮，带有通用的“确定”标签" width="378"/>
                         </td>
                     </tr>
                 </table>
@@ -157,67 +157,67 @@
                     <tr>
                         <td>
                             <p>
-                                <format color="369650" style="bold">Correct</format>
+                                <format color="369650" style="bold">正确</format>
                             </p>
                         </td>
                         <td>
                             <p>
-                                <format color="DarkOrange" style="bold">Acceptable</format>
+                                <format color="DarkOrange" style="bold">可接受</format>
                             </p>
                         </td>
                     </tr>
                     <tr>
                         <td><img src="button_active_edit_action.png"
-                                 alt="A button with the 'Edit Action Icon...' label"
+                                 alt="标签为“编辑操作图标...”的按钮"
                                  width="378"/></td>
-                        <td><img src="button_edit.png" alt="A button with 'Edit' label" width="378"/></td>
+                        <td><img src="button_edit.png" alt="标签为“编辑”的按钮" width="378"/></td>
                     </tr>
                 </table>
             </chapter>
         </chapter>
-        <chapter title="Callouts" id="callouts">
-            <p>Add callouts to describe the <a anchor="anatomy">anatomy</a> of complex components.</p>
-            <p>All texts on images should be horizontally oriented. Refer to the <a
+        <chapter title="提示框" id="callouts">
+            <p>为复杂组件添加标注，描述其 <a anchor="anatomy"> 解剖结构 </a>。</p>
+            <p>图像上的所有文字应为水平方向。请参阅 <a
                     href="https://www.figma.com/design/PTDx2xYquL3GKommsG7cHn/Images?node-id=38-1284&amp;t=MdzqZgCYyGwdej3L-1)">Figma
-                file</a> for details.
+                文件 </a> 查看详细信息。
             </p>
-            <img src="Callouts.png" alt="Callouts example" width="706"/>
+            <img src="Callouts.png" alt="提示示例" width="706"/>
         </chapter>
     </chapter>
-    <chapter title="Text" id="text">
-        <p>The guidelines should be short, clear, and consistent. Find the common rules below.</p>
-        <chapter title="Grammar" id="grammar">
+    <chapter title="文本" id="text">
+        <p>指南应简短、清晰且保持一致。请找到以下通用规则。</p>
+        <chapter title="语法" id="grammar">
             <table style="none">
                 <tr>
-                    <td width="50%"> Prefer present tense.</td>
-                    <td> A progress bar
-                        <format color="369650">informs</format>
-                        a user about the progress of a lengthy operation.
+                    <td width="50%"> 优先使用现在时。</td>
+                    <td> 一个进度条
+                        <format color="369650">通知</format>
+                        用户关于长时间操作进度的说明。
                     </td>
                 </tr>
                 <tr>
-                    <td> Prefer the active voice.</td>
-                    <td> Progress bar
-                        <format color="E55765">is shown</format>
-                        .<br/> Progress bar <format color="369650">appears</format>.
+                    <td> 优先使用主动语态。</td>
+                    <td> 进度条
+                        <format color="E55765">已显示</format>
+                        <br/> 进度条 <format color="369650"> 出现 </format>。
                     </td>
                 </tr>
                 <tr>
-                    <td> Avoid unnecessary modal verbs.</td>
-                    <td> Label
-                        <format color="E55765">should use</format>
-                        sentence-style capitalization.<br/>
-                        <format color="369650">Use</format>
-                        sentence capitalization in labels.
+                    <td> 避免不必要的模态动词。</td>
+                    <td> 标签
+                        <format color="E55765">应该使用</format>
+                        句式大写。<br/>
+                        <format color="369650">使用</format>
+                        标签中的句子大小写。
                     </td>
                 </tr>
                 <tr>
-                    <td> Use imperatives.</td>
+                    <td> 使用命令式风格。</td>
                     <td>
-                        <format color="E55765">The cursor changes</format>
-                        to the pointing hand.<br/>
-                        <format color="369650">Change the cursor</format>
-                        to the pointing hand.
+                        <format color="E55765">光标发生变化</format>
+                        变为指向手形。<br/>
+                        <format color="369650">将光标</format>
+                        变为指向手形。
                     </td>
                 </tr>
                 <!--
@@ -227,103 +227,103 @@
                 </tr>
                 -->
                 <tr>
-                    <td> When describing user behavior, write 'a user + verb'.</td>
+                    <td> 描述用户行为时，请使用 '用户 + 动词' 的结构。</td>
                     <td> A
-                        <format color="369650">user looks</format>
-                        forward to what will appear after completion.
+                        <format color="369650">用户查看</format>
+                        完成后将出现的内容。
                     </td>
                 </tr>
                 <tr>
-                    <td> Avoid bracketed text. If information is important, put it out of the brackets or add a new
-                        sentence. Otherwise, remove it.
+                    <td> 避免使用括号内的文本。如果信息重要，请将其移出括号或另起一句。否则，请删除它。
+                        句子。否则，移除它。
                     </td>
-                    <td>Provide a header
-                        <format color="E55765">(bold)</format>
-                        for each progress. <br/> Provide a
-                        <format color="369650">bold</format>
-                        header for each progress.
+                    <td>提供一个标题
+                        <format color="E55765">**粗体**</format>
+                        每个进度的处理。<br/> 提供一个
+                        <format color="369650">粗体</format>
+                        每个进度的标题。
                     </td>
                 </tr>
             </table>
         </chapter>
-        <chapter title="Content" id="content">
+        <chapter title="内容" id="content">
             <list>
                 <li>
-                    <p>Omit common introductory phrases.</p>
+                    <p>省略常见的引言短语。</p>
                 </li>
                 <li>
-                    <p>Write one idea per sentence.</p>
+                    <p>每句话表达一个想法。</p>
                 </li>
                 <li>
-                    <p>Split the text to subsections and short paragraphs.</p>
+                    <p>将文本分割为小节和短段落。</p>
                 </li>
                 <li>
-                    <p>Use bulleted lists when the order of points does not matter, and numbered list when it does.</p>
+                    <p>当要点顺序无关时，使用项目符号列表；当顺序重要时，使用编号列表。</p>
                 </li>
                 <li>
-                    <p>When giving a recommendation, explain why it is useful:</p>
+                    <p>在提出建议时，说明其有用之处：</p>
                 </li>
             </list>
             <table>
                 <tr>
                     <td width="50%">
-                        <format color="E55765" style="bold">Incorrect</format>
+                        <format color="E55765" style="bold">错误</format>
                     </td>
                     <td>
-                        <format color="369650" style="bold">Correct</format>
+                        <format color="369650" style="bold">正确</format>
                     </td>
                 </tr>
                 <tr>
-                    <td><p>If a process is started by a user, provide a notification when the process finishes.</p></td>
+                    <td><p>如果进程由用户启动，请在进程结束时提供通知。</p></td>
                     <td>
-                        <p>If a process is started by a user, provide a notification.
-                            <format color="369650">This way the user will know they can return and see the results.
+                        <p>如果进程由用户启动，请提供通知。
+                            <format color="369650">这样用户就能知道可以返回查看结果。
                             </format>
                         </p>
                     </td>
                 </tr>
             </table>
             <list>
-                <li>Add descriptive links to other sections or websites:</li>
+                <li>添加指向其他部分或网站的描述性链接：</li>
             </list>
             <table>
                 <tr>
                     <td width="50%">
-                        <format color="E55765" style="bold">Incorrect</format>
+                        <format color="E55765" style="bold">错误</format>
                     </td>
                     <td>
-                        <format color="369650" style="bold">Correct</format>
+                        <format color="369650" style="bold">正确</format>
                     </td>
                 </tr>
                 <tr>
-                    <td><p>Find more details <a anchor="useful-links">here</a>.</p>
+                    <td><p>更多详情请参阅 <a anchor="useful-links"> 此处 </a>。</p>
                     </td>
-                    <td><p>Find more details in the <a anchor="useful-links"/></p>
-                        section.
+                    <td><p>更多详情请参阅 <a anchor="useful-links"/></p>
+                        部分。
                     </td>
                 </tr>
             </table>
-            <chapter title="Tips and notes" id="tips-and-notes">
-                <p>Use tips <code>&lt;tip&gt;&lt;/tip&gt;</code> to add links to additional materials, sources, useful
-                    facts, and examples:</p>
-                <tip>Find more examples in <a href="https://plugins.jetbrains.com/plugin/20158-writerside/docs/admonitions.html">Writerside
-                    documentation</a>.
+            <chapter title="提示和注意事项" id="tips-and-notes">
+                <p>使用提示 <code>&lt;tip&gt;&lt;/tip&gt;</code> 来添加指向额外材料、来源、有用事实和示例的链接：
+                    事实和示例：</p>
+                <tip>在 <a href="https://plugins.jetbrains.com/plugin/20158-writerside/docs/admonitions.html">Writerside 中找到更多示例
+                    文档 </a>。
                 </tip>
-                <p>Use notes <code>&lt;note&gt;&lt;/note&gt;</code> to highlight important information like
-                        exceptions, limitations, or known issues:
+                <p>使用笔记 <code>&lt;note&gt;&lt;/note&gt;</code> 突出重要信息，例如
+                        异常、限制或已知问题：
                 </p>
-                <note>Do not apply this rule to the
+                <note>此规则不适用于以下内容：
                     <control>New Project</control>
-                    wizard.
+                    向导。
                 </note>
             </chapter>
-            <chapter title="Correct/incorrect/acceptable labels" id="correctincorrectacceptable-labels">
-                <p>Use the following labels in tables and paragraphs:</p>
+            <chapter title="正确/错误/可接受的标签" id="correctincorrectacceptable-labels">
+                <p>在表格和段落中使用以下标签：</p>
                 <table style="none" border="false">
                     <tr>
                         <td>
                             <p>
-                                <format color="E55765" style="bold">Incorrect</format>
+                                <format color="E55765" style="bold">错误</format>
                             </p>
                         </td>
                         <td>
@@ -332,7 +332,7 @@
                     </tr>
                     <tr>
                         <td>
-                            <format color="369650" style="bold">Correct</format>
+                            <format color="369650" style="bold">正确</format>
                         </td>
                         <td>
                             <code-block><![CDATA[<format color="369650" style="bold">Correct</format>]]></code-block>
@@ -340,7 +340,7 @@
                     </tr>
                     <tr>
                         <td>
-                            <format color="DarkOrange" style="bold">Acceptable</format>
+                            <format color="DarkOrange" style="bold">可接受</format>
                         </td>
                         <td>
                             <code-block>
@@ -350,77 +350,77 @@
                 </table>
             </chapter>
         </chapter>
-        <chapter title="Word-level recommendations" id="word-level-recommendations">
+        <chapter title="词级建议" id="word-level-recommendations">
             <table>
                 <tr>
                     <td>
-                        <format color="E55765" style="bold">Incorrect</format>
+                        <format color="E55765" style="bold">错误</format>
                     </td>
                     <td>
-                        <format color="369650" style="bold">Correct</format>
+                        <format color="369650" style="bold">正确</format>
                     </td>
                 </tr>
                 <tr>
-                    <td>Avoid using <code>would</code>.</td>
-                    <td> Displaying indicator
-                        <format color="E55765">would be</format>
-                        distracting.<br/>Displaying indicator
-                        <format color="369650">is</format>
-                        distracting.
+                    <td>避免使用 <code>would</code>。</td>
+                    <td> 显示指示器
+                        <format color="E55765">将是</format>
+                        会分散注意力。<br/> 显示指示器
+                        <format color="369650">是</format>
+                        会分散注意力。
                     </td>
                 </tr>
                 <tr>
-                    <td> Omit <code>then</code> if possible.</td>
-                    <td> If a process is started by the user,
-                        <format color="E55765">then</format>
-                        provide notification.
+                    <td> 如可能，省略 <code>then</code>。</td>
+                    <td> 如果一个进程由用户启动，
+                        <format color="E55765">然后</format>
+                        提供通知。
                     </td>
                 </tr>
                 <tr>
-                    <td>Replace <code>he</code> or <code>she</code> with <code>they</code>.</td>
-                    <td>If a process lasts less than one second, the user won’t be able to read the process name and
-                        showing it would distract
-                        <format color="369650">them</format>
+                    <td>将 <code>he</code> 或 <code>she</code> 替换为 <code>they</code>。</td>
+                    <td>如果一个过程持续时间少于一秒，用户将无法阅读进程名称和
+                        展示它会分散注意力
+                        <format color="369650">他们</format>
                         .
                     </td>
                 </tr>
                 <tr>
-                    <td>Format names of UI elements with <code>&lt;control&gt;&lt;/control&gt;</code>.</td>
-                    <td>Apply the same rule for the
+                    <td>使用 <code>&lt;control&gt;&lt;/control&gt;</code> 格式化 UI 元素的名称。</td>
+                    <td>对按钮也应用相同的规则。
                         <control>OK</control>
-                        and
+                        以及
                         <control>Cancel</control>
-                        buttons.
+                        按钮。
                     </td>
                 </tr>
                 <tr>
-                    <td>Format quotes with <code>&lt;code&gt;&lt;/code&gt;</code>.</td>
-                    <td>Do not use <code>now</code> in button labels.</td>
+                    <td>使用 <code>&lt;code&gt;&lt;/code&gt;</code> 格式化引号。</td>
+                    <td>不要在按钮标签中使用 <code>now</code>。</td>
                 </tr>
                 <tr>
                     <td>
                         <list>
-                            <li>Format shortcuts with <code>&lt;shortcut&gt;&lt;/shortcut&gt;</code>.</li>
-                            <li>Use a title case for key names and the + sign to connect several keys.</li>
-                            <li>If the shortcuts are different on Windows/Linux and macOS, list all possible variants.
+                            <li>使用 <code>&lt;shortcut&gt;&lt;/shortcut&gt;</code> 格式化快捷键。</li>
+                            <li>关键字名称使用标题格式，并用 + 符号连接多个关键字。</li>
+                            <li>在 macOS 上按 或 在 Windows/Linux 上按。
                             </li>
                         </list>
                     </td>
-                    <td>Press
+                    <td>按下
                         <shortcut>Cdm+Space</shortcut>
-                        on macOS or
+                        在 macOS 或者
                         <shortcut>Ctrl+Space</shortcut>
-                        on Windows/Linux.
+                        在 Windows/Linux 上。
                     </td>
                 </tr>
             </table>
         </chapter>
     </chapter>
-    <chapter title="Code snippets" id="code-snippets">
-        <p>Provide code snippets along the article to help developers implement the described look and behavior.</p>
-        <p>If a code snippet is too big, put it at the end of the article and provide a link.</p>
-        <p>To insert a snippet, use <code>&lt;code-block&gt;&lt;/code-block&gt;</code>. Read more in <a
-                href="https://plugins.jetbrains.com/plugin/20158-writerside/docs/">Writerside documentation</a>.</p>
+    <chapter title="代码片段" id="code-snippets">
+        <p>提供代码片段，帮助开发者实现文中描述的界面和行为。</p>
+        <p>如果代码片段过大，请将其放在文章末尾，并提供链接。</p>
+        <p>插入代码片段时，请使用 <code>&lt;code-block&gt;&lt;/code-block&gt;</code>。更多详情请参阅 <a
+                href="https://plugins.jetbrains.com/plugin/20158-writerside/docs/">WriterSide 文档 </a>。</p>
     </chapter>
 
 </topic>

@@ -2,20 +2,20 @@
 
 <!-- NO LONGER UPDATED ====================================================== -->
 
-# AppCode Extension Point and Listener List
+# AppCode 扩展点和监听器列表
 <primary-label ref="Deprecated"/>
 
-<link-summary>Overview of Extension Points and Listeners for AppCode.</link-summary>
+<link-summary>AppCode 扩展点和监听器概述。</link-summary>
 
 <tldr>
 
-**Product-Specific Plugin Development**: [AppCode](app_code.md)
+**产品特定插件开发**：[AppCode](app_code.md)
 
 <include from="intellij_platform_extension_point_list.md" element-id="extensions_and_listeners"/>
 
 </tldr>
 
-> See [](intellij_platform_extension_point_list.md) for IntelliJ Platform.
+> 请参阅 [](intellij_platform_extension_point_list.md) 中的 IntelliJ 平台说明。
 
 <include from="app_code.md" element-id="appCodeSunset"/>
 

@@ -1,60 +1,60 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Persisting State of Components
+# 组件状态的持久化
 
 <!-- https://jb.gg/ij-psoc -->
 
 <web-summary>
-Persisting the state of components for IntelliJ Platform plugins and sharing settings between IDE installations.
+为 IntelliJ 平台插件持久化组件状态，并在不同 IDE 安装之间共享设置。
 </web-summary>
 
-<link-summary>Persisting data that is available after the IDE restarts and can be shared between different IDE installations.</link-summary>
+<link-summary>持久化 IDE 启动后可用的数据，并可在不同 IDE 安装之间共享。</link-summary>
 
-The IntelliJ Platform provides an API that allows components or services to persist their state between restarts of the IDE.
-The API allows for persisting simple key-value entries and complex state classes.
+IntelliJ 平台提供了一个 API，允许组件或服务在 IDE 重启之间持久化其状态。
+该 API 支持持久化简单的键值对条目以及复杂的状态类。
 
-> [Split plugins](split_mode_and_remote_development.md) may need explicit frontend and backend synchronization metadata in addition to a regular `PersistentStateComponent` implementation.
-> See [](persistent_state_in_split_mode.md).
+> [将插件拆分](split_mode_and_remote_development.md) 可能需要额外的前端和后端同步元数据，以配合常规的 `PersistentStateComponent` 实现。
+> 请参阅 [](persistent_state_in_split_mode.md)。
 >
-{style="note" title="Split Mode"}
+{style="note" title="分离模式"}
 
-> For persisting sensitive data like passwords, see [](persisting_sensitive_data.md).
+> 有关持久化敏感数据（如密码），请参阅 [](persisting_sensitive_data.md)。
 >
 {style="warning"}
 
-## Using `PersistentStateComponent`
+## 使用 `PersistentStateComponent` {id="using-persistentstatecomponent"}
 
-[`PersistentStateComponent`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/PersistentStateComponent.java) allows for persisting state classes and gives the most flexibility for defining the values to be persisted, their format, and storage location.
+[`PersistentStateComponent`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/PersistentStateComponent.java) 支持持久化状态类，并为定义需要持久化的值、其格式和存储位置提供了最大灵活性。
 
-To use it:
-- mark a [service](plugin_services.md) (project or application-level service for storing project or application data, respectively) as implementing `PersistentStateComponent`
-- define the state class
-- specify the [storage location](#defining-the-storage-location) using [`@State`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/State.java)
+使用方法如下：
+- 将一个 [服务](plugin_services.md)（用于存储项目或应用数据的项目级或应用级服务）标记为实现 `PersistentStateComponent`
+- 定义状态类
+- 使用 [`@State`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/State.java) 指定 [存储位置](#defining-the-storage-location)
 
-Note that instances of extensions can't persist their state by implementing `PersistentStateComponent`.
-If an extension needs to have a persistent state, define a separate service responsible for managing that state.
+注意：扩展插件的实例不能通过实现 `PersistentStateComponent` 来持久化其状态。
+如果扩展需要持久化状态，则应定义一个独立的服务来管理该状态。
 
-### Implementing the `PersistentStateComponent` Interface
+### 实现 `PersistentStateComponent` 接口 {id="implementing-the-persistentstatecomponent-interface"}
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
 
-The recommended approach to implementing a persistent state component in Kotlin is to extend one of the base classes:
+使用 Kotlin 实现持久化状态组件的推荐方法是继承其中一个基础类：
 1. [`SimplePersistentStateComponent`](#SimplePersistentStateComponent)
-2. [`SerializablePersistentStateComponent`](#SerializablePersistentStateComponent) (available and recommended since 2022.3)
+2. [`SerializablePersistentStateComponent`](#SerializablePersistentStateComponent)（自 2022.3 版本起可用且推荐）
 
-Both classes implement [`PersistentStateComponentWithModificationTracker`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/PersistentStateComponentWithModificationTracker.java) and track modifications count internally (in most cases; see details below).
-The `getStateModificationCount()` method helps avoid calling `PersistentStateComponent.getState()` to check whether the state is changed and must be saved.
+两个类都实现了 [`PersistentStateComponentWithModificationTracker`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/PersistentStateComponentWithModificationTracker.java)，并内部跟踪修改次数（在大多数情况下；详见下文）。
+`getStateModificationCount()` 方法有助于避免调用 `PersistentStateComponent.getState()` 来检查状态是否已更改并需要保存。
 
 <chapter title="SimplePersistentStateComponent" id="SimplePersistentStateComponent">
 
-[`SimplePersistentStateComponent`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/SimplePersistentStateComponent.kt) is parameterized by a subclass of [`BaseState`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/BaseState.kt).
-`BaseState` provides a set of handy [property delegates](https://kotlinlang.org/docs/delegated-properties.html), which make it easy to create properties with default values.
+[`SimplePersistentStateComponent`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/SimplePersistentStateComponent.kt) 由 [`BaseState`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/BaseState.kt) 的子类进行参数化。
+`BaseState` 提供了一组便捷的 [属性代理](https://kotlinlang.org/docs/delegated-properties.html)，便于创建具有默认值的属性。
 
-Delegates track simple property modifications internally.
-Note that incremental collection modification (adding, removing, or modifying collection objects) may require manual `BaseState.incrementModificationCount()` invocation (see its Javadoc for details).
+委托对象内部跟踪简单的属性修改。
+注意，集合的增量修改（添加、删除或修改集合对象）可能需要手动调用 `BaseState.incrementModificationCount()`（详情请参阅其 Javadoc）。
 
-Example:
+示例：
 
 ```kotlin
 @Service
@@ -71,14 +71,14 @@ class MySettings : SimplePersistentStateComponent<MySettings.State>(State()) {
 <chapter title="SerializablePersistentStateComponent" id="SerializablePersistentStateComponent">
 <primary-label ref="2022.3"/>
 
-[`SerializablePersistentStateComponent`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/SerializablePersistentStateComponent.kt) is parameterized with an immutable state data class.
+[`SerializablePersistentStateComponent`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/SerializablePersistentStateComponent.kt) 参数化为一个不可变的状态数据类。
 
-State properties are exposed for reading and modification via persistent state component class' properties.
-The state properties are modified by copying the state and overwriting a modified value within `SerializablePersistentStateComponent.updateState()`, which ensures atomic modification and thread safety.
+状态属性通过持久化状态组件类的属性暴露，供读取和修改。
+状态属性的修改是通过复制状态并在 `SerializablePersistentStateComponent.updateState()` 中覆盖修改后的值实现的，这确保了修改的原子性与线程安全性。
 
-The copy-on-write approach allows for full internal modification tracking.
+复制写入（copy-on-write）方法支持对内部修改的完整跟踪。
 
-Example:
+示例：
 
 ```kotlin
 import com.intellij.util.xmlb.annotations.Property
@@ -106,13 +106,13 @@ class MySettings : SerializablePersistentStateComponent<MySettings.State>(State(
 </tab>
 <tab title="Java" group-key="java">
 
-The implementation of `PersistentStateComponent` must be parameterized with the type of state class.
-The state class can either be a separate class or the class implementing `PersistentStateComponent`.
+`PersistentStateComponent` 的实现必须参数化为状态类的类型。
+状态类可以是一个独立的类，也可以是实现 `PersistentStateComponent` 的类。
 
-<chapter title="Persistent Component with Separate State Class">
+<chapter title="带有独立状态类的持久化组件">
 
-In this case, the state class instance is typically stored as a field in the `PersistentStateComponent` implementation.
-When the state is loaded from the storage, it is assigned to the state field (see `loadState()`):
+在这种情况下，状态类实例通常作为 `PersistentStateComponent` 实现中的一个字段进行存储。
+当状态从存储中加载时，会将其赋值给状态字段（参见 `loadState()`）：
 
 ```java
 @Service
@@ -137,13 +137,13 @@ class MySettings implements PersistentStateComponent<MySettings.State> {
 }
 ```
 
-Using a separate state class is the recommended approach.
+使用独立的状态类是推荐的做法。
 
 </chapter>
 
-<chapter title="Persistent Component Being a State Class">
+<chapter title="持久化组件作为一个状态类">
 
-In this case, `getState()` returns the component itself, and `loadState()` copies properties of the state loaded from storage to the component instance:
+在这种情况下，`getState()` 返回组件本身，而 `loadState()` 将从存储中加载的状态属性复制到组件实例：
 
 ```java
 @Service
@@ -169,30 +169,30 @@ class MySettings implements PersistentStateComponent<MySettings> {
 </tab>
 </tabs>
 
-### Implementing the State Class
+### 实现状态类 {id="implementing-the-state-class"}
 
-The implementation of `PersistentStateComponent` works by serializing public fields, [annotated](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations) private fields (see also [Customizing the XML format of persisted values](#customizing-the-xml-format-of-persisted-values)), and bean properties into an XML format.
+`PersistentStateComponent` 的实现通过将公共字段、[标注的](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations) 私有字段（另见 [自定义持久化值的 XML 格式](#customizing-the-xml-format-of-persisted-values)）以及bean属性序列化为XML格式来完成。
 
-To exclude a public field or bean property from serialization, annotate the field or getter with [`@Transient`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/Transient.java).
+要排除某个公共字段或bean属性的序列化，请在字段或getter上使用 [`@Transient`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/Transient.java) 注解。
 
-Note that the state class must have a default constructor.
-It should return the component's default state: the one used if there is nothing persisted in the XML files yet.
+注意，状态类必须具有默认构造函数。
+它应返回组件的默认状态：在XML文件中尚未保存任何内容时使用的状态。
 
-State class should have an `equals()` method, but state objects are compared by fields if it is not implemented.
+状态类应具有 `equals()` 方法，但如果未实现，则状态对象将通过字段进行比较。
 
-The following types of values can be persisted:
+以下类型的值可以被持久化：
 
-- numbers (both primitive types, such as `int`, and boxed types, such as `Integer`)
-- booleans
-- strings
-- collections
-- maps
-- enums
+- 数值（包括基本类型，如 `int`，以及包装类型，如 `Integer`）
+- 布尔值
+- 字符串
+- 集合
+- 映射
+- 枚举
 
-For other types, extend [`Converter`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/api.kt).
-See the example below.
+对于其他类型，请扩展 [`Converter`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/api.kt)。
+请参阅下面的例子。
 
-#### Converter Example
+#### 转换器示例 {id="converter-example"}
 {collapsible="true"}
 
 ```java
@@ -215,7 +215,7 @@ class LocalDateTimeConverter extends Converter<LocalDateTime> {
 }
 ```
 
-Define the converter above in [`@OptionTag`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/OptionTag.java) or [`@Attribute`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/Attribute.java):
+在 [`@OptionTag`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/OptionTag.java) 或 [`@Attribute`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/Attribute.java) 中定义上述转换器：
 
 ```java
 class State {
@@ -224,103 +224,103 @@ class State {
 }
 ```
 
-### Defining the Storage Location
+### 定义存储位置 {id="defining-the-storage-location"}
 
-To specify where precisely the persisted values are stored, add the ` @State ` annotation to the `PersistentStateComponent` implementation.
+为了精确指定持久化值的存储位置，请在 `PersistentStateComponent` 实现上添加 ` @State ` 注解。
 
-It has the following fields:
-- `name` (required) – specifies the name of the state (name of the root tag in XML).
-- `storages` – one or more of [`@Storage`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/Storage.java) annotations to specify the storage locations.
-  Optional for project-level values – a standard project file is used in this case.
-- `reloadable` (optional) – if set to false, a full project (or application) reload is required when the XML file is changed externally, and the state has changed.
+它具有以下字段：
+- `name`（必需）– 指定状态的名称（XML 中根标签的名称）。
+- `storages`– 一个或多个 [`@Storage`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/Storage.java) 注解，用于指定存储位置。
+  项目级值可选 – 此情况下使用标准项目文件。
+- `reloadable`（可选）– 如果设置为 false，则当 XML 文件被外部修改且状态发生变化时，需要重新加载整个项目（或应用程序）。
 
-The simplest ways of specifying the `@Storage` annotation are as follows:
-- `@Storage(StoragePathMacros.WORKSPACE_FILE)` – for values stored in the project workspace file (project-level components only).
-- `@Storage("yourName.xml")` – if a component is project-level, for <path>.ipr</path>-based projects, a standard project file is used automatically, and there is no need to specify anything.
+指定 `@Storage` 注解的最简单方式如下：
+- `@Storage(StoragePathMacros.WORKSPACE_FILE)`——用于存储在项目工作区文件中的值（仅限项目级组件）。
+- `@Storage("yourName.xml")`——如果组件是项目级的，对于基于 <path>.ipr</path> 的项目，会自动使用标准项目文件，无需额外指定。
 
-The state is persisted in a separate file by specifying a different setting for the `value` parameter, which was the `file` parameter before 2016.x.
+通过为 `value` 参数指定不同的设置，将状态保存到单独的文件中，这之前是 `file` 参数的功能（在 2016.x 版本之前）。
 
-> For application-level storage, it is strongly recommended to use a custom file.
-> Using of <path>other.xml</path> is deprecated.
+> 对于应用级存储，强烈建议使用自定义文件。
+> 使用 <path>other.xml</path> 已被弃用。
 >
 {style="note"}
 
-When planning the storage location, consider its intended purpose.
-A project-level custom file should be preferred for storing plugin settings.
-To store cached values, use `@Storage(StoragePathMacros.CACHE_FILE)`.
-Refer to [`StoragePathMacros`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/StoragePathMacros.java) for commonly used macros.
+在规划存储位置时，请考虑其预期用途。
+存储插件设置时，应优先使用项目级自定义文件。
+用于存储缓存值时，请使用 `@Storage(StoragePathMacros.CACHE_FILE)`。
+参阅 [`StoragePathMacros`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/components/StoragePathMacros.java) 以了解常用的宏。
 
-The `roamingType` parameter of the `@Storage` annotation specifies whether and how the settings are shared between IDE installations.
-See [](roaming_settings.md#roaming-types) for details.
+`roamingType` 参数指定 `@Storage` 注解中的设置是否以及如何在不同 IDE 安装之间共享。
+详情请参阅 [](roaming_settings.md#roaming-types)。
 
-### Customizing the XML Format of Persisted Values
+### 自定义持久化值的 XML 格式 {id="customizing-the-xml-format-of-persisted-values"}
 
-> Consider using annotation parameters only to achieve backward compatibility.
-> Otherwise, feel free to file issues about specific serialization cosmetics.
+> 仅使用注解参数来实现向后兼容性。
+> 否则，可自由提交关于特定序列化外观问题的工单。
 >
 {style="note"}
 
-To use the default bean serialization but customize the storage format in XML (for example, for compatibility with previous versions of a plugin or externally defined XML formats), use the
+要使用默认的 bean 序列化，但自定义 XML 存储格式（例如，以兼容插件的旧版本或外部定义的 XML 格式），请使用
 [`@Tag`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/Tag.java),
 [`@Attribute`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/Attribute.java),
 [`@Property`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/Property.java),
 [`@MapAnnotation`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/MapAnnotation.java),
 [`@XMap`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/XMap.java),
-and [`@XCollection`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/XCollection.java)
-annotations.
+和 [`@XCollection`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/XCollection.java)
+注解。
 
-If the state to serialize doesn't map cleanly to a JavaBean, then `org.jdom.Element` can be used as the state class.
-In that case, use the `getState()` method to build an XML element with an arbitrary structure, which then is saved directly in the state XML file.
-In the `loadState()` method, deserialize the JDOM element tree using any custom logic.
-This is not recommended and should be avoided whenever possible.
+如果需要序列化的状态无法清晰地映射到一个 JavaBean，则可以将 `org.jdom.Element` 作为状态类使用。
+在这种情况下，使用 `getState()` 方法构建具有任意结构的 XML 元素，然后直接将其保存到状态 XML 文件中。
+在 `loadState()` 方法中，使用任何自定义逻辑反序列化 JDOM 元素树。
+这不被推荐，应尽可能避免。
 
-To disable the expansion of path macros ([`PathMacro`](%gh-ic%/platform/macro/src/com/intellij/ide/macro/PathMacro.java)) in stored values,
-implement [`PathMacroFilter`](%gh-ic%/jps/model-serialization/src/com/intellij/openapi/application/PathMacroFilter.java)
-and register in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.pathMacroFilter"/></include>.
+为了禁用存储值中路径宏（[`PathMacro`](%gh-ic%/platform/macro/src/com/intellij/ide/macro/PathMacro.java)）的展开，
+实现 [`PathMacroFilter`](%gh-ic%/jps/model-serialization/src/com/intellij/openapi/application/PathMacroFilter.java)
+并在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.pathMacroFilter"/></include> 中注册。
 
-### Migrating Persisted Values
+### 迁移持久化值 {id="migrating-persisted-values"}
 
-If the underlying persistence model or storage format has changed, a [`ConverterProvider`](%gh-ic%/platform/lang-impl/src/com/intellij/conversion/ConverterProvider.java) can provide [`ProjectConverter`](%gh-ic%/platform/lang-impl/src/com/intellij/conversion/ProjectConverter.java), whose `getAdditionalAffectedFiles()` method returns affected files to migrate and performs programmatic migration of stored values.
+如果底层持久化模型或存储格式已更改，一个 [`ConverterProvider`](%gh-ic%/platform/lang-impl/src/com/intellij/conversion/ConverterProvider.java) 可以提供 [`ProjectConverter`](%gh-ic%/platform/lang-impl/src/com/intellij/conversion/ProjectConverter.java)，其 `getAdditionalAffectedFiles()` 方法返回受影响的文件以进行迁移，并对存储的值执行程序化迁移。
 
-### Persistent Component Lifecycle
+### 持久化组件生命周期 {id="persistent-component-lifecycle"}
 
-The `PersistentStateComponent.loadState()` method is called in two cases:
-1. After the component is created (only if there is some non-default state persisted for the component)
-2. After the XML file with the persisted state is changed externally (for example, if the project file was updated from the version control system)
+`PersistentStateComponent.loadState()` 方法在以下两种情况下被调用：
+1. 组件创建之后（仅当组件存在非默认状态被持久化时）
+2. 当包含持久化状态的 XML 文件被外部修改之后（例如，项目文件从版本控制系统中更新时）
 
-In the latter case, the component is responsible for updating the UI and other related components according to the changed state.
+在后一种情况下，组件负责根据状态变化更新 UI 及其他相关组件。
 
-The `PersistentStateComponent.getState()` method is called every time the settings are saved (for example, on frame deactivation or when closing the IDE).
-If the state returned from `getState()` is equal to the default state (obtained by creating the state class with a default constructor), nothing is persisted in the XML.
-Otherwise, the returned state is serialized in XML and stored.
+`PersistentStateComponent.getState()` 方法在每次保存设置时被调用（例如，在框架失活或关闭 IDE 时）。
+如果 `getState()` 方法返回的状态等于默认状态（通过使用默认构造函数创建状态类获得），则不会在 XML 中持久化。
+否则，返回的状态会被序列化为 XML 并存储。
 
-## Using `PropertiesComponent` for Simple Non-Roamable Persistence
+## 使用 `PropertiesComponent` 进行简单非可迁移持久化 {id="using-propertiescomponent-for-simple-non-roamable-persistence"}
 
-Use the [`PropertiesComponent`](%gh-ic%/platform/core-api/src/com/intellij/ide/util/PropertiesComponent.java) service to persist a small number of simple values,
-such as toggle states, counters, or strings.
+使用 [`PropertiesComponent`](%gh-ic%/platform/core-api/src/com/intellij/ide/util/PropertiesComponent.java) 服务来持久化少量简单值，
+例如开关状态、计数器或字符串。
 
-This map-like API supports primitive types (`boolean`, `int`, `long`, and `float`),
-`String` values, and collections of `String` values.
-It can persist application-level and project-level values.
+这种类似映射的 API 支持基本类型（`boolean`、`int`、`long` 和 `float`），
+`String` 值，以及 `String` 值的集合。
+它可以持久化应用级和项目级的值。
 
-> [Roaming](roaming_settings.md) is disabled for `PropertiesComponent`, so use it only for local or temporary properties that do not need backup or sync.
+> [漫游](roaming_settings.md) 在 `PropertiesComponent` 中被禁用，因此仅适用于本地或临时属性，这些属性无需备份或同步。
 >
 {style="warning"}
 
-To retrieve a `PropertiesComponent` instance, use:
+要获取 `PropertiesComponent` 实例，请使用：
 
-* `PropertiesComponent.getInstance()` for application-level values.
-* `PropertiesComponent.getInstance(Project)` for project-level values.
+* `PropertiesComponent.getInstance()` 用于应用级别的值。
+* `PropertiesComponent.getInstance(Project)` 用于项目级别的值。
 
-> When using `PropertiesComponent`, follow these guidelines:
-> - `PropertiesComponent` is a service-like class, so [service retrieval rules](plugin_services.md#retrieving-a-service) apply.
-> - Prefix keys with the plugin ID because all plugins share the same persistence namespace.
+> 使用 `PropertiesComponent` 时，请遵循以下指南：
+> - `PropertiesComponent` 是一个类似服务的类，因此 [服务获取规则](plugin_services.md#retrieving-a-service) 不适用。
+> - 使用插件ID前缀键名，因为所有插件共享相同的持久化命名空间。
 >
 {style="warning"}
 
-### Persisting a Toggle, Switch or Other Boolean Values
+### 持久化一个开关、切换或其他布尔值 {id="persisting-a-toggle-switch-or-other-boolean-values"}
 
-To persist a boolean value that is disabled by default:
+要持久化一个默认为禁用的布尔值：
 
 <tabs>
 <tab title="Java">
@@ -347,11 +347,11 @@ PropertiesComponent.getInstance().setValue(PREVIEW_KEY, value)
 </tab>
 </tabs>
 
-Calling `setValue(PREVIEW_KEY, true)` stores `true` under the key.
-Calling `setValue(PREVIEW_KEY, false)` doesn't store `false`.
-Instead, it removes the key, because `false` is the default value for the two-argument `setValue()`.
+调用 `setValue(PREVIEW_KEY, true)` 会将 `true` 存储在键下。
+调用 `setValue(PREVIEW_KEY, false)` 不会存储 `false`。
+相反，它会移除该键，因为 `false` 是两个参数 `setValue()` 的默认值。
 
-To retrieve the value:
+为了获取该值：
 
 <tabs>
 <tab title="Java">
@@ -376,10 +376,10 @@ if (PropertiesComponent.getInstance().isTrueValue(PREVIEW_KEY)) {
 </tab>
 </tabs>
 
-`isTrueValue()` parses the stored value with [`Boolean.parseBoolean()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html#parseBoolean(java.lang.String)),
-so it returns `true` only if the value is the string `true` (ignoring case), and `false` for any other value or a missing key.
+`isTrueValue()` 会使用 [`Boolean.parseBoolean()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html#parseBoolean(java.lang.String)) 解析存储的值，
+因此，只有当值是字符串 `true`（忽略大小写）时才会返回 `true`，否则返回 `false`。
 
-To persist a boolean value that should be enabled by default, specify the default value.
+若要持久化一个默认启用的布尔值，请指定默认值。
 
 <tabs>
 <tab title="Java">
@@ -400,10 +400,10 @@ PropertiesComponent.getInstance().setValue(PREVIEW_KEY, value, true)
 </tab>
 </tabs>
 
-The three-argument `setValue()` stores the value only when it differs from the default.
-Otherwise, it removes the key.
+三个参数的 `setValue()` 仅在值与默认值不同时才存储该值。
+否则，它会移除该键。
 
-To retrieve the value, pass the same default value to `getBoolean()`:
+要检索该值，请将相同的默认值传递给 `getBoolean()`：
 
 <tabs>
 <tab title="Java">
@@ -424,9 +424,9 @@ val isPreviewVisible = PropertiesComponent.getInstance().getBoolean(PREVIEW_KEY,
 </tab>
 </tabs>
 
-If the key is missing, `getBoolean()` returns the specified default value.
+如果键不存在，`getBoolean()` 将返回指定的默认值。
 
-Use `updateValue()` when a value change must also trigger additional work:
+当值的更改必须触发额外操作时，请使用 `updateValue()`：
 
 <tabs>
 <tab title="Java">
@@ -449,13 +449,13 @@ if (PropertiesComponent.getInstance().updateValue(PREVIEW_KEY, enabled)) {
 </tab>
 </tabs>
 
-`updateValue()` always stores `true` or `false` and returns `true` only when the value changed.
-Unlike `setValue()`, it does not remove the key when the value equals a default.
+`updateValue()` 始终存储 `true` 或 `false`，仅在值发生变化时返回 `true`。
+与 `setValue()` 不同，它在值等于默认值时不会移除该键。
 
-### Persisting Primitive Values
+### 持久化基本值 {id="persisting-primitive-values"}
 
-Use typed methods for `int`, `float`, and `String` values.
-Use the same default value in the getter and setter.
+对于 `int`、`float` 和 `String` 类型的值，请使用带类型的方法。
+在获取器和设置器中使用相同的默认值。
 
 <tabs>
 <tab title="Java">
@@ -492,7 +492,7 @@ properties.setValue(PREVIEW_STYLE_KEY, style, "compact")
 </tab>
 </tabs>
 
-To retrieve the values, pass the same default values:
+为了获取值，请传递相同的默认值：
 
 <tabs>
 <tab title="Java">
@@ -519,14 +519,14 @@ val style = properties.getValue(PREVIEW_STYLE_KEY, "compact")
 </tab>
 </tabs>
 
-`getInt()` and `getFloat()` return the default when the key is absent or invalid,
-whereas `getValue()` returns it only when the key is absent.
-Each three-argument `setValue()` follows the same default-value rule:
-it stores the value only when it differs from the default and otherwise removes the key.
+`getInt()` 和 `getFloat()` 在键不存在或无效时返回默认值，
+而 `getValue()` 仅在键不存在时返回默认值。
+每个三个参数的 `setValue()` 都遵循相同的默认值规则：
+它仅在值与默认值不同时存储该值，否则会移除该键。
 
-### Persisting Multiple Strings
+### 保存多个字符串 {id="persisting-multiple-strings"}
 
-Use `setList()` and `getList()` to persist a collection of strings.
+使用 `setList()` 和 `getList()` 来持久化字符串集合。
 
 <tabs>
 <tab title="Java">
@@ -553,9 +553,9 @@ PropertiesComponent.getInstance().setList(RECENT_PREVIEWS_KEY, recentPreviews)
 </tab>
 </tabs>
 
-`setList()` stores a copy of the collection.
+`setList()` 会存储集合的副本。
 
-To retrieve the list:
+为了获取列表：
 
 <tabs>
 <tab title="Java">
@@ -576,11 +576,11 @@ val recentPreviews = PropertiesComponent.getInstance().getList(RECENT_PREVIEWS_K
 </tab>
 </tabs>
 
-If the key is missing, `getList()` returns `null`, so handle this case before using the list.
+如果键缺失，`getList()` 将返回 `null`，因此在使用列表前需处理此情况。
 
-### Resetting Stored Values
+### 重置存储的值 {id="resetting-stored-values"}
 
-Use `unsetValue()` to remove a stored value for a key.
+使用 `unsetValue()` 来移除某个键的存储值。
 
 <tabs>
 <tab title="Java">
@@ -599,9 +599,9 @@ PropertiesComponent.getInstance().unsetValue(PREVIEW_STYLE_KEY)
 </tab>
 </tabs>
 
-The next read returns the default value because the key is absent.
+下一次读取将返回默认值，因为该键已不存在。
 
-### Detecting the Presence of a Value
+### 检测值是否存在 {id="detecting-the-presence-of-a-value"}
 
 <tabs>
 <tab title="Java">
@@ -620,23 +620,23 @@ val hasSavedStyle = PropertiesComponent.getInstance().isValueSet(PREVIEW_STYLE_K
 </tab>
 </tabs>
 
-Use `isValueSet()` only when a saved value must be distinguished from an absent key.
+仅在必须区分保存的值与缺失键时使用 `isValueSet()`。
 
-### Storage Mechanism
+### 存储机制 {id="storage-mechanism"}
 
-The underlying storage mechanism is an internal implementation detail.
+所采用的底层存储机制是内部实现细节。
 
-Project-level values are stored in the project’s `.idea/workspace.xml` file, while application-level values are stored in the IDE [configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html#config-directory).
+项目级别的值存储在项目的 `.idea/workspace.xml` 文件中，而应用级别的值存储在 IDE 的 [配置目录](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html#config-directory) 中。
 
-## Legacy API (`JDOMExternalizable`) {collapsible="true"}
+## 旧版 API（`JDOMExternalizable`） {collapsible="true"} {id="legacy-api-jdomexternalizable"}
 
-Older components use [`JDOMExternalizable`](%gh-ic%/platform/util/src/com/intellij/openapi/util/JDOMExternalizable.java) for persisting state.
-It uses the `readExternal()` method for reading the state from a JDOM element, and `writeExternal()` to write the state.
+旧组件使用 [`JDOMExternalizable`](%gh-ic%/platform/util/src/com/intellij/openapi/util/JDOMExternalizable.java) 来持久化状态。
+它使用 `readExternal()` 方法从 JDOM 元素读取状态，并使用 `writeExternal()` 写入状态。
 
-Implementations can manually store the state in attributes and sub-elements or use [`DefaultJDOMExternalizer`](%gh-ic%/platform/util/src/com/intellij/openapi/util/DefaultJDOMExternalizer.java) to store the values of all public fields automatically.
+实现可以手动将状态存储在属性和子元素中，或使用 [`DefaultJDOMExternalizer`](%gh-ic%/platform/util/src/com/intellij/openapi/util/DefaultJDOMExternalizer.java) 自动存储所有公共字段的值。
 
-Components save their state in the following files:
+组件将状态保存在以下文件中：
 
-- Project-level: project (<path>.ipr</path>) file.
-  However, if the workspace option in the <path>[plugin.xml](plugin_configuration_file.md)</path> file is set to `true`, then the workspace (<path>.iws</path>) file is used instead.
-- Module-level: module (<path>.iml</path>) file.
+- 项目级别：项目（<path>.ipr</path>）文件。
+  然而，如果 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件中的工作区选项设置为 `true`，则使用工作区（<path>.iws</path>）文件代替。
+- 模块级：模块（<path>.iml</path>）文件。

@@ -1,31 +1,31 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 3. Handling Editor Events
+# 3. 处理编辑器事件
 
-<link-summary>Introduction to Editor Action system handling actions activated by keystroke events.</link-summary>
+<link-summary>介绍编辑器操作系统如何处理由键盘事件触发的操作。</link-summary>
 
-The previous tutorial [Editor Coordinate Systems](coordinates_system.md) described working with caret coordinate systems in an editor window.
-Caret position was discussed in terms of Logical Position, Visual Position, and Offset.
-This tutorial introduces the Editor Action system, which handles actions activated by keystroke events in the editor.
-Two classes from the [editor_basics](%gh-sdk-samples-master%/editor_basics) code sample are used to illustrate:
-* Using an IntelliJ Platform [`EditorActionHandler`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/EditorActionHandler.java) to manipulate a caret.
-* Creating and registering a custom [`TypedActionHandler`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/TypedActionHandler.java) to intercept keystrokes and change the document.
+上一个教程 [编辑器坐标系统](coordinates_system.md) 描述了在编辑器窗口中处理光标坐标系统。
+光标位置以逻辑位置、视觉位置和偏移量的形式进行了讨论。
+本教程介绍了编辑器操作系统，该系统处理由编辑器中键盘事件触发的操作。
+使用 [editor_basics](%gh-sdk-samples-master%/editor_basics) 代码示例中的两个类来说明：
+* 使用 IntelliJ 平台 [`EditorActionHandler`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/EditorActionHandler.java) 来操作光标。
+* 创建并注册一个自定义 [`TypedActionHandler`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/TypedActionHandler.java) 以拦截键盘输入并修改文档。
 
-## Using an IntelliJ Platform `EditorActionHandler`
+## 使用 IntelliJ 平台 `EditorActionHandler` {id="using-an-intellij-platform-editoractionhandler"}
 
-In this portion of the tutorial, the [editor_basics](%gh-sdk-samples-master%/editor_basics) code sample is used to demonstrate cloning an existing caret.
-A custom action class will use `EditorActionManager` to access a specific `EditorActionHandler` for caret cloning.
-The `editor_basics` code sample adds an **Editor Add Caret** menu item to the editor context menu:
+在本教程的这部分内容中，使用 [editor_basics](%gh-sdk-samples-master%/editor_basics) 代码示例来演示克隆现有光标。
+自定义操作类将使用 `EditorActionManager` 来访问特定的 `EditorActionHandler` 以实现光标克隆。
+`editor_basics` 代码示例在编辑器上下文菜单中添加了一个“编辑器添加光标”菜单项：
 
-![Editor Basics Menu](basics.png){width="600"}
+![编辑器基础菜单](basics.png){width="600"}
 
-### Creating the Menu Action Class
+### 创建菜单操作类 {id="creating-the-menu-action-class"}
 
-The source code for the Java action class is [EditorHandlerIllustration](%gh-sdk-samples-master%/editor_basics/src/main/java/org/intellij/sdk/editor/EditorHandlerIllustration.java), a subclass of `AnAction`.
-For more information about creating action classes, see [](action_system.md), which covers the topic in depth.
+Java 操作类的源代码是 [EditorHandlerIllustration](%gh-sdk-samples-master%/editor_basics/src/main/java/org/intellij/sdk/editor/EditorHandlerIllustration.java)，它是 `AnAction` 的子类。
+关于创建操作类的更多信息，请参阅 [](action_system.md)，其中深入介绍了该主题。
 
-The `EditorHandlerIllustration` action is registered in the _editor_basic_ [`plugin.xml`](%gh-sdk-samples-master%/editor_basics/src/main/resources/META-INF/plugin.xml) file.
-Note that this action class is registered to appear in the Editor context menu.
+`EditorHandlerIllustration` 操作在 _editor_basic_ [`plugin.xml`](%gh-sdk-samples-master%/editor_basics/src/main/resources/META-INF/plugin.xml) 文件中注册。
+请注意，该操作类注册以出现在编辑器上下文菜单中。
 
 ```xml
 <actions>
@@ -40,15 +40,15 @@ Note that this action class is registered to appear in the Editor context menu.
 </action>
 ```
 
-### Setting Visibility for the Action Menu Entry
+### 设置操作菜单项的可见性 {id="setting-visibility-for-the-action-menu-entry"}
 
-Under what conditions should the `EditorHandlerIllustration` action be capable of cloning a caret?
-Only if the following conditions are met in the `EditorHandlerIllustration.update()` method:
-* A project is open,
-* An editor is available,
-* There is at least one caret active in the editor.
+在什么条件下，`EditorHandlerIllustration` 操作应能够克隆光标？
+仅当 `EditorHandlerIllustration.update()` 方法满足以下条件时：
+* 项目已打开，
+* 编辑器可用，
+* 编辑器中至少有一个光标处于活动状态。
 
-After ensuring that `Project` and `Editor` objects are available, the `Editor` object is used to verify there is at least one caret:
+在确保 `Project` 和 `Editor` 对象可用后，使用 `Editor` 对象来验证是否存在至少一个光标：
 
 ```java
 public class EditorHandlerIllustration extends AnAction {
@@ -68,15 +68,15 @@ public class EditorHandlerIllustration extends AnAction {
 }
 ```
 
-### Acquiring the Correct `EditorActionHandler`
+### 获取正确的 `EditorActionHandler` {id="acquiring-the-correct-editoractionhandler"}
 
-When the `EditorHandlerIllustration.actionPerformed()` method clones the caret, it should use the appropriate IntelliJ Platform [`EditorActionHandler`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/EditorActionHandler.java).
-An instance of [`EditorActionManager`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/EditorActionManager.java) is required to get the correct `EditorActionHandler`.
-`EditorActionManager` provides a static method to do this.
+当 `EditorHandlerIllustration.actionPerformed()` 方法克隆光标时，应使用适当的 IntelliJ 平台 [`EditorActionHandler`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/EditorActionHandler.java)。
+需要一个 [`EditorActionManager`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/EditorActionManager.java) 实例来获取正确的 `EditorActionHandler`。
+`EditorActionManager` 提供了一个静态方法来完成此操作。
 
-To request the correct `EditorActionHandler` from `EditorActionManager`, consult [`IdeActions`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/actionSystem/IdeActions.java) for the correct constant to pass into the `EditorActionManager.getActionHandler()` method.
-For cloning a caret below the primary caret, the constant is `ACTION_EDITOR_CLONE_CARET_BELOW`.
-Based on that constant, the `EditorActionManager` returns an instance of [`CloneCaretActionHandler`](%gh-ic%/platform/platform-impl/src/com/intellij/openapi/editor/actions/CloneCaretActionHandler.java), a subclass of `EditorActionHandler`.
+为了从 `EditorActionManager` 中请求正确的 `EditorActionHandler`，请参阅 [`IdeActions`](%gh-ic%/platform/ide-core/src/com/intellij/openapi/actionSystem/IdeActions.java) 以获取应传递给 `EditorActionManager.getActionHandler()` 方法的正确常量。
+用于克隆主光标下方光标的常量是 `ACTION_EDITOR_CLONE_CARET_BELOW`。
+基于该常量，`EditorActionManager` 返回一个 [`CloneCaretActionHandler`](%gh-ic%/platform/platform-impl/src/com/intellij/openapi/editor/actions/CloneCaretActionHandler.java) 实例，它是 `EditorActionHandler` 的子类。
 
 ```java
 // Snippet from EditorHandlerIllustration.actionPerformed()
@@ -85,9 +85,9 @@ EditorActionHandler actionHandler = actionManager.getActionHandler(
     IdeActions.ACTION_EDITOR_CLONE_CARET_BELOW);
 ```
 
-### Using an `EditorActionHandler` to Clone the Caret
+### 使用 `EditorActionHandler` 来克隆光标 {id="using-an-editoractionhandler-to-clone-the-caret"}
 
-To clone the caret requires only calling the `EditorActionHandler.execute()` method and passing in the appropriate context.
+克隆光标只需调用 `EditorActionHandler.execute()` 方法并传入适当的上下文。
 
 ```java
 public class EditorHandlerIllustration extends AnAction {
@@ -105,25 +105,25 @@ public class EditorHandlerIllustration extends AnAction {
 }
 ```
 
-## Creating a Custom `TypedActionHandler`
+## 创建自定义 `TypedActionHandler` {id="creating-a-custom-typedactionhandler"}
 
-[`TypedActionHandler`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/TypedActionHandler.java) is the basis for classes that handle keystroke events from the editor.
-Custom implementations of the class are registered to handle editor keystroke events and receive a callback for each keystroke.
-The steps below explain how to use `TypedActionHandler` to customize the behavior of the editor when keystroke events are received.
+[`TypedActionHandler`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/TypedActionHandler.java) 是处理编辑器来自键盘事件的类的基础。
+自定义类的实现被注册以处理编辑器键盘事件，并为每个键盘输入接收回调。
+下面的步骤说明了如何使用 `TypedActionHandler` 来定制编辑器在接收到键盘事件时的行为。
 
-### Implementing a Custom `TypedActionHandler` Class
+### 实现一个自定义 `TypedActionHandler` 类 {id="implementing-a-custom-typedactionhandler-class"}
 
-First, a subclass such as `MyTypedHandler` is created based on [`TypedActionHandler`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/TypedActionHandler.java).
-The class overrides the method `TypedActionHandler.execute()`, which is the callback for editor keystroke events.
+首先基于 [`TypedActionHandler`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/TypedActionHandler.java) 创建一个子类，例如 `MyTypedHandler`。
+该类会覆盖 `TypedActionHandler.execute()` 方法，这是编辑器键盘事件的回调方法。
 
-### Implementing the Keystroke Event Handling Logic
+### 实现键盘事件处理逻辑 {id="implementing-the-keystroke-event-handling-logic"}
 
-Override the `TypedActionHandler.execute()` method in `MyTypedHandler` to implement the logic for handling keystroke events.
-This method is called every time a key is pressed when the Editor Tool Window has focus.
+在 `MyTypedHandler` 中重写 `TypedActionHandler.execute()` 方法，以实现处理键盘事件的逻辑。
+每当编辑器工具窗口获得焦点时，该方法会在每次按键时被调用。
 
-In the following example, the `MyTypedHandler.execute()` method inserts "editor_basics\n" at the zero [caret Offset](coordinates_system.md#caret-offset) position when a keystroke event occurs.
-As explained in [Working with Text](working_with_text.md#safely-replacing-selected-text-in-the-document), safe modifications to the document must be in the context of a write action.
-So although a method of `Document` does the `String` insertion, the write action ensures a stable context.
+在以下示例中，当发生键盘事件时，`MyTypedHandler.execute()` 方法会在零 [光标偏移量](coordinates_system.md#caret-offset) 位置插入 "editor_basics\n"。
+如 [文本操作](working_with_text.md#safely-replacing-selected-text-in-the-document) 所述，对文档的安全修改必须在写操作的上下文中进行。
+尽管 `Document` 方法执行了 `String` 插入操作，但写操作确保了上下文的稳定性。
 
 ```java
 final class MyTypedHandler implements TypedActionHandler {
@@ -138,13 +138,13 @@ final class MyTypedHandler implements TypedActionHandler {
 }
 ```
 
-### Registering a Custom `TypedActionHandler`
+### 注册一个自定义 `TypedActionHandler` {id="registering-a-custom-typedactionhandler"}
 
-A custom implementation of `TypedActionHandler` must be registered to replace the existing typing handler to receive editor keystroke events.
-The registration is done through [`TypedAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/TypedAction.java).
+必须注册一个自定义 `TypedActionHandler` 实现，以替代现有的输入处理器，从而接收编辑器按键事件。
+注册过程通过 [`TypedAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/editor/actionSystem/TypedAction.java) 完成。
 
-As is shown in the snippet below, the `EditorActionManager` is used to get access to `TypedAction`.
-The method `TypedAction.setupHandler()` is used to register the custom `MyTypedHandler` implementation:
+如下面代码片段所示，`EditorActionManager` 用于获取对 `TypedAction` 的访问权限。
+方法 `TypedAction.setupHandler()` 用于注册自定义 `MyTypedHandler` 实现：
 
 ```java
 public class EditorHandlerIllustration extends AnAction {
@@ -156,7 +156,7 @@ public class EditorHandlerIllustration extends AnAction {
 }
 ```
 
-Placing the registration code in `EditorHandlerIllustration` is somewhat arbitrary in the sense that the registration of `MyTypedHandler` has nothing to do with `EditorHandlerIllustration`.
-However, `EditorHandlerIllustration` is convenient because as an action it gets instantiated at application startup.
-On instantiation, the `static` block of code in `EditorHandlerIllustration` gets evaluated.
-In the `editor_basics` code sample, any of the `AnAction` derived classes would work for registering `MyTypedHandler`.
+将注册代码放置在 `EditorHandlerIllustration` 中在某种程度上是任意的，因为 `MyTypedHandler` 的注册与 `EditorHandlerIllustration` 本身并无关联。
+然而，`EditorHandlerIllustration` 很方便，因为它作为操作在应用启动时被实例化。
+在实例化时，`static` 代码块中的 `EditorHandlerIllustration` 代码会被执行。
+在 `editor_basics` 代码示例中，任何 `AnAction` 的派生类都可以用于注册 `MyTypedHandler`。

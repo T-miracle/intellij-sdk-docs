@@ -1,51 +1,51 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Navigation
+# 导航
 
-<link-summary>Implementing navigation to resolved symbols or other PSI elements.</link-summary>
+<link-summary>实现对解析符号或其他 PSI 元素的导航。</link-summary>
 <primary-label ref="2020.3"/>
 
-> This API is currently in development and thus in experimental state.
+> 此 API 目前处于开发阶段，因此仍处于实验性状态。
 >
 {style="warning"}
 
-The <ui-path>Navigate | Declaration or Usages</ui-path> action is performed in several steps.
+<ui-path>Navigate | Declaration or Usages</ui-path> 操作会经过多个步骤完成。
 
-## Direct Navigation
+## 直接导航 {id="direct-navigation"}
 
-Direct navigation is the navigation from `PsiElement` to another `PsiElement`,
-such as navigation from `break` keyword to the end of a loop in Java, without showing any popups.
+直接导航是从 `PsiElement` 到另一个 `PsiElement` 的导航，
+例如从 `break` 关键字导航到 Java 循环的末尾，且不显示任何弹出窗口。
 
-To provide `PsiElement` for direct navigation, implement and register
+为了提供 `PsiElement` 直接导航，需实现并注册
 [`DirectNavigationProvider`](%gh-ic%/platform/core-api/src/com/intellij/navigation/DirectNavigationProvider.java)
-in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.directNavigationProvider"/></include>.
+到 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.directNavigationProvider"/></include>。
 
-## Symbol Navigation
+## 符号导航 {id="symbol-navigation"}
 
-If there is no Direct navigation available under the caret, then the IntelliJ Platform proceeds with `Symbol` navigation.
-In this step the IntelliJ Platform computes the navigation targets based on target symbols,
-which it obtains by resolving a [reference](declarations_and_references.md#references).
-If there are several target symbols or several navigation targets defined for a symbol,
-then the IDE shows the navigation popup to ask the user to choose where to go.
+如果在光标位置没有可用的直接导航，则 IntelliJ 平台将进行 `Symbol` 导航。
+在此步骤中，IntelliJ 平台根据目标符号计算导航目标，
+而这些目标符号是通过解析一个 [引用](declarations_and_references.md#references) 获得的。
+如果一个符号有多个目标符号或多个导航目标定义，
+那么 IDE 会显示导航弹出窗口，询问用户要前往何处。
 
-The [`NavigationTarget`](%gh-ic%/platform/core-api/src/com/intellij/platform/backend/navigation/NavigationTarget.java)
-is essentially a pair of a `Navigatable`
-and a [`TargetPresentation`](%gh-ic%/platform/core-api/src/com/intellij/platform/backend/presentation/TargetPresentation.kt)
-instances (where to go and what to show in the popup).
+[`NavigationTarget`](%gh-ic%/platform/core-api/src/com/intellij/platform/backend/navigation/NavigationTarget.java)
+它本质上是一对 `Navigatable`
+和 [`TargetPresentation`](%gh-ic%/platform/core-api/src/com/intellij/platform/backend/presentation/TargetPresentation.kt)
+的实例（前往的位置和弹出窗口中显示的内容）。
 
-To provide navigation targets by a `Symbol`, either:
-- implement and register
+通过 `Symbol` 提供导航目标，可以：
+- 实现并注册
   [`SymbolNavigationProvider`](%gh-ic%/platform/core-api/src/com/intellij/navigation/SymbolNavigationProvider.java)
-  in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.symbolNavigation"/></include>;
-- or implement
+  在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.symbolNavigation"/></include> 中；
+- 或实现
   [`NavigatableSymbol`](%gh-ic%/platform/core-api/src/com/intellij/navigation/NavigatableSymbol.java)
-  in the `Symbol`.
+  在 `Symbol` 中。
 
-## Showing Usages
+## 显示用法 {id="showing-usages"}
 
-If there are no navigation targets available,
-then the IntelliJ Platform starts finding usages of the target symbol obtained by resolving a [reference](declarations_and_references.md#references) or from a [declaration](declarations_and_references.md#declarations).
+如果没有可用的导航目标，IntelliJ 平台会查找目标符号的用法。
+目标符号可以通过解析 [引用](declarations_and_references.md#references) 或从 [声明](declarations_and_references.md#declarations) 中获取。
 
-> Existing implementations of the mentioned extension points can be found on the [IntelliJ Platform Explorer](explore_api.md#search-the-intellij-platform-explorer).
+> 上述扩展点的现有实现可以在 [IntelliJ Platform Explorer](explore_api.md#search-the-intellij-platform-explorer) 中找到。
 >
 {style="note"}

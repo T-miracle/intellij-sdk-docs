@@ -1,105 +1,105 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Split Button
+# 拆分按钮
 
-<link-summary>UI guidelines on using split buttons.</link-summary>
+<link-summary>使用拆分按钮的界面指南。</link-summary>
 
 <tldr>
 
-**Implementation**: [`JBOptionButton`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBOptionButton.kt)
+**实现**：[`JBOptionButton`](%gh-ic%/platform/platform-api/src/com/intellij/ui/components/JBOptionButton.kt)
 
 </tldr>
 
-A split button is a combination of a regular [button](button.topic) and a drop-down button.
+拆分按钮是普通 [按钮](button.topic) 和下拉按钮的组合。
 
 ![](split_button.png){width=706}
 
-## Anatomy
-A split button consists of the main action on the left and a drop-down button that shows a dropdown with less common actions on the right:
+## 结构组成 {id="anatomy"}
+拆分按钮由左侧的主操作和右侧显示较少见操作的下拉按钮组成：
 
-![Split button action anatomy](split_button_anatomy.png){width=706}
+![拆分按钮的操作结构](split_button_anatomy.png){width=706}
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-### More than two related actions
-When there are more than two actions related to the main action, and there is not enough space for separate buttons, put these actions into the dropdown menu:
+### 超过两个相关操作 {id="more-than-two-related-actions"}
+当与主操作相关的操作超过两个，且空间不足以放置独立按钮时，应将这些操作放入下拉菜单中：
 
-![Related actions in a split button](split_button_related_actions.png){width=706}
-### The second action is dangerous and uncommon
-Dangerous actions can destroy users’ data and cannot be easily undone.
-To avoid accidental clicks on a dangerous action, hide it in the dropdown menu if this action is uncommon, for example <control>Force Push</control>:
+![拆分按钮中的相关操作](split_button_related_actions.png){width=706}
+### 第二个操作是危险且不常见的 {id="the-second-action-is-dangerous-and-uncommon"}
+危险操作可能破坏用户数据且难以恢复。
+为避免用户误触危险操作，如果该操作较为罕见，应将其隐藏在下拉菜单中，例如 <control>Force Push</control>：
 
-![Dangerous action in a split button](split_button_dangerous_action.png){width=706}
+![拆分按钮中的危险操作](split_button_dangerous_action.png){width=706}
 
-An uncommon dangerous action can be the only action in the menu.
-<note>Uncommon actions are the actions called in rare cases for specific purposes.
-For example, the <control>Force Push</control> action, unlike the <control>Commit and Push...</control> action, is available under certain circumstances
-and covers rare user scenarios.
-Thus, it can be considered as uncommon and hidden in the dropdown menu.</note>
+一个罕见的危险操作可以是菜单中唯一的操作。
+<note>罕见操作是指在极少数情况下为特定目的而调用的操作。
+例如，<control>Force Push</control> 操作与 <control>Commit and Push...</control> 操作不同，仅在特定条件下可用
+并覆盖罕见的用户场景。
+因此，它可以被视为罕见操作，并被隐藏在下拉菜单中。</note>
 
-## When not to use
+## 不适用的情况 {id="when-not-to-use"}
 
-### Unrelated actions
+### 无关操作 {id="unrelated-actions"}
 
-If unrelated actions are hidden under the dropdown menu, they are hard to find:
+如果无关操作被隐藏在下拉菜单中，将难以找到：
 
-<format color="E55765" style="bold">Incorrect</format>
+<format color="E55765" style="bold">错误</format>
 
-<img src="split_button_unrelated_actions.png" alt="Unrelated actions" width="706"/>
+<img src="split_button_unrelated_actions.png" alt="无关操作" width="706"/>
 
-<format color="369650" style="bold">Correct</format>
+<format color="369650" style="bold">正确</format>
 
-<img src="split_button_unrelated_actions_correct.png" alt="Unrelated actions in separate buttons" width="706"/>
+<img src="split_button_unrelated_actions_correct.png" alt="不同按钮上的无关操作" width="706"/>
 
 
-### Only one related action
+### 仅有一个相关操作 {id="only-one-related-action"}
 
-Putting the single action in the dropdown menu doesn't save a lot of space:
+将单个操作放入下拉菜单中并不会节省大量空间：
 
-<format color="E55765" style="bold">Incorrect</format>
+<format color="E55765" style="bold">错误</format>
 
-<img src="split_button_one_action.png" alt="One related action" width="706"/>
+<img src="split_button_one_action.png" alt="一个相关操作" width="706"/>
 
-<format color="369650" style="bold">Correct</format>
+<format color="369650" style="bold">正确</format>
 
-<img src="split_button_one_two_buttons.png" alt="Unrelated actions in separate buttons" width="706"/>
+<img src="split_button_one_two_buttons.png" alt="不同按钮上的无关操作" width="706"/>
 
-<note><control>Exception</control>: If the action is <a anchor="the-second-action-is-dangerous-and-uncommon">dangerous and uncommon</a>, you can put it in the menu.</note>
+<note><control>Exception</control>：如果该操作是 <a anchor="the-second-action-is-dangerous-and-uncommon"> 危险且罕见 </a>，可以将其放入菜单中。</note>
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-### Main action
-Refer to the [regular button rules](button.topic#how-to-use).
+### 主要操作 {id="main-action"}
+参阅 [普通按钮规则](button.topic#how-to-use)。
 
-### Dropdown button
-#### Click
+### 下拉按钮 {id="dropdown-button"}
+#### 点击 {id="click"}
 
 <list>
-<li>Show the dropdown menu with secondary actions.</li>
-<li>Hide the menu when clicking outside the menu or on the second dropdown button click.</li>
+<li>显示包含次级操作的下拉菜单。</li>
+<li>当点击菜单外部或在第二个下拉按钮点击时，隐藏菜单。</li>
 </list>
 
-#### Hover
-Show a tooltip:
+#### 鼠标悬停 {id="hover"}
+显示提示信息：
 
-<img src="split_button_tooltip_on_hover.png" width="706" alt="Tooltip on hover"/>
+<img src="split_button_tooltip_on_hover.png" width="706" alt="鼠标悬停时的提示"/>
 
-### Dropdown menu
+### 下拉菜单 {id="dropdown-menu"}
 
-Place related actions into the dropdown menu.
-Do not duplicate the main action in the dropdown menu, otherwise it is confusing how to trigger the main action — with the button or from the menu.
+将相关操作放入下拉菜单中。
+不要在下拉菜单中重复主操作，否则会让人困惑如何触发主操作——是通过按钮还是从菜单中触发。
 
-<format color="E55765" style="bold">Incorrect</format>
+<format color="E55765" style="bold">错误</format>
 
-![Duplicated actions in dropdown menu](split_button_duplicated_action.png){width=706}
+![下拉菜单中重复的操作](split_button_duplicated_action.png){width=706}
 
-<format color="369650" style="bold">Correct</format>
+<format color="369650" style="bold">正确</format>
 
-![Unique actions in dropdown menu](split_button_related_actions.png){width=706}
+![下拉菜单中唯一的操作](split_button_related_actions.png){width=706}
 
-If there is a dangerous action among other actions in the dropdown, add the line separators above and below it to lessen the chance of calling this action by mistake:
+如果下拉菜单中的操作包含危险操作，请在其上方和下方添加分隔线，以降低误操作的可能性：
 
-![Dangerous action in the dropdown menu](split_button_dangerous_action_separator.png){width=706}
+![下拉菜单中的危险操作](split_button_dangerous_action_separator.png){width=706}
 
 [//]: # (### Reduce split button to simple action buttons)
 
@@ -117,15 +117,15 @@ If there is a dangerous action among other actions in the dropdown, add the line
 
 [//]: # (![]&#40;reduced.png&#41;{width=500})
 
-## Keyboard navigation & shortcuts
+## 键盘导航与快捷键 {id="keyboard-navigation-shortcuts"}
 
-* Trigger the main action when the [default](button.topic#default) button shortcut is pressed if the split button is the default one.
+* 如果下拉按钮是默认按钮，则当按下 [默认值](button.topic#default) 按钮快捷键时，触发主操作。
 
-* Open the dropdown menu with the first menu item selected on <shortcut>Alt+Shift+Enter</shortcut>.
+* 当按下 <shortcut>Alt+Shift+Enter</shortcut> 时，打开下拉菜单并选中第一个菜单项。
 
-* Do not show the dropdown menu when the button gains focus.
+* 当按钮获得焦点时，不要显示下拉菜单。
 
-### Focus on the button
+### 将焦点聚焦在按钮上 {id="focus-on-the-button"}
 
 <table style="none">
 
@@ -144,22 +144,22 @@ If there is a dangerous action among other actions in the dropdown, add the line
 [//]: # (  </tr>)
   <tr>
     <td><shortcut>Space</shortcut></td>
-    <td>Invoke the main action.</td>
+    <td>触发主操作。</td>
   </tr>
   <tr>
     <td><shortcut>Arrow Down</shortcut></td>
-    <td>Show the dropdown menu with secondary actions and move focus to the first item in the menu.</td>
+    <td>显示包含次级操作的下拉菜单，并将焦点移至菜单中的第一个项目。</td>
   </tr>
   <tr>
     <td>
         <p><shortcut>Tab</shortcut></p>
         <p><shortcut>Shift + Tab</shortcut></p>
     </td>
-    <td>Move focus to the control next to the split button and hide the dropdown menu.</td>
+    <td>将焦点移至拆分按钮旁边的控件，并隐藏下拉菜单。</td>
   </tr>
 </table>
 
-### Focus on the dropdown menu
+### 将焦点聚焦在下拉菜单上 {id="focus-on-the-dropdown-menu"}
 
 <table style="none">
   <tr>
@@ -167,7 +167,7 @@ If there is a dangerous action among other actions in the dropdown, add the line
         <p><shortcut>Enter</shortcut></p>
         <p><shortcut>Space</shortcut></p>
     </td>
-    <td width="85%">Invoke the selected action.</td>
+    <td width="85%">执行所选操作。</td>
   </tr>
   <tr>
     <td>
@@ -176,15 +176,15 @@ If there is a dangerous action among other actions in the dropdown, add the line
     </td>
     <td>
         <ul>
-            <li>Navigate through the elements.</li>
-            <li>Pressing <shortcut>Arrow Down</shortcut> on the top element moves the focus to the bottom element.</li>
-            <li>Pressing <shortcut>Arrow Up</shortcut> on the bottom element moves the focus to the top element.</li>
+            <li>在元素间进行导航。</li>
+            <li>在顶部元素上按下 <shortcut>Arrow Down</shortcut> 将焦点移动到底部元素。</li>
+            <li>在底部元素上按下 <shortcut>Arrow Up</shortcut> 将焦点移动到顶部元素。</li>
         </ul>
     </td>
   </tr>
   <tr>
     <td><shortcut>Esc</shortcut></td>
-    <td>Close the dropdown menu and move the focus to the split button.</td>
+    <td>关闭下拉菜单，并将焦点移回拆分按钮。</td>
   </tr>
 </table>
 

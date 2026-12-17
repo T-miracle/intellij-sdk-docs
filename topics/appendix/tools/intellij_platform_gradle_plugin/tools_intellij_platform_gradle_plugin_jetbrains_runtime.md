@@ -1,41 +1,41 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# JetBrains Runtime (JBR)
+# JetBrains Runtime（JBR）
 
-<link-summary>The IntelliJ Platform Gradle Plugin requires JetBrains Runtime (JBR), which can be provided in multiple ways.</link-summary>
+<link-summary>IntelliJ Platform Gradle Plugin 需要 JetBrains 运行时（JBR），可通过多种方式提供。</link-summary>
 
 <include from="tools_intellij_platform_gradle_plugin.md" element-id="faq"/>
 
-JetBrains Runtime (JBR) is a custom version of OpenJDK, specifically optimized for IntelliJ-based IDEs.
-It supports enhanced class redefinition (DCEVM), includes the Java Chromium Embedded Framework (JCEF), and improves aspects such as font rendering and keyboard support, thereby enhancing overall performance.
-IDEs built on the IntelliJ Platform rely on JBR for running.
-Hence, when developing plugins using the IntelliJ Platform Gradle Plugin, it's essential to have JBR provided.
+JetBrains 运行时（JBR）是 OpenJDK 的一个定制版本，专为基于 IntelliJ 的 IDE 优化。
+它支持增强类重定义（DCEVM），包含 Java Chromium Embedded Framework（JCEF），并改进了字体渲染和键盘支持等方面，从而提升整体性能。
+基于 IntelliJ 平台构建的 IDE 依赖 JBR 来运行。
+因此，在使用 IntelliJ Platform Gradle Plugin 开发插件时，必须提供 JBR。
 
-For the best experience, it is recommended to rely on JBR bundled with the IntelliJ Platform used for development.
-If one is not available, i.e., when targeting IntelliJ Platform snapshot or nightly releases, there are other ways available for providing JetBrains Runtime in a required version or variant.
+为获得最佳体验，建议使用 IntelliJ 平台开发时自带的 JBR。
+如果不可用，则 即在针对 IntelliJ 平台快照或夜间版本时，有其他方式可以提供 JetBrains 运行时，以指定版本或变体。
 
-The JVM used to run Gradle is separate from the runtime used to run the target IDE and the toolchain used to compile the plugin.
-The Gradle plugin requires Java 17 or later, but the target IDE may require a newer Java version.
-See [](tools_intellij_platform_gradle_plugin.md#requirements).
+用于运行 Gradle 的 JVM 与用于运行目标 IDE 的运行时以及用于编译插件的工具链是分离的。
+Gradle 插件需要 Java 17 或更高版本，但目标 IDE 可能需要更新的 Java 版本。
+请参阅 [](tools_intellij_platform_gradle_plugin.md#requirements)。
 
-## Bundled (Default)
+## 内置（默认） {id="bundled-default"}
 
-IDE releases provided with JetBrains CDN (download.jetbrains.com) are OS-specific and contain JetBrains Runtime (JBR) already bundled within the archive.
-This is the recommended way for developing a plugin, as it comes in exactly the same version as JetBrains IDEs delivered to users.
+由 JetBrainsCDN（download.jetbrains.com）提供的 IDE 发布版是操作系统特定的，并已包含 JetBrains 运行时（JBR）在归档文件中。
+这是开发插件的推荐方式，因为它与用户收到的 JetBrainsIDE 版本完全一致。
 
-To use this approach, no extra steps are required but declare the IntelliJ Platform, see: [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-platforms).
+要使用此方法，无需额外步骤，但需声明 IntelliJ 平台，参阅：[](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-platforms)。
 
-## Obtained with IntelliJ Platform from Maven
+## 通过 Maven 获取 IntelliJ 平台 {id="obtained-with-intellij-platform-from-maven"}
 
-If the IntelliJ Platform is resolved with the IntelliJ Maven Repository, it has no JetBrains Runtime (JBR) bundled.
-The plugin attempts to resolve a separate runtime automatically from the IDE's metadata.
-If the metadata doesn't specify a runtime, configure an explicit runtime or a toolchain.
+如果使用 IntelliJ Maven 仓库解析 IntelliJ 平台，则不包含 JetBrains 运行时（JBR）。
+插件会尝试从 IDE 的元数据中自动解析一个独立的运行时。
+如果元数据未指定运行时，请配置显式的运行时或工具链。
 
-To select Maven artifacts instead of the default installer distribution, set `useInstaller = false` as shown below.
-See [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-versions-multi-os-archives).
+要选择 Maven 构件而非默认安装分发版，请将 `useInstaller = false` 设置如下所示。
+请参阅 [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-versions-multi-os-archives)。
 
-The explicit [`jetbrainsRuntime()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#java-runtime) declaration below illustrates this default.
-It uses the IntelliJ Platform's <path>dependencies.txt</path> file and the runtime repository included by `defaultRepositories()`.
+下面的显式 [`jetbrainsRuntime()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#java-runtime) 声明展示了此默认行为。
+它使用 IntelliJ 平台的 <path>dependencies.txt</path> 文件以及 `defaultRepositories()` 包含的运行时仓库。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -92,12 +92,12 @@ dependencies {
 </tab>
 </tabs>
 
-**Note:** As of version `2.2.0` of the IntelliJ Platform Gradle Plugin, explicitly specifying `jetbrainsRuntime()` in the `repositories` block is no longer necessary if `defaultRepositories()` is also specified.
+**注意**：从 IntelliJ Platform Gradle Plugin 版本 `2.2.0` 开始，如果也指定了 `defaultRepositories()`，则在 `repositories` 块中显式指定 `jetbrainsRuntime()` 已不再必要。
 
-## Declared Explicitly
+## 显式声明 {id="declared-explicitly"}
 
-Choose an explicit runtime version compatible with the target IDE's [Java requirement](build_number_ranges.md#platformVersions).
-Specify its version, variant, or exact build:
+选择一个与目标 IDE 兼容的显式运行时版本 [Java 要求](build_number_ranges.md#platformVersions)。
+指定其版本、变体或确切构建号：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -154,11 +154,11 @@ dependencies {
 </tab>
 </tabs>
 
-**Note:** As of version `2.2.0` of the IntelliJ Platform Gradle Plugin, explicitly specifying `jetbrainsRuntime()` in the `repositories` block is no longer necessary if `defaultRepositories()` is also specified.
+**注意**：从 IntelliJ Platform Gradle Plugin 版本 `2.2.0` 开始，如果也指定了 `defaultRepositories()`，则在 `repositories` 块中显式指定 `jetbrainsRuntime()` 已不再必要。
 
-Provided `version`, `variant`, and `architecture` parameters along with the `explicitVersion` are used to resolve the JetBrains Runtime archives published on [GitHub Releases](https://github.com/JetBrains/JetBrainsRuntime/releases/) page.
+提供 `version`、`variant` 和 `architecture` 参数以及 `explicitVersion`，用于解析在 [GitHub 发布版本](https://github.com/JetBrains/JetBrainsRuntime/releases/) 页面上发布的 JetBrains 运行时存档。
 
-To correctly understand the pattern, refer to the archive names in format:
+为了正确理解该模式，请参考存档名称的格式：
 
 ```text
 jbr_[prefix]-[jdk]-[os]-[arch]-b[build].tar.gz
@@ -170,7 +170,7 @@ e.g.:
 jbr_jcef-21.0.3-osx-aarch64-b446.1.tar.gz
 ```
 
-which can be split into the following parts:
+可以拆分为以下部分：
 
 - `prefix` = `jcef`
 - `jdk` = `21.0.3`
@@ -178,29 +178,29 @@ which can be split into the following parts:
 - `arch` = `aarch64`
 - `build` = `446.1`
 
-Note that the `version` parameter is actually a combination of JDK and build numbers in format `[jdk]b[build]`.
+注意，`version` 参数实际上是以 `[jdk]b[build]` 格式组合的 JDK 和构建号。
 
-The helper's second argument is the variant (`jcef` by default), not the OS.
-It derives the OS from the host running Gradle and defaults the architecture to the host architecture.
+辅助方法的第二个参数是变体（默认为 `jcef`），而不是操作系统。
+它从运行 Gradle 的主机中推导出操作系统，并默认将架构设置为主机架构。
 
-On an Apple Silicon macOS host, the following Kotlin declarations resolve the `jbr_jcef-21.0.3-osx-aarch64-b446.1.tar.gz` archive:
+在 Apple Silicon macOS 主机上，以下 Kotlin 声明会解析 `jbr_jcef-21.0.3-osx-aarch64-b446.1.tar.gz` 存档：
 - `jetbrainsRuntime("21.0.3b446.1", "jcef", "aarch64")`
-- `jetbrainsRuntime("21.0.3b446.1")` (uses the default variant and architecture)
+- `jetbrainsRuntime("21.0.3b446.1")`（使用默认变体和架构）
 - `jetbrainsRuntimeExplicit("jbr_jcef-21.0.3-osx-aarch64-b446.1")`
 
-In Groovy, pass all three arguments to `jetbrainsRuntime()`, using `null` for defaults, for example `jetbrainsRuntime("21.0.3b446.1", null, null)`.
+在 Groovy 中，将所有三个参数传递给 `jetbrainsRuntime()`，使用 `null` 作为默认值，例如 `jetbrainsRuntime("21.0.3b446.1", null, null)`。
 
-See the [JetBrains Runtime releases page](https://github.com/JetBrains/JetBrainsRuntime/releases) for the list of available releases.
+请参阅 [JetBrains 运行时发布页面](https://github.com/JetBrains/JetBrainsRuntime/releases) 以获取可用版本的列表。
 
-## Foojay Toolchains Plugin
+## Foojay 工具链插件 {id="foojay-toolchains-plugin"}
 
-Since Gradle `8.4`, it is possible to specify JetBrains as a known JVM vendor and instruct Gradle to search for JetBrains Runtime within available toolchains (see [Toolchains for JVM projects](https://docs.gradle.org/current/userguide/toolchains.html)).
+自 Gradle `8.4` 以来，可以指定 JetBrains 作为已知的 JVM 提供商，并指示 Gradle 在可用的工具链中搜索 JetBrains 运行时（参见 [JVM 项目工具链](https://docs.gradle.org/current/userguide/toolchains.html)）。
 
-Along with the [Foojay Toolchains Plugin](https://github.com/gradle/foojay-toolchains), Gradle can resolve JetBrains Runtime from the remote repository if the suitable JVM is not present:
+除了 [Foojay 工具链插件](https://github.com/gradle/foojay-toolchains) 之外，如果合适的 JVM 不存在，Gradle 还可以从远程仓库解析 JetBrains 运行时：
 
-Keep the automatic toolchain language version selected from the target IntelliJ Platform.
-The examples below set only the vendor; an explicit `languageVersion` must match the target IDE's Java requirement.
-Java 17 is appropriate only for targets that require it, such as 2023.3 and 2024.1; see [Platform Versions](build_number_ranges.md#platformVersions).
+请保持从目标 IntelliJ 平台自动选择的工具链语言版本。
+下面的示例仅设置了供应商；必须显式指定 `languageVersion` 以匹配目标 IDE 的 Java 要求。
+Java 17 仅适用于需要它的目标，例如 2023.3 和 2024.1；参阅 [平台版本](build_number_ranges.md#platformVersions)。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -244,9 +244,9 @@ plugins {
 </tabs>
 
 
-The runtime resolver does not necessarily select the latest available JetBrains Runtime. It checks, in order, an explicit runtime dependency, the runtime bundled with the target IDE, a matching JVM toolchain, and finally the JVM running Gradle.
+运行时解析器并不一定选择最新可用的 JetBrains 运行时。它会依次检查：显式运行时依赖、目标 IDE 所捆绑的运行时、匹配的 JVM 工具链，最后才是运行 Gradle 的 JVM。
 
-## Project SDK
+## 项目 SDK {id="project-sdk"}
 
-The Project SDK is not a direct override for the runtime used by IDE tasks. If Gradle runs on the Project SDK, that JVM is considered only as the final fallback after the runtime dependency, bundled runtime, and matching toolchain.
-Command-line and CI builds use the JVM running Gradle and do not receive the IDE's Project SDK setting.
+项目 SDK 并不是 IDE 任务所使用的运行时的直接覆盖。如果 Gradle 使用项目 SDK 运行，该 JVM 仅作为在运行时依赖、捆绑运行时和匹配工具链之后的最终后备选项。
+命令行和 CI 构建使用运行 Gradle 的 JVM，不会接收 IDE 的项目 SDK 设置。

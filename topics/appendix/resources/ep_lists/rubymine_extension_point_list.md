@@ -1,17 +1,17 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# RubyMine Extension Point and Listener List
+# RubyMine 扩展点和监听器列表
 
-<link-summary>Overview of Extension Points and Listeners for RubyMine.</link-summary>
+<link-summary>RubyMine 扩展点和监听器概述。</link-summary>
 
 <tldr>
 
-**Product-Specific Plugin Development**: [RubyMine](rubymine.md)
+**产品特定插件开发**：[RubyMine](rubymine.md)
 
 <include from="intellij_platform_extension_point_list.md" element-id="extensions_and_listeners"/>
 
 </tldr>
 
-> See [](intellij_platform_extension_point_list.md) for IntelliJ Platform.
+> 请参阅 [](intellij_platform_extension_point_list.md) 中的 IntelliJ 平台说明。
 
 <include from="generated_rubymine_extension_point_list.md" element-id="content"/>

@@ -27,7 +27,7 @@
 * 格式化
 * 代码洞察和代码补全
 * 检查和快速修复
-* 意图动作
+* 意图操作
 
 插件还可以增强现有（捆绑）的自定义语言，例如，通过提供额外的检查、意图或任何其他功能。
 
@@ -46,7 +46,7 @@
 
 ## 工具集成 {id="tool-integration"}
 
-工具集成使得可以直接从 IDE 操作第三方工具和组件，而无需切换上下文，这意味着：
+工具集成使得可以在 IDE 内直接操作第三方工具和组件，无需切换上下文，这意味着：
 
 * 实施额外行动
 * 相关UI组件
@@ -58,7 +58,7 @@
 
 此类别中的插件对 IDE 的标准用户界面进行了各种更改。
 一些新添加的组件是交互式的，并提供了新功能，而有些组件则仅限于视觉修改。
-[Foldable ProjectView](https://plugins.jetbrains.com/plugin/17288-foldable-projectview) 插件可以作为示例。
+[可折叠的 ProjectView](https://plugins.jetbrains.com/plugin/17288-foldable-projectview) 插件可以作为示例。
 
 ## 主题 (themes)
 

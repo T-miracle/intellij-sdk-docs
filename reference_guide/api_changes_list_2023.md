@@ -1,6 +1,6 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
-# Incompatible Changes in IntelliJ Platform and Plugins API 2023.*
+# IntelliJ 平台和插件 API 2023.* 中的不兼容变更
 
 <!--
 Before documenting a breaking API change, please make sure that the change cannot be avoided in an alternative way.
@@ -61,7 +61,7 @@ NOTE: You are allowed to prettify the pattern using links: [`org.example.Foo`](h
 NOTE: Entries not starting with code quotes (`name`) can be added to document non-code changes and will be skipped in API verification.
 -->
 
-<link-summary>List of known Breaking API Changes in 2023.*</link-summary>
+<link-summary>2023.* 版本中已知的不兼容 API 变更列表</link-summary>
 
 <include from="snippets.topic" element-id="apiChangesHeader"/>
 
@@ -71,406 +71,406 @@ NOTE: Entries not starting with code quotes (`name`) can be added to document no
 
 ## 2023.3
 
-### IntelliJ Platform 2023.3
+### IntelliJ 平台 2023.3 {id="intellij-platform-20233"}
 
 Threading Model changes
-: Please see updated [](threading_model.md).
+: 请参阅更新后的 [](threading_model.md).
 
 Removal of commons-lang2 and commons-collections libraries
-: _commons-lang2_ library is going to be removed, a temporary compatibility layer (marked with `@Deprecated(forRemoval = true)` to highlight usages) is bundled.
-Please consider migrating to either _commons-lang3_ or _commons-text_ libraries and bundle them with the plugin.
-Library _commons-collections_ is going to be removed.
+: _commons-lang2_ 库将被移除，一个临时兼容层（标记为 `@Deprecated(forRemoval = true)` 以突出其使用情况）已打包内置.
+请考虑迁移到 _commons-lang3_ 或 _commons-text_ 库，并将它们打包到插件中。
+_commons-collections_ 库将被移除。
 
 JsonPath library unbundled
-: Bundle it [explicitly](https://youtrack.jetbrains.com/issue/IDEA-328219) with the plugin.
+: 将 [显式地](https://youtrack.jetbrains.com/issue/IDEA-328219) 打包到插件中.
 
 `com.intellij.codeInsight.intention.BaseElementAtCaretIntentionAction.isAvailable` method `Editor` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare it as nullable.
+: 这可能会破坏使用 Kotlin 编写的继承类的源兼容性，如果这些类将其声明为可空类型.
 
 `com.intellij.codeInsight.intention.BaseElementAtCaretIntentionAction.invoke` method `Editor` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare it as nullable.
+: 这可能会破坏使用 Kotlin 编写的继承类的源兼容性，如果这些类将其声明为可空类型.
 
 `com.intellij.openapi.actionSystem.ex.ActionUtil.showDumbModeWarning(Project, AnActionEvent[])` method removed
-: Use `showDumbModeWarning(Project project, AnAction action, AnActionEvent @NotNull ... events)` instead.
+: 请使用 `showDumbModeWarning(Project project, AnAction action, AnActionEvent @NotNull ... events)` 代替.
 
 `com.intellij.profiler.eventtrace` package removed
-: Update code usages.
+: 更新代码使用方式.
 
 `org.jetbrains.plugins.gradle.service.project.GradleProjectResolverUtil.buildDependencies(ProjectResolverContext, Map, Map, DataNode, Collection, DataNode)` method parameter type changed from `Map<String, String>` to `ArtifactMappingService`
-: Update usages of this method.
-  Change parameter `artifactsMap` value to an `ArtifactMappingService` instance.
-  It can be obtained from `ProjectResolverContext`, or created in-place using the `MapBasedArtifactMappingService`.
+: 更新此方法的使用情况.
+  将参数 `artifactsMap` 的值更改为 `ArtifactMappingService` 实例。
+  可从 `ProjectResolverContext` 获取，或使用 `MapBasedArtifactMappingService` 在原地创建。
 
 `org.jetbrains.plugins.gradle.service.project.GradleProjectResolver.CONFIGURATION_ARTIFACTS` field removed
-: Related mapping information is no longer accessible using this key.
-  Artifacts mapping data is now stored in the instance of the `ArtifactMappingService` and can be obtained via `org.jetbrains.plugins.gradle.service.project.ProjectResolverContext#getArtifactsMap()`.
+: 通过该键已无法访问相关的映射信息.
+  构件映射数据现在存储在 `ArtifactMappingService` 实例中，可通过 `org.jetbrains.plugins.gradle.service.project.ProjectResolverContext#getArtifactsMap()` 获取。
 
 `com.intellij.ide.plugins.enums.PluginsGroupType.FEATURED` enum renamed to `com.intellij.ide.plugins.enums.PluginsGroupType.STAFF_PICKS`
-: Use `com.intellij.ide.plugins.enums.PluginsGroupType.STAFF_PICKS` instead.
+: 请使用 `com.intellij.ide.plugins.enums.PluginsGroupType.STAFF_PICKS` 代替.
 
 `com.intellij.ide.plugins.newui.SearchWords.ORGANIZATION` enum renamed to `com.intellij.ide.plugins.newui.SearchWords.VENDOR`
-: Use `com.intellij.ide.plugins.newui.SearchWords.VENDOR` instead.
+: 请使用 `com.intellij.ide.plugins.newui.SearchWords.VENDOR` 代替.
 
 `com.intellij.execution.console.ConsoleHistoryCopyHandler.PROMPT_LENGTH_MARKER` field removed
-: Use `com.intellij.execution.console.ConsoleHistoryCopyHandlerKt#PROMPT_LENGTH_MARKER` instead.
+: 请使用 `com.intellij.execution.console.ConsoleHistoryCopyHandlerKt#PROMPT_LENGTH_MARKER` 代替.
 
-### Collaboration Tools Module 2023.3
+### 协作工具模块 2023.3 {id="collaboration-tools-module-20233"}
 
 `com.intellij.collaboration.ui.codereview.action.CodeReviewCheckoutRemoteBranchAction` class removed
-: Action moved to a view model.
+: 操作已移动到视图模型中.
 
 `com.intellij.collaboration.ui.codereview.details.CodeReviewDetailsBranchComponentFactory.create(CoroutineScope, CodeReviewBranchesViewModel, AnAction, DataContext)` method removed
-: Action moved to a view model.
+: 操作已移动到视图模型中.
 
 `com.intellij.collaboration.ui.codereview.diff.viewer.DiffEditorUtilKt` class removed
-: Moved to `com.intellij.collaboration.ui.codereview.editor.EditorComponentInlaysUtilKt.controlInlaysIn`.
+: 已移动至 `com.intellij.collaboration.ui.codereview.editor.EditorComponentInlaysUtilKt.controlInlaysIn`.
 
 `com.intellij.collaboration.ui.toolwindow.ReviewListTabComponentDescriptor` class removed
-: Descriptor removed in favour of tab type `com.intellij.collaboration.ui.toolwindow.ReviewTab`.
+: 描述符被移除，改用标签类型 `com.intellij.collaboration.ui.toolwindow.ReviewTab`.
 
 `com.intellij.collaboration.ui.toolwindow.ReviewTabsController` class removed
-: Controller reworked to viewmodel `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectViewModel`.
+: 控制器被重写为视图模型 `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectViewModel`.
 
 `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowDataKeys.getREVIEW_TABS_CONTROLLER()` method removed
-: Controller reworked to viewmodel `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectViewModel`.
+: 控制器被重写为视图模型 `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectViewModel`.
 
 `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectContext` class removed
-: Context reworked to viewmodel `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectViewModel`.
+: 上下文被重写为视图模型 `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectViewModel`.
 
 `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowViewModel.getProjectVm()` method return type changed from `SharedFlow<C>` to `SharedFlow<PVM>`
-: Context reworked to viewmodel `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectViewModel`.
+: 上下文被重写为视图模型 `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectViewModel`.
 
 `com.intellij.collaboration.ui.toolwindow.ReviewTabsComponentFactory.createReviewListComponent(CoroutineScope, PVM)` abstract method added
-: Context reworked to viewmodel `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectViewModel`.
+: 上下文被重写为视图模型 `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectViewModel`.
 
 `com.intellij.collaboration.ui.toolwindow.ReviewTabsComponentFactory.createTabComponent(CoroutineScope, PVM, TVM)` abstract method added
-: Context reworked to viewmodel `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectViewModel`.
+: 上下文被重写为视图模型 `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowProjectViewModel`.
 
 `com.intellij.collaboration.ui.toolwindow.ReviewToolwindowTabsManagerKt.manageReviewToolwindowTabs(CoroutineScope, ToolWindow, ReviewToolwindowViewModel, ReviewTabsController, ReviewTabsComponentFactory, String)` method removed
-: Added a tab viewmodel type.
+: 增加了标签视图模型类型.
 
 `com.intellij.collaboration.ui.codereview.timeline.TimelineDiffComponentFactory.createDiffComponent(Project, EditorFactory, PatchHunk, Pair, Pair)` method removed
-: Coroutine scope was added to track editor lifetime.
+: 添加了协程作用域以跟踪编辑器生命周期.
 
 `com.intellij.collaboration.ui.codereview.details.model.CodeReviewChangesViewModelBase` class removed
-: Incorrect [EDT](threading_model.md)-reliant implementation removed.
+: 移除了错误的 [EDT](threading_model.md) 依赖实现.
 
 `com.intellij.collaboration.async.CoroutineUtilKt.DisposingScope(Disposable, CoroutineContext)` method removed
-: Use `com.intellij.collaboration.async.CoroutineUtilKt.disposingScope(CoroutineContext)` instead.
+: 请使用 `com.intellij.collaboration.async.CoroutineUtilKt.disposingScope(CoroutineContext)` 代替.
 
 `com.intellij.collaboration.ui.codereview.details.model.CodeReviewChangesViewModel.getReviewCommits()` method return type changed from `Flow` to `SharedFlow`
-: Concrete type usage forced to ensure correct behavior
+: 强制使用具体类型以确保正确行为
 
 `com.intellij.collaboration.ui.codereview.details.model.CodeReviewChangesViewModel.getSelectedCommit()` method return type changed from `Flow` to `SharedFlow`
-: Concrete type usage forced to ensure correct behavior
+: 强制使用具体类型以确保正确行为
 
 `com.intellij.collaboration.ui.codereview.details.model.CodeReviewChangesViewModel.getSelectedCommitIndex()` method return type changed from `Flow` to `SharedFlow`
-: Concrete type usage forced to ensure correct behavior
+: 强制使用具体类型以确保正确行为
 
 `com.intellij.collaboration.auth.ui.login.LoginTokenGenerator.generateToken(String)` method return type changed from `String` to `void`
-: Removed unused return value
+: 移除了未使用的返回值
 
 `com.intellij.collaboration.auth.ui.login.TokenLoginDialog(Project, Component, LoginModel, String, DialogPanelSupplier)` constructor parameter type changed from `() -> DialogPanel`  to `CoroutineScope.() -> DialogPanel`
-: Allow using dialog scope in dialog panel
+: 允许在对话面板中使用对话作用域
 
 `com.intellij.collaboration.ui.codereview.list.search.ChooserPopupUtil.showAsyncChooserPopup(RelativePoint, Flow<List<T>>, Mapper, ListCellRenderer, PopupConfig)` method parameter type changed from `Flow<List<T>>` to `Flow<Result<List<T>>>`
-: Handle list loading errors inside the popup
+: 在弹出窗口中处理列表加载错误
 
 `com.intellij.collaboration.ui.codereview.list.search.ChooserPopupUtil.showAsyncChooserPopup(RelativePoint, Flow<List<T>>, Presenter, PopupConfig)` method parameter type changed from `Flow<List<T>>` to `Flow<Result<List<T>>>`
-: Handle list loading errors inside the popup
+: 在弹出窗口中处理列表加载错误
 
-### Java Plugin 2023.3
+### Java 插件 2023.3 {id="java-plugin-20233"}
 
-`com.siyeh.ipp.base.Intention` class removed
+`com.siyeh.ipp.base.Intention` 类已被移除
 :
-As a part of migration to the [](mod_command.md) API, the class was removed completely.
-It's a part of the implementation module and was never intended to be inherited by external plugins.
-Consider implementing [`LocalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalInspectionTool.java) directly.
+作为迁移到 [](mod_command.md) API 的一部分，该类被完全移除。
+它是实现模块的一部分，从未打算被外部插件继承。
+考虑直接实现 [`LocalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalInspectionTool.java)。
 
 `com.intellij.codeInsight.TailTypes` class renamed to `com.intellij.codeInsight.JavaTailTypes`
-: Update code usages.
+: 更新代码使用方式.
 
 `com.intellij.unscramble.ThreadDumpParser` class moved to package `com.intellij.threadDumpParser`
-: Update code usages.
+: 更新代码使用方式.
 
-### JavaScript Plugin 2023.3
+### JavaScript 插件 2023.3 {id="javascript-plugin-20233"}
 
 `com.intellij.lang.javascript.buildTools.npm.PackageJsonUtil.createPackageJson(PsiDirectory, boolean)` method removed
-: Use `com.intellij.lang.javascript.buildTools.npm.PackageJsonFileTemplate.create(PsiDirectory, boolean, Consumer<PsiFile>)` instead.
+: 请使用 `com.intellij.lang.javascript.buildTools.npm.PackageJsonFileTemplate.create(PsiDirectory, boolean, Consumer<PsiFile>)` 代替.
 
-### External System Run Configuration 2023.3
+### 外部系统运行配置 2023.3 {id="external-system-run-configuration-20233"}
 
 Property `com.intellij.openapi.externalSystem.service.ui.command.line.CompletionTableInfo.completionInfo` replaced by suspend function `CompletionTableInfo.collectCompletionInfo`
-: Implement the new function to support async completion collecting.
+: 实现新函数以支持异步补全收集.
 
 Property `com.intellij.openapi.externalSystem.service.ui.command.line.CompletionTableInfo.tableCompletionInfo` replaced by suspend function `CompletionTableInfo.collectTableCompletionInfo`
-: Implement the new function to support async completion collecting.
+: 实现新函数以支持异步补全收集.
 
 Function `com.intellij.openapi.externalSystem.service.ui.completion.TextCompletionField.getCompletionVariants` replaced by property `TextCompletionField.completionCollector`
-: Implement the new function to support async completion collecting.
+: 实现新函数以支持异步补全收集.
 
 `com.intellij.openapi.externalSystem.service.execution.configuration.SettingsFragmentsContainer` class renamed to `com.intellij.openapi.externalSystem.service.execution.configuration.fragments.SettingsEditorFragmentContainer`
-: Use new run configuration fragment builders.
+: 使用新的运行配置片段构建器.
 
 `com.intellij.openapi.externalSystem.service.execution.configuration.SettingsEditorLabeledComponent` class moved to package `com.intellij.openapi.externalSystem.service.execution.configuration.fragments`
-: Use the new run configuration fragment builders.
+: 使用新的运行配置片段构建器.
 
 Parameter type of fragment builder functions from `ExternalSystemRunConfigurationUtil` file changed from `C` to `(Disposable) -> C`
-: Use the new run configuration fragment builders.
+: 使用新的运行配置片段构建器.
 
 Fragment builder functions from `ExternalSystemRunConfigurationUtil` file moved to `SettingsEditorFragmentBuilders` and `ExternalSystemRunConfigurationFragmentBuilders` files
-: Use the new run configuration fragment builders.
+: 使用新的运行配置片段构建器.
 
-### Kotlin Plugin 2023.3
+### Kotlin 插件 2023.3 {id="kotlin-plugin-20233"}
 
 `org.jetbrains.kotlin.idea.actions.JavaToKotlinAction.Companion` class renamed to `org.jetbrains.kotlin.idea.actions.JavaToKotlinAction.Handler`
-: In order to not load additional code eagerly on action instantiation.
+: 为了避免在操作实例化时过早加载额外代码.
 
 `org.jetbrains.kotlin.idea.compiler.configuration.KotlinIdePluginVersion.Companion` class removed
-: Now, the Kotlin plugin version does not include a compiler version, so the class is unnecessary.
-  Use `com.intellij.openapi.application.ApplicationInfo` to get the IntelliJ version.
+: 现在 Kotlin 插件版本不包含编译器版本，因此该类已不再必要.
+  使用 `com.intellij.openapi.application.ApplicationInfo` 获取 IntelliJ 版本。
 
 `org.jetbrains.kotlin.idea.compiler.configuration.KotlinIdePluginVersion` class removed
-: Now, the Kotlin plugin version does not include a compiler version, so the class is unnecessary.
-  Use `com.intellij.openapi.application.ApplicationInfo` to get the IntelliJ version.
+: 现在 Kotlin 插件版本不包含编译器版本，因此该类已不再必要.
+  使用 `com.intellij.openapi.application.ApplicationInfo` 获取 IntelliJ 版本。
 
 
-### Markdown Plugin 2023.3
+### Markdown 插件 2023.3 {id="markdown-plugin-20233"}
 
 `org.intellij.plugins.markdown.editor.images` package removed
-: Use `org.intellij.plugins.markdown.images` from `intellij.markdown.images` module.
+: 使用 `org.intellij.plugins.markdown.images` 来自 `intellij.markdown.images` 模块.
 
 `org.intellij.plugins.markdown.lang.psi.MarkdownPsiElementFactory.createHtmlBlockWithImage(Project, MarkdownImageData)` method removed
-: Use `org.intellij.plugins.markdown.images.editor.ImagePsiElementFactory.createHtmlBlockWithImage` instead.
+: 请使用 `org.intellij.plugins.markdown.images.editor.ImagePsiElementFactory.createHtmlBlockWithImage` 代替.
 
 `org.intellij.plugins.markdown.lang.psi.MarkdownPsiElementFactory.createHtmlImageTag(Project, MarkdownImageData)` method removed
-: Use `org.intellij.plugins.markdown.images.editor.ImagePsiElementFactory.createHtmlImageTag` instead.
+: 请使用 `org.intellij.plugins.markdown.images.editor.ImagePsiElementFactory.createHtmlImageTag` 代替.
 
 `org.intellij.plugins.markdown.lang.psi.MarkdownPsiElementFactory.createImage(Project, String, String, String)` method removed
-: Use `org.intellij.plugins.markdown.images.editor.ImagePsiElementFactory.createImage`.
+: 使用 `org.intellij.plugins.markdown.images.editor.ImagePsiElementFactory.createImage`.
 
 `action.org.intellij.plugins.markdown.ui.actions.styling.InsertImageAction.insert.popup.text` property removed from resource bundle `messages.MarkdownBundle`
-: Use `org.intellij.plugins.markdown.images.MarkdownImagesBundle` instead.
+: 请使用 `org.intellij.plugins.markdown.images.MarkdownImagesBundle` 代替.
 
 `markdown.configure.image.dialog.browse.image.title` property removed from resource bundle `messages.MarkdownBundle`
-: Use `org.intellij.plugins.markdown.images.MarkdownImagesBundle` instead.
+: 请使用 `org.intellij.plugins.markdown.images.MarkdownImagesBundle` 代替.
 
 `markdown.configure.image.dialog.convert.to.html.label` property removed from resource bundle `messages.MarkdownBundle`
-: Use `org.intellij.plugins.markdown.images.MarkdownImagesBundle` instead.
+: 请使用 `org.intellij.plugins.markdown.images.MarkdownImagesBundle` 代替.
 
 `markdown.configure.image.dialog.description.label` property removed from resource bundle `messages.MarkdownBundle`
-: Use `org.intellij.plugins.markdown.images.MarkdownImagesBundle` instead.
+: 请使用 `org.intellij.plugins.markdown.images.MarkdownImagesBundle` 代替.
 
 `markdown.configure.image.dialog.height.label` property removed from resource bundle `messages.MarkdownBundle`
-: Use `org.intellij.plugins.markdown.images.MarkdownImagesBundle` instead.
+: 请使用 `org.intellij.plugins.markdown.images.MarkdownImagesBundle` 代替.
 
 `markdown.configure.image.dialog.path.label` property removed from resource bundle `messages.MarkdownBundle`
-: Use `org.intellij.plugins.markdown.images.MarkdownImagesBundle` instead.
+: 请使用 `org.intellij.plugins.markdown.images.MarkdownImagesBundle` 代替.
 
 `markdown.configure.image.dialog.screen.reader.text.panel.title` property removed from resource bundle `messages.MarkdownBundle`
-: Use `org.intellij.plugins.markdown.images.MarkdownImagesBundle` instead.
+: 请使用 `org.intellij.plugins.markdown.images.MarkdownImagesBundle` 代替.
 
 `markdown.configure.image.dialog.title.label` property removed from resource bundle `messages.MarkdownBundle`
-: Use `org.intellij.plugins.markdown.images.MarkdownImagesBundle` instead.
+: 请使用 `org.intellij.plugins.markdown.images.MarkdownImagesBundle` 代替.
 
 `markdown.configure.image.dialog.width.label` property removed from resource bundle `messages.MarkdownBundle`
-: Use `org.intellij.plugins.markdown.images.MarkdownImagesBundle` instead.
+: 请使用 `org.intellij.plugins.markdown.images.MarkdownImagesBundle` 代替.
 
 `markdown.insert.image.dialog.title` property removed from resource bundle `messages.MarkdownBundle`
-: Use `org.intellij.plugins.markdown.images.MarkdownImagesBundle` instead.
+: 请使用 `org.intellij.plugins.markdown.images.MarkdownImagesBundle` 代替.
 
-### Python Plugin 2023.3
+### Python 插件 2023.3 {id="python-plugin-20233"}
 
 `org.jetbrains.plugins.notebooks.jupyter.variables` package removed
-: It is now part of separate _Jupyter_ plugin.
+: 现在是独立的 _Jupyter_ 插件的一部分.
 
 `com.jetbrains.python.psi.PyClass.getPropertiesInherited(TypeEvalContext)` abstract method added
-: Should implement this method.
+: 应实现该方法.
 
-### Database Plugin 2023.3
+### 数据库插件 2023.3 {id="database-plugin-20233"}
 
 `com.intellij.database.datagrid.DataGrid.getName(ModelIndex<GridColumn>)` method removed
-: Only recompilation is needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅对实现 `DataGrid` 且将调用委托给实际 `DataGrid` 实现的类需要重新编译.
 
 `com.intellij.database.datagrid.DataGrid.setDisplayType(ModelIndex<GridColumn>, DisplayType)` abstract method added
-: Only recompilation is needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅对实现 `DataGrid` 且将调用委托给实际 `DataGrid` 实现的类需要重新编译.
 
 `com.intellij.database.datagrid.DataGrid.getDisplayType(ModelIndex<GridColumn>)` abstract method added
-: Only recompilation is needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅对实现 `DataGrid` 且将调用委托给实际 `DataGrid` 实现的类需要重新编译.
 
 `com.intellij.database.datagrid.DataGrid.getPureDisplayType(ModelIndex<GridColumn>)` abstract method added
-: Only recompilation is needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅对实现 `DataGrid` 且将调用委托给实际 `DataGrid` 实现的类需要重新编译.
 
 `com.intellij.database.datagrid.DataGrid.setBinaryDisplayType(ModelIndex<GridColumn>, BinaryDisplayType)` method removed
-: Use `com.intellij.database.datagrid.DataGrid.setDisplayType(ModelIndex<GridColumn>, DisplayType)` instead.
+: 请使用 `com.intellij.database.datagrid.DataGrid.setDisplayType(ModelIndex<GridColumn>, DisplayType)` 代替.
 
 `com.intellij.database.datagrid.DataGrid.getBinaryDisplayType(ModelIndex<GridColumn>)` method removed
-: Use `com.intellij.database.datagrid.DataGrid.getDisplayType(ModelIndex<GridColumn>)` instead.
+: 请使用 `com.intellij.database.datagrid.DataGrid.getDisplayType(ModelIndex<GridColumn>)` 代替.
 
 `com.intellij.database.datagrid.DataGrid.getPureBinaryDisplayType(ModelIndex<GridColumn>)` method removed
-: Use `com.intellij.database.datagrid.DataGrid.getPureDisplayType(ModelIndex<GridColumn>)` instead.
+: 请使用 `com.intellij.database.datagrid.DataGrid.getPureDisplayType(ModelIndex<GridColumn>)` 代替.
 
-### Package Checker Plugin 2023.3
+### 包检查插件 2023.3 {id="package-checker-plugin-20233"}
 
 `com.intellij.packageChecker.maven.MavenSharedDependenciesModel` class renamed to `com.intellij.packageChecker.java.BuildSystemDependenciesModelBase`
-: Renamed to a more correct and generic name.
+: 重命名为更准确且更通用的名称.
 
 ## 2023.2
 
-### IntelliJ Platform 2023.2
+### IntelliJ 平台 2023.2 {id="intellij-platform-20232"}
 
 `com.intellij.openapi.actionSystem.AnActionEvent.getInputEvent()` method return type changed from `InputEvent` to `@Nullable InputEvent`
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 Specify `displayName`/`key` for `Configurable`
-: To improve performance, provide either attribute for <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationConfigurable"/></include> or <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectConfigurable"/></include> (see [](settings_guide.md)).
+: 为提升性能，提供 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationConfigurable"/></include> 或 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectConfigurable"/></include> 中的一项属性（参阅 [](settings_guide.md)）.
 
 `com.intellij.remote.RemoteProcess.setWindowSize(int, int)` abstract method added
-: Should implement this method.
+: 应实现该方法.
 
-### Database Plugin 2023.2
+### 数据库插件 2023.2 {id="database-plugin-20232"}
 
 `com.intellij.database.dataSource.DataSourceStorageCore` class removed
-: Use `com.intellij.database.dataSource.DataSourceStorage` instead.
+: 请使用 `com.intellij.database.dataSource.DataSourceStorage` 代替.
 
 `com.intellij.database.dataSource.DataSourceStorageUtil` class removed
-: Use `com.intellij.database.dataSource.DataSourceStorage` instead.
+: 请使用 `com.intellij.database.dataSource.DataSourceStorage` 代替.
 
 `com.intellij.database.dataSource.DataSourceStorageCore$Listener` class renamed to `com.intellij.database.dataSource.DataSourceStorage$Listener`
-: `Core` class removed from hierarchy.
+: `Core` 类从层级结构中移除.
 
 `com.intellij.database.datagrid.CoreGrid.showCell(ModelIndex<Row>, ModelIndex<Column>)` method parameter type changed from `ModelIndex<Row>` to `int`
-: `ModelIndex` class is used to reference data in the table model.
-  Row indexes in the table model start with 0, even when the table is scrolled to page _N>1_.
-  Parameter type was changed to `int` to indicate that it is an absolute index in the DB table.
+: `ModelIndex` 类用于引用表模型中的数据.
+  即使表格滚动到第 _N>1_ 页，表格模型的行索引也从 0 开始。
+  参数类型已更改为 `int`，以表明其是数据库表中的绝对索引。
 
 `com.intellij.database.datagrid.DataGrid.getName(ModelIndex<GridColumn>)` abstract method added
-: Only recompilation is needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅对实现 `DataGrid` 且将调用委托给实际 `DataGrid` 实现的类需要重新编译.
 
-### Maven Plugin 2023.2
+### Maven 插件 2023.2 {id="maven-plugin-20232"}
 
 `org.jetbrains.idea.maven.server.MavenEmbedderWrapper.customizeForResolve(MavenConsole, MavenProgressIndicator)` method removed
-: Use `resolveProject(Collection, MavenExplicitProfiles, ProgressIndicator, MavenSyncConsole, MavenConsole, MavenWorkspaceMap, boolean)` instead.
+: 请使用 `resolveProject(Collection, MavenExplicitProfiles, ProgressIndicator, MavenSyncConsole, MavenConsole, MavenWorkspaceMap, boolean)` 代替.
 
 `org.jetbrains.idea.maven.server.MavenEmbedderWrapper.execute(VirtualFile, Collection, Collection, List)` method removed
-: Use `executeGoal(Collection, String, MavenProgressIndicator, MavenConsole)` instead.
+: 请使用 `executeGoal(Collection, String, MavenProgressIndicator, MavenConsole)` 代替.
 
-### Apache Velocity Plugin 2023.2
+### Apache Velocity 插件 2023.2 {id="apache-velocity-plugin-20232"}
 
 `com.intellij.velocity.psi.VtlVariable.getPsiType()` method return type changed from `com.intellij.psi.PsiType` to `com.intellij.velocity.psi.VtlVariableType`
-: Use `com.intellij.velocity.java.reference.VtlPsiType` to wrap Java types to return result from implementations.
+: 使用 `com.intellij.velocity.java.reference.VtlPsiType` 将 Java 类型包装以从实现中返回结果.
 
-### JSON Path Plugin 2023.2
+### JSON Path 插件 2023.2 {id="json-path-plugin-20232"}
 
 Moved package `com.intellij.jsonpath`
-: It is now part of separate _JSONPath_ plugin.
-  [Add dependency](plugin_dependencies.md) on `com.intellij.jsonpath` to use its API.
+: 它现在是独立的 _JSONPath_ 插件的一部分.
+  在 `com.intellij.jsonpath` 上使用 [添加依赖](plugin_dependencies.md) 以使用其 API。
 
 ## 2023.1
 
-### IntelliJ Platform 2023.1
+### IntelliJ 平台 2023.1 {id="intellij-platform-20231"}
 
 Apache Batik library unbundled
-: Please bundle and use [echosvg](https://github.com/css4j/echosvg) library instead.
+: 请捆绑并使用 [echosvg](https://github.com/css4j/echosvg) 库代替.
 
 `com.intellij.grazie.text.RuleGroup.Companion.getLITERALS() method removed`
-: Replaced by constant field `LITERALS`.
+: 已被常量字段 `LITERALS` 替代.
 
 `com.intellij.ui.treeStructure.SimpleNode.doUpdate()` method removed
-: It was replaced by `doUpdate(PresentationData)` which should now only modify the state of its parameter.
+: 它已被 `doUpdate(PresentationData)` 替代，该方法现在仅应修改其参数的状态.
 
 `com.intellij.ide.ui.laf.darcula.ui.DarculaProgressBarUI.getFinishedColor()` method removed
-: Use `getFinishedColor(JComponent c)` overload instead.
+: 请使用 `getFinishedColor(JComponent c)` 重载代替.
 
 `com.intellij.openapi.externalSystem.view.ExternalSystemNode.setNameAndTooltip(String, String)` method removed
-: Use `setNameAndTooltip(PresentationData, String, String)` overload instead.
+: 请使用 `setNameAndTooltip(PresentationData, String, String)` 重载代替.
 
 `com.intellij.openapi.externalSystem.view.ExternalSystemNode.setNameAndTooltip(String, String, String)` method removed
-: Use `setNameAndTooltip(PresentationData, String, String, String)` overload instead.
+: 请使用 `setNameAndTooltip(PresentationData, String, String, String)` 重载代替.
 
 `com.intellij.openapi.externalSystem.view.ExternalSystemNode.setNameAndTooltip(String, String, SimpleTextAttributes)` method removed
-: Use `setNameAndTooltip(PresentationData, String, String, SimpleTextAttributes)` overload instead.
+: 请使用 `setNameAndTooltip(PresentationData, String, String, SimpleTextAttributes)` 重载代替.
 
 `com.intellij.ssh.config.unified.SshConfigManager.register(boolean, String, String, String, String, AuthType, String, String, boolean, boolean, String, String)` method parameter `String` removed
-: Local port is the part of the tunnel configuration, not SSH settings.
+: 本地端口是隧道配置的一部分，而非 SSH 设置.
 
 `com.intellij.openapi.fileEditor.impl.HTMLEditorProvider.Companion.getAFFINITY_KEY()` method removed
-: It was an accidentally exposed internal API.
-  Please use `HTMLEditorProvider.openEditor()` methods, or implement a custom file editor provider.
+: 这是一个意外暴露的内部 API.
+  请使用 `HTMLEditorProvider.openEditor()` 方法，或实现一个自定义文件编辑器提供者。
 
 `com.intellij.execution.RunnerAndConfigurationSettings.setFocusToolWindowBeforeRun(boolean)` abstract method added
-: The interface is not intended to be implemented in external plugins.
+: 该接口不打算在外部插件中实现.
 
 `com.intellij.execution.RunnerAndConfigurationSettings.getFocusToolWindowBeforeRun()` abstract method added
-: The interface is not intended to be implemented in external plugins.
+: 该接口不打算在外部插件中实现.
 
-### Database Plugin 2023.1
+### 数据库插件 2023.1 {id="database-plugin-20231"}
 
 `com.intellij.database.dataSource.url.TypeDescriptor.ParamEditor` class moved to package `com.intellij.database.dataSource.url`
-: The inner interface was moved to upper level.
+: 内部接口已移至高层级.
 
 `com.intellij.database.dataSource.url.TypesRegistry.BaseTypeDescriptor` class moved to package `com.intellij.database.dataSource.url.ui`
-: UI extracted from `TypesRegistry` to `TypesRegistryUi`.
-  Use <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.database.urlParamEditorProvider"/></include> to register parameter descriptor, use <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.database.urlParamEditorUiProvider"/></include> to register parameter editor descriptor.
+: UI 从 `TypesRegistry` 提取至 `TypesRegistryUi`.
+  使用 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.database.urlParamEditorProvider"/></include> 注册参数描述符，使用 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.database.urlParamEditorUiProvider"/></include> 注册参数编辑器描述符。
 
 `com.intellij.database.datagrid.DataGrid.setAnonymousColumnName(String)` method removed
-: Only recompilation needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅需重新编译实现 `DataGrid` 且委托调用实际 `DataGrid` 实现的类.
 
 `com.intellij.database.datagrid.DataGrid.setResultViewAdditionalRowsCount(int)` method removed
-: Only recompilation needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅需重新编译实现 `DataGrid` 且委托调用实际 `DataGrid` 实现的类.
 
 `com.intellij.database.datagrid.DataGrid.setResultViewAllowMultilineColumnLabels(boolean)` method removed
-: Only recompilation needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅需重新编译实现 `DataGrid` 且委托调用实际 `DataGrid` 实现的类.
 
 `com.intellij.database.datagrid.DataGrid.setResultViewPaintHorizontalLines(boolean)` method removed
-: Only recompilation needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅需重新编译实现 `DataGrid` 且委托调用实际 `DataGrid` 实现的类.
 
 `com.intellij.database.datagrid.DataGrid.setResultViewShowRowNumbers(boolean)` method removed
-: Only recompilation needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅需重新编译实现 `DataGrid` 且委托调用实际 `DataGrid` 实现的类.
 
 `com.intellij.database.datagrid.DataGrid.setResultViewTransparentHeaderBackground(boolean)` method removed
-: Only recompilation needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅需重新编译实现 `DataGrid` 且委托调用实际 `DataGrid` 实现的类.
 
 `com.intellij.database.datagrid.DataGrid.setResultViewVisibleRowCount(int)` method removed
-: Only recompilation needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅需重新编译实现 `DataGrid` 且委托调用实际 `DataGrid` 实现的类.
 
 `com.intellij.database.datagrid.DataGrid.countSortedColumns()` abstract method added
-: Only recompilation needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅需重新编译实现 `DataGrid` 且委托调用实际 `DataGrid` 实现的类.
 
 `com.intellij.database.datagrid.DataGrid.getAppearance()` abstract method added
-: Only recompilation needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅需重新编译实现 `DataGrid` 且委托调用实际 `DataGrid` 实现的类.
 
 `com.intellij.database.datagrid.DataGrid.getHoveredRowBackground()` abstract method added
-: Only recompilation needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅需重新编译实现 `DataGrid` 且委托调用实际 `DataGrid` 实现的类.
 
 `com.intellij.database.datagrid.DataGrid.getStripeRowBackground()` abstract method added
-: Only recompilation needed for classes that implement `DataGrid` and delegate calls to an actual `DataGrid` implementation.
+: 仅需重新编译实现 `DataGrid` 且委托调用实际 `DataGrid` 实现的类.
 
 `com.intellij.database.plan.ExplainPlanProvider.createRawExplainTask(LocalDataSource dataSource, boolean analyze)` abstract method added
-: Should implement this method.
+: 应实现该方法.
 
-### JavaScript Plugin 2023.1
+### JavaScript 插件 2023.1 {id="javascript-plugin-20231"}
 
 `com.intellij.lang.javascript.JavascriptParserDefinition.createFile(FileViewProvider)` method return type changed from `com.intellij.lang.javascript.psi.JSFile` to `com.intellij.psi.PsiFile`
-: Required to support Astro file format.
+: 需支持 Astro 文件格式.
 
-### JavaScript Debugger Plugin 2023.1
+### JavaScript 调试插件 2023.1 {id="javascript-debugger-plugin-20231"}
 
 `org.jetbrains.wip.WipVm.initDomains()` method return type changed from `void` to `org.jetbrains.concurrency.Promise<*>`
-: `initDomains()` is now awaitable to make WIP/CDP domains-dependent initialization logic possible.
+: `initDomains()` 现在是可等待的，以支持 WIP/CDP 域依赖的初始化逻辑.
 
 `org.jetbrains.wip.WipVm.ready()` method return type changed from `void` to `org.jetbrains.concurrency.Promise<*>`
-: `ready()` is now awaitable to make WIP/CDP connection-dependent initialization logic possible.
+: `ready()` 现在是可等待的，以支持 WIP/CDP 连接依赖的初始化逻辑.
 
-### JetBrains Gateway Plugin 2023.1
+### JetBrains 网关插件 2023.1 {id="jetbrains-gateway-plugin-20231"}
 
 `com.jetbrains.gateway.ssh.HighLevelHostAccessor.isPathPresentOnRemote(String, FileSystemItem)` method parameter type changed from `String` to `com.jetbrains.gateway.ssh.deploy.RemotePath`
-: Using strings instead of paths breaks a lot of things when doing cross-platform development, and is generally not a good idea.
-  Use `com.jetbrains.gateway.ssh.HighLevelHostAccessor.makeRemotePath` to prepare a path to pass into any of the methods requiring it.
+: 使用字符串而非路径在跨平台开发中会破坏大量功能，且通常不是一个好主意.
+  使用 `com.jetbrains.gateway.ssh.HighLevelHostAccessor.makeRemotePath` 为需要该参数的任何方法准备一个路径。
 
-### PHP Plugin 2023.1
+### PHP 插件 2023.1 {id="php-plugin-20231"}
 
 `com.jetbrains.php.config.library.PhpIncludePathManager.getRoots()` method removed
-: This class no longer handles all paths configured in non-runtime `com.jetbrains.php.config.library.PhpLibraryRootProvider`.
-  Paths configured in <control>Include Path Settings</control> are available with `PhpIncludePathManager.getIncludePaths()`.
-  All additional paths to use as roots for resolving via `PhpIncludePathManager.getAllIncludedRoots()`.
+: 该类不再处理在非运行时 `com.jetbrains.php.config.library.PhpLibraryRootProvider` 中配置的所有路径.
+  在 <control>Include Path Settings</control> 中配置的路径可通过 `PhpIncludePathManager.getIncludePaths()` 获取。
+  作为通过 `PhpIncludePathManager.getAllIncludedRoots()` 解析的根路径的所有额外路径。

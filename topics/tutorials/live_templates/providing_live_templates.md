@@ -1,41 +1,41 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Providing Live Templates
+# 提供实时模板
 
-<link-summary>Adding custom Live Templates.</link-summary>
+<link-summary>添加自定义实时模板。</link-summary>
 
-This tutorial illustrates how to add default Custom Live Templates to an IntelliJ Platform plugin, and assign valid contexts for these templates based on the surrounding code and file type.
-In addition, the tutorial discusses how to export existing Live Templates, and bundle them within a plugin.
-Any Live Template that can be created and exported can be added to a plugin by following the Template Creation, Export, and Extension Point Registration processes.
+本教程说明如何为 IntelliJ 平台插件添加默认的自定义实时模板，并根据周围代码和文件类型为这些模板指定有效的上下文。
+此外，教程还讨论了如何导出现有的实时模板，并将其打包到插件中。
+任何可以创建和导出的实时模板，都可以通过遵循模板创建、导出和扩展点注册流程添加到插件中。
 
-This tutorial uses the SDK code sample [`live_templates`](%gh-sdk-samples-master%/live_templates).
+本教程使用 SDK 代码示例 [`live_templates`](%gh-sdk-samples-master%/live_templates)。
 
-## Template Creation
+## 模板创建 {id="template-creation"}
 
-Get started by [creating a new Live Template](https://www.jetbrains.com/idea/help/creating-and-editing-live-templates.html) within the IntelliJ Platform-based IDE:
-* Add a new Template Group, "Markdown" and create a new Live Template under this group.
-* Assign the template the abbreviation "**{**".
-* Assign the description "**SDK: New link reference**".
-* Paste the following snippet into the <control>Template text</control> field:
+在基于 IntelliJ 平台的 IDE 中，从 [创建一个新的实时模板](https://www.jetbrains.com/idea/help/creating-and-editing-live-templates.html) 开始：
+* 添加一个名为 "Markdown" 的新模板组，并在此组下创建一个新的实时模板。
+* 将模板缩写设为“**{**”。
+* 为模板分配描述 "**SDK: 新的链接引用**"。
+* 将以下代码片段粘贴到 <control>Template text</control> 字段中：
 
 ```text
 [$TEXT$]($LINK$)$END$
 ```
 
-The variables `$TEXT$` and `$LINK$` may be further configured in the <control>Edit variables</control> dialogue to reorder their precedence and bind to the functions that invoke auto-completion at the appropriate time.
-In the <control>Edit variables</control> dialog, set the <control>Expression</control> for the `LINK` to `complete()` using the combo box.
+变量 `$TEXT$` 和 `$LINK$` 可以在 <control>Edit variables</control> 对话框中进一步配置，以重新排序其优先级，并在适当时间绑定到触发自动补全的函数。
+在 <control>Edit variables</control> 对话框中，使用下拉框将 <control>Expression</control> 的 `LINK` 设置为 `complete()`。
 
-There are many [predefined functions](https://www.jetbrains.com/help/idea/template-variables.html#predefined_functions) that developers should become familiar with before implementing any unique functionality in a plugin.
+开发者在实现插件中的任何自定义功能之前，应熟悉许多 [预定义函数](https://www.jetbrains.com/help/idea/template-variables.html#predefined_functions)。
 
-> Consider iteratively testing the Live Template using the current editor and a markdown file to minimize debugging later.
+> 考虑在当前编辑器和 Markdown 文件中迭代测试实时模板，以减少后续调试工作。
 >
 
-## Export the Live Template
+## 导出实时模板 {id="export-the-live-template"}
 
-Once the Live Template produces the expected result, [export the Live Template](https://www.jetbrains.com/help/idea/sharing-live-templates.html).
-The export produces a file called <path>Markdown.xml</path> with the following contents:
+一旦实时模板生成了预期结果，[导出实时模板](https://www.jetbrains.com/help/idea/sharing-live-templates.html)。
+导出生成一个名为 <path>Markdown.xml</path> 的文件，其内容如下：
 
-> See [](live_templates_configuration_file.md) for a detailed description of the templates XML file structure and elements.
+> 请参阅 [](live_templates_configuration_file.md) 以了解模板 XML 文件结构和元素的详细说明。
 >
 {style="note"}
 
@@ -61,28 +61,28 @@ The export produces a file called <path>Markdown.xml</path> with the following c
 </templateSet>
 ```
 
-> To [localize](providing_translations.md) the description, instead of the `description` attribute,
-> use `key` and `resource-bundle` attributes pointing to a key in a [message bundle](internationalization.md#message-bundles).
-> A quick fix to extract the localized key is available since 2024.2.
+> 为了 [定位](providing_translations.md) 描述，不再使用 `description` 属性，
+> 而是使用 `key` 和 `resource-bundle` 属性，指向 [消息包](internationalization.md#message-bundles) 中的一个键。
+> 自 2024.2 版本起，已提供一个提取本地化键的快速修复功能。
 
-Copy this file into the [plugin's resources folder](%gh-sdk-samples-master%/live_templates/src/main/resources/liveTemplates).
+将此文件复制到 [插件的资源文件夹](%gh-sdk-samples-master%/live_templates/src/main/resources/liveTemplates) 中。
 
-## Implement `TemplateContextType`
+## 实现 `TemplateContextType` {id="implement-templatecontexttype"}
 
-A [`TemplateContextType`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/template/TemplateContextType.java) tells the IntelliJ Platform where the Live Template is applicable: Markdown files.
-Every context must have a unique `TemplateContextType` defined for it, and the Platform defines many context types out of the box.
-`MarkdownContext` defines it for Markdown files.
-Ultimately, a file's extension determines the applicable Markdown context.
+一个 [`TemplateContextType`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/template/TemplateContextType.java) 告诉 IntelliJ 平台实时模板适用于哪些场景：Markdown 文件。
+每个上下文都必须为其定义唯一的 `TemplateContextType`，平台内置了多种上下文类型。
+`MarkdownContext` 为 Markdown 文件定义了该上下文。
+最终，文件的扩展名决定了适用的 Markdown 上下文。
 
 ```java
 ```
 {src="live_templates/src/main/java/org/intellij/sdk/liveTemplates/MarkdownContext.java" include-symbol="MarkdownContext"}
 
-> Once the `MarkdownContext` is defined, be sure to add the new context type to the previously created Live Template settings file.
+> 在定义了 `MarkdownContext` 之后，请确保将新的上下文类型添加到之前创建的实时模板设置文件中。
 >
 {style="note"}
 
-Within the `<template>...</template>` elements in the <path>Markdown.xml</path> [Live Template definition file](#export-the-live-template), add the following context elements:
+在 `<template>...</template>` 元素内的 <path>Markdown.xml</path> [实时模板定义文件](#export-the-live-template) 中，添加以下上下文元素：
 
 ```xml
 <template>
@@ -93,21 +93,21 @@ Within the `<template>...</template>` elements in the <path>Markdown.xml</path> 
 </template>
 ```
 
-It is not always necessary to define a custom `TemplateContextType`, as there are many existing template contexts already defined in the IntelliJ Platform.
-Consider reusing one of the many existing template context types that inherit from `TemplateContextType` if the plugin augments language support to an existing area.
+并非总是需要定义自定义 `TemplateContextType`，因为 IntelliJ 平台中已经存在许多预定义的模板上下文。
+如果插件扩展了现有领域的语言支持，请考虑复用众多已存在的、继承自 `TemplateContextType` 的模板上下文类型。
 
-## Completing the Live Template Implementation
+## 完成实时模板实现 {id="completing-the-live-template-implementation"}
 
-Depending on the version of the IntelliJ Platform, different steps are used to complete the implementation of the feature.
+根据 IntelliJ 平台的版本，完成功能实现的步骤可能有所不同。
 
 <tabs>
 
 <tab title="2022.3+">
 
-Using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultLiveTemplates"/></include> and <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.liveTemplateContext"/></include>, register the implementations with the IntelliJ Platform.
-The `file` attribute in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultLiveTemplates"/></include> specifies `path/filename` under the <path>src/main/resources</path> folder.
+使用 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultLiveTemplates"/></include> 和 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.liveTemplateContext"/></include>，将实现注册到 IntelliJ 平台。
+<include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultLiveTemplates"/></include> 的 `file` 属性指定 <path>src/main/resources</path> 文件夹下的 `path/filename`。
 
-Specify required `contextId` attribute in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.liveTemplateContext"/></include> instead of [`TemplateContextType`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/template/TemplateContextType.java) constructor (existing declarations will continue working).
+在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.liveTemplateContext"/></include> 中指定必填的 `contextId` 属性，无须再使用 [`TemplateContextType`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/template/TemplateContextType.java) 构造函数（现有声明仍然有效）。
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -120,10 +120,10 @@ Specify required `contextId` attribute in <include from="snippets.topic" element
 
 </tab>
 
-<tab title="Earlier versions">
+<tab title="早期版本">
 
-Using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultLiveTemplates"/></include> and <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.liveTemplateContext"/></include>, register the implementations with the IntelliJ Platform.
-The `file` attribute in the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultLiveTemplates"/></include> specifies `path/filename` under the <path>src/main/resources</path> folder.
+使用 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultLiveTemplates"/></include> 和 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.liveTemplateContext"/></include>，将实现注册到 IntelliJ 平台。
+`file` 属性在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultLiveTemplates"/></include> 中指定了 `path/filename`，位于 <path>src/main/resources</path> 文件夹下。
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -137,9 +137,9 @@ The `file` attribute in the <include from="snippets.topic" element-id="ep"><var 
 
 </tabs>
 
-## Check Plugin
+## 检查插件 {id="check-plugin"}
 
-Now verify the plugin is working correctly.
-Run the plugin in a Development Instance and verify there is a new entry under <ui-path>Settings | Live Templates | Markdown | \{ (SDK: New link reference)</ui-path>.
+现在验证插件是否正常工作。
+在开发实例中运行插件，并验证在 <ui-path>Settings | Live Templates | Markdown | \{ (SDK: New link reference)</ui-path> 下出现新的条目。
 
-Finally, create a new file <path>test.md</path> and confirm that the Live Template works by entering a <shortcut>{</shortcut> character and then pressing <shortcut>Tab</shortcut>.
+最后，创建一个新文件 <path>test.md</path>，并通过输入一个 <shortcut>{</shortcut> 字符然后按 <shortcut>Tab</shortcut> 来确认实时模板正常工作。

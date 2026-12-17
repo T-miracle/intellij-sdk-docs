@@ -1,6 +1,6 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Configuring Gradle IntelliJ Plugin (1.x)
+# 配置 Gradle IntelliJ Plugin（1.x）
 <primary-label ref="Obsolete"/>
 
 <link-summary>配置 Gradle IntelliJ 插件的基本属性和任务。</link-summary>
@@ -41,7 +41,7 @@ Gradle IntelliJ 插件和 [Gradle](https://gradle.org/install/) 构建系统在�
 
 所有可用的平台版本可以在 [](intellij_artifacts.md) 中查看。
 
-如果存储库中没有所选的平台版本，或者需要使用目标IDE的所需类型和版本的 IntelliJ 平台的本地安装，请使用 [`intellij.localPath`](tools_gradle_intellij_plugin.md#intellij-extension-localpath) 来指向该安装路径。
+如果存储库中没有所选的平台版本，或者需要使用目标IDE 的所需类型和版本的 IntelliJ 平台的本地安装，请使用 [`intellij.localPath`](tools_gradle_intellij_plugin.md#intellij-extension-localpath) 来指向该安装路径。
 如果设置了 `intellij.localPath` 属性，请不要设置 `intellij.version` 和 `intellij.type` 属性，因为这可能导致未定义的行为。
 
 ### 插件依赖项 {id="plugin-dependencies"}
@@ -51,7 +51,7 @@ IntelliJ 平台插件项目可以依赖于捆绑的或第三方的插件。
 Gradle 插件将获取由 [`intellij.plugins`](tools_gradle_intellij_plugin.md#intellij-extension-plugins) 定义的插件列表中的任何插件。
 有关指定插件和版本的信息，请参阅 Gradle 插件 [IntelliJ 扩展](tools_gradle_intellij_plugin.md#configuration-intellij-extension)。
 
-请注意，此属性描述了依赖项，以便 Gradle 插件可以获取所需的工件。  
+请注意，此属性描述了依赖项，以便 Gradle 插件可以获取所需的构件。<br/>
 运行时依赖项必须按照 [插件依赖项](plugin_dependencies.md#dependency-declaration-in-pluginxml) 中的描述添加到 [插件配置](plugin_configuration_file.md)（<path>plugin.xml</path>）文件中。
 
 ## 运行 IDE 任务 {id="run-ide-task"}
@@ -67,7 +67,7 @@ Gradle 插件将获取由 [`intellij.plugins`](tools_gradle_intellij_plugin.md#i
 
 ### 运行在不同版本的 JetBrains Runtime 上 {id="running-against-alternate-versions-of-the-jetbrains-runtime"}
 
-每个 IntelliJ 平台版本都有对应的 [JetBrains Runtime](ide_development_instance.md#using-a-jetbrains-runtime-for-the-development-instance) 版本。
+每个 IntelliJ 平台版本都有对应的 [JetBrains 运行时](ide_development_instance.md#using-a-jetbrains-runtime-for-the-development-instance) 版本。
 可以通过指定 [`runIde.jbrVersion`](tools_gradle_intellij_plugin.md#tasks-runide-jbrversion) 属性来使用不同版本的 Runtime，该属性描述了 IDE 开发实例应该使用的 JetBrains Runtime 版本。
 Gradle 插件将根据需要获取指定的 JetBrains Runtime 版本。
 
@@ -88,14 +88,14 @@ Patching DSL 中尽可能多的属性将被替换到插件项目的 `<path>plugi
 Gradle 插件会在修补过程中添加必要的元素。
 对于那些包含描述信息的 [`patchPluginXml`](tools_gradle_intellij_plugin.md#tasks-patchpluginxml) 属性，例如 [`patchPluginXml.changeNotes`](tools_gradle_intellij_plugin.md#tasks-patchpluginxml-changenotes) 和 [`patchPluginXml.pluginDescription`](tools_gradle_intellij_plugin.md#tasks-patchpluginxml-plugindescription)，在使用 HTML 元素时不需要使用 `CDATA` 块。
 
-> 为了维护并生成最新的变更日志，您可以尝试使用 [Gradle Changelog Plugin](https://github.com/JetBrains/gradle-changelog-plugin)。这个插件可以帮助您有效地管理和生成变更日志，以便跟踪项目的演化和版本历史。
+> 为了维护并生成最新的变更日志，你可以尝试使用 [Gradle 变更日志插件](https://github.com/JetBrains/gradle-changelog-plugin)。这个插件可以帮助你有效地管理和生成变更日志，以便跟踪项目的演化和版本历史。
 >
 
-The Gradle properties `project.version`, `project.group`, and `rootProject.name` are all generated based on the input to the Wizard.
+Gradle 属性 `project.version`、`project.group` 和 `rootProject.name` 都是基于向导输入生成的。
 然而，在 [Gradle IntelliJ 插件文档](tools_gradle_intellij_plugin.md) 中，并没有在 `<path>plugin.xml</path>` 文件中将这些 Gradle 属性合并并替代成默认的 [`<id>`](plugin_configuration_file.md#idea-plugin__id) 和 [`<name>`](plugin_configuration_file.md#idea-plugin__name) 元素。
 
 最佳实践是保持 `project.version` 始终保持最新。
-By default, the Gradle plugin will automatically update the [`<version>`](plugin_configuration_file.md#idea-plugin__version) value in the <path>plugin.xml</path> file to match `project.version` from the Gradle build script.
+默认情况下，Gradle 插件会自动将 [`<version>`](plugin_configuration_file.md#idea-plugin__version) 值更新到 <path>plugin.xml</path> 文件中，使其与 Gradle 构建脚本中的 `project.version` 保持一致。
 这种做法确保了所有版本声明的同步性。
 
 ## 验证插件 {id="verifying-plugin"}
@@ -105,7 +105,7 @@ Gradle 插件提供了一些任务，允许运行完整性和兼容性测试：
 * [`verifyPlugin`](tools_gradle_intellij_plugin.md#tasks-verifyplugin) - 验证 `<path>plugin.xml</path>` 描述文件的完整性和内容，以及插件的存档结构，
 * [`runPluginVerifier`](tools_gradle_intellij_plugin.md#tasks-runpluginverifier) - 运行 [IntelliJ 插件验证器](https://github.com/JetBrains/intellij-plugin-verifier) 工具，检查与指定的 IntelliJ IDE 版本的二进制兼容性。
 
-插件验证器集成任务允许配置要检查您的插件的确切 IDE 版本。
+插件验证器集成任务允许配置要检查插件的确切 IDE 版本。
 更多信息请参阅 [插件兼容性验证](verifying_plugin_compatibility.md#plugin-verifier)。
 
 ## 发布插件 {id="publishing-plugin"}

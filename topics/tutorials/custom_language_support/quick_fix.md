@@ -1,64 +1,64 @@
 <!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 19. Quick Fix
+# 19. 快速修复
 
-<link-summary>Sample implementation a quick fix adding a missing Simple language property referenced in a Java file.</link-summary>
+<link-summary>一个示例实现，为 Java 文件中引用的缺失的 Simple 语言属性添加快速修复。</link-summary>
 
 <include from="language_and_filetype.md" element-id="custom_language_tutorial_header"></include>
 
 <tldr>
 
-**Reference**: [](code_inspections_and_intentions.md)
+**引用**: [](code_inspections_and_intentions.md)
 
-**Code**: [`SimpleElementFactory`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleElementFactory.java),
+**代码**：[`SimpleElementFactory`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleElementFactory.java)，
 [`SimpleCreatePropertyQuickFix`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCreatePropertyQuickFix.java),
 [`SimpleAnnotator`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleAnnotator.java)
 
 </tldr>
 
-A quick fix for a custom language supports the IntelliJ Platform-based IDE feature [Intention Actions](https://www.jetbrains.com/help/idea/intention-actions.html#apply-intention-actions).
-For the Simple language, this tutorial adds a quick fix that helps to define an unresolved property from its usage.
+自定义语言的快速修复支持 IntelliJ 平台基于的 IDE 功能 [意图操作](https://www.jetbrains.com/help/idea/intention-actions.html#apply-intention-actions)。
+对于 Simple 语言，本教程添加了一个快速修复，帮助从属性的使用中定义未解析的属性。
 
-## Update the Element Factory
-The [`SimpleElementFactory`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleElementFactory.java) is updated to include two new methods to support the user choice of creating a new property for the Simple Language quick fix.
-The new `createCRLF()` method supports adding a newline to the end of the [`test.simple`](lexer_and_parser_definition.md#run-the-project) file before adding a new property.
-A new overload of `createProperty()` creates a new `key`-`value` pair for Simple Language.
+## 更新元素工厂 {id="update-the-element-factory"}
+[`SimpleElementFactory`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleElementFactory.java) 被更新，新增两个方法以支持用户选择为 Simple 语言快速修复创建新属性。
+新的 `createCRLF()` 方法在添加新属性之前，会在 [`test.simple`](lexer_and_parser_definition.md#run-the-project) 文件末尾添加换行符。
+`createProperty()` 的新重载为 Simple 语言创建一个新的 `key`-`value` 对。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleElementFactory.java" include-symbol="SimpleElementFactory"}
 
-## Define an Intention Action
-The [`SimpleCreatePropertyQuickFix`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCreatePropertyQuickFix.java) creates a property in the file chosen by the user - in this case, a Java file containing a `prefix:key` - and navigate to this property after creation.
-Under the hood, `SimpleCreatePropertyQuickFix` is an Intention Action.
-For a more in-depth example of an Intention Action, see [`conditional_operator_intention`](%gh-sdk-samples-master%/conditional_operator_intention).
+## 定义一个意图操作 {id="define-an-intention-action"}
+[`SimpleCreatePropertyQuickFix`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCreatePropertyQuickFix.java) 在用户选择的文件中创建一个属性——在这种情况下，是一个包含 `prefix:key` 的Java文件——并在创建后导航到该属性。
+在底层，`SimpleCreatePropertyQuickFix` 是一个意图操作（Intention Action）。
+有关意图操作的更深入示例，请参阅 [`conditional_operator_intention`](%gh-sdk-samples-master%/conditional_operator_intention)。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleCreatePropertyQuickFix.java" include-symbol="SimpleCreatePropertyQuickFix"}
 
-## Update the Annotator
-When a `badProperty` annotation is created, the `badProperty.registerFix()` method in
-[`SimpleAnnotator`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleAnnotator.java) is called.
-This method call registers the `SimpleCreatePropertyQuickFix` as the Intention Action for the IntelliJ Platform to use to correct the problem.
+## 更新注解器（Annotator） {id="update-the-annotator"}
+当创建一个 `badProperty` 注解时，`badProperty.registerFix()` 方法将被调用
+调用 [`SimpleAnnotator`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleAnnotator.java)。
+此方法调用会将 `SimpleCreatePropertyQuickFix` 注册为IntelliJ平台用于纠正问题的意图操作。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleAnnotator.java" include-symbol="SimpleAnnotator"}
 
-## Run the Project
-[Run](creating_plugin_project.md#running-the-plugin) the plugin.
-Open the test [Java file](annotator.md#run-the-project).
+## 运行项目 {id="run-the-project"}
+安装插件 [运行](creating_plugin_project.md#running-the-plugin)。
+打开测试 [Java 文件](annotator.md#run-the-project)。
 
-To test `SimpleCreatePropertyQuickFix`, change `simple:website` to `simple:website.url`.
-The key `website.url` is highlighted by `SimpleAnnotator` as an invalid key, as shown below.
-Choose "Create Property".
+为了测试 `SimpleCreatePropertyQuickFix`，将 `simple:website` 更改为 `simple:website.url`。
+`SimpleAnnotator` 将 `website.url` 键高亮显示为无效键，如下所示。
+选择“创建属性”。
 
-![Quick Fix](quick_fix.png){width="800"}
+![快速修复](quick_fix.png){width="800"}
 
-The IDE opens the <path>test.simple</path> file and adds `website.url` as a new key.
-Add the new value `jetbrains.com` for the new `website.url` key.
+IDE打开 <path>test.simple</path> 文件，并将 `website.url` 作为新键添加。
+为新 `website.url` 键添加新值 `jetbrains.com`。
 
-![New Property](new_property.png)
+![新属性](new_property.png)
 
-Now switch back to the Java file; the new key is highlighted as valid.
+现在切换回Java文件；新键被高亮显示为有效。

@@ -1,24 +1,24 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Navigating the PSI
+# 在 PSI 中导航
 
-<link-summary>Navigating the PSI tree elements to find required information about parents or children.</link-summary>
+<link-summary>导航 PSI 树元素以查找关于父元素或子元素所需的信息。</link-summary>
 
-There are three main ways to navigate the PSI:
-1. **Top-down**: There is a PSI file or another higher-level element (for example, a method), and the task is to find all elements that match a specified condition (for example, all variable declarations).
-2. **Bottom-up**: There is a specific point in the PSI tree (for example, the element at caret), and the task is to find out something about its context (for example, the element in which it has been declared).
-3. **References**: They provide navigation from the usages of an element (e.g., a method call) to the declaration (the method being called) and back.
-References are described in a [separate topic](psi_references.md).
+导航 PSI 有三种主要方式：
+1. **自顶向下**：存在一个 PSI 文件或其他更高层级的元素（例如，一个方法），任务是查找所有满足指定条件的元素（例如，所有变量声明）。
+2. **自底向上**：在 PSI 树中的某个特定位置（例如，光标所在元素），任务是了解其上下文信息（例如，该元素在何处声明）。
+3. **引用**：从元素的使用处（例如如方法调用）导航到其声明处（被调用的方法），并可反向导航。
+引用在 [单独主题](psi_references.md) 中有详细描述。
 
-## Top-Down Navigation
+## 自顶向下导航 {id="top-down-navigation"}
 
-The most common way to perform top-down navigation is to use a [Visitor](https://en.wikipedia.org/wiki/Visitor_pattern).
-To use a visitor, create a class (usually an anonymous inner class) that extends the base visitor class and overrides the methods that handle the elements of interest, and pass the visitor instance to `PsiElement.accept()`.
+执行自顶向下导航最常见的方法是使用一个 [访问者](https://en.wikipedia.org/wiki/Visitor_pattern)。
+要使用访问者，创建一个类（通常是一个匿名内部类），该类继承基础访问者类并重写处理感兴趣元素的方法，然后将访问者实例传递给 `PsiElement.accept()`。
 
-The base classes for visitors are language-specific.
-For example, to process elements in a Java file, extend [`JavaRecursiveElementVisitor`](%gh-ic%/java/java-psi-api/src/com/intellij/psi/JavaRecursiveElementVisitor.java) and override the methods corresponding to the Java element types of interest.
+访问者的基础类是语言特定的。
+例如，要处理 Java 文件中的元素，应扩展 [`JavaRecursiveElementVisitor`](%gh-ic%/java/java-psi-api/src/com/intellij/psi/JavaRecursiveElementVisitor.java)，并重写对应于感兴趣 Java 元素类型的 方法。
 
-The following snippet shows the use of a visitor to find all Java local variable declarations:
+以下代码片段展示了如何使用访问者来查找所有 Java 局部变量声明：
 
 ```java
 file.accept(new JavaRecursiveElementVisitor() {
@@ -31,25 +31,25 @@ file.accept(new JavaRecursiveElementVisitor() {
 });
 ```
 
-In many cases, more specific APIs can also be used for top-down navigation.
-For example, a visitor can collect all methods in a Java class, but a much easier way to do that is calling `PsiClass.getMethods()`.
+在许多情况下，也可以使用更具体的 API 来实现自顶向下的导航。
+例如，访问者可以收集 Java 类中的所有方法，但更简单的方法是调用 `PsiClass.getMethods()`。
 
-[`PsiTreeUtil`](%gh-ic%/platform/core-api/src/com/intellij/psi/util/PsiTreeUtil.java) contains a number of general-purpose, language-independent functions for PSI tree navigation, some of which (for example, `findChildrenOfType()`) perform top-down navigation.
+[`PsiTreeUtil`](%gh-ic%/platform/core-api/src/com/intellij/psi/util/PsiTreeUtil.java) 包含一系列通用的、与语言无关的 PSI 树导航函数，其中一些（例如，`findChildrenOfType()`）执行自底向上的导航。
 
-## Bottom-Up Navigation
+## 自底向上导航 {id="bottom-up-navigation"}
 
-The starting point for bottom-up navigation is either a specific element in the PSI tree (for example, the result of resolving a reference) or an offset.
-To find the PSI element at a given offset, call `PsiFile.findElementAt()`.
-This method returns the element at the lowest level of the tree (for example, an identifier), so navigate the tree up to determine the broader context.
+自底向上导航的起点可以是 PSI 树中的某个特定元素（例如，引用解析的结果），也可以是一个偏移量。
+为了在给定偏移量处找到 PSI 元素，调用 `PsiFile.findElementAt()`。
+该方法返回树的最底层元素（例如，标识符），因此需要向上遍历树以确定更广泛的上下文。
 
-In most cases, bottom-up navigation is performed by calling `PsiTreeUtil.getParentOfType()`.
-This method goes up the tree until it finds the element of the specified type.
-For example, to find the containing method, call `PsiTreeUtil.getParentOfType(element, PsiMethod.class)`.
+大多数情况下，自底向上导航是通过调用 `PsiTreeUtil.getParentOfType()` 来完成的。
+该方法会向上遍历树，直到找到指定类型的元素为止。
+例如，要查找包含的方法，调用 `PsiTreeUtil.getParentOfType(element, PsiMethod.class)`。
 
-In some cases, specific navigation methods are also available.
-For example, to find the class where a method is contained, call `PsiMethod.getContainingClass()`.
+在某些情况下，也提供了特定的导航方法。
+例如，要查找包含某个方法的类，调用 `PsiMethod.getContainingClass()`。
 
-The following snippet shows how these calls can be used together:
+以下代码片段展示了这些调用如何一起使用：
 
 ```java
 PsiFile psiFile = anActionEvent.getData(CommonDataKeys.PSI_FILE);
@@ -58,4 +58,4 @@ PsiMethod containingMethod = PsiTreeUtil.getParentOfType(element, PsiMethod.clas
 PsiClass containingClass = containingMethod.getContainingClass();
 ```
 
-To see how the navigation works in practice, please refer to the [code sample](%gh-sdk-samples-master%/psi_demo/src/main/java/org/intellij/sdk/psi/PsiNavigationDemoAction.java).
+请参阅 [代码示例](%gh-sdk-samples-master%/psi_demo/src/main/java/org/intellij/sdk/psi/PsiNavigationDemoAction.java) 了解实际导航过程。

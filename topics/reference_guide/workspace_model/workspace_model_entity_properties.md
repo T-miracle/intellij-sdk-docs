@@ -1,82 +1,82 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Entity Properties
+# 实体属性
 
 <primary-label ref="2024.2"/>
 
-<link-summary>Workspace Model Entity Properties</link-summary>
+<link-summary>了解工作区模型中实体属性的类型和用途。</link-summary>
 
-Properties of an [entity](workspace_model_entity_declaration.md) are declared by properties in its interface.
+[实体](workspace_model_entity_declaration.md) 的属性由其接口中的属性声明。
 
-## Supported Types
+## 支持的类型 {id="supported-types"}
 
-The following types of properties are supported:
+下列类型的属性是被支持的：
 
-* primitive types (`Int`, `Boolean`, etc);
+* 原始类型（`Int`，`Boolean` 等）
 * `String`
 * `enum`
-* an immutable `data class` with properties of supported types
-* a `sealed` class which implementations are immutable data classes or objects with properties of supported types
-* a nullable variant of a supported type
-* `List`, `Set` or `Map` collections with elements of supported types
+* 一个不可变的 `data class`，其属性为支持的类型
+* 一个 `sealed` 类，其实现为不可变的数据类或具有支持类型属性的对象
+* 支持类型的可空变体
+* `List`、`Set` 或 `Map` 集合，其元素为支持的类型
 * [`VirtualFileUrl`](#virtualfileurl)
 * [`EntitySource`](#entitysource)
 * [`SymbolicEntityId`](#symbolicentityid)
-* a [reference to another entity](#parent-child-relationship)
+* a [指向另一个实体的引用](#parent-child-relationship)
 
-## Property Kinds
+## 属性种类 {id="property-kinds"}
 
-There are three kinds of properties: mandatory, optional, and computable properties.
+存在三种类型的属性：必需属性、可选属性和可计算属性。
 
-### Mandatory
+### 必需 {id="mandatory"}
 
-If a property doesn't have a default value, it is treated as mandatory.
-Values of mandatory properties must be provided when an entity is created by passing parameters to the `companion` object.
+如果一个属性没有默认值，则被视为必需属性。
+创建实体时，必需属性的值必须通过传递参数给 `companion` 对象来提供。
 
-### Optional
+### 可选 {id="optional"}
 
-If a property has a default value, it is treated as optional.
-Optional properties may be initialized in a lambda passed as the last parameter to the `companion` object.
-To provide a default value for a property, define a getter for them and annotate it with
-[`@Default`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/annotations/Default.kt).
-Properties whose type is nullable have a default value `null` implicitly, but there are no implicit default values for other types, even for primitive types.
+如果一个属性有默认值，则被视为可选属性。
+可选属性可以在作为 `companion` 对象最后一个参数传递的lambda中进行初始化。
+为了为属性提供默认值，需要为其定义一个getter，并使用
+[`@Default`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/annotations/Default.kt)。
+类型为可空的属性具有隐式的默认值 `null`，但其他类型（包括基本类型）没有隐式默认值。
 
-### Computable
+### 可计算 {id="computable"}
 
-If a property has a getter without `@Default` annotation, it is treated as computable.
-Computable properties may use data from other properties of the same entity and other entities referenced from it only.
-Their values aren't saved in the storage but computed each time a property is accessed.
+如果一个属性的getter没有 `@Default` 注解，则被视为可计算属性。
+可计算属性只能使用同一实体的其他属性或其他从该实体引用的实体的数据。
+它们的值不会保存在存储中，而是在每次访问属性时进行计算。
 
 ## `VirtualFileUrl`
 
 <tldr>
 
-**See Also**: [](workspace_model_entity_read.md#virtualfileurl-index)
+**另请参阅**：[](workspace_model_entity_read.md#virtualfileurl-index)
 
 </tldr>
 
-Represents a reference to a file or directory.
-Workspace model entities must use properties of this type to store references to files instead of storing their paths or URLs as `String` properties,
-because it consumes less memory and provides an efficient way to locate a
-[`VirtualFile`](%gh-ic%/platform/core-api/src/com/intellij/openapi/vfs/VirtualFile.java).
+表示对文件或目录的引用。
+工作区模型实体必须使用此类属性来存储对文件的引用，而不是将路径或 URL 作为 `String` 属性存储，
+因为这会消耗更少的内存，并提供一种高效定位引用的方法。
+[`VirtualFile`](%gh-ic%/platform/core-api/src/com/intellij/openapi/vfs/VirtualFile.java)。
 
-Use [`VirtualFileUrlManager.getOrCreateFromUrl()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/url/VirtualFileUrlManager.kt)
-or [`VirtualFile.toVirtualFileUrl()`](%gh-ic%/platform/backend/workspace/src/VirtualFileUrls.kt)
-extension function to create an instance.
+使用 [`VirtualFileUrlManager.getOrCreateFromUrl()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/url/VirtualFileUrlManager.kt)
+或 [`VirtualFile.toVirtualFileUrl()`](%gh-ic%/platform/backend/workspace/src/VirtualFileUrls.kt)
+扩展函数来创建一个实例。
 
-Use [`VirtualFileUrl.virtualFile`](%gh-ic%/platform/backend/workspace/src/VirtualFileUrls.kt) extension property to locate a
-[`VirtualFile`](%gh-ic%/platform/core-api/src/com/intellij/openapi/vfs/VirtualFile.java) from a
-[`VirtualFileUrl`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/url/VirtualFileUrl.java).
+[`VirtualFileUrl.virtualFile`](%gh-ic%/platform/backend/workspace/src/VirtualFileUrls.kt) 来自一个
+[`VirtualFile`](%gh-ic%/platform/core-api/src/com/intellij/openapi/vfs/VirtualFile.java) 来自 a
+[`VirtualFileUrl`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/url/VirtualFileUrl.java)。
 
-Also, it is possible to automatically update references in entities when corresponding files are moved or renamed.
-Currently, it is implemented to specific types of entities only in
-[`VirtualFileUrlWatcher`](%gh-ic%/platform/lang-impl/src/com/intellij/workspaceModel/ide/impl/legacyBridge/watcher/VirtualFileUrlWatcher.kt).
+此外，当相应文件被移动或重命名时，也可以自动更新实体中的引用。
+目前，它仅在特定类型的实体中实现
+[`VirtualFileUrlWatcher`](%gh-ic%/platform/lang-impl/src/com/intellij/workspaceModel/ide/impl/legacyBridge/watcher/VirtualFileUrlWatcher.kt)。
 
-### Locating `VirtualFileUrl`
+### 查找 `VirtualFileUrl` {id="locating-virtualfileurl"}
 
 [`EntityStorage.getVirtualFileUrlIndex()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntityStorage.kt)
-provides a way to quickly find entities referring to a particular
-[`VirtualFileUrl`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/url/VirtualFileUrl.java).
+可快速查找引用了指定 URL 的实体，URL 的类型为
+[`VirtualFileUrl`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/url/VirtualFileUrl.java)。
 
 ```kotlin
 val workspaceModel = WorkspaceModel.getInstance(project)
@@ -93,141 +93,141 @@ workspaceModel.currentSnapshot.getVirtualFileUrlIndex()
 
 <tldr>
 
-**See Also**: [](workspace_model_entity_read.md#entitysource-index)
+**另请参阅**：[](workspace_model_entity_read.md#entitysource-index)
 
 </tldr>
 
-Describes a place where an entity came from.
-It may be:
+描述了实体的来源位置。
+它可能是：
 
-- a configuration file on disk (property [`EntitySource.virtualFileUrl`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntitySource.kt)
-  should be implemented to point to that file)
-- some strings that identify the source
-- a marker object if entities are generated automatically by some algorithm which doesn't use external data
+- 磁盘上的配置文件（属性 [`EntitySource.virtualFileUrl`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntitySource.kt)）
+  应该实现以指向该文件
+- 一些标识来源的字符串
+- 如果实体由某个算法自动生成且不使用外部数据，则可能是标记对象
 
-Each entity must specify its source via the
-[`WorkspaceEntity.entitySource`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/WorkspaceEntity.kt) property.
-For example, entities loaded from configuration files under the <path>.idea</path> directory use
-[`JpsProjectFileEntitySource`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/jpsEntitySources.kt).
+每个实体必须通过以下方式指定其来源
+[`WorkspaceEntity.entitySource`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/WorkspaceEntity.kt) 属性。
+例如，位于 <path>.idea</path> 目录下的配置文件中加载的实体使用
+[`JpsProjectFileEntitySource`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/jpsEntitySources.kt)。
 
-Information about entity sources is used by the
+实体来源的信息由以下组件使用
 [`MutableEntityStorage.replaceBySource()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/MutableEntityStorage.kt)
-function.
-See also [](workspace_model_entity_mutation.md#replace-by-source) section.
+函数。
+另请参阅 [](workspace_model_entity_mutation.md#replace-by-source) 部分。
 
-An entity source must be serializable along with entities, so there are some restrictions on its implementation.
-It must be a `data class` that contains read-only properties of the following types:
+实体来源必须与实体一起可序列化，因此其实现有一些限制。
+它必须是一个 `data class`，包含以下类型的只读属性：
 
-* primitive types
+* 原始类型
 * `String`
 * `enum`
-* `List` of another allowed type
-* another `data class` with properties of the allowed types
-* `sealed abstract class` where all implementations satisfy these requirements
+* 另一个允许类型的 `List`
+* 具有允许类型属性的另一个 `data class`
+* 所有实现均满足这些要求的 `sealed abstract class`
 
 ## `SymbolicEntityId`
 
 <tldr>
 
-**See Also**: [](workspace_model_entity_read.md#symbolicentityid-index)
+**另请参阅**：[](workspace_model_entity_read.md#symbolicentityid-index)
 
 </tldr>
 
-The ID is supposed to be based on names specified by a user in the UI or in configuration files, not on some autogenerated IDs.
-Can be interpreted as a business key for the concrete entity type.
+ID 应基于用户在 UI 或配置文件中指定的名称，而不是某些自动生成的 ID。
+可被解释为具体实体类型的业务键。
 [`SymbolicEntityId`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/SymbolicEntityId.kt)
-for an entity may include a reference to `SymbolicEntityId` of its parent entity if it is necessary to make them unique.
-For example, [`ModuleId`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/persistent_Id.kt)
-includes only the name of the module, but
+对于实体，如果需要使其唯一，可能包含对其父实体 `SymbolicEntityId` 的引用。
+例如，[`ModuleId`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/persistent_Id.kt)
+仅包含模块名称，但
 [`FacetId`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/persistent_Id.kt)
-includes the name of the facet and a reference to `ModuleId` of the module the facet belongs to.
+包含面相名称以及对所属模块 `ModuleId` 的引用。
 
-The Workspace Model store is prohibited from containing two entities with the same `SymbolicEntityId`.
-For example, [`SymbolicIdAlreadyExistsException`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/impl/exceptions/SymbolicIdAlreadyExistsException.kt)
-will be thrown when trying to add a
+工作区模型存储中不允许存在两个具有相同 `SymbolicEntityId` 的实体。
+例如，[`SymbolicIdAlreadyExistsException`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/impl/exceptions/SymbolicIdAlreadyExistsException.kt)
+当尝试添加一个时将被抛出
 [`ModuleEntity`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/module.kt)
-with a `ModuleId` that is already present in the
-[`EntityStorage`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntityStorage.kt).
+具有已存在于中的 `ModuleId` 的
+[`EntityStorage`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntityStorage.kt)。
 
-To specify a `SymbolicEntityId` for an entity, the entity interface must extend
+为实体指定一个 `SymbolicEntityId`，实体接口必须扩展
 [`WorkspaceEntityWithSymbolicId`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/SymbolicEntityId.kt)
-and provide an implementation of its `symbolicId` property which returns an instance of the corresponding class.
-Type parameter `<E>` of the returned instance must be equal to the entity interface.
-A specific implementation of `SymbolicEntityId` may be used in properties of an entity to create a symbolic link to an entity of the corresponding type.
+并提供其 `symbolicId` 属性的实现，该实现返回相应类的实例。
+返回实例的类型参数 `<E>` 必须等于实体接口。
+可以在实体的属性中使用 `SymbolicEntityId` 的具体实现，以创建指向相应类型实体的符号链接。
 
-Note that unlike [parent-child](#parent-child-relationship) "hard" links, symbolic links aren't guaranteed to be resolvable.
-When a linked entity is removed, the entity referring to it doesn't change, and the ID will resolve to `null`.
-However, if after modification of an entity, its `symbolicId` changes,
-properties of all other entities containing a value equal to the previous ID are automatically replaced with the new ID.
+注意，与 [父-子关系](#parent-child-relationship)“硬”链接不同，符号链接无法保证可解析。
+当被引用的实体被删除时，引用该实体的实体不会改变，其ID将解析为 `null`。
+然而，如果在实体修改后其 `symbolicId` 发生变化，
+所有其他实体中包含等于原ID的属性值都将自动被替换为新的ID。
 
-The storage maintains an index, which can be used to quickly find all entities referring to a given entity via symbolic links, see
+存储维护一个索引，可用于通过符号链接快速查找所有引用给定实体的实体，详情请参阅
 [`EntityStorage.referrers()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntityStorage.kt)
-function.
+函数。
 
-An implementation must be a `data class` which contains read-only properties of the following types:
+实现必须是一个 `data class`，包含以下类型的只读属性：
 
-* primitive types
+* 原始类型
 * `String`
 * `enum`
-* another `data class` with properties of the allowed types
-* `sealed abstract class` where all implementations satisfy these requirements
+* 具有允许类型属性的另一个 `data class`
+* 所有实现均满足这些要求的 `sealed abstract class`
 
-## References between Entities
+## 实体之间的引用 {id="references-between-entities"}
 
-There are two ways to refer from one entity to another: using parent-child relationship (hard links) and via symbolic references (soft links).
+从一个实体指向另一个实体有两种方式：使用父-子关系（硬链接）和通过符号引用（软链接）。
 
-### Parent-Child Relationship
+### 父-子关系 {id="parent-child-relationship"}
 
-Some types of entities may be connected by "parent-child" relationship.
-It is introduced by a property in the child entity interface, which refers to the parent entity with the [`Parent`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/annotations/Parent.kt) annotation,
-and a property in the parent entity interface which refers to the nullable child entity.
+某些类型的实体可能通过“父-子”关系连接。
+这在子实体接口中的一个属性中引入，该属性使用 [`Parent`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/annotations/Parent.kt) 注解指向父实体，
+并在父实体接口中有一个属性指向可空的子实体。
 
-For example, source roots are defined inside a content root in the project model, so
+例如，在项目模型中，源根定义在内容根内部，因此
 [`ContentRootEntity`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/roots.kt)
-is defined as a parent of `SourceRootEntity`.
+被定义为 `SourceRootEntity` 的父级。
 
-The storage automatically maintains the consistency of this relationship during modifications:
+在修改过程中，存储会自动维护这种关系的一致性：
 
-* if a parent entity is removed, all its child entities are also removed
-* if a child entity is removed, the corresponding property in its parent entity is updated so it no longer refers to the removed entity
+* 如果父级实体被删除，其所有子级实体也将被一同删除
+* 如果子级实体被删除，其父级实体中的相应属性将被更新，使其不再引用该被删除的实体
 
-The property referring to the parent entity may have a type:
+引用父级实体的属性可能具有类型：
 
-* `@Parent ParentEntity` indicating that the parent is mandatory
-* `@Parent ParentEntity?` indicating that the parent is optional
+* `@Parent ParentEntity` 表示父级是必需的
+* `@Parent ParentEntity?` 表示父级是可选的
 
-The property referring to child entity may have a type:
+引用子级实体的属性可能具有类型：
 
-* `ChildEntity?` indicating that there are zero or one child entities of the given type
-* `List<ChildEntity>` indicating that there are zero, one, or more child entities of the given type
+* `ChildEntity?` 表示该类型有零个或一个子实体
+* `List<ChildEntity>` 表示该类型有零个、一个或多个子实体
 
-If the parent is optional, it is possible to create a child entity without the parent entity and set the reference to the parent entity to `null` for an existing child entity.
-Also, if the reference to a child entity is removed from the corresponding property in the parent entity,
-it causes automatic removal of the child entity if it specifies that the parent is mandatory and sets the parent reference to `null` if the parent is optional.
+如果父实体是可选的，则可以创建一个不包含父实体的子实体，并为现有子实体设置指向父实体的引用为 `null`。
+此外，如果从父实体的相应属性中移除了对子实体的引用，
+则在子实体指定父实体为必填时会自动删除该子实体，如果父实体是可选的，则会将父引用设置为 `null`。
 
-See the "Parent-child relationship between entities" section in
+请参阅“实体间的父子关系”部分在
 [`WorkspaceEntity`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/WorkspaceEntity.kt)
-code documentation for more details.
+代码文档中获取更多细节。
 
-### Symbolic References
+### 符号引用 {id="symbolic-references"}
 
-If a configuration described by an entity refers to a configuration described by another entity, a symbolic reference may be used.
-It may happen that the referenced configuration doesn't exist: in that case the reference cannot be resolved.
+如果一个实体描述的配置引用了另一个实体描述的配置，则可以使用符号引用。
+可能出现被引用的配置不存在的情况：在这种情况下引用无法解析。
 
-To define a symbolic reference, the interface of the referenced entity must extend
+为了定义一个符号引用，被引用实体的接口必须扩展
 [`WorkspaceEntityWithSymbolicId`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/SymbolicEntityId.kt),
-provide an implementation of
+提供以下实现
 [`SymbolicEntityId`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/SymbolicEntityId.kt)
-and return it from its `symbolicId` property.
-The entity which refers to it must store an instance of that `SymbolicEntityId` implementation in one of its properties.
+并从其 `symbolicId` 属性中返回该实现。
+指向该实体的实体必须在其一个属性中存储该 `SymbolicEntityId` 实现的实例。
 
-For example, a module from the project model may depend on other modules.
-This is implemented by a property with the type
+例如，项目模型中的一个模块可能依赖于其他模块。
+该功能由一个具有该类型的属性实现
 [`ModuleId`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/persistent_Id.kt)
-which is stored inside
+该属性存储在
 [`ModuleDependencyItem`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/persistent_Id.kt)
-`data class` stored in the
+`data class` 存储在
 [`ModuleEntity.dependencies`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities/module.kt)
-property.
+属性中。
 
-The value of a property containing an implementation of `SymbolicEntityId` is automatically updated if the `symbolicId` property of the referenced entity changes after modification.
+包含 `SymbolicEntityId` 实现的属性值会在被引用实体的 `symbolicId` 属性修改后自动更新。

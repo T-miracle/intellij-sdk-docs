@@ -19,7 +19,7 @@
 
 <include from="developing_themes.md" element-id="themeSamplePlugin"/>
 
-## Theme Description File Syntax
+## 主题描述文件语法 {id="theme-description-file-syntax"}
 
 主题描述文件的语法遵循 JSON 开放标准的键值对文件格式。
 最小有效的默认文件是 [DevKit 主题向导](creating_theme_project.md) 的输出。
@@ -101,7 +101,7 @@ IntelliJ Platform 为 `Actions` 和 `Objects` 上下文定义了默认的图标�
 通过在主题描述文件中的 `"ColorPalette": {}` 部分添加 `Actions` 或 `Objects` 的 `key` 和自定义颜色的 `value` 来定制图标调色板颜色。
 可用的图标 `Actions` 和 `Objects` 键的列表由编辑器的自动补全弹出窗口提供：
 
-![Color Palette Popup](theme_colorpalette_popup.png){width="365"}
+![颜色调色板弹出窗口](theme_colorpalette_popup.png){width="365"}
 
 例如，以下键值对将工具栏上所有蓝色图标的颜色更改为颜色 `#5BC0DE`：
 
@@ -121,13 +121,13 @@ IntelliJ Platform 为 `Actions` 和 `Objects` 上下文定义了默认的图标�
 
 默认的 IntelliJ Platform UI 图标可以被自定义图标替换。
 图标的文件格式为 SVG。
-有关图标的详细规格，请参阅 [UI Guideline for Icons](icons_style.md)。
+有关图标的详细规格，请参阅 [图标的设计指南](icons_style.md)。
 
 图标替换在主题描述文件的 `icon {}` 部分中描述。
 请注意，图标替换的键值对出现在 `ColorPalette` 部分之外。
 
 对于图标替换，`key` 是默认图标图像的路径。
-此路径源自图标部分中报告的 `AllIcons.[Group].[IconName]` 路径，由 [UI Inspector](internal_ui_inspector.md) 报告。
+此路径源自图标部分中报告的 `AllIcons.[Group].[IconName]` 路径，由 [UI 检查器](internal_ui_inspector.md) 报告。
 
 例如，工具栏上的 _Build_ (锤子) 图标的路径为 `Allcons.Actions.Compile`，由 UI Inspector 报告。
 因此，_Build_ 图标的 `key` 是 `/actions/compile.svg`。
@@ -143,7 +143,7 @@ IntelliJ Platform 为 `Actions` 和 `Objects` 上下文定义了默认的图标�
 
 替换图标的颜色优先于任何 `ColorPalette` 覆盖。
 
-> 要生成适用于基于 IntelliJ 的 IDE 的 SVG 图标，您还可以使用第三方 Web 工具：[IntelliJ Icon Generator](https://bjansen.github.io/intellij-icon-generator/)。
+> 要生成适用于基于 IntelliJ 的 IDE 的 SVG 图标，你还可以使用第三方 Web 工具：[IntelliJ 图标生成器](https://bjansen.github.io/intellij-icon-generator/)。
 >
 
 ## 自定义 UI 控件 {id=customizing-ui-controls}
@@ -271,9 +271,9 @@ UI 控件中使用的边框的颜色和几何形状可以通过主题描述文�
 
 识别 UI 控件键的方法见 [查找 UI 控件属性键](#finding-attribute-keys-for-ui-controls) 部分。
 
-#### Customizing the Border Appearance of Specific UI Controls
+#### 自定义特定 UI 控件的边框外观 {id="customizing-the-border-appearance-of-specific-ui-controls"}
 
-Adding a key-value pair to the `ui` section of a theme description file customizes the appearance of borders for specific UI control types.
+在主题描述文件的 `ui` 部分添加键值对，可自定义特定 UI 控件类型的边框外观。
 
 通过向主题描述文件的 `"ui": {}` 部分添加键值对，可以定制特定 UI 控件类型的边框外观。
 
@@ -303,25 +303,25 @@ IntelliJ 平台 UI 中定义了数百个 UI 控件 `element.property` 键。
 
 ![UI 控件键代码补全](ui_control_key_completion.png){width="600"}
 
-Code completion and [quick documentation](https://www.jetbrains.com/help/idea/viewing-reference-information.html#inline-quick-documentation) popup items include information about the versions in which specific UI control keys started being supported.
-For example, in the above screenshot, <control>ToolWindow.background</control> property is supported since 2021.3.
+代码补全和 [快速文档](https://www.jetbrains.com/help/idea/viewing-reference-information.html#inline-quick-documentation) 弹出项中包含特定 UI 控件键从哪个版本开始被支持的信息。
+例如，在上述截图中，<control>ToolWindow.background</control> 属性自 2021.3 版本起开始支持。
 
 ### 使用 Laf Defaults UI 查找 UI 控件键 {id=finding-a-ui-control-key-using-laf-defaults-ui}
 
-使用 [Laf Defaults](internal_ui_laf_defaults.md) 检查器，输入键的 `element` 部分。
+使用 [Laf 默认设置](internal_ui_laf_defaults.md) 检查器，输入键的 `element` 部分。
 Laf Defaults 检查器将显示 UI 控件键及其默认颜色的列表。
 
-### Using the UI Inspector
+### 使用 UI 检查器 {id="using-the-ui-inspector"}
 
-[Use the UI Inspector](internal_ui_inspector.md#using-the-ui-inspector) and check the <control>foreground</control> and <control>background</control> property values.
-If an inspected component can be styled with the UI control key, it will include its name, for example:
+检查 [使用 UI 检查器](internal_ui_inspector.md#using-the-ui-inspector) 以及 <control>foreground</control> 和 <control>background</control> 属性的值。
+如果被检查的组件可以使用 UI 控件键进行样式化，则会包含其名称，例如：
 
-![UI Inspector Key Names](ui_inspector_key_names.png){width="710"}
+![UI 检查器键名](ui_inspector_key_names.png){width="710"}
 
-## Extending Themes
+## 扩展主题 {id="extending-themes"}
 
-A new theme can be based on an existing theme and inherit its customizations.
-To define a parent there, in the root of a theme description file, add:
+新主题可以基于现有主题创建，并继承其自定义设置。
+在主题描述文件的根节点中，定义一个父主题，添加：
 
 ```json
 {
@@ -331,11 +331,11 @@ To define a parent there, in the root of a theme description file, add:
 }
 ```
 
-The parent theme's ID is the `id` attribute of the `themeProvider` element registered in the <path>plugin.xml</path> file, for example:
+父主题的 ID 是在 <path>plugin.xml</path> 文件中注册的 `themeProvider` 元素的 `id` 属性，例如：
 
 ```xml
 <themeProvider id="ParentThemeId" path="/themes/mytheme.theme.json"/>
 ```
 
-> See `themeProvider` elements in [`intellij.platform.ide.impl.xml`](%gh-ic%/platform/platform-impl/resources/intellij.platform.ide.impl.xml)
-> for the IDs of built-in themes.
+> 参阅 [`intellij.platform.ide.impl.xml`](%gh-ic%/platform/platform-impl/resources/intellij.platform.ide.impl.xml) 中的 `themeProvider` 元素
+> 以获取内置主题的 ID。

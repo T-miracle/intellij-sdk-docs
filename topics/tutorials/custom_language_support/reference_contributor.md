@@ -1,52 +1,52 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 10. Reference Contributor
+# 10. 引用贡献者
 
-<link-summary>Sample implementation of reference contributor adding Simple language references in Java strings.</link-summary>
+<link-summary>引用贡献者的示例实现，为 Java 字符串中的 Simple 语言添加引用。</link-summary>
 
 <tldr>
 
-**Reference**: [](references_and_resolve.md), [](psi_references.md)
+**引用**：[](references_and_resolve.md)，[](psi_references.md)
 
-**Code**: [`SimpleNamedElement`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleNamedElement.java),
+**代码**：[`SimpleNamedElement`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleNamedElement.java)，
 [`SimpleNamedElementImpl`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/impl/SimpleNamedElementImpl.java),
 [`SimpleReference.java`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleReference.java),
 [`SimpleReferenceContributor`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleReferenceContributor.java),
 [`SimpleRefactoringSupportProvider`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleRefactoringSupportProvider.java)
 
-**Testing**: [](completion_test.md), [](rename_test.md), [](reference_test.md),
+**测试**：[](completion_test.md)，[](rename_test.md)，[](reference_test.md)，
 
 </tldr>
 
 <include from="language_and_filetype.md" element-id="custom_language_tutorial_header"></include>
 
-The references functionality is one of the most important parts in the implementation of custom language support.
-Resolving references means the ability to go from the usage of an element to its declaration, completion, rename refactoring, find usages, etc.
+引用功能是实现自定义语言支持中最重要的一部分。
+解析引用意味着能够从元素的使用位置跳转到其声明位置，补全、重命名重构、查找使用等操作。
 
-> Every PSI element that can be renamed or referenced needs to implement [`PsiNamedElement`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiNamedElement.java).
+> 每个可以被重命名或引用的 PSI 元素都需要实现 [`PsiNamedElement`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiNamedElement.java)。
 >
 {style="note"}
 
-## Define a Named Element Class
+## 定义一个命名元素类 {id="define-a-named-element-class"}
 
-The classes below show how the Simple Language fulfills the need to implement `PsiNamedElement`.
+下面的类展示了 Simple 语言如何满足实现 `PsiNamedElement` 的需求。
 
-[`SimpleNamedElement`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleNamedElement.java) is subclassed from [`PsiNameIdentifierOwner`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiNameIdentifierOwner.java).
+[`SimpleNamedElement`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleNamedElement.java) 是 [`PsiNameIdentifierOwner`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiNameIdentifierOwner.java) 的子类。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleNamedElement.java" include-symbol="SimpleNamedElement"}
 
-[`SimpleNamedElementImpl`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/impl/SimpleNamedElementImpl.java) implements `SimpleNamedElement` and extends [`ASTWrapperPsiElement`](%gh-ic%/platform/core-impl/src/com/intellij/extapi/psi/ASTWrapperPsiElement.java).
+[`SimpleNamedElementImpl`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/impl/SimpleNamedElementImpl.java) 实现了 `SimpleNamedElement` 并扩展了 [`ASTWrapperPsiElement`](%gh-ic%/platform/core-impl/src/com/intellij/extapi/psi/ASTWrapperPsiElement.java)。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/impl/SimpleNamedElementImpl.java" include-symbol="SimpleNamedElementImpl"}
 
-## Define Helper Methods for Generated PSI Elements
+## 为生成的 PSI 元素定义辅助方法 {id="define-helper-methods-for-generated-psi-elements"}
 
-Modify `SimplePsiImplUtil` to support new methods that get added to the PSI class for Simple Language.
-Note that `SimpleElementFactory` isn't defined until the [next step](#define-an-element-factory), so for now it shows as an error.
+修改 `SimplePsiImplUtil` 以支持 Simple 语言PSI类中新增的方法。
+注意 `SimpleElementFactory` 在 [下一步](#define-an-element-factory) 定义之前未被定义，因此目前显示为错误。
 
 ```java
 public class SimplePsiImplUtil {
@@ -78,9 +78,9 @@ public class SimplePsiImplUtil {
 }
 ```
 
-## Define an Element Factory
+## 定义一个元素工厂 {id="define-an-element-factory"}
 
-The `SimpleElementFactory` provides methods for creating `SimpleFile`.
+`SimpleElementFactory` 提供了创建 `SimpleFile` 的方法。
 
 ```java
 package org.intellij.sdk.language.psi;
@@ -104,11 +104,11 @@ public class SimpleElementFactory {
 }
 ```
 
-## Update Grammar and Regenerate the Parser
+## 更新语法并重新生成解析器 {id="update-grammar-and-regenerate-the-parser"}
 
-Now make corresponding changes to the <path>Simple.bnf</path> grammar file by replacing the `property` definition with the lines below.
-Remember to regenerate the parser after updating the file!
-Right-click on the <path>Simple.bnf</path> file and select **Generate Parser Code**.
+现在通过将下面的行替换 `property` 的定义，对 <path>Simple.bnf</path> 语法文件进行相应修改。
+请记得在更新文件后重新生成解析器！
+右键点击 <path>Simple.bnf</path> 文件，选择 **生成解析器代码**。
 
 ```bnf
 property ::= (KEY? SEPARATOR VALUE?) | KEY {
@@ -118,30 +118,30 @@ property ::= (KEY? SEPARATOR VALUE?) | KEY {
 }
 ```
 
-## Define a Reference
+## 定义一个引用 {id="define-a-reference"}
 
-Now define a reference class [`SimpleReference.java`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleReference.java) to resolve a property from its usage.
-As a single reference can [resolve to multiple](references_and_resolve.md#resolving-to-multiple-targets) Simple properties, it implements [`PsiPolyVariantReference`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiPolyVariantReference.java).
-To simplify the implementation, [`PsiPolyVariantReferenceBase`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiPolyVariantReferenceBase.java) is used as a base class.
+现在定义一个引用类 [`SimpleReference.java`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleReference.java)，用于解析其使用中的属性。
+由于单个引用可 [解析为多个](references_and_resolve.md#resolving-to-multiple-targets) 处理简单属性，因此实现了 [`PsiPolyVariantReference`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiPolyVariantReference.java)。
+为简化实现，[`PsiPolyVariantReferenceBase`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiPolyVariantReferenceBase.java) 被用作基类。
 
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleReference.java" include-symbol="SimpleReference"}
 
-## Define a Reference Contributor
+## 定义一个引用贡献者 {id="define-a-reference-contributor"}
 
-A reference contributor allows the `simple_language_plugin` to provide references to Simple Language from elements in other languages such as Java.
-Create [`SimpleReferenceContributor`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleReferenceContributor.java) by subclassing [`PsiReferenceContributor`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiReferenceContributor.java).
-Contribute a reference to each usage of a property:
+一个引用贡献者允许 `simple_language_plugin` 从其他语言（如 Java）的元素中提供对 Simple 语言的引用。
+通过继承 [`PsiReferenceContributor`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiReferenceContributor.java) 创建 [`SimpleReferenceContributor`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleReferenceContributor.java)。
+为每个属性的使用提供一个引用：
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleReferenceContributor.java" include-symbol="SimpleReferenceContributor"}
 
-## Register the Reference Contributor
+## 注册引用贡献者 {id="register-the-reference-contributor"}
 
-The `SimpleReferenceContributor` implementation is registered using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.psi.referenceContributor"/></include> and specifying `language="JAVA"`.
+`SimpleReferenceContributor` 的实现通过 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.psi.referenceContributor"/></include> 注册，并指定 `language="JAVA"`。
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -151,31 +151,31 @@ The `SimpleReferenceContributor` implementation is registered using the <include
 </extensions>
 ```
 
-## Run the Project with the Reference Contributor
+## 使用引用贡献者运行项目 {id="run-the-project-with-the-reference-contributor"}
 
-[Run](creating_plugin_project.md#running-the-plugin) the plugin.
+安装插件 [运行](creating_plugin_project.md#running-the-plugin)。
 
-The IDE now resolves the property and provides [completion](https://www.jetbrains.com/help/idea/auto-completing-code.html#basic_completion) suggestions:
+IDE 现在可以解析属性并提供 [补全](https://www.jetbrains.com/help/idea/auto-completing-code.html#basic_completion) 建议：
 
-![Reference Contributor](reference_contributor.png){width="800"}
+![引用贡献者](reference_contributor.png){width="800"}
 
-The [Rename refactoring](https://www.jetbrains.com/help/idea/rename-refactorings.html#invoke-rename-refactoring) functionality is now available from definition and usages.
+[重命名重构](https://www.jetbrains.com/help/idea/rename-refactorings.html#invoke-rename-refactoring) 功能现在可以从定义和使用处获取。
 
-![Rename](rename.png){width="800"}
+![重命名](rename.png){width="800"}
 
-## Define a Refactoring Support Provider
+## 定义一个重构支持提供者 {id="define-a-refactoring-support-provider"}
 
-Support for in-place refactoring is specified explicitly in a refactoring support provider.
-Create [`SimpleRefactoringSupportProvider`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleRefactoringSupportProvider.java) by subclassing [`RefactoringSupportProvider`](%gh-ic%/platform/refactoring/src/com/intellij/lang/refactoring/RefactoringSupportProvider.java)
-As long as an element is a `SimpleProperty` it is allowed to be refactored:
+对于原地重构的支持在重构支持提供者中显式指定。
+通过继承 [`RefactoringSupportProvider`](%gh-ic%/platform/refactoring/src/com/intellij/lang/refactoring/RefactoringSupportProvider.java) 创建 [`SimpleRefactoringSupportProvider`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleRefactoringSupportProvider.java)
+只要元素是 `SimpleProperty`，就允许对其进行重构：
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleRefactoringSupportProvider.java" include-symbol="SimpleRefactoringSupportProvider"}
 
-## Register the Refactoring Support Provider
+## 注册重构支持提供者 {id="register-the-refactoring-support-provider"}
 
-The `SimpleRefactoringSupportProvider` implementation is registered with the IntelliJ Platform in the plugin configuration file using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.refactoringSupport"/></include>.
+`SimpleRefactoringSupportProvider` 的实现通过插件配置文件中的 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.refactoringSupport"/></include> 注册到 IntelliJ 平台中。
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -185,10 +185,10 @@ The `SimpleRefactoringSupportProvider` implementation is registered with the Int
 </extensions>
 ```
 
-## Run the Project
+## 运行项目 {id="run-the-project"}
 
-[Run](creating_plugin_project.md#running-the-plugin) the plugin.
+安装插件 [运行](creating_plugin_project.md#running-the-plugin)。
 
-The IDE now supports [refactoring](https://www.jetbrains.com/help/idea/rename-refactorings.html) suggestions:
+IDE 现在支持 [重构](https://www.jetbrains.com/help/idea/rename-refactorings.html) 建议：
 
-![In Place Rename](in_place_rename.png){width="800"}
+![原地重命名](in_place_rename.png){width="800"}

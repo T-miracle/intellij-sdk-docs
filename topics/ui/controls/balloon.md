@@ -1,207 +1,207 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Notification Balloon
+# 通知气泡
 
-<link-summary>UI guidelines on using notification balloons.</link-summary>
+<link-summary>使用通知气泡的 UI 设计指南。</link-summary>
 
 <tldr>
 
-**Implementation**: [`Notifications`](%gh-ic%/platform/ide-core/src/com/intellij/notification/Notifications.java)
+**实现**：[`Notifications`](%gh-ic%/platform/ide-core/src/com/intellij/notification/Notifications.java)
 
-**Related**: [](notification_balloons.md)
+**相关**: [](notification_balloons.md)
 
 </tldr>
 
-Notification balloons inform users of the events or system states related to a project or IDE.
+提示气泡向用户传达与项目或 IDE 相关的事件或系统状态。
 
-![A notification balloon for a found database connection with an action to connect to it](notification_balloon.png){width=706}
+![一个关于发现的数据库连接的通知气泡，并带有连接到该数据库的行动按钮](notification_balloon.png){width=706}
 
-## Suggestion and timeline notifications
+## 建议和时间线提示 {id="suggestion-and-timeline-notifications"}
 
-There are two types of notification balloons:
-* **Suggestion** notifications show the recommended action as a noticeable button.
-  Use to suggest an automatic configuration for a project or an IDE, or to ask for user input.
-* **Timeline** notifications show useful actions as links.
-  Use for showing results of long processes, automatic configuration, or actions without context.
+提示气泡有两种类型：
+* **建议** 提示以明显的按钮形式显示推荐操作。
+  用于建议对项目或 IDE 进行自动配置，或请求用户输入。
+* **时间线** 提示以链接形式显示有用的操作。
+  用于展示长时间进程、自动配置或无上下文操作的结果。
 
-These types appear in different sections of the Notifications tool window:
+这些类型出现在通知工具窗口的不同部分：
 
-![The Notifications toolwindow with suggestion and timeline notifications in different sections](notification_balloon_toolwindow.png){width=706}
+![通知工具窗口，包含建议和时间线通知的不同部分](notification_balloon_toolwindow.png){width=706}
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-### Show result of a potentially long process
+### 显示可能耗时较长的过程结果 {id="show-result-of-a-potentially-long-process"}
 
-Use a timeline notification.
+使用时间线提示。
 
-![Two notifications with results of long processes: project build and git push](notification_balloon_timeline_long_process.png){width=706}
+![两个表示长时间进程结果的通知：项目构建和 git push](notification_balloon_timeline_long_process.png){width=706}
 
-### Show result of an action without context
+### 显示无上下文操作的结果 {id="show-result-of-an-action-without-context"}
 
-Use a timeline notification when an action was called from a context that is already closed, like a dialog or a popup.
+当一个操作从已关闭的上下文（如对话框或弹出窗口）中调用时，使用时间线通知。
 
-![Two notifications with results of actions that are not tied to a particular dialog: the UI language was changed and project folders excluded from Windows Defender](notification_balloon_timeline_no_context_action.png){width=706}
+![两个与特定对话框无关的操作结果通知：界面语言已更改，项目文件夹已从 Windows Defender 中排除](notification_balloon_timeline_no_context_action.png){width=706}
 
-### Show result of an automatic configuration
+### 显示自动配置的结果 {id="show-result-of-an-automatic-configuration"}
 
-Use a timeline notification when the project or IDE settings were automatically configured, and the user might need to check the changes.
+当项目或 IDE 设置被自动配置时，使用时间线通知，并提示用户检查变更。
 
-![A notification about automatic project configuration: the workspace is restored after a branch is checked out](notification_balloon_timeline_automatic_configuration.png){width=706}
+![关于自动项目配置的通知：检出分支后恢复工作区](notification_balloon_timeline_automatic_configuration.png){width=706}
 
-### Suggest an action to configure a project or an IDE
+### 建议配置项目或 IDE 的操作 {id="suggest-an-action-to-configure-a-project-or-an-ide"}
 
-Use a suggestion notification to promote an action for project or IDE configuration when not taking this action might lead to less optimal functioning or errors.
+使用建议通知，当不采取该操作可能导致功能不佳或错误时，推广配置项目或 IDE 的操作。
 
-![Two examples of a suggestion notification for project or IDE configuration: Windows Defender affecting the IDE with a suggestion to explude a project from it, and a suggestion for switching the UI to an available language](notification_balloon_suggestion_configuration.png){width=706}
+![两个项目或 IDE 配置的建议通知示例：Windows Defender 影响 IDE，建议将项目从其排除；建议切换到可用的语言](notification_balloon_suggestion_configuration.png){width=706}
 
-### Request user input
+### 请求用户输入 {id="request-user-input"}
 
-Use a suggestion notification to ask the user for an additional input or action that is not connected to their own workflows.
+使用建议通知，请求用户输入额外信息或操作，这些操作与用户自身工作流无关。
 
-![Two suggestion notifications for requiring user input: a request to fill a survey and a notice about a discount for PhpStorm](notification_balloon_suggestion_request_input.png){width=706}
-
-
-## How to use
-
-### Sticky or timed
-
-**Sticky** notifications stay on screen until the user clicks any of its actions or closes it.
-By default, use this behavior for [suggestion notifications](#suggestion-and-timeline-notifications).
-
-**Timed** notifications stay on screen for 10 seconds and then hide.
-By default, use this behavior for [timeline notifications](#suggestion-and-timeline-notifications).
-
-Change the default behavior if it makes sense in a particular use case.
+![两个需要用户输入的建议通知：请求填写调查问卷，关于 PhpStorm 的折扣提示](notification_balloon_suggestion_request_input.png){width=706}
 
 
-### Message severity
+## 使用方法 {id="how-to-use"}
 
-#### Error
+### 粘性或定时 {id="sticky-or-timed"}
 
-Use to inform of a critical event or state that might disrupt the user experience.
+**粘性**通知在用户点击其操作或关闭之前一直保留在屏幕上。
+默认情况下，为 [建议通知](#suggestion-and-timeline-notifications) 使用此行为。
 
-![An error notification about a plugin being suspended because it requires another plugin that is missing](notification_balloon_severity_error.png){width=706}
+**定时**通知在屏幕上显示 10 秒后自动隐藏。
+默认情况下，为 [时间线通知](#suggestion-and-timeline-notifications) 使用此行为。
 
-#### Warning
+如果在特定使用场景下合理，可更改默认行为。
 
-Use in case an event or state might slow down the user's work or require an action to fix the project or IDE settings.
 
-![A warning notification about IDE shortcuts conflicting with macOS shortcuts](notification_balloon_severity_warning.png){width=706}
+### 通知严重性 {id="message-severity"}
 
-#### Information
+#### 错误 {id="error"}
 
-Use in all other cases.
+用于提示可能破坏用户体验的关键事件或状态。
 
-![An information notification requesting to fill a survey about a plugin](notification_balloon_severity_info.png){width=706}
+![关于插件被挂起的错误通知，原因是该插件依赖的其他插件缺失](notification_balloon_severity_error.png){width=706}
+
+#### 警告 {id="warning"}
+
+用于提示可能减缓用户工作或需要采取行动来修复项目或 IDE 设置的事件或状态。
+
+![关于 IDE 快捷键与 macOS 快捷键冲突的警告通知](notification_balloon_severity_warning.png){width=706}
+
+#### 信息 {id="information"}
+
+用于所有其他情况。
+
+![请求填写插件调查问卷的信息通知](notification_balloon_severity_info.png){width=706}
 
 <br/>
 
-When possible, use a plugin or functionality icon instead of the <control>Info</control> icon.
-This helps identifing the source of the notification quicker.
+尽可能使用插件或功能图标代替 <control>Info</control> 图标。
+这有助于更快地识别通知的来源。
 
-![Two notifications with dedicated icons instead of the generic info icon: database connection found with the database icon and suggested plugins found with the generic plugin icon](notification_balloon_plugin_icon.png){width=706}
-
-
-### Text
-
-#### Writing
-
-[Write short and clear](writing_short.md) as notifications have limited space and may appear for a short time.
-
-Use sentence case for both the title and the body.
-
-Follow the [punctuation rules](punctuation.md).
-
-#### Title
-Describe the event and the context in which it occurred.
-The context could be the name of a plugin, library, or functionality.
-
-#### Body
-Provide the details on the event or system state to help users decide what to do next.
-Consider answering these questions:
-* What was the cause of this state?
-* What are the consequences?
-* What is affected: files, libraries, versions, plugins, etc.?
-
-#### Using only title or body
-
-Use only the title when it is short and fits in one line.
-
-![A notification with the title only about the number of files updated after git pull](notification_balloon_title_only.png){width=706}
-
-Use only the body text when it fits in two lines and the title would duplicate its meaning.
-
-<format color="Green" style="bold">Correct</format>
-
-![A notification with the body only about the workspace being restored after branch checkout](notification_balloon_body_only_correct.png){width=706}
-
-<format color="Red" style="bold">Incorrect</format>
-
-![The same notification as above but with duplicating information in the title](notification_balloon_body_only_incorrect.png){width=706}
-
-#### Long messages are collapsed
-
-Only the first two lines of the body text are visible by default, the rest is shown when expanded.
-Place the most important information in the beginning of the body text so it is visible by default.
-
-![A notification about Windows Defender slowing down the IDE in the collapsed and expanded states. The notification body is long and takes 9 lines](notification_balloon_body_two_lines.png){width=706}
+![两个带有专用图标的通知：数据库连接使用数据库图标，建议插件使用通用插件图标](notification_balloon_plugin_icon.png){width=706}
 
 
-### Actions
+### 文本 {id="text"}
 
-Add actions to help users take the next steps: fix a problem, view relevant information, configure settings, etc.
+#### 写作 {id="writing"}
+
+[写得简短且清晰](writing_short.md) 因为通知空间有限且可能仅显示短暂时间。
+
+标题和正文均使用句子大小写。
+
+遵循 [标点符号规则](punctuation.md) 的规范。
+
+#### 标题 {id="title"}
+描述事件及其发生上下文。
+上下文可以是插件、库或功能的名称。
+
+#### 正文 {id="body"}
+提供事件或系统状态的详细信息，以帮助用户决定下一步该做什么。
+请考虑回答以下问题：
+* 这种状态的成因是什么？
+* 会产生什么后果？
+* 哪些内容受到影响：文件、库、版本、插件等？
+
+#### 仅使用标题或正文 {id="using-only-title-or-body"}
+
+当标题简短且能容纳在一行时，仅使用标题。
+
+![仅包含标题的通知，关于 git pull 后更新的文件数量](notification_balloon_title_only.png){width=706}
+
+当正文能容纳两行且标题会重复其含义时，仅使用正文文本。
+
+<format color="Green" style="bold">正确</format>
+
+![仅包含正文的通知，关于分支检出后工作区被恢复](notification_balloon_body_only_correct.png){width=706}
+
+<format color="Red" style="bold">错误</format>
+
+![与上述通知相同，但标题中重复了信息内容](notification_balloon_body_only_incorrect.png){width=706}
+
+#### 长消息会被折叠 {id="long-messages-are-collapsed"}
+
+默认仅可见正文文本的前两行，其余内容在展开后显示。
+将最重要的信息放在正文开头，以确保默认可见。
+
+![一个关于 Windows Defender 在折叠和展开状态下减慢 IDE 的通知，通知内容较长，占用 9 行](notification_balloon_body_two_lines.png){width=706}
 
 
-#### Number of actions
+### 操作 {id="actions"}
 
-The preferable number of actions is two, as it is easier for the user to choose.
-If more than two actions are useful, place the most likely to be used first, and hide the others under the <control>More</control> dropdown:
-
-![The Windows Defender notification with the primary action "Exclude folders" on the left and 3 more actions under the "More" dropdown link](notification_balloon_more_actions.png){width=706}
+为帮助用户采取下一步操作添加操作：修复问题、查看相关信息、配置设置等。
 
 
-#### Actions in error and warning notifications
-If the notification reports an error or warning, always provide an action to help users fix the problem:
+#### 操作数量 {id="number-of-actions"}
 
-![An error notification about the plugin being suspended because it requires another plugin to work with actions "Manage plugins" and "Disable the suspended plugin"](notification_balloon_error_actions.png){width=706}
+推荐的操作数量为两个，因为用户更容易做出选择。
+如果有用的操作超过两个，将最可能被使用的操作置于首位，并将其余操作隐藏在 <control>More</control> 下拉菜单中：
 
-If no actions are available, provide more details in the body text: how to fix or what was the cause.
-
-<format color="Green" style="bold">Correct</format>
-
-![A notification about a plugin being incompatible with the current IDE version with a suggestion to update the plugin](notification_balloon_error_actions_text_correct.png){width=706}
-
-<format color="Red" style="bold">Incorrect</format>
-
-![The name notification but without the suggestion to update the plugin](notification_balloon_error_actions_text_incorrect.png){width=706}
+![包含“排除文件夹”作为主要操作的 Windows Defender 通知，左侧显示，并在“更多”下拉链接下提供 3 个额外操作](notification_balloon_more_actions.png){width=706}
 
 
-#### The "Don't show again" action
+#### 错误和警告通知中的操作 {id="actions-in-error-and-warning-notifications"}
+如果通知报告了错误或警告，始终提供一个操作以帮助用户解决问题：
 
-If the notification is informational, and there is a possibility it might appear too often, add the <control>Don’t show again</control> action:
+![一个关于插件被暂停的通知，原因是该插件需要另一个插件配合使用，操作包括“管理插件”和“禁用已暂停的插件”](notification_balloon_error_actions.png){width=706}
 
-![A notification about a database connection found with the "Don't show again link"](notification_balloon.png){width=706}
+如果没有可用的操作，请在正文内容中提供更多细节：如何修复或问题的根源是什么。
+
+<format color="Green" style="bold">正确</format>
+
+![一个关于插件与当前 IDE 版本不兼容的通知，并建议更新插件](notification_balloon_error_actions_text_correct.png){width=706}
+
+<format color="Red" style="bold">错误</format>
+
+![名称通知，但未包含更新插件的建议](notification_balloon_error_actions_text_incorrect.png){width=706}
 
 
-#### Capitalization
+#### “不再显示”操作 {id="the-don-t-show-again-action"}
 
-Use sentence capitalization for all actions in notification balloons.
+如果通知是信息性提示，且存在频繁出现的可能性，添加 <control>Don’t show again</control> 操作：
+
+![一个关于发现数据库连接的通知，包含“不再显示此信息”链接](notification_balloon.png){width=706}
+
+
+#### 大小写规范 {id="capitalization"}
+
+通知气泡中所有操作均使用句子大写格式。
 
 
 
-## Naming a notification group
+## 为通知组命名 {id="naming-a-notification-group"}
 
-Each notification balloon belongs to a group.
-Groups can be seen in <ui-path>Settings | Appearance & Behavior | Notifications</ui-path>.
+每个通知气泡属于一个组。
+组可以在 <ui-path>Settings | Appearance & Behavior | Notifications</ui-path> 中查看。
 
-To name a notification group, follow these rules:
+命名通知组需遵循以下规则：
 
-* Name the group with an ending to the phrase "Notifications in this group notify the user about…".
-  Examples: _Automatic indent detection_, _Content root duplicates_.
-* If a name about a particular process or event cannot be given, use the name of a subsystem or plugin.
-  Examples: _HTTP Client_, _Power Save Mode_.
-* When a group contains notifications about errors or problems, do not use a verb.
-  Example: _Debugger errors_, not _Debugger errors ~~found~~_.
-* Do not use words "notification" or "group".
-  They are implied from the settings context.
+* 使用以“本组通知向用户传达关于……”结尾的短语来命名该组。
+  示例：_Automatic indent detection_，_Content root duplicates_。
+* 如果无法为特定过程或事件命名，则使用子系统或插件的名称。
+  示例：_HTTP Client_，_Power Save Mode_。
+* 当组包含关于错误或问题的通知时，不要使用动词。
+  示例：_Debugger errors_，而不是 _Debugger errors ~~found~~_。
+* 不要使用“notification”或“group”这两个词。
+  这些词已在设置上下文中隐含。
 

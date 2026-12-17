@@ -3,162 +3,162 @@
 <!DOCTYPE topic SYSTEM "https://resources.jetbrains.com/writerside/1.0/xhtml-entities.dtd">
 <topic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
-       id="execution_contexts" title="Execution Contexts">
+       id="execution_contexts" title="执行上下文">
 
-    <title>Execution Contexts</title>
-    <link-summary>Tracking execution progress, checking for cancellations, and switching between different execution contexts.</link-summary>
+    <title>执行上下文</title>
+    <link-summary>跟踪执行进度、检查取消请求以及在不同执行上下文之间切换。</link-summary>
 
-    <p>The IntelliJ Platform provides APIs that allow tracking the progress of background processes and canceling their
-        execution when they are canceled by a user, or they become obsolete due to some changes in the data model.</p>
+    <p>IntelliJ 平台提供了 API，用于跟踪后台进程的执行进度并取消其
+        在被用户取消或由于数据模型的某些变更而变得过时时执行。</p>
 
-    <p>Available execution contexts differ depending on the IntelliJ Platform version.
-        For the details, select the required tab below.</p>
+    <p>可用的执行上下文会根据 IntelliJ 平台版本的不同而有所差异。
+        详情请在下方选择所需的选项卡。</p>
 
     <tabs group="execution-contexts">
         <tab title="2024.2+" group-key="2024.2">
-            <p>Background processes can be executed in two contexts:</p>
+            <p>后台任务可以在两种上下文中执行：</p>
             <list>
-                <li><a anchor="coroutine-execution-context"/> — available since 2024.2</li>
-                <li><a anchor="progress-indicator"/> — obsolete since 2024.1</li>
+                <li><a anchor="coroutine-execution-context"/> — 自 2024.2 版本起可用</li>
+                <li><a anchor="progress-indicator"/> — 自 2024.1 版本起已过时</li>
             </list>
 
             <snippet id="progress-indicator-migration-note">
-                <p>Currently, the Progress Indicator context is the most widely used approach in the IntelliJ Platform.
-                    As the platform's execution model moves towards <a href="launching_coroutines.md">coroutines</a>, this approach
-                    can be considered obsolete.</p>
+                <p>目前，进度指示器上下文是 IntelliJ 平台中最广泛使用的方案。
+                    随着平台执行模型向 <a href="launching_coroutines.md"> 协程 </a> 演进，该方案
+                    可被视为已过时。</p>
             </snippet>
 
-            <p>Starting with 2024.2, it is recommended to execute new code in the <a anchor="coroutine-execution-context"/>.</p>
+            <p>自 2024.2 版本起，建议在 <a anchor="coroutine-execution-context"/> 中执行新代码。</p>
 
             <snippet id="sections-note">
-                <p>The following sections explain the contexts and provide information about process cancellation, progress
-                    tracking, and switching between contexts.</p>
+                <p>下列部分将解释这些上下文，并提供有关进程取消、进度跟踪以及在上下文间切换的信息。
+                    跟踪，以及在不同上下文之间切换。</p>
             </snippet>
 
-            <chapter title="Coroutine Execution Context" id="coroutine-execution-context">
+            <chapter title="协程执行上下文" id="coroutine-execution-context">
                 <primary-label ref="2024.2"/>
 
                 <tip>
-                    Suspending and Blocking contexts available in 2024.1 have been unified into the Coroutine Execution Context.
-                    See the <a href="https://youtrack.jetbrains.com/issue/IJPL-445/Reconsider-blockingContext">
-                    <i>Reconsider blockingContext</i></a> issue for more details.
+                    2024.1 版本中可用的挂起和阻塞上下文已统一到协程执行上下文。
+                    请参阅 <a href="https://youtrack.jetbrains.com/issue/IJPL-445/Reconsider-blockingContext">
+                    <i>请重新考虑 blockingContext</i></a> 问题以获取更多细节。
                 </tip>
 
-                <p>Code <a href="launching_coroutines.md">executed in Kotlin coroutines</a> is executed in the Coroutine Execution Context.
-                    Since 2024.2, coroutines are recommended for executing background tasks to maximize CPU utilization.
-                    Note that executing code in coroutines is possible only with <a href="using_kotlin.md">Kotlin</a>.
+                <p><a href="launching_coroutines.md">在 Kotlin 协程中运行</a>的代码使用协程执行上下文。
+                    自 2024.2 版本起，为最大化 CPU 利用率，建议使用协程执行后台任务。
+                    注意，仅当使用 <a href="using_kotlin.md">Kotlin</a> 时，才能在协程中执行代码。
                 </p>
 
                 <p>
-                    While code executed in the Coroutine Execution Context should use suspending functions,
-                    sometimes it is required to call non-suspending/blocking APIs that use methods such as
-                    <code>ProgressManager.checkCanceled()</code> or <code>ModalityState.defaultModalityState()</code>.
-                    Since 2024.2, these methods work as expected without the need to switch to the Blocking Context
-                    explicitly with <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/coroutines.kt">
-                        <code>blockingContext()</code></a> (in 2024.2+, it is effectively a no-operation function).
+                    在协程执行上下文中执行的代码应使用挂起函数，
+                    有时需要调用非挂起/阻塞 API，这些 API 使用诸如
+                    <code>ProgressManager.checkCanceled()</code> 或 <code>ModalityState.defaultModalityState()</code> 的方法。
+                    自 2024.2 版本起，这些方法正常工作，无需显式切换到阻塞上下文
+                    明确地使用 <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/coroutines.kt">
+                        <code>blockingContext()</code></a>（在 2024.2+ 版本中，实际上是一个无操作函数）。
                 </p>
 
                 <tip>
-                    <p>Inspection
+                    <p>检查
                         <control>Plugin DevKit | Code | Forbidden in suspend context method usage</control>
-                        reports calling blocking code from Suspending Context.
-                        While this is not an error, it is recommended to use suspending counterparts if they exist.
+                        报告在挂起上下文中调用阻塞代码。
+                        虽然这不是错误，但如果存在挂起对应方法，建议使用挂起版本。
                     </p>
                 </tip>
             </chapter>
         </tab>
 
         <tab title="2024.1" group-key="2024.1">
-            <p>Background processes can be executed in three contexts:</p>
+            <p>后台任务可以在三种上下文中执行：</p>
             <list>
-                <li><a anchor="suspending-context-coroutines"/> — available since 2024.1</li>
+                <li><a anchor="suspending-context-coroutines"/>—— 自 2024.1 版本起可用</li>
                 <li><a anchor="blocking-context"/></li>
-                <li><a anchor="progress-indicator"/> — obsolete since 2024.1</li>
+                <li><a anchor="progress-indicator"/> — 自 2024.1 版本起已过时</li>
             </list>
             <include from="execution_contexts.topic" element-id="progress-indicator-migration-note"/>
 
-            <p>Starting with 2024.1, it is recommended to execute new code in the
-                <a anchor="suspending-context-coroutines">Suspending Context</a>.</p>
+            <p>自 2024.1 版本起，建议在
+                <a anchor="suspending-context-coroutines"> 挂起上下文 </a> 中执行新代码。</p>
 
             <include from="execution_contexts.topic" element-id="sections-note"/>
 
-            <chapter title="Suspending Context (Coroutines)" id="suspending-context-coroutines">
+            <chapter title="暂停上下文（协程）" id="suspending-context-coroutines">
                 <primary-label ref="2024.1"/>
-                <p>Code <a href="launching_coroutines.md">executed in Kotlin coroutines</a> is executed in the Suspending Context.
-                    Since 2024.1, this context is recommended for executing background tasks to maximize CPU utilization.
-                    Note that executing code in coroutines is possible only with <a href="using_kotlin.md">Kotlin</a>.
+                <p>以 Kotlin 协程 <a href="launching_coroutines.md"> 执行的代码 </a> 是在挂起上下文中执行的。
+                    自 2024.1 版本起，推荐在该上下文中执行后台任务，以最大化 CPU 利用率。
+                    注意，仅当使用 <a href="using_kotlin.md">Kotlin</a> 时，才能在协程中执行代码。
                 </p>
-                <p>In the Suspending Context, methods such as <code>ProgressManager.checkCanceled()</code> or <code>ModalityState.defaultModalityState()</code>
-                    won't have any effect.
-                    Therefore, if their behavior is required, <a anchor="switching-between-contexts">switch to a blocking
-                        context</a>.</p>
+                <p>在挂起上下文中，诸如 <code>ProgressManager.checkCanceled()</code> 或 <code>ModalityState.defaultModalityState()</code>
+                    的方法将不会产生任何效果。
+                    因此，如果需要其行为，<a anchor="switching-between-contexts"> 切换到阻塞
+                        上下文 </a>。</p>
                 <tip>
-                    <p>Inspection
+                    <p>检查
                         <control>Plugin DevKit | Code | Forbidden in suspend context method usage</control>
-                        reports calling blocking code from the Suspending Context.
+                        报告在挂起上下文（Suspending Context）中调用阻塞代码的情况。
                     </p>
                 </tip>
             </chapter>
 
-            <chapter title="Blocking Context" id="blocking-context">
-                <p>Executing tasks in the Blocking Context means executing them on a thread without access to the <a
-                        anchor="suspending-context-coroutines">coroutine context</a> (basically, in non-suspending functions)
-                    and not under the <a anchor="progress-indicator"/>.
-                    Such tasks can still be canceled, but they can't report progress.</p>
-                <p>Plugins should not execute new code in the Blocking Context.
-                    Always prefer executing tasks in the <a anchor="suspending-context-coroutines">Suspending Context</a>
-                    or under the <a anchor="progress-indicator"/> if a plugin cannot use Kotlin.</p>
+            <chapter title="阻塞上下文" id="blocking-context">
+                <p>在阻塞上下文（Blocking Context）中执行任务意味着在没有访问 <a
+                        anchor="suspending-context-coroutines"> 协程上下文 </a>（基本上是在非挂起函数中）的线程上执行。
+                    并且不在 <a anchor="progress-indicator"/> 中。
+                    这样的任务仍然可以被取消，但无法报告进度。</p>
+                <p>插件不应在阻塞上下文中执行新代码。
+                    始终优先在 <a anchor="suspending-context-coroutines"> 挂起上下文中执行任务。</a>
+                    或在 <a anchor="progress-indicator"/> 下执行，如果插件无法使用 Kotlin。</p>
                 <tip>
-                    <p>Functions which schedule execution via
+                    <p>使用调度执行的函数
                         <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java">
                             <code>Application.executeOnPooledThread()</code></a>
-                        and similar methods, and which rely on
+                        以及类似方法，并依赖于
                         <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressManager.java">
-                            <code>ProgressManager.checkCanceled()</code></a> should be annotated with
+                            <code>ProgressManager.checkCanceled()</code></a> 的函数应标注为
                         <a href="%gh-ic%/platform/core-api/src/com/intellij/util/concurrency/annotations/RequiresBlockingContext.kt">
-                            <code>@RequiresBlockingContext</code></a> to inform clients about the required switch to
-                        the Blocking Context.</p>
-                    <p>Inspection
+                            <code>@RequiresBlockingContext</code></a> 以通知客户端需要切换到
+                        阻塞上下文。</p>
+                    <p>检查
                         <control>Plugin DevKit | Code | Calling method should be annotated with @RequiresBlockingContext
-                        </control> reports missing annotations.
+                        </control> 会报告缺失的注解。
                     </p>
                 </tip>
             </chapter>
         </tab>
     </tabs>
 
-    <chapter title="Progress Indicator" id="progress-indicator">
+    <chapter title="进度指示器" id="progress-indicator">
         <primary-label ref="obsolete-2024.1"/>
-        <p>Code executed via the Progress API
+        <p>通过进度 API 执行的代码
             (<a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressManager.java"><code>ProgressManager</code></a>,
             <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressIndicator.java"><code>ProgressIndicator</code></a>,
-            etc.)
-            is executed in the Progress Indicator execution context.
-            See the <a href="background_processes.md" anchor="progress-api"/> section for details.</p>
-        <tip title="Obsolete approach since 2024.1">
-            <p>Executing code under the Progress Indicator is obsolete since 2024.1.
-                It is advised to use Kotlin coroutines in new code.</p>
-            <p>Please note that obsolete status does not mean deprecation.
-                Executing code using the Progress API is still allowed, but coroutines are recommended as a more
-                performant solution.</p>
+            等等）。
+            在 Progress Indicator 执行上下文中执行。
+            请参阅 <a href="background_processes.md" anchor="progress-api"/> 部分以获取详细信息。</p>
+        <tip title="自 2024.1 版本起已弃用">
+            <p>自 2024.1 版本起，使用进度指示器执行代码已过时。
+                建议在新代码中使用 Kotlin 协程。</p>
+            <p>请注意，过时状态并不意味着已弃用。
+                仍可通过进度 API 执行代码，
+                但建议使用性能更好的协程。</p>
         </tip>
     </chapter>
 
-    <chapter title="Execution Contexts APIs" id="execution-contexts-apis">
-        <chapter title="Cancellation Check" id="cancellation-check">
-            <p>The following table presents APIs to use for checking whether a task was canceled in different execution
-                contexts.</p>
+    <chapter title="执行上下文 API" id="execution-contexts-apis">
+        <chapter title="取消检查" id="cancellation-check">
+            <p>下表列出了在不同执行上下文中
+                检查任务是否已取消时可用的 API。</p>
 
             <tip>
-                See <a href="background_processes.md#cancellation">Background Processes: Cancellation</a> for
-                general cancellation mechanism explanation.
+                请参阅 <a href="background_processes.md#cancellation">后台任务的取消机制</a> 以了解
+                通用取消机制的说明。
             </tip>
 
             <tabs group="execution-contexts">
                 <tab title="2024.2+" group-key="2024.2">
                     <table style="header-column">
                         <tr>
-                            <td width="17%">Coroutine Execution Context</td>
+                            <td width="17%">协程执行上下文</td>
                             <td>
                                 <list>
                                     <li><a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/coroutines.kt">
@@ -170,7 +170,7 @@
                         </tr>
                         <snippet id="cancellation-check-progress-indicator-row">
                             <tr>
-                                <td>Progress&nbsp;Indicator</td>
+                                <td>进度 &nbsp; 指示器</td>
                                 <td>
                                     <list>
                                         <li><a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressIndicator.java">
@@ -186,25 +186,25 @@
                 <tab title="2024.1" group-key="2024.1">
                     <table style="header-column">
                         <tr>
-                            <td width="17%">Suspending Context</td>
+                            <td width="17%">挂起 Context</td>
                             <td>
                                 <list>
                                     <li><a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/ensure-active.html"><code>ensureActive()</code></a>
-                                        from Kotlin coroutine's API</li>
+                                        来自 Kotlin 协程的 API</li>
                                 </list>
 
                                 <warning>
-                                    Note that
+                                    注意
                                     <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressManager.java"><code>ProgressManager.checkCanceled()</code></a>
-                                    does not work in the Suspending Context.
-                                    To enable it,
-                                    <a anchor="switching-between-contexts">switch to <code>blockingContext()</code></a>,
-                                    if it is not possible to change the code.
+                                    在挂起上下文中不生效。
+                                    为了启用它，
+                                    <a anchor="switching-between-contexts"> 切换到 <code>blockingContext()</code></a>，
+                                    如果无法修改代码。
                                 </warning>
                             </td>
                         </tr>
                         <tr>
-                            <td>Blocking Context</td>
+                            <td>阻塞上下文</td>
                             <td>
                                 <list>
                                     <li><a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressManager.java"><code>ProgressManager.checkCanceled()</code></a></li>
@@ -217,36 +217,36 @@
             </tabs>
         </chapter>
 
-        <chapter title="Progress Reporting" id="progress-reporting">
-            <p>The following table presents the possibilities and APIs to use for reporting progress in different
-                execution contexts.</p>
+        <chapter title="进度报告" id="progress-reporting">
+            <p>以下表格列出了在不同执行上下文中报告进度的可能方式和 API。
+                执行上下文。</p>
 
             <tabs group="execution-contexts">
                 <tab title="2024.2+" group-key="2024.2">
                     <table style="header-column">
                         <tr>
-                            <td width="17%">Coroutine Execution Context</td>
+                            <td width="17%">协程执行上下文</td>
                             <snippet  id="progress-reporting-coroutine-execution-context-cell">
                                 <td>
                                     <list>
                                         <li><a href="%gh-ic%/platform/util/progress/src/impl/ProgressStep.kt"><code>ProgressStep</code></a>
-                                            - a step-based progress reporting (see its KDoc for details)
+                                            - 基于步骤的进度报告（详情请参阅其 KDoc 文档）
                                         </li>
                                         <li><a href="%gh-ic%/platform/util/progress/src/RawProgressReporter.kt"><code>RawProgressReporter</code></a>
-                                            - a raw text, details, and fraction reporting (invoked via <a
-                                                    href="%gh-ic%/platform/util/progress/src/steps.kt"><code>reportRawProgress()</code></a>)
+                                            - 原始文本、详细信息和分数报告（通过 <a
+                                                    href="%gh-ic%/platform/util/progress/src/steps.kt"><code>reportRawProgress()</code></a> 触发）
                                         </li>
                                     </list>
                                     <p>
-                                        Any <a href="%gh-ic%/platform/util/progress/src/steps.kt"><code>report*Progress()</code></a>
-                                        function must be used inside <code>withBackgroundProgress()</code>, <code>withModalProgress()</code>,
-                                        or <code>runWithModalProgressBlocking()</code> from <a
+                                        任何 <a href="%gh-ic%/platform/util/progress/src/steps.kt"><code>report*Progress()</code></a>
+                                        或 <code>withBackgroundProgress()</code> 中 <code>withModalProgress()</code> 内使用
+                                        或从 <code>runWithModalProgressBlocking()</code> 中获取 <a
                                             href="%gh-ic%/platform/progress/shared/src/tasks.kt">
                                         <path>tasks.kt</path>
                                     </a>.
-                                        Otherwise, if there is no reporter in the context, using <code>report*Progress()</code> will
-                                        have no effect.
-                                        Example:
+                                        否则，如果上下文中没有报告器，则使用 <code>report*Progress()</code> 将无任何效果
+                                        没有影响。
+                                        示例：
                                     </p>
                                     <code-block lang="kotlin">
                                     withBackgroundProgress(...) { // or other
@@ -262,14 +262,14 @@
                         </tr>
                         <snippet id="progress-reporting-progress-indicator-row">
                             <tr>
-                                <td>Progress&nbsp;Indicator</td>
+                                <td>进度 &nbsp; 指示器</td>
                                 <td>
                                     <a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressIndicator.java"><code>ProgressIndicator</code>'s</a>
-                                    or <a
-                                        href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressManager.java"><code>ProgressManager</code>'s</a>
-                                    methods
-                                    <p>See <a href="background_processes.md#tracking-progress">Background Processes: Tracking
-                                        Progress</a> for details.</p>
+                                    或 <a
+                                        href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressManager.java"><code>ProgressManager</code> 的</a>
+                                    方法
+                                    <p>请参阅 <a href="background_processes.md#tracking-progress"> 后台进程：跟踪
+                                        进度 </a> 详情。</p>
                                 </td>
                             </tr>
                         </snippet>
@@ -278,13 +278,13 @@
                 <tab title="2024.1" group-key="2024.1">
                     <table style="header-column">
                         <tr>
-                            <td width="17%">Suspending Context</td>
+                            <td width="17%">挂起 Context</td>
                             <include from="execution_contexts.topic" element-id="progress-reporting-coroutine-execution-context-cell"/>
                         </tr>
                         <tr>
-                            <td>Blocking Context</td>
+                            <td>阻塞上下文</td>
                             <td>
-                                unavailable
+                                不可用
                             </td>
                         </tr>
                         <include from="execution_contexts.topic" element-id="progress-reporting-progress-indicator-row"/>
@@ -293,26 +293,26 @@
             </tabs>
         </chapter>
 
-        <chapter title="Switching Between Contexts" id="switching-between-contexts">
-            <p>The following table presents the possibilities and APIs to use for switching between different execution
-                contexts.</p>
+        <chapter title="在上下文之间切换" id="switching-between-contexts">
+            <p>以下表格列出了在不同执行模式之间切换的可能选项和API。
+                检查任务是否已取消时可用的 API。</p>
 
             <tabs group="execution-contexts">
                 <tab title="2024.2+" group-key="2024.2">
                     <table style="both">
                         <tr>
                             <td width="20%"/>
-                            <td width="40%">To Coroutine Execution Context</td>
-                            <td width="40%">To Progress Indicator</td>
+                            <td width="40%">转向协程执行上下文</td>
+                            <td width="40%">转向进度指示器</td>
                         </tr>
                         <tr>
-                            <td>From Coroutine Execution&nbsp;Context</td>
+                            <td>从协程执行 &nbsp; 上下文</td>
                             <td>-</td>
                             <td><a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/coroutines.kt">
                                 <code>coroutineToIndicator()</code></a> <sup>1</sup></td>
                         </tr>
                         <tr>
-                            <td>From Progress&nbsp;Indicator</td>
+                            <td>从进度 &nbsp; 指示器</td>
                             <td><a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/coroutines.kt">
                                 <code>runBlockingCancellable()</code></a></td>
                             <td>-</td>
@@ -321,10 +321,10 @@
                             <td colspan="4">
                                 <sup>1</sup>
                                 <i><code>coroutineToIndicator()</code>
-                                    was originally internal and created to aid
-                                    platform migration.
-                                    It is not recommended to switch from the Coroutine Execution Context to the Progress Indicator.
-                                    Use it only if there is no other option.</i>
+                                    原本是内部使用的，创建目的是为了协助
+                                    平台迁移。
+                                    不建议从协程执行上下文切换到进度指示器。
+                                    仅在没有其他选择时使用。</i>
                             </td>
                         </tr>
                     </table>
@@ -333,26 +333,26 @@
                     <table style="both">
                         <tr>
                             <td width="17%"/>
-                            <td>To Suspending Context</td>
-                            <td>To Blocking Context</td>
-                            <td>To&nbsp;Progress&nbsp;Indicator</td>
+                            <td>转向挂起上下文</td>
+                            <td>转向阻塞上下文</td>
+                            <td>转向 &nbsp; 进度 &nbsp; 指示器</td>
                         </tr>
                         <tr>
-                            <td>From Suspending Context</td>
+                            <td>从挂起上下文</td>
                             <td>-</td>
                             <td><code>blockingContext()</code> <sup>1</sup></td>
-                            <td>unavailable <sup>3</sup></td>
+                            <td>不可用 <sup>3</sup></td>
                         </tr>
                         <tr>
-                            <td>From Blocking Context</td>
+                            <td>从阻塞上下文</td>
                             <td><code>runBlockingCancellable()</code> <sup>2</sup></td>
                             <td>-</td>
-                            <td>unavailable <sup>4</sup></td>
+                            <td>不可用 <sup>4</sup></td>
                         </tr>
                         <tr>
-                            <td>From Progress&nbsp;Indicator</td>
+                            <td>从进度 &nbsp; 指示器</td>
                             <td><code>runBlockingCancellable()</code> <sup>2</sup></td>
-                            <td>unavailable</td>
+                            <td>不可用</td>
                             <td>-</td>
                         </tr>
                         <tr>
@@ -360,41 +360,40 @@
                                 <sup>1</sup>
                                 <i><a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/coroutines.kt">
                                     <code>blockingContext()</code></a>
-                                    enables <code>ProgressManager.checkCanceled()</code>, forwards modality state, etc.
-                                    It has an opposite behavior to <code>runBlockingCancellable()</code>.
-                                    Since 2024.2, it is a no-operation function, as the Blocking Context was unified
-                                    with the Suspending Context into the Coroutine Execution Context.</i>
+                                    支持 <code>ProgressManager.checkCanceled()</code>，传递模态状态等。
+                                    它的行为与 <code>runBlockingCancellable()</code> 相反。
+                                    从 2024.2 开始，此函数不执行任何操作，因为平台已将阻塞上下文
+                                    和挂起上下文合并为协程执行上下文。</i>
                                 <br/>
 
                                 <sup>2</sup>
                                 <i><a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/coroutines.kt">
                                     <code>runBlockingCancellable()</code></a>
-                                    has an opposite behavior to <code>blockingContext()</code></i>
+                                    其行为与 <code>blockingContext()</code> 相反</i>
                                 <br/>
 
                                 <sup>3</sup>
                                 <i><a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/coroutines.kt">
                                     <code>coroutineToIndicator()</code></a>
-                                    is an internal API to aid platform migration</i>
+                                    是用于协助平台迁移的内部 API</i>
                                 <br/>
 
                                 <sup>4</sup>
                                 <i><a href="%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/coroutines.kt">
                                     <code>blockingContextToIndicator()</code></a>
-                                    is an internal API to aid platform migration</i>
+                                    是用于协助平台迁移的内部 API</i>
                             </td>
                         </tr>
                     </table>
 
-                    <p>It is only possible to:</p>
+                    <p>只支持以下两种切换方式：</p>
                     <list>
-                        <li>switch from the Blocking Context or Progress Indicator to the Suspending Context</li>
-                        <li>switch from the Suspending Context to the Blocking Context</li>
+                        <li>从阻塞上下文或进度指示器切换到挂起上下文</li>
+                        <li>从挂起上下文切换到阻塞上下文</li>
                     </list>
-                    <p>The lack of an API for switching from Suspending and Blocking contexts to the Progress Indicator is
-                        intentional.
-                        Cancellable and trackable tasks should be run in coroutines as the Progress Indicator is obsolete since
-                        2024.1.</p>
+                    <p>平台有意不提供从挂起上下文或阻塞上下文
+                        切换到进度指示器的 API。
+                        自 2024.1 起，进度指示器已过时。对于可取消且可跟踪进度的任务，请使用协程。</p>
                 </tab>
             </tabs>
 

@@ -2,9 +2,9 @@
 
 # 插件签名
 
-<link-summary>Plugin signing ensures that end users install an unmodified plugin distribution.</link-summary>
+<link-summary>插件签名可确保最终用户安装的是未经修改的插件分发包。</link-summary>
 
-插件签名是在2021.2版本发布周期中引入的一种机制，旨在提高[JetBrains Marketplace](https://plugins.jetbrains.com)以及我们所有基于IntelliJ的IDE的安全性。
+插件签名是在2021.2版本发布周期中引入的一种机制，旨在提高[JetBrains Marketplace](https://plugins.jetbrains.com)以及我们所有基于IntelliJ的IDE 的安全性。
 
 市场签名的设计目的是确保插件在发布和交付流程中不被修改。
 如果作者没有对插件进行签名或者其证书被撤销，安装过程中 IDE 将显示警告对话框。
@@ -16,11 +16,11 @@
 
 为确保文件未被修改，文件将被签名两次 - 首先由插件作者，然后由 JetBrains Marketplace。
 
-<procedure title="Signing and Verification Process">
+<procedure title="签名与验证流程">
 
 - 插件作者生成密钥对~~并将公共部分上传到 JetBrains Marketplace~~（此功能尚不可用）。
 - 构建工具在组装过程中对插件文件进行签名。
-- The user uploads the plugin distribution file to the [JetBrains Marketplace](https://plugins.jetbrains.com).
+- 用户将插件分发文件上传至 [JetBrains Marketplace](https://plugins.jetbrains.com)。
 - JetBrains Marketplace 检查用户配置文件中是否存在公钥。
 - JetBrains Marketplace 验证签名。
 - JetBrains 签名验证流程如下：
@@ -41,8 +41,8 @@ JetBrains Marketplace 使用 AWS KMS 作为签名提供程序来签署插件文�
 
 ## 签名方式 {id="signing-methods"}
 
-为了提供适合插件签名的方法，我们引入了 [Marketplace ZIP Signer](https://github.com/JetBrains/marketplace-zip-signer) 库。
-For Gradle-based projects, it can be used conveniently using the provided tasks via [](#gradle-integration).
+为了提供适合插件签名的方法，我们引入了 [市场场 ZIP 签名工具](https://github.com/JetBrains/marketplace-zip-signer) 库。
+对于基于 Gradle 的项目，可通过 [](#gradle-integration) 提供的任务方便地使用。
 此外，也可以使用独立的 [CLI工具](#cli-tool)。
 
 这两种方法都需要已存在私有证书密钥。
@@ -56,7 +56,7 @@ For Gradle-based projects, it can be used conveniently using the provided tasks 
 > password.set(providers.environmentVariable("PRIVATE_KEY_PASSWORD"))
 > ```
 >
-{style="warning" title="Storing Secrets"}
+{style="warning" title="存储敏感信息"}
 
 要生成 RSA <path>private.pem</path> 私钥，请在终端中运行 `openssl genpkey` 命令，如下所示：
 
@@ -76,10 +76,10 @@ openssl rsa\
   -out private.pem
 ````
 
-At this point, the generated <path>private.pem</path> content should be provided to the
-`signPlugin.privateKey` property
+此时，生成的 <path>private.pem</path> 内容应提供给
+`signPlugin.privateKey` 属性
 ([2.x](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-privateKey), [1.x](tools_gradle_intellij_plugin.md#tasks-signplugin-privatekey)).
-The provided password should be specified as the `signPlugin.password` property
+提供的密码应指定为 `signPlugin.password` 属性
 ([2.x](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-password), [1.x](tools_gradle_intellij_plugin.md#tasks-signplugin-password)).
 
 下一步，我们将生成一个 <path>chain.crt</path> 证书链：
@@ -93,7 +93,7 @@ openssl req\
   -out chain.crt
 ```
 
-The content of the <path>chain.crt</path> file will be used for the `signPlugin.certificateChain` property
+<path>chain.crt</path> 文件的内容将用于 `signPlugin.certificateChain` 属性
 ([2.x](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin-certificateChain), [1.x](tools_gradle_intellij_plugin.md#tasks-signplugin-certificatechain)).
 
 > 当上传公钥到JetBrains Marketplace可用时，将会添加关于基于私钥生成公钥的信息。
@@ -267,34 +267,34 @@ publishPlugin {
 </tab>
 </tabs>
 
-In the <control>Run/Debug Configuration</control> for `publishPlugin` Gradle task
+在 <control>Run/Debug Configuration</control> 中为 `publishPlugin` Gradle 任务
 ([2.x](tools_intellij_platform_gradle_plugin_tasks.md#publishPlugin), [1.x](tools_gradle_intellij_plugin.md#tasks-publishplugin)),
-provide <control>Environment Variables</control> using relevant environment variable names:
+使用相关环境变量名称提供 <control>Environment Variables</control>：
 
 ![运行/调试 配置环境变量](plugin_singing_env_variables.png)
 
 > 注意，私钥和证书链都是多行值。
 > 在提供单行字段到 <control>Environment Variables</control> 面板之前，需要先使用 Base64 编码进行转换。
 >
-> The corresponding Gradle task properties will automatically detect and decode the Base64-encoded values.
+> 对应的 Gradle 任务属性将自动检测并解码 Base64 编码的值。
 >
-{style="warning" title="Encoding Values"}
+{style="warning" title="对值进行编码"}
 
 ### CLI 命令行工具 {id=cli-tool}
 
 <tldr id="tldr">
 
-**Current Release**: %marketplace-zip-signer-version%
+**当前版本**：%marketplace-zip-signer-version%
 
-**GitHub**: [Releases & Changelog](https://github.com/JetBrains/marketplace-zip-signer/releases), [Issue Tracker](https://github.com/JetBrains/marketplace-zip-signer/issues)
+**GitHub**: [发布版本与变更日志](https://github.com/JetBrains/marketplace-zip-signer/releases), [问题跟踪器](https://github.com/JetBrains/marketplace-zip-signer/issues)
 
-**JetBrains Platform Forum**: [Marketplace](https://platform.jetbrains.com/c/marketplace/8) category
+**JetBrains 平台论坛**：[市场平台](https://platform.jetbrains.com/c/marketplace/8) 分类
 
 </tldr>
 
-CLI tool is required when not using either Gradle plugin – i.e., when working with [Themes](developing_themes.md).
+当不使用 Gradle 插件 – 即 时，需要 CLI 工具，当与 [主题](developing_themes.md) 工作时也是如此。
 
-Get the latest Marketplace ZIP Signer CLI Tool version from the GitHub Releases page.
+从 GitHub 发布页面获取最新的 Marketplace ZIP Signer CLI 工具版本。
 在下载了`<path>marketplace-zip-signer-cli.jar</path>`后，执行如下：
 
 ```bash
@@ -308,7 +308,7 @@ java -jar marketplace-zip-signer-cli.jar sign\
 
 ## 签署自定义存储库 {id="signing-for-custom-repositories"}
 
-Signing plugins hosted on a [custom plugin repository](custom_plugin_repository.md) can be achieved for added trust between the repository and installation.
+为增强仓库与安装之间的信任，可对托管在 [自定义插件仓库](custom_plugin_repository.md) 上的插件进行签名。
 不过，与市场不同，自定义仓库不会使用 JetBrains 密钥重新签署插件。
 相反，可以使用受信任的私人 CA（证书颁发机构）或自签名证书来签署和验证插件。
 
@@ -322,11 +322,11 @@ Signing plugins hosted on a [custom plugin repository](custom_plugin_repository.
 
 ### 使用受信任的内部 CA {id="using-a-trusted-internal-ca"}
 
-如果有内部 CA 可用，您可以使用它来生成用于签署的证书。
+如果有内部 CA 可用，你可以使用它来生成用于签署的证书。
 在选择这种方法时，证书链在链的末尾包括根 CA 的公钥。
 
 采用这种方法，可能已经存在并可以使用现有的内部 TrustStore。
-在选择 TrustStore 时，请确保 CA 受限于您信任的内部 CA。
+在选择 TrustStore 时，请确保 CA 受限于你信任的内部 CA。
 使用带有公共 CA 的 TrustStore 可能会使用户面临攻击风险。
 
 如果无法将 TrustStore 添加到用户的环境中，用户也可以将根 CA 的公钥添加到 <ui-path>Settings | Plugins | Manage Plugin Certificates</ui-path> 中。
@@ -334,9 +334,9 @@ Signing plugins hosted on a [custom plugin repository](custom_plugin_repository.
 ### 使用自签名证书 {id="using-self-signed-certificates"}
 
 如果没有内部 CA，使用自签名证书是一个选择。
-要生成密钥和公钥，请参见：[生成私钥](#generate-private-key)。
+要生成密钥和公钥，请参阅：[生成私钥](#generate-private-key)。
 
-如果要向用户提供一个 TrustStore，您可以使用 `keytool` 生成一个，使用公钥：
+如果要向用户提供一个 TrustStore，你可以使用 `keytool` 生成一个，使用公钥：
 
 ```bash
 keytool -import -alias IdeaPlugin -file chain.crt -keystore pluginKeystore.jks -storepass changeit

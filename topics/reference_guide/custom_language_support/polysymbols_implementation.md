@@ -1,126 +1,126 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Implementing Poly Symbols
+# 实现 Poly Symbols
 <primary-label ref="2025.2"/>
 
-<link-summary>Implementation details for the Poly Symbols API.</link-summary>
+<link-summary>Poly Symbols API 的实现细节。</link-summary>
 
-The core element of the framework is a [`PolySymbol`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/PolySymbol.kt).
-It is identified through `name` and `kind` properties.
-The symbol has a very generic meaning and may represent a variable in some language, or an endpoint of some web server, or a file.
+框架的核心元素是 [`PolySymbol`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/PolySymbol.kt)。
+它通过 `name` 和 `kind` 属性进行识别。
+符号可以表示编程语言中的变量、Web 服务器的端点或文件等多种对象。
 
-The symbol lifecycle is limited to a single read action.
-To ensure its survival between read actions, use `PolySymbol.createPointer()` to create a symbol pointer.
-Provided the symbol remains valid, dereferencing the pointer will return a new instance of the symbol.
-It should be noted that during a write action, the symbol might not survive a PSI tree commit.
-Therefore, creating a pointer prior to the commit and dereferencing it post-commit is advised.
+符号仅在单次读操作内有效。
+要在多次读操作之间保留对符号的引用，请使用 `PolySymbol.createPointer()` 创建符号指针。
+如果符号仍然有效，解引用指针会返回该符号的新实例。
+执行写操作时，提交 PSI 树可能导致符号失效。
+因此，建议在提交前创建指针，在提交后解引用该指针。
 
-Symbols, which share some common characteristics, should be grouped using the same `kind`.
-The symbol `kind` consists of a `namespace`, which roughly indicates a language or a framework the symbol belongs to,
-and a `kindName`, which roughly indicates what the symbol's basic characteristics are.
+具有某些共同特征的符号应使用相同的 `kind` 进行分组。
+符号 `kind` 包含一个 `namespace`，大致表示该符号所属的语言或框架，
+以及一个 `kindName`，大致表示该符号的基本特征。
 
-Examples:
-- a CSS property: `namespace: CSS`, `kindName: properties`
-- a Java class: `namespace: Java`, `kindName: classes`
-- a plugin extension: `namespace: ij-plugin`, `kindName: extensions`
+示例：
+- 一个 CSS 属性：`namespace: CSS`, `kindName: properties`
+- 一个 Java 类：`namespace: Java`, `kindName: classes`
+- 一个插件扩展：`namespace: ij-plugin`, `kindName: extensions`
 
-A Poly Symbol can originate from source code analysis, or it can be a symbol statically defined through [Web Types](polysymbols_web_types.md) (JSON) or some other custom format.
+多态符号可以来源于源代码分析，也可以是通过 [Web 类型](polysymbols_web_types.md)（JSON）或其他自定义格式静态定义的符号。
 
-Consumers of symbols should avoid casting the `PolySymbol` to some other specialized interface,
-as it prevents third party symbol providers from customizing symbols or providing additional symbols.
-Instead, symbols should use the `PolySymbol.Property` annotation to define property value getters
-and `PolySymbol.get` operator to retrieve values.
+符号的消费者应避免将 `PolySymbol` 转换为其他特定的接口，
+因为这会阻止第三方符号提供者自定义符号或提供额外的符号。
+相反，符号应使用 `PolySymbol.Property` 注解来定义属性值获取器
+并使用 `PolySymbol.get` 操作符来检索值。
 
-## General Properties
+## 通用属性 {id="general-properties"}
 
-`PolySymbol` has a number of properties which are used across IDE features:
+`PolySymbol` 拥有若干属性，这些属性被多个 IDE 功能所使用：
 
 {style="full"}
 `kind`
-: Describes which group of symbols (kindName) within the particular language or concept (namespace) the symbol belongs to.
+: 描述符号属于特定语言或概念（命名空间）中的哪个符号组（kindName）。
 
 `name`
-: The name of the symbol.
-If the symbol does not have a pattern, the name will be used as-is for matching.
+: 符号的名称。
+如果符号没有模式，则名称将直接用于匹配。
 
 `icon`
-: An optional icon associated with the symbol, which is going to be used across the IDE.
-If none is specified, a default icon of the `origin` will be used, and if that’s not available, a default icon for symbol `namespace` and `kind`.
+: 与符号关联的可选图标，该图标将在整个 IDE 中使用。
+如果未指定，则使用符号的默认图标 `origin`，如果该图标不可用，则使用符号 `namespace` 和 `kind` 的默认图标。
 
 `priority`
-: Symbols with higher priority will have precedence over those with lower priority when matching is performed.
-Symbols with higher priority will also show higher on the completion list.
+: 匹配时，优先级更高的符号将优先于优先级更低的符号。
+优先级更高的符号在补全列表中也会显示得更靠前。
 
 `apiStatus`
-: Documents API status of the symbol.
-It is one of the sub-interfaces of [`PolySymbolApiStatus`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/PolySymbolApiStatus.kt):
-`Stable`, `Experimental` or `Deprecated`.
-Deprecated symbols are appropriately highlighted in the code editor, code completion, and quick documentation.
+: 符号的文档 API 状态。
+它是 [`PolySymbolApiStatus`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/PolySymbolApiStatus.kt) 的一个子接口：
+`Stable`、`Experimental` 或 `Deprecated`。
+已弃用的符号在代码编辑器、代码补全和快速文档中会得到适当的高亮显示。
 
 `modifiers`
-: A set of symbol modifiers.
-The framework contains constants for many modifiers known from various programming languages.
-However, implementations are free to define other modifiers using `PolySymbolModifier.get`.
+: 一组符号修饰符。
+框架中包含许多来自不同编程语言的修饰符的常量。
+然而，实现可以自由使用 `PolySymbolModifier.get` 定义其他修饰符。
 
-: When a match is performed over a sequence of symbols, use `PolySymbolMatchCustomizer` to customize how modifiers from different symbols in the sequence are merged for the resulting `PolySymbolMatch` modifiers.
+: 当在符号序列上进行匹配时，使用 `PolySymbolMatchCustomizer` 来自定义序列中不同符号的修饰符如何合并为最终的 `PolySymbolMatch` 修饰符。
 
 `psiContext`
-: A `PsiElement`, which is a file or an element, which can be used to roughly locate the source of the symbol within a project to provide a context for loading additional information, like types.
-If the symbol is
+: 一个 `PsiElement`，即一个文件或元素，可用于大致定位项目中符号的来源，以提供加载额外信息（如类型）的上下文。
+如果符号是
 [`PsiLinkedPolySymbolProvider`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/search/PsiLinkedPolySymbolProvider.kt)
-(see [](#psilinkedpolysymbolprovider)), then `psiContext` is equal to `linkedElement` (`linkedElement` name exists since 2026.2; before, it was `source`).
+（参阅 [](#psilinkedpolysymbolprovider)），则 `psiContext` 等于 `linkedElement`（`linkedElement` 名称自 2026.2 版本起存在；此前为 `source`）。
 
 `presentation`
-: Returns
+: 返回
 [`TargetPresentation`](%gh-ic%/platform/core-api/src/com/intellij/platform/backend/presentation/TargetPresentation.kt)
-used by
+被
 [`SearchTarget`](%gh-ic%/platform/lang-impl/src/com/intellij/find/usages/api/SearchTarget.kt)
-and
+以及
 [`RenameTarget`](%gh-ic%/platform/lang-impl/src/com/intellij/refactoring/rename/api/RenameTarget.kt).
-Default implementations of
+默认实现的
 [`PolySymbolRenameTarget`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/refactoring/PolySymbolRenameTarget.kt)
-and
+以及
 [`PolySymbolSearchTarget`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/search/PolySymbolSearchTarget.kt)
-use the `presentation` property.
+使用 `presentation` 属性。
 
 `searchTarget`
-: Implement to provide usage search for the symbol.
-In most cases the implementation would simply call `PolySymbolSearchTarget.create`.
+: 实现以提供符号的使用搜索功能。
+在大多数情况下，实现只需调用 `PolySymbolSearchTarget.create`。
 
-: Symbol can also implement `SearchTarget` directly and override its methods, in which case `PolySymbolSearchTarget` returned by `searchTarget` property is ignored.
-If the returned target is not a `PolySymbolSearchTarget`, a dedicated `UsageSearcher` needs to be implemented to handle it.
+: 符号也可以直接实现 `SearchTarget` 并重写其方法，此时 `searchTarget` 属性返回的 `PolySymbolSearchTarget` 将被忽略。
+如果返回的目标不是一个 `PolySymbolSearchTarget`，则需要实现一个专用的 `UsageSearcher` 来处理它。
 
 `renameTarget`
-: Implement to provide rename refactoring for the symbol.
-In most cases the implementation would simply call `PolySymbolRenameTarget.create`.
+: 实现以提供符号的重命名重构功能。
+在大多数情况下，实现只需调用 `PolySymbolRenameTarget.create`。
 
-: Symbol can also implement `RenameTarget` directly and override its methods, in which case `PolySymbolRenameTarget` returned by `renameTarget` property is ignored.
-If the returned target is not a `PolySymbolRenameTarget`, a dedicated `RenameUsageSearcher` needs to be implemented to handle it.
+: 符号也可以直接实现 `RenameTarget` 并重写其方法，此时 `renameTarget` 属性返回的 `PolySymbolRenameTarget` 将被忽略。
+如果返回的目标不是一个 `PolySymbolRenameTarget`，则需要实现一个专用的 `RenameUsageSearcher` 来处理它。
 
-## Query Related Properties
+## 查询相关属性 {id="query-related-properties"}
 
-The following properties are related to name matching and code completion queries:
+以下属性与名称匹配和代码补全查询相关：
 
 `queryScope`
-: When a pattern is being evaluated, matched symbols can provide additional scope for further resolution in the pattern.
-By default, the `queryScope` returns the symbol itself if it implements `PolySymbolScope`.
+: 当模式被评估时，匹配的符号可以为模式提供额外的作用域，用于进一步解析。
+默认情况下，`queryScope` 如果实现了 `PolySymbolScope`，则会返回符号本身。
 
 `extension`
-: Specifies whether the symbol is an extension.
-When matched along with a non-extension symbol, it can provide or override some properties of the symbol, or it can extend its scope contents.
+: 指定该符号是否为扩展。
+当与非扩展符号匹配时，它可以提供或覆盖该符号的某些属性，或者扩展其作用域内容。
 
-## Methods
+## 方法 {id="query-methods"}
 {#query-methods}
 
 {style="full"}
 `get(property: PolySymbolProperty<T>)`
-: Accessor for various symbol properties.
-All properties supported by the PolySymbol framework are defined through `*Property` objects within `PolySymbol`.
-Check their documentation for further reference.
-Overall, avoid overriding this method to provide property values
-and instead define property getters by annotating properties, fields, or methods with `PolySymbol.Property` annotation.
+: 用于访问各种符号属性的访问器。
+PolySymbol 框架所支持的所有属性均通过位于 `PolySymbol` 中的 `*Property` 对象定义。
+请参阅其文档以获取进一步参考。
+总体上，避免重写此方法以提供属性值
+并且改为通过使用 `PolySymbol.Property` 注解标注属性、字段或方法来定义属性获取器。
 
-E.g., to provide custom presentation for a symbol, implement getter for `PolySymbol.TextAttributesKeyProperty`:
+E.g，为了为符号提供自定义呈现，需实现 `PolySymbol.TextAttributesKeyProperty` 的获取器：
 
 ```kotlin
   class MySymbol: PolySymbol {
@@ -133,264 +133,264 @@ E.g., to provide custom presentation for a symbol, implement getter for `PolySym
 ```
 
 `getDocumentationTarget(location: PsiElement?)`
-: Used by the Poly Symbols framework to get a [`DocumentationTarget`](%gh-ic%/platform/lang-impl/src/com/intellij/platform/backend/documentation/DocumentationTarget.kt), which handles documentation rendering for the symbol.
-The additional ` location ` parameter allows calculating more specific properties for the symbol documentation, like inferred generic parameters.
+: 被 Poly Symbols 框架用于获取 [`DocumentationTarget`](%gh-ic%/platform/lang-impl/src/com/intellij/platform/backend/documentation/DocumentationTarget.kt)，该对象负责符号的文档渲染。
+额外的 ` location ` 参数允许计算符号文档中更具体的属性，例如推断的泛型参数。
 
-: By default, the `PolySymbolDocumentationTarget.create` method should be used to build the documentation target for the symbol.
-It allows for documentation to be further customized by [`PolySymbolDocumentationCustomizer`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/documentation/PolySymbolDocumentationCustomizer.kt)s.
+: 默认情况下，应使用 `PolySymbolDocumentationTarget.create` 方法来构建符号的文档目标。
+这允许通过 [`PolySymbolDocumentationCustomizer`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/documentation/PolySymbolDocumentationCustomizer.kt) 进一步自定义文档。
 
 `getNavigationTargets(project: Project)`
-: Override to provide navigation targets for the symbol.
-The `SymbolNavigationService` may be used to create navigation targets.
+: 重写以提供符号的导航目标。
+`SymbolNavigationService` 可用于创建导航目标。
 
 `isEquivalentTo(symbol: Symbol)`
-: Returns true if two symbols are the same or equivalent for resolve purposes.
+: 如果两个符号在解析目的上相同或等价，则返回 true。
 
 `matchContext(context: PolyContext)`
-: Allows filtering out symbol from query results if the context is not matched.
-By default, only the current symbol framework from the `origin` property is checked.
+: 允许在上下文不匹配时从查询结果中过滤掉符号。
+默认情况下，仅检查 `origin` 属性中的当前符号框架。
 
 `createPointer()`
-: Returns the pointer to the symbol, which can survive between read actions.
-The dereferenced symbol should be valid, for example, any PSI-based properties should return valid `PsiElement`s.
+: 返回指向符号的指针，该指针可在读操作之间保持有效。
+解引用后的符号应有效，例如，任何基于 PSI 的属性都应返回有效的 `PsiElement`。
 
 ## `PsiLinkedPolySymbolProvider`
 
-> `PsiSourcedPolySymbol` was renamed to `PsiLinkedPolySymbolProvider` in 2026.2.
-> See the [incompatible changes list](api_changes_list_2026.md) for related breaking changes.
+> `PsiSourcedPolySymbol` 在 2026.2 版本中更名为 `PsiLinkedPolySymbolProvider`。
+> 请参阅 [不兼容变更列表](api_changes_list_2026.md) 以了解相关的不兼容变更。
 >
 {style="note"}
 
-A symbol should implement
+符号应实现
 [`PsiLinkedPolySymbolProvider`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/search/PsiLinkedPolySymbolProvider.kt)
-if its declaration is a regular `PsiElement`, for example, a variable or a declared type.
-Once a symbol implements this interface, it can be searched and refactored together with the PSI element declaration.
-In case a symbol is:
-- a part of `PsiElement` (for instance, being part of a string literal)
-- spans multiple PSI elements
-- does not correlate one-to-one with a PSI element
+如果其声明是一个常规的 `PsiElement`，例如变量或声明的类型。
+一旦符号实现了此接口，它就可以与 PSI 元素声明一起被搜索和重构。
+在符号为：
+- 一个 `PsiElement` 的部分（例如，作为字符串字面量的一部分）
+- 跨多个 PSI 元素
+- 与 PSI 元素之间不存在一对一的对应关系
 
-then, a contribution of a dedicated declaration provider instead of implementing this interface is recommended.
+那么，建议使用专门的声明提供者来贡献，而不是实现此接口。
 
-### Properties
+### 属性 {id="psilinkedpolysymbolprovider-properties"}
 {#psilinkedpolysymbolprovider-properties}
 
 {style="full"}
 `source`
-: The `PsiElement`, which is the symbol declaration.
+: `PsiElement`，即符号声明。
 
 ## `PolySymbolWithPattern`
 
-The [`PolySymbolWithPattern`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolWithPattern.kt) represents a symbol, which might consist of other symbols and provides a pattern,
-which describes the relationship.
+[`PolySymbolWithPattern`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolWithPattern.kt) 表示一个符号，可能由其他符号组成，并提供一个模式，
+以描述其关系。
 
-### Properties
+### 属性 {id="polysymbolwithpattern-properties"}
 {#polysymbolwithpattern-properties}
 
 {style="full"}
 `pattern`
-: The pattern to match names against.
-As a result of pattern matching, a [`PolySymbolMatch`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolMatch.kt) will be created.
-A pattern may specify that a reference to other Poly Symbols is expected in some part of it.
-For such places, appropriate segments with referenced Poly Symbols will be created, and navigation, validation, and refactoring support are available out-of-the-box.
+: 用于匹配名称的模式。
+通过模式匹配，将创建一个 [`PolySymbolMatch`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolMatch.kt)。
+模式可以指定在其中某部分期望引用其他 Poly Symbols。
+对于这些位置，将创建适当的段落并引用 Poly Symbols，且导航、验证和重构支持是原生可用的。
 
 ## `CompositePolySymbol`
 
 [`PolySymbolMatch`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolMatch.kt)
-and some special symbols can have a name, which consists of other Poly Symbols.
+且某些特殊符号可以具有一个名称，该名称由其他 Poly 符号组成。
 
-### Properties
+### 属性 {id="compositepolysymbol-properties"}
 {#compositepolysymbol-properties}
 
 {style="full"}
 `nameSegments`
-: List of
+: 名称列表
 [`PolySymbolNameSegment`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/PolySymbolNameSegment.kt).
-Each segment describes a range in the symbol name.
-Segments can be built of other Poly Symbols and/or have related matching problems – missing the required part, unknown symbol name or be a duplicate of another segment.
-See the [Model Queries Example](#model-queries-example) section for an example.
+每个段描述符号名称中的一个范围。
+段可以由其他 Poly 符号和/或具有相关匹配问题构成——缺少必需部分、符号名称未知或与其他段重复。
+请参阅 [模型查询示例](#model-queries-example) 部分以获取示例。
 
 ## `PolySymbolScope`
 
-Each `PolySymbol` can contain other Poly Symbols, in which case it should implement `PolySymbolScope`.
-For instance, an HTML element symbol would contain some HTML attribute symbols, or a JavaScript class symbol would contain field and method symbols.
+每个 `PolySymbol` 可以包含其他 Poly 符号，此时它应实现 `PolySymbolScope`。
+例如，HTML 元素符号会包含一些 HTML 属性符号，或一个 JavaScript 类符号会包含字段和方法符号。
 
-When configuring queries, `PolySymbolScope`s contributed by
+在配置查询时，由 `PolySymbolScope` 贡献的内容
 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)
-for the given location are added to a
+用于给定位置的
 [`PolySymbolQueryStack`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryStack.kt)
-to create an initial scope for symbol resolve.
-During pattern matching with symbol sequences, all matched symbols' query scopes (`PolySymbol.queryScope`) are added to the stack allowing for extending scope matching.
+创建符号解析的初始作用域。
+在符号序列的模式匹配过程中，所有匹配符号的查询范围（`PolySymbol.queryScope`）会被添加到栈中，以支持范围匹配的扩展。
 
-### Methods
+### 方法 {id="polysymbolscope-methods"}
 {#polysymbolscope-methods}
 
 {style="full"}
 `getSymbols()`
-: Returns symbols within the scope.
-If the provided `name` is `null`, no pattern evaluation will happen, and all symbols of a particular kind and from a particular namespace will be returned.
+: 返回作用域内的符号。
+如果提供的 `name` 是 `null`，则不会进行模式评估，而是返回特定种类和特定命名空间的所有符号。
 
 `getCodeCompletions()`
-: Returns code completions for symbols within the scope.
+: 返回作用域内符号的代码补全建议。
 
 `isExclusiveFor()`
-: When scope is exclusive for a particular namespace and kind, resolve will not continue down the stack during pattern matching.
+: 当作用域专属于某个命名空间和类型时，在模式匹配过程中不会继续向下遍历栈。
 
 `createPointer()`
-: Returns the pointer to the symbol scope, which can survive between read actions.
-The dereferenced symbol scope should be valid.
+: 返回符号作用域的指针，该指针可在多次读操作之间保持有效。
+解引用后的符号作用域应是有效的。
 
-When implementing a scope containing many elements, an extension of
-[`PolySymbolScopeWithCache`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/utils/PolySymbolScopeWithCache.kt) is advised.
-This structure caches the list of symbols and uses an efficient cache mechanism to speed up queries.
-On extension of this class, it's only necessary to override `initialize()` and provide parameters to the super constructor to specify the caching strategy for the results.
+当实现包含大量元素的作用域时，建议扩展
+[`PolySymbolScopeWithCache`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/utils/PolySymbolScopeWithCache.kt)。
+此结构缓存了符号列表，并使用高效的缓存机制来加快查询速度。
+在扩展该类时，只需重写 `initialize()` 并向父构造函数提供参数，以指定结果的缓存策略。
 
-## Model Queries
+## 模型查询 {id="model-queries"}
 
-Poly Symbols can contain patterns, which allow composing them from other Poly Symbols.
-Such symbols should implement [`PolySymbolWithPattern`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolWithPattern.kt).
+Poly Symbol 可以包含模式，因此可以由其他 Poly Symbol 组合而成。
+这样的符号应实现 [`PolySymbolWithPattern`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolWithPattern.kt)。
 
-To find which symbols match available patterns, make a match query.
-One can also run a code completion query, which will produce a list of valid completions in the provided context,
-or a symbol list query, which will list all available symbols.
+为了找出哪些符号匹配可用的模式，需执行一次匹配查询。
+也可以运行一个代码补全查询，该查询将在给定上下文中生成一组有效的补全建议，
+或执行一个符号列表查询，以列出所有可用的符号。
 
-To perform a query, create a
+为了执行查询，创建一个
 [`PolySymbolQueryExecutor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryExecutor.kt)
-using
+使用
 [`PolySymbolQueryExecutorFactory`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryExecutorFactory.kt).
-The query executor will be configured by all registered
+查询执行器将根据提供的 PSI 上下文，由所有已注册的
 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt)
-and
+以及
 [`PolySymbolQueryConfigurator`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryConfigurator.kt)
-extensions based on the provided PSI context.
-Scope contributors will provide initial Poly Symbol scopes, and configurators will provider rules for calculating Poly Symbols context, and rules for symbol names conversion.
+基于提供的 PSI 上下文的扩展。
+范围贡献者将提供初始的 Poly Symbol 范围，配置者将提供用于计算 Poly Symbol 上下文的规则，以及符号名称转换的规则。
 
-The result of the match query is a list of `PolySymbol`s.
-Some of them might be
-[`PolySymbolMatch`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolMatch.kt)es.
-Such objects represent complex matches when patterns are used.
-Poly Symbol Match has `nameSegments` property, which precisely describes how segments of the name relate to referenced Poly Symbols and whether there are any problems with resolution or the name itself.
+匹配查询的结果是一个 `PolySymbol` 列表。
+其中一些可能是
+[`PolySymbolMatch`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolMatch.kt)s。
+这些对象在使用模式时代表复杂的匹配。
+Poly Symbol 匹配具有 `nameSegments` 属性，它精确描述了名称各部分与引用的 Poly Symbol 之间的关系，以及是否存在解析问题或名称本身的问题。
 
-When working with code completion, one can query for the list of code completions.
-To properly calculate completions, a position in the current text under completion is required.
-As a result, a list of
+在进行代码补全时，可以查询代码补全列表。
+为了正确计算补全项，需要当前补全文本中的一个位置。
+因此，将提供一个
 [`PolySymbolCodeCompletionItem`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/completion/PolySymbolCodeCompletionItem.kt)
-will be provided.
+将提供。
 
-### Example
+### 示例 {id="model-queries-example"}
 {#model-queries-example}
 
-Consider a Vue directive.
+以一个 Vue 指令为例。
 
-It is a special HTML attribute processed by the Vue framework at runtime or during compilation, which results in additional code being attached to the DOM element.
-Its structure looks as follows:
+它是一个由 Vue 框架在运行时或编译期间处理的特殊 HTML 属性，会在 DOM 元素上附加额外的代码。
+其结构如下：
 
-![JavaScript Example Image](polysymbols_web_types.svg){ width="706"}
+![JavaScript 示例图片](polysymbols_web_types.svg){ width="706"}
 
-An example of how a Vue directive might be declared in Web Types is here.
-Once a match query is run on `v-on:click.once.alt`, the result is a
+在 Web Types 中声明 Vue 指令的一个示例如下。
+当在 `v-on:click.once.alt` 上运行匹配查询时，结果是一个
 [`PolySymbolMatch`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolMatch.kt)
-with the following segments:
+以下段落：
 
-1. `v-`: Vue directive pattern symbol
-2. `on`: Vue `on` directive
+1. `v-`: Vue 指令模式符号
+2. `on`: Vue `on` 指令
 3. `:`
-4. `click`: DOM `click` event symbol
+4. `click`: DOM `click` 事件符号
 5. `.`
-6. `once`: Vue `on` directive `once` modifier
-7. `alt`: Vue `on` directive `alt` modifier
+6. `once`: Vue `on` 指令 `once` 修饰符
+7. `alt`: Vue `on` 指令 `alt` 修饰符
 
-### Patterns
+### 模式 {id="patterns"}
 
-Usually one would create such elements using Web Types, but sometimes there might be a need to do that programmatically.
+通常会使用 Web Types 创建此类元素，但有时也可能需要程序化地创建。
 
-To simplify resolution and make it less ambiguous, a segment to match is selected by taking everything up to static prefixes of the following patterns.
-Thus, symbol references and regular expressions in the pattern either have to terminate the pattern or must be followed by a static text.
-A regular pattern static prefix is also considered a static text.
+为简化解析并减少歧义，通过取以下模式的静态前缀，选择一个用于匹配的段落。
+因此，模式中的符号引用和正则表达式要么必须终止该模式，要么必须后接静态文本。
+模式中的正则表达式静态前缀也被视为静态文本。
 
-There are seven types of patterns:
+有七种类型的模式：
 
-1. String match: try to match an exact text, the match is case-sensitive.
-2. Regular expression match: try to match a regular expression, the match can be case-insensitive.
-3. Symbol reference placeholder: a symbol reference resolve will be attempted when this pattern is reached.
-   A resolve will be made by the symbol provider from an enclosing complex pattern.
-   If none of the symbols match the segment, the segment will have a [`MatchProblem.UNKNOWN_SYMBOL`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/PolySymbolNameSegment.kt) problem reported.
-   The matched symbol might be a [`PolySymbolMatch`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolMatch.kt) itself, which allows for nesting patterns.
-4. Pattern sequence: a sequence of patterns.
-   If some patterns are not matched, an empty segment with `MatchProblem.MISSING_REQUIRED_PART` will be created.
-5. Complex pattern: this pattern is called complex because it makes several things:
-    - The provided patterns are treated as alternatives.
-    - It can have symbols resolver, which is used by nested symbol reference placeholder patterns.
-    - It allows adding an extra scope to resolve stack.
-    - A complex pattern might be optional, in which case its absence is not reported as an error in an enclosing sequence or complex pattern.
-    - The match can be repeated, and any duplicate segments might have a `MatchProblem.DUPLICATED` problem set.
-    - It can override proximity and priority, which by default is based on priority and proximity of matched symbols.
+1. 字符串匹配：尝试匹配精确文本，匹配为大小写敏感。
+2. 正则表达式匹配：尝试匹配正则表达式，匹配可以是不区分大小写的。
+3. 符号引用占位符：当到达此模式时，将尝试解析符号引用。
+   符号提供者将从包含的复杂模式中进行解析。
+   如果没有符号与该段匹配，则该段将报告一个 [`MatchProblem.UNKNOWN_SYMBOL`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/PolySymbolNameSegment.kt) 问题。
+   匹配到的符号可能是 [`PolySymbolMatch`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolMatch.kt) 本身，这允许模式嵌套。
+4. 模式序列：一系列模式的组合。
+   如果某些模式未匹配，将创建一个空段，其包含 `MatchProblem.MISSING_REQUIRED_PART`。
+5. 复杂模式：该模式被称为复杂，因为它会实现多个功能：
+    - 提供的模式被视为替代项。
+    - 它可以包含符号解析器，用于嵌套符号引用占位符模式。
+    - 它允许添加额外的作用域到解析栈中。
+    - 复杂模式可能是可选的，此时其缺失不会在包含的序列或复杂模式中被报告为错误。
+    - 匹配可以重复，且任何重复段可能会有 `MatchProblem.DUPLICATED` 问题集。
+    - 它可以覆盖接近性和优先级，而默认情况下，接近性和优先级基于匹配符号的接近性和优先级。
 
    {style="alpha-lower"}
-6. Completion auto popup: a special pattern, which works only in code completion queries.
-   It delimits the place where when creating code completion items, pattern evaluation should be stopped and `...` added.
-   Selecting such items will result in adding the prefix part, and then another code completion popup will open.
-   The pattern can be sticky, which means that the prefix will be shown in the nested code completion list.
-7. Single symbol reference (*since 2023.2*): try to match text against the symbol name, but put a reference to another element.
+6. 补全自动弹出：一种特殊模式，仅在补全查询中生效。
+   它定义了在创建代码补全项时，模式评估应停止的位置以及 `...` 的添加。
+   选择此类项将导致添加前缀部分，然后再次打开代码补全弹出框。
+   模式可以是粘性的，这意味着前缀将在嵌套的代码补全列表中显示。
+7. 单符号引用（*自 2023.2 版本起*）：尝试将文本与符号名称匹配，但会引用另一个元素。
 
-### Query Context
+### 查询上下文 {id="query-context"}
 
-When performing queries, some symbols should be excluded and others included in particular contexts.
-For instance, in an Angular project, none of the Vue components should be available.
+在执行查询时，某些符号应在特定上下文中被排除，而其他符号则应被包含。
+例如，在 Angular 项目中，不应出现任何 Vue 组件。
 [`PolyContext`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/context/PolyContext.kt)
-is created using rules provided by [`PolySymbolQueryConfigurator`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryConfigurator.kt)s with the addition of custom
+是使用 [`PolySymbolQueryConfigurator`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryConfigurator.kt) 提供的规则创建的，并增加了自定义功能。
 [`PolyContextProvider`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/context/PolyContextProvider.kt).
-As a result, for each kind of context, there is at most a single name assigned.
-`PolyContext` can also be used outside the
+因此，对于每种上下文，最多只分配一个名称。
+`PolyContext` 也可在外部使用
 [`PolySymbolQueryExecutor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryExecutor.kt)
-as an efficient way to determine whether to enable or disable particular functionality in the IDE based on PSI or VFS context.
+作为根据 PSI 或 VFS 上下文决定是否启用或禁用 IDE 中特定功能的高效方式。
 
-### Query stack
+### 查询栈 {id="query-stack"}
 
-The stack is used as a scope for resolving symbols.
-All scopes provided by
+栈被用作解析符号的范围。
+IntelliJ 平台提供的所有作用域
 [`PolySymbolQueryConfigurator`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryConfigurator.kt)s
-together with the list of additional scopes passed as arguments to the query create an initial query stack.
-Each time a symbol is matched, the list returned by `queryScope` property is added to the stack for any subsequent matches further right the pattern.
+与作为查询参数传递的额外作用域列表一起，创建初始查询栈。
+每当一个符号被匹配时，由 `queryScope` 属性返回的列表会被添加到栈中，以供模式中更右侧的后续匹配使用。
 
-## Declarations
+## 声明 {id="declarations"}
 
-To provide locations of declarations of Poly Symbols, which are not
+为提供 Poly Symbols 的声明位置，这些位置并未
 [`PsiLinkedPolySymbolProvider`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/search/PsiLinkedPolySymbolProvider.kt)s,
-a dedicated
+一个专用的
 [`PolySymbolDeclarationProvider`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/declarations/PolySymbolDeclarationProvider.kt)
-should be registered.
-It should return a list of
+应该注册。
+它应返回一个列表的
 [`PolySymbolDeclaration`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/declarations/PolySymbolDeclaration.kt)s
-in a particular `PsiElement` at a particular offset.
-Symbols may implement the [`PolySymbolDeclaredInPsi`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/utils/PolySymbolDeclaredInPsi.kt)
-interface to avoid boilerplate related to declaration building.
+在某个特定的 `PsiElement` 中，在某个特定的偏移量处。
+符号可以实现 [`PolySymbolDeclaredInPsi`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/utils/PolySymbolDeclaredInPsi.kt)
+接口以避免与声明构建相关的样板代码。
 
-## References and Code Completion
+## 引用与代码补全 {id="references-and-code-completion"}
 
-Usually, it is enough to provide a [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt) for the [supported language features](polysymbols_integration.md#supported-language-features).
-However, when implementing integration for a language feature, reference providers and code completions need to be implemented from scratch.
+通常情况下，提供一个 [`PolySymbolQueryScopeContributor`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolQueryScopeContributor.kt) 即可满足 [支持的语言特性](polysymbols_integration.md#supported-language-features) 的需求。
+然而，在实现语言特性集成时，引用提供者和代码补全需要从头实现。
 
-To provide references, a
+为了提供引用，需要
 [`PsiPolySymbolReferenceProvider`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/references/PsiPolySymbolReferenceProvider.kt)
-should be registered.
-If references resolve to a single `PolySymbol`, even if it may be a composite `PolySymbol`, the `getReferencedSymbol` method should be implemented.
-If the symbol reference is offset within the `PsiElement`, for example, within a string literal, the `getReferencedSymbolNameOffset` should also be implemented.
-If there are multiple symbol references within the `PsiElement` and it is not possible to use a [`PolySymbolWithPattern`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolWithPattern.kt) to represent that, `getOffsetsToReferencedSymbols` should be overridden instead.
-The `PsiPolySymbolReferenceProvider` should use `PolySymbolQueryExecutor` to produce the list of the symbols at the given location.
+应该注册。
+如果引用解析到单一 `PolySymbol`，即使它可能是复合 `PolySymbol`，也应实现 `getReferencedSymbol` 方法。
+如果符号引用位于 `PsiElement` 内部，例如字符串字面量中，也应实现 `getReferencedSymbolNameOffset`。
+如果 `PsiElement` 内部存在多个符号引用，且无法使用 [`PolySymbolWithPattern`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/query/PolySymbolWithPattern.kt) 表示，则应重写 `getOffsetsToReferencedSymbols`。
+`PsiPolySymbolReferenceProvider` 应使用 `PolySymbolQueryExecutor` 来生成给定位置的符号列表。
 
-Together with references, completion providers should also be implemented.
-Due to the nature of Poly Symbol patterns, providers need to be implemented separately from reference contributions.
-A regular `CompletionContributor` should be registered, which in turn should register a pattern for completion provider, which extends [`PolySymbolsCompletionProviderBase`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/completion/PolySymbolsCompletionProviderBase.kt).
+除了引用，还应实现补全提供者。
+由于 Poly Symbol 模式的特性，提供者需要独立于引用贡献进行实现。
+应注册一个常规的 `CompletionContributor`，该注册项会进一步注册一个用于补全提供者的模式，该模式扩展了 [`PolySymbolsCompletionProviderBase`](%gh-ic%/platform/polySymbols/backend/src/com/intellij/polySymbols/completion/PolySymbolsCompletionProviderBase.kt)。
 
-## Documentation, Navigation, Find Usages, and Rename Refactoring
+## 文档、导航、查找使用、重命名重构 {id="documentation-navigation-find-usages-and-rename-refactoring"}
 
-These platform features are based on the reference resolve, so once the reference is resolved to a `PolySymbol`, it is up to implementations of the interface to provide particular support.
-Override `getDocumentationTarget`, `getNavigationTargets` methods, or `searchTarget`, `renameTarget` properties to inform the platform about how it should use the symbol.
-To customize symbols documentation generically, [`PolySymbolDocumentationCustomizer`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/documentation/PolySymbolDocumentationCustomizer.kt) should be implemented.
+这些平台功能基于引用解析，一旦引用解析为 `PolySymbol`，则由接口的实现来提供特定支持。
+重写 `getDocumentationTarget`、`getNavigationTargets` 方法，或 `searchTarget`、`renameTarget` 属性，以告知平台如何使用该符号。
+为了通用地自定义符号文档，应实现 [`PolySymbolDocumentationCustomizer`](%gh-ic%/platform/polySymbols/src/com/intellij/polySymbols/documentation/PolySymbolDocumentationCustomizer.kt)。
 
-## Semantic highlighting
+## 语义高亮 {id="semantic-highlighting"}
 
-Poly Symbol framework supports semantic highlighting of symbols.
-The simplest method is to return the name of `TextAttributesKey` from the `PolySymbol.get` method, when `PolySymbol.PROP_IJ_TEXT_ATTRIBUTES_KEY` property value is requested.
-For a more generic approach, `PolySymbolHighlightingCustomizer` may be implemented.
+Poly Symbols 框架支持符号的语义高亮。
+最简单的方法是在请求 `PolySymbol.PROP_IJ_TEXT_ATTRIBUTES_KEY` 属性值时，从 `PolySymbol.get` 方法中返回 `TextAttributesKey` 的名称。
+为了更通用的实现方式，可以实现 `PolySymbolHighlightingCustomizer`。

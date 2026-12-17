@@ -1,33 +1,33 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# PSI Files
+# PSI 文件
 
-<link-summary>PSI File represents file content as a hierarchy of elements in a particular programming language.</link-summary>
+<link-summary>PSI 文件以特定编程语言的元素层次结构表示文件内容。</link-summary>
 
-A PSI (Program Structure Interface) file is the root of a structure representing a file's contents as a hierarchy of elements in a particular programming language.
+PSI（程序结构接口）文件是表示文件内容为特定编程语言元素层次结构的结构的根节点。
 
-[`PsiFile`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiFile.java) is the common base class for all PSI files, while files in a specific language are usually represented by its subclasses.
-For example, [`PsiJavaFile`](%gh-ic%/java/java-psi-api/src/com/intellij/psi/PsiJavaFile.java) represents a Java file, and [`XmlFile`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/xml/XmlFile.java) represents an XML file.
+[`PsiFile`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiFile.java) 是所有 PSI 文件的通用基类，而特定语言的文件通常由其子类表示。
+例如，[`PsiJavaFile`](%gh-ic%/java/java-psi-api/src/com/intellij/psi/PsiJavaFile.java) 表示一个 Java 文件，而 [`XmlFile`](%gh-ic%/xml/xml-psi-api/src/com/intellij/psi/xml/XmlFile.java) 表示一个 XML 文件。
 
-Unlike [virtual files](virtual_file.md) and [documents](documents.md), which have application scope (even if multiple projects are open, each file is represented by the same
-[`VirtualFile`](%gh-ic%/platform/core-api/src/com/intellij/openapi/vfs/VirtualFile.java) instance), PSI has [project](project.md) scope:
-the same file is represented by multiple `PsiFile` instances if the file belongs to multiple projects open at the same time.
+与 [虚拟文件](virtual_file.md) 和 [文档](documents.md) 不同，后者具有应用范围（即使打开多个项目，每个文件也由同一个
+[`VirtualFile`](%gh-ic%/platform/core-api/src/com/intellij/openapi/vfs/VirtualFile.java) 实例表示），PSI 具有 [项目](project.md) 范围：
+如果一个文件属于多个同时打开的项目，则该文件由多个 `PsiFile` 实例表示。
 
-## How do I get a PSI file?
+## 如何获取一个 PSI 文件？ {id="how-do-i-get-a-psi-file"}
 
-| Context                         | API                                                                                                                                                                                                                                                                                                                                    |
+| 上下文                         | API                                                                                                                                                                                                                                                                                                                                    |
 |---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Action](action_system.md)      | [`AnActionEvent.getData(CommonDataKeys.PSI_FILE)`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnActionEvent.java)                                                                                                                                                                                            |
+| [操作](action_system.md)      | [`AnActionEvent.getData(CommonDataKeys.PSI_FILE)`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/actionSystem/AnActionEvent.java)                                                                                                                                                                                            |
 | [Document](documents.md)        | [`PsiDocumentManager.getPsiFile()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiDocumentManager.java)                                                                                                                                                                                                                            |
-| [PSI Element](psi_elements.md)  | [`PsiElement.getContainingFile()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiElement.java) (may return `null` if the PSI element is not contained in a file)                                                                                                                                                                   |
-| [Virtual File](virtual_file.md) | [`PsiManager.findFile()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiManager.java), [`PsiUtilCore.toPsiFiles()`](%gh-ic%/platform/core-api/src/com/intellij/psi/util/PsiUtilCore.java)                                                                                                                                          |
-| File Name                       | [`FilenameIndex.getVirtualFilesByName()`](%gh-ic%/platform/indexing-api/src/com/intellij/psi/search/FilenameIndex.java) and locate via [`PsiManager.findFile()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiManager.java) or [`PsiUtilCore.toPsiFiles()`](%gh-ic%/platform/core-api/src/com/intellij/psi/util/PsiUtilCore.java) |
+| [PSI 元素](psi_elements.md)  | [`PsiElement.getContainingFile()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiElement.java)（如果 PSI 元素不在文件中，则可能返回 `null`）                                                                                                                                                                   |
+| [虚拟文件](virtual_file.md) | [`PsiManager.findFile()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiManager.java), [`PsiUtilCore.toPsiFiles()`](%gh-ic%/platform/core-api/src/com/intellij/psi/util/PsiUtilCore.java)                                                                                                                                          |
+| 文件名                       | 通过 [`FilenameIndex.getVirtualFilesByName()`](%gh-ic%/platform/indexing-api/src/com/intellij/psi/search/FilenameIndex.java) 和 [`PsiManager.findFile()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiManager.java) 或 [`PsiUtilCore.toPsiFiles()`](%gh-ic%/platform/core-api/src/com/intellij/psi/util/PsiUtilCore.java) 定位 |
 
-## What can I do with a PSI file?
+## 我可以对 PSI 文件做什么？ {id="what-can-i-do-with-a-psi-file"}
 
-Most interesting modification operations are performed on the level of individual PSI elements, not files as a whole.
+大多数有趣的操作修改都是在单个 PSI 元素层面进行的，而不是对整个文件进行操作。
 
-To iterate over the elements in a file, use
+要遍历文件中的元素，请使用
 
 ```java
 psiFile.accept(new PsiRecursiveElementWalkingVisitor() {
@@ -35,11 +35,11 @@ psiFile.accept(new PsiRecursiveElementWalkingVisitor() {
 });
 ```
 
-See also [](navigating_psi.md).
+参阅 [](navigating_psi.md)。
 
-## Where does a PSI file come from?
+## PSI 文件从哪里来？ {id="where-does-a-psi-file-come-from"}
 
-As PSI is language-dependent, PSI files are created using the [`Language`](%gh-ic%/platform/core-api/src/com/intellij/lang/Language.java) instance:
+由于 PSI 是语言相关的，PSI 文件是通过 [`Language`](%gh-ic%/platform/core-api/src/com/intellij/lang/Language.java) 实例创建的：
 
 ```java
 LanguageParserDefinitions.INSTANCE
@@ -47,33 +47,33 @@ LanguageParserDefinitions.INSTANCE
     .createFile(fileViewProvider);
 ```
 
-Like [documents](documents.md), PSI files are created on-demand when the PSI is accessed for a particular file.
+与 [文档](documents.md) 类似，PSI 文件在访问特定文件的 PSI 时按需创建。
 
-## How long do PSI files persist?
+## PSI 文件会持续多长时间？ {id="how-long-do-psi-files-persist"}
 
-Like documents, PSI files are weakly referenced from the corresponding `VirtualFile` instances and can be garbage-collected if not referenced by anyone.
+与文档类似，PSI 文件从相应的 `VirtualFile` 实例中弱引用，如果无人引用，则可以被垃圾回收。
 
-## How do I create a PSI file?
+## 如何创建一个 PSI 文件？ {id="how-do-i-create-a-psi-file"}
 
-[`PsiFileFactory.createFileFromText()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiFileFactory.java) creates an in-memory PSI file with the specified contents.
+[`PsiFileFactory.createFileFromText()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiFileFactory.java) 会创建一个包含指定内容的内存中的 PSI 文件。
 
-To save the PSI file to disk, use its parent directory's [`PsiDirectory.add()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiDirectory.java).
+要将 PSI 文件保存到磁盘，请使用其父目录的 [`PsiDirectory.add()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiDirectory.java)。
 
-## How do I get notified when PSI files change?
+## 如何在 PSI 文件发生变化时收到通知？ {id="how-do-i-get-notified-when-psi-files-change"}
 
-Use `PsiManager.addPsiTreeChangeListener()` to receive notifications about all changes to the PSI tree of a project.
-Alternatively, register [`PsiTreeChangeListener`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiTreeChangeListener.java)
-in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.psi.treeChangeListener"/></include>.
+使用 `PsiManager.addPsiTreeChangeListener()` 来接收关于项目 PSI 树所有变更的通知。
+另一种方式是注册 [`PsiTreeChangeListener`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiTreeChangeListener.java)
+到 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.psi.treeChangeListener"/></include>。
 
-> Please see [`PsiTreeChangeEvent`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiTreeChangeEvent.java) Javadoc for common problems when dealing with PSI events.
+> 请参阅 [`PsiTreeChangeEvent`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiTreeChangeEvent.java) Javadoc 以了解处理 PSI 事件时的常见问题。
 >
 {style="note"}
 
-## How do I extend PSI?
+## 如何扩展 PSI？ {id="how-do-i-extend-psi"}
 
-PSI can be extended to support additional languages through custom language plugins.
-For more details on developing custom language plugins, see the [](custom_language_support.md) reference guide.
+PSI 可通过自定义语言插件扩展以支持额外语言。
+有关开发自定义语言插件的详细信息，请参阅 [](custom_language_support.md) 参考指南。
 
-## What are the rules for working with PSI?
+## 使用 PSI 时有哪些规则？ {id="what-are-the-rules-for-working-with-psi"}
 
-Any changes done to the content of PSI files are reflected in documents, so all [rules for working with documents](documents.md#what-are-the-rules-of-working-with-documents) (read/write actions, commands, read-only status handling) are in effect.
+对 PSI 文件内容的任何修改都会反映在文档中，因此所有 [处理文档的规则](documents.md#what-are-the-rules-of-working-with-documents)（读/写操作、命令、只读状态处理）均生效。

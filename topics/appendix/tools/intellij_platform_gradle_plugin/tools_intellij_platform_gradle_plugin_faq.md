@@ -1,17 +1,17 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# IntelliJ Platform Gradle Plugin – FAQ
+# IntelliJ Platform Gradle Plugin 常见问题
 
-<link-summary>FAQ for using IntelliJ Platform Gradle Plugin (2.x)</link-summary>
+<link-summary>使用 IntelliJ Platform Gradle Plugin（2.x）的常见问题解答</link-summary>
 
-### How to diagnose Gradle configuration problems?
+### 如何诊断 Gradle 配置问题？ {id="how-to-diagnose-gradle-configuration-problems"}
 
-Start with [Diagnose Gradle Configuration](tools_intellij_platform_gradle_plugin_recipes.md#diagnose-gradle-configuration).
-Run `intellijPlatformInfo` first to inspect the declared setup without resolving an IDE; use `intellijPlatformDoctor` when deeper checks are needed.
+从 [诊断 Gradle 配置](tools_intellij_platform_gradle_plugin_recipes.md#diagnose-gradle-configuration) 开始。
+首先运行 `intellijPlatformInfo` 来在不解析 IDE 的情况下检查声明的配置；当需要更深入的检查时，请使用 `intellijPlatformDoctor`。
 
-### How to modify system properties of the `runIde` task?
+### 如何修改 `runIde` 任务的系统属性？ {id="how-to-modify-system-properties-of-the-runide-task"}
 
-Using the [very same task documentation](https://docs.gradle.org/current/dsl/org.gradle.api.tasks.JavaExec.html), configure [`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde) task:
+使用 [完全相同的任务文档](https://docs.gradle.org/current/dsl/org.gradle.api.tasks.JavaExec.html)，配置 [`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde) 任务：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -44,24 +44,24 @@ tasks {
 </tabs>
 
 
-### Task `runIdeForUiTests` not found
+### 未找到任务 `runIdeForUiTests` {id="task-runideforuitests-not-found"}
 
-The legacy [`runIdeForUiTests`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeForUiTests) task was removed.
-For UI tests using Robot Server, register a custom [`runIde`](tools_intellij_platform_gradle_plugin_testing_extension.md#intellijPlatformTesting) configuration and add `robotServerPlugin()` to its plugin dependencies.
-Starter-based UI tests use a separate testing workflow; see [](tools_intellij_platform_gradle_plugin_tasks.md#testIdeUi).
-For a UI-test CI workflow, see [Run UI Tests in CI](tools_intellij_platform_gradle_plugin_recipes.md#run-ui-tests-in-ci).
+旧版 [`runIdeForUiTests`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeForUiTests) 任务已被移除。
+对于使用 Robot Server 的 UI 测试，需注册一个自定义 [`runIde`](tools_intellij_platform_gradle_plugin_testing_extension.md#intellijPlatformTesting) 配置，并将其插件依赖添加 `robotServerPlugin()`。
+基于 Starter 的 UI 测试使用独立的测试流程；请参阅 [](tools_intellij_platform_gradle_plugin_tasks.md#testIdeUi)。
+对于 UI 测试的 CI 流程，请参阅 [在 CI 中运行 UI 测试](tools_intellij_platform_gradle_plugin_recipes.md#run-ui-tests-in-ci)。
 
-### Missing `opentest4j` dependency in Test Framework
+### 测试框架中缺少 `opentest4j` 依赖 {id="missing-opentest4j-dependency-in-test-framework"}
 
-On IntelliJ Platform versions affected by [IJPL-157292](https://youtrack.jetbrains.com/issue/IJPL-157292/lib-testFramework.jar-is-missing-library-opentest4j), the `opentest4j` dependency is not resolved when using `TestFrameworkType.Platform` or `TestFrameworkType.JUnit5`.
+在受 [IJPL-157292](https://youtrack.jetbrains.com/issue/IJPL-157292/lib-testFramework.jar-is-missing-library-opentest4j) 影响的 IntelliJ 平台版本中，使用 `TestFrameworkType.Platform` 或 `TestFrameworkType.JUnit5` 时，`opentest4j` 依赖无法解析。
 
-This results in the `NoClassDefFoundError` exception:
+这将导致 `NoClassDefFoundError` 异常：
 
 ```text
 java.lang.NoClassDefFoundError: org/opentest4j/AssertionFailedError
 ```
 
-To apply the workaround, add the missing `org.opentest4j:opentest4j` test dependency to the Gradle build configuration:
+为应用该补丁，需将缺失的 `org.opentest4j:opentest4j` 测试依赖添加到 Gradle 构建配置中：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -87,11 +87,11 @@ dependencies {
 </tabs>
 
 
-### JUnit5 Test Framework refers to JUnit4
+### JUnit5 测试框架引用了 JUnit4 {id="junit5-test-framework-refers-to-junit4"}
 
-On IntelliJ Platform versions affected by [IJPL-159134](https://youtrack.jetbrains.com/issue/IJPL-159134/JUnit5-Test-Framework-refers-to-JUnit4-java.lang.NoClassDefFoundError-junit-framework-TestCase), the JUnit5 Test Framework refers to JUnit4 classes when running tests.
+在受影响的 IntelliJ 平台版本 [IJPL-159134](https://youtrack.jetbrains.com/issue/IJPL-159134/JUnit5-Test-Framework-refers-to-JUnit4-java.lang.NoClassDefFoundError-junit-framework-TestCase) 中，JUnit5 测试框架在运行测试时会引用 JUnit4 类。
 
-This results in the `NoClassDefFoundError` exceptions:
+这会导致 `NoClassDefFoundError` 异常：
 
 ```text
 Caused by: java.lang.NoClassDefFoundError: junit/framework/TestCase
@@ -99,7 +99,7 @@ Caused by: java.lang.NoClassDefFoundError: junit/framework/TestCase
 Caused by: java.lang.NoClassDefFoundError: org/junit/rules/TestRule
 ```
 
-To apply the workaround, add the JUnit4 test runtime dependency to the Gradle build configuration:
+为应用该临时解决方案，请在 Gradle 构建配置中添加 JUnit4 测试运行时依赖项：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -125,22 +125,22 @@ dependencies {
 </tabs>
 
 
-### Dependency on bundled plugin is not resolved after migrating from 1.x
+### 迁移至 1.x 后，对内置插件的依赖无法解析 {id="migrateToPluginId"}
 
 {id="migrateToPluginId"}
 
-Using [](tools_gradle_intellij_plugin.md), specifying the _directory name_ of the plugin was possible when adding a dependency on a bundled plugin for compatibility reasons.
-Now, using the actual plugin ID is required.
-For example, provide plugin ID `com.intellij.java` instead of its directory name `java`.
-A migration hint is provided for this and some other commonly used cases.
+在使用 [](tools_gradle_intellij_plugin.md) 时，为了兼容性原因，在添加对内置插件的依赖时可以指定插件的 _目录名称_。
+现在必须使用实际的插件 ID。
+例如，提供插件 ID `com.intellij.java` 而不是其目录名称 `java`。
+为该情况及其他一些常用场景提供了迁移提示。
 
-See [](plugin_dependencies.md#bundled-and-other-plugins) on how to get all bundled plugin IDs as well as a list of some commonly used ones.
+参阅 [](plugin_dependencies.md#bundled-and-other-plugins) 以获取所有内置插件 ID 以及一些常用插件 ID 的列表。
 
-### How to disable the automatic reload of dynamic plugins?
+### 如何禁用动态插件的自动重新加载？ {id="how-to-disable-the-automatic-reload-of-dynamic-plugins"}
 
-See [](ide_development_instance.md#enabling-auto-reload) for important caveats.
+请参阅 [](ide_development_instance.md#enabling-auto-reload) 以了解重要注意事项。
 
-Disable auto-reload globally with [`intellijPlatform.autoReload`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-autoReload):
+全局禁用自动重新加载，请使用 [`intellijPlatform.autoReload`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-autoReload)：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -164,7 +164,7 @@ intellijPlatform {
 </tabs>
 
 
-It is also possible to disable it for a specific [`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde)-based task as follows:
+也可以为特定的 [`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde) 基础任务禁用它，如下所示：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -192,9 +192,9 @@ tasks {
 </tabs>
 
 
-### How to disable building the searchable options?
+### 如何禁用可搜索选项的构建？ {id="how-to-disable-building-the-searchable-options"}
 
-Building the searchable options can be disabled using [`intellijPlatform.buildSearchableOptions`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-buildSearchableOptions):
+可通过 [`intellijPlatform.buildSearchableOptions`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-buildSearchableOptions) 禁用可搜索选项的构建：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -218,39 +218,39 @@ intellijPlatform {
 </tabs>
 
 
-As a result of disabling building searchable options, the [Settings](settings.md) that the plugin provides won't be searchable in the <ui-path>Settings</ui-path> dialog.
-Disabling of the task is suggested for plugins that are not intended to provide custom settings.
+由于禁用了可搜索选项，插件提供的 [设置](settings.md) 将不会在 <ui-path>Settings</ui-path> 对话框中被搜索。
+建议对于不打算提供自定义设置的插件禁用该任务。
 
-### Gradle fails with `The request for this plugin could not be satisfied`
+### Gradle 会因 `The request for this plugin could not be satisfied` 而失败 {id="gradle-fails-with-the-request-for-this-plugin-could-not-be-satisfied"}
 
-Gradle may fail with the following exception if the IntelliJ Platform Gradle Plugin is applied to the project multiple times with version specified more than once:
+如果将 IntelliJ Platform Gradle Plugin 应用于项目多次，并且版本指定超过一次，Gradle 可能会抛出以下异常：
 
 `The request for this plugin could not be satisfied because the plugin is already on the classpath with an unknown version, so compatibility cannot be checked.`
 
-When applying the plugin in the <path>settings.gradle.kts</path> file, the version needs to be omitted when applying it in other <path>build.gradle.kts</path> files.
+在 <path>settings.gradle.kts</path> 文件中应用插件时，当在其他 <path>build.gradle.kts</path> 文件中应用时，需要省略版本声明。
 
-### How to show the log file of a sandbox instance?
+### 如何查看沙箱实例的日志文件？ {id="how-to-show-the-log-file-of-a-sandbox-instance"}
 
-The most convenient way to see the logs of a running IDE is to add a tab to the <control>Run</control> tool window displaying the contents of <path>idea.log</path> file.
-In the Gradle `runIde` run configuration, add the log file path according to [sandbox location](ide_development_instance.md#the-development-instance-sandbox-directory) as described in [View logs](https://www.jetbrains.com/help/idea/setting-log-options.html).
+查看运行中 IDE 日志的最便捷方式是在 <control>Run</control> 工具窗口中添加一个标签页，显示 <path>idea.log</path> 文件的内容。
+在 Gradle `runIde` 运行配置中，根据 [沙箱位置](ide_development_instance.md#the-development-instance-sandbox-directory) 的说明添加日志文件路径，参阅 [查看日志](https://www.jetbrains.com/help/idea/setting-log-options.html)。
 
-### Task `setupDependencies` not found in root project 'projectName'
+### 在根项目 'projectName' 中未找到任务 `setupDependencies` {id="task-setupdependencies-not-found-in-root-project-projectname"}
 
-This exception is thrown when there's no `setupDependencies` task present in the project scope.
+当项目作用域中不存在 `setupDependencies` 任务时，会抛出此异常。
 
-See [Migrating from Gradle IntelliJ Plugin](tools_intellij_platform_gradle_plugin_migration.md#setupdependencies) for more details.
+请参阅 [从 Gradle IntelliJ 插件迁移](tools_intellij_platform_gradle_plugin_migration.md#setupdependencies) 以获取更多详情。
 
-### How to expose my plugin API sources to dependent plugins?
+### 如何将我的插件 API 源码暴露给依赖插件？ {id="how-to-expose-my-plugin-api-sources-to-dependent-plugins"}
 
-See the [](bundling_plugin_openapi_sources.md) section for details.
+请参阅 [](bundling_plugin_openapi_sources.md) 部分以获取详细信息。
 
-### How to mute specific problems in `pluginVerification`?
+### 如何静默特定问题在 `pluginVerification` 中？ {id="mutePluginVerifierProblems"}
 
 {id="mutePluginVerifierProblems"}
 
-To mute specific problems (for example, use of specific forbidden words in the plugin name), use the [`freeArgs`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginVerification-freeArgs) parameter to pass a comma-separated list of problem IDs to be muted.
+为了静默特定问题（例如，插件名称中使用特定禁用词汇），使用 [`freeArgs`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginVerification-freeArgs) 参数传递一个以逗号分隔的问题ID列表。
 
-See the list of [available options](https://github.com/JetBrains/intellij-plugin-verifier/?tab=readme-ov-file#specific-options).
+查看 [可用选项](https://github.com/JetBrains/intellij-plugin-verifier/?tab=readme-ov-file#specific-options) 的完整列表。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -286,19 +286,19 @@ intellijPlatform {
 </tabs>
 
 
-### JaCoCo Reports 0% Coverage
+### JaCoCo 报告覆盖率为 0% {id="jacoco-reports-0-coverage"}
 
-The Gradle IntelliJ Plugin, when targeting the IntelliJ SDK `2022.1+`, uses the `PathClassLoader` class loader by the following system property:
+当目标为 IntelliJ SDK `2022.1+` 时，Gradle IntelliJ Plugin 使用以下系统属性指定的 `PathClassLoader` 类加载器：
 
 ```text
 -Djava.system.class.loader=com.intellij.util.lang.PathClassLoader
 ```
 
-Because of that, JaCoCo – and other external tools that rely on classes available in the bootstrap class loader – fail to discover plugin classes.
+因此，JaCoCo——以及其他依赖于引导类加载器中可用类的外部工具——无法发现插件类。
 
-In addition, if the code instrumentation is enabled (see [`intellij.instrumentCode`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-instrumentCode)), it's required to switch to the compiled and instrumented output instead of default compiled classes.
+此外，如果启用了代码插桩（参见 [`intellij.instrumentCode`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-instrumentCode)），则必须切换到编译和插桩后的输出，而不是默认的编译类。
 
-The following changes to the Gradle configuration file:
+对 Gradle 配置文件的以下修改：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -345,15 +345,15 @@ jacocoTestCoverageVerification {
 </tab>
 </tabs>
 
-### Kotlin compiler throws `Out of memory. Java heap space` error
+### Kotlin 编译器抛出 `Out of memory. Java heap space` 错误 {id="kotlin-compiler-throws-out-of-memory-java-heap-space-error"}
 
-Please upgrade to Kotlin 1.9.0.
-See the [](using_kotlin.md#incremental-compilation) section if using Kotlin 1.8.20.
+请升级到 Kotlin 1.9.0。
+如果使用 Kotlin 1.8.20，请参阅 [](using_kotlin.md#incremental-compilation) 部分。
 
-### How to check the latest available EAP release?
+### 如何检查最新的 EAP 版本？ {id="how-to-check-the-latest-available-eap-release"}
 
-To list the IntelliJ Platform releases matching specific criteria (IntelliJ Platform type, release channels, or build range),
-use the [](tools_intellij_platform_gradle_plugin_tasks.md#printProductsReleases) task as follows:
+为了列出符合特定标准的 IntelliJ 平台版本（如 IntelliJ 平台类型、发布渠道或构建范围），
+使用 [](tools_intellij_platform_gradle_plugin_tasks.md#printProductsReleases) 任务如下：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -398,8 +398,8 @@ tasks {
 </tab>
 </tabs>
 
-To make the build always target the latest available release instead of only listing it, set the version of an installer-based IntelliJ Platform dependency to [`"latest"`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-versions-latest).
-This resolves the newest release across all channels (including EAP) for the requested platform type using an installer distribution (the default `useInstaller = true`):
+为了让构建始终指向最新可用版本，而不是仅列出该版本，将基于安装器的 IntelliJ 平台依赖项的版本设置为 [`"latest"`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#target-versions-latest)。
+此操作将通过安装程序分发在所有渠道（包括 EAP）上为请求的平台类型解析最新版本（默认 `useInstaller = true`）：
 
 ```kotlin
 dependencies {
@@ -409,26 +409,26 @@ dependencies {
 }
 ```
 
-When targeting Multi-OS ZIP archives instead (`useInstaller = false`), the 1.x `LATEST-EAP-SNAPSHOT` version keyword (and similar `*-EAP-SNAPSHOT` snapshot coordinates) is still supported, resolved from the [](tools_intellij_platform_gradle_plugin_repositories_extension.md#intellij-maven-repositories) added with the [`snapshots()`](tools_intellij_platform_gradle_plugin_repositories_extension.md#intellij-maven-repositories) helper.
+当目标为多操作系统 ZIP 归档文件时（`useInstaller = false`），仍支持 1.x `LATEST-EAP-SNAPSHOT` 版本关键字（以及类似的 `*-EAP-SNAPSHOT` 快照坐标），该内容由 [](tools_intellij_platform_gradle_plugin_repositories_extension.md#intellij-maven-repositories) 添加的 [`snapshots()`](tools_intellij_platform_gradle_plugin_repositories_extension.md#intellij-maven-repositories) 辅助工具解析。
 
 
-### How does the plugin behave in Gradle offline mode?
+### 插件在 Gradle 离线模式下如何表现？ {id="offline-mode"}
 {#offline-mode}
 
-Gradle's [`--offline`](https://docs.gradle.org/current/userguide/command_line_interface.html#sec:command_line_execution_options) mode lets Gradle resolve only artifacts already in its cache; an uncached Gradle-managed dependency fails to resolve.
-It is not a blanket guarantee that every custom network path in the plugin avoids the network or fails on a cache miss.
+Gradle 的 [`--offline`](https://docs.gradle.org/current/userguide/command_line_interface.html#sec:command_line_execution_options) 离线模式仅允许 Gradle 解析其缓存中的构件；未缓存的 Gradle 管理依赖项将无法解析。
+并不能保证插件中的每个自定义网络路径都避免网络访问或在缓存缺失时失败。
 
-For example, `compatiblePlugin()` and `compatiblePlugins()` query the JetBrains Marketplace API without checking Gradle's offline flag.
-An uncached `intellijPlatformDiscover --kind=releases` can also produce a partial report rather than fail the build.
+例如 `compatiblePlugin()` 和 `compatiblePlugins()` 会直接查询 JetBrains MarketplaceAPI，而未检查 Gradle 的离线标志。
+未缓存的 `intellijPlatformDiscover --kind=releases` 也可能生成部分报告，而非导致构建失败。
 
-For offline CI, pin the IntelliJ Platform Gradle Plugin version and populate the required Gradle and dependency caches before running offline.
-Verify that any custom network-backed operation has the data it needs; do not assume every plugin cache miss fails fast or avoids network access.
+对于离线 CI，固定 IntelliJ Platform Gradle Plugin 版本，并在运行离线前填充所需的 Gradle 和依赖缓存。
+确认任何自定义的基于网络的操作已获取所需数据；不要假设每个插件缓存未命中都会快速失败或避免网络访问。
 
 
-### The currently selected Java Runtime is not JetBrains Runtime (JBR)
+### 当前选定的 Java 运行时不是 JetBrains 运行时（JBR） {id="the-currently-selected-java-runtime-is-not-jetbrains-runtime-jbr"}
 
-When running tests or IDE with the plugin loaded, it is necessary to use JetBrains Runtime (JBR).
-In the case, no JBR is found in the plugin configuration, there's the following warning logged by the [`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration) task:
+在运行测试或 IDE 时，若已加载插件，则必须使用 JetBrains 运行时（JBR）。
+在插件配置中未找到 JBR 的情况下，[`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration) 任务会记录以下警告：
 
 ```text
 The currently selected Java Runtime is not JetBrains Runtime (JBR).
@@ -437,9 +437,9 @@ Please use IntelliJ Platform binary release with bundled JBR
 or define it explicitly with project dependencies or JVM Toolchain.
 ```
 
-To correctly run the tests or a specific IDE:
+为了正确运行测试或特定 IDE：
 
-- use a binary IDE distribution with bundled JetBrains Runtime, i.e., by referring to a local IDE [`local(localPath)`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#custom-target-platforms)
+- 使用自带 JetBrains Runtime 的 IDE 二进制分发包。例如，通过以下方法引用本地 IDE：[`local(localPath)`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#custom-target-platforms)
   <tabs group="languages">
   <tab title="Kotlin" group-key="kotlin">
 
@@ -481,7 +481,7 @@ To correctly run the tests or a specific IDE:
   </tab>
   </tabs>
 
-- add an explicit dependency on a JetBrains Runtime with [`jetbrainsRuntime()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#java-runtime)
+- 显式添加对 JetBrains 运行时的依赖，使用 [`jetbrainsRuntime()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md#java-runtime)
   <tabs group="languages">
   <tab title="Kotlin" group-key="kotlin">
 
@@ -527,8 +527,8 @@ To correctly run the tests or a specific IDE:
   </tab>
   </tabs>
 
-- specify the vendor when configuring the JVM Toolchain along with [Foojay Toolchains Plugin](https://github.com/gradle/foojay-toolchains).
-  Keep the automatic target-based language version; see [](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md#foojay-toolchains-plugin).
+- 配置 JVM 工具链时，同时指定供应商以及 [Foojay 工具链插件](https://github.com/gradle/foojay-toolchains)。
+  保持基于目标的自动语言版本；参阅 [](tools_intellij_platform_gradle_plugin_jetbrains_runtime.md#foojay-toolchains-plugin)。
   <tabs group="languages">
   <tab title="Kotlin" group-key="kotlin">
 
@@ -554,10 +554,10 @@ To correctly run the tests or a specific IDE:
   </tab>
   </tabs>
 
-### Starting an external process `/usr/sbin/sysctl -n hw.cachelinesize` during configuration time is unsupported (macOS)
+### 在配置阶段启动外部进程 `/usr/sbin/sysctl -n hw.cachelinesize` 是不支持的（macOS）
 {id="external-process-unsupported-macos"}
 
-When using a custom plugin repository on macOS, Gradle may fail with the following exception if the [Configuration Cache](https://docs.gradle.org/current/userguide/configuration_cache.html) is enabled:
+当在 macOS 上使用自定义插件仓库时，如果启用了 [配置缓存](https://docs.gradle.org/current/userguide/configuration_cache.html)，Gradle 可能会抛出以下异常：
 
 ```text
 org.gradle.api.InvalidUserCodeException: Starting an external process '/usr/sbin/sysctl -n hw.cachelinesize' during configuration time is unsupported.
@@ -565,19 +565,19 @@ org.gradle.api.InvalidUserCodeException: Starting an external process '/usr/sbin
 	at io.smallrye.common.cpu.CacheInfo.parseProcessOutput(CacheInfo.java:213)
 ```
 
-This is caused by the `undertow` library used for custom repository creation, which tries to determine the CPU cache level on macOS by executing an external process.
+这是由于用于自定义仓库创建的 `undertow` 库，在 macOS 上尝试通过执行外部进程来确定 CPU 缓存级别所导致的。
 
-Upgrade the IntelliJ Platform Gradle Plugin before overriding its transitive dependencies.
-For an older plugin version that still resolves an affected `smallrye-common-cpu` release, use the following workaround.
-Do not force version `2.10.0` if a newer version is already resolved.
+在覆盖其传递依赖之前，请升级 IntelliJ Platform Gradle Plugin。
+对于仍解析受影响 `smallrye-common-cpu` 版本的旧版插件，可使用以下临时方案。
+如果已解析了较新版本，请不要强制使用版本 `2.10.0`。
 
-1. Set the `smallrye.cpu.determine-cache-level` system property to `false` in the <path>gradle.properties</path> file:
+1. 在 <path>gradle.properties</path> 文件中设置 `smallrye.cpu.determine-cache-level` 系统属性为 `false`：
 
    ```properties
    systemProp.smallrye.cpu.determine-cache-level=false
    ```
 
-2. Force the `io.smallrye.common:smallrye-common-cpu` dependency version to `2.10.0` in the `buildscript` block of the <path>build.gradle.kts</path> (or <path>build.gradle</path>) file:
+2. 在 <path>build.gradle.kts</path>（或 <path>build.gradle</path>）文件的 `buildscript` 块中强制设置 `io.smallrye.common:smallrye-common-cpu` 依赖版本为 `2.10.0`：
 
    <tabs group="languages">
    <tab title="Kotlin" group-key="kotlin">
@@ -610,6 +610,6 @@ Do not force version `2.10.0` if a newer version is already resolved.
 
 ### plugin.xml: `Cannot resolve plugin com.intellij.modules.vcs`
 
-Upgrade to the latest version of the IntelliJ Platform Gradle Plugin.
+升级到 IntelliJ Platform Gradle Plugin 的最新版本。
 
 <include from="snippets.topic" element-id="missingContent"/>

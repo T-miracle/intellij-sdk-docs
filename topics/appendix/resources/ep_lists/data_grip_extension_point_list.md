@@ -1,17 +1,17 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# DataGrip Extension Point and Listener List
+# DataGrip 扩展点和监听器列表
 
-<link-summary>Overview of Extension Points and Listeners for DataGrip.</link-summary>
+<link-summary>DataGrip 扩展点和监听器概述。</link-summary>
 
 <tldr>
 
-**Product-Specific Plugin Development**: [DataGrip](data_grip.md)
+**产品特定插件开发**：[DataGrip](data_grip.md)
 
 <include from="intellij_platform_extension_point_list.md" element-id="extensions_and_listeners"/>
 
 </tldr>
 
-> See [](intellij_platform_extension_point_list.md) for IntelliJ Platform.
+> 请参阅 [](intellij_platform_extension_point_list.md) 中的 IntelliJ 平台说明。
 
 <include from="generated_data_grip_extension_point_list.md" element-id="content"/>

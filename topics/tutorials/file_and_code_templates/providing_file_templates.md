@@ -1,106 +1,106 @@
 <!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Providing File and Code Templates
+# 提供文件和代码模板
 
-<link-summary>Creating file templates and assigning them to categories.</link-summary>
+<link-summary>创建文件模板并将其分配给类别。</link-summary>
 
-The IntelliJ Platform allows plugins to provide custom file templates specific to the plugin's functionalities.
-In order to include custom templates in the plugin, a template file has to be created and placed in the specific place of plugin resources, depending on the template's purpose.
+IntelliJ 平台允许插件提供特定于插件功能的自定义文件模板。
+为了在插件中包含自定义模板，必须创建一个模板文件，并将其放置在插件资源的特定位置，具体位置取决于模板的用途。
 
-## Creating File Templates
+## 创建文件模板 {id="creating-file-templates"}
 
-There are multiple ways of creating file templates:
-* [Use "File | Save File as Template…" action](https://www.jetbrains.com/help/idea/using-file-and-code-templates.html#save-file-as-template)
-* [Create a new file template](https://www.jetbrains.com/help/idea/using-file-and-code-templates.html#create-new-template)
-* [Copy an existing file template](https://www.jetbrains.com/help/idea/using-file-and-code-templates.html#copy-existing-template)
+创建文件模板有多种方式：
+* [使用“File | Save File as Template…”操作](https://www.jetbrains.com/help/idea/using-file-and-code-templates.html#save-file-as-template)
+* [创建一个新的文件模板](https://www.jetbrains.com/help/idea/using-file-and-code-templates.html#create-new-template)
+* [复制现有的文件模板](https://www.jetbrains.com/help/idea/using-file-and-code-templates.html#copy-existing-template)
 
-Once the file templates are created and saved, they should be copied to the plugin project's <path>resources</path> directory.
-The created template can be found in the [IDE configuration directory](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html#config-directory) in the <path>fileTemplates</path> directory, or they can be exported via <ui-path>File | Manage IDE Settings | Export Settings</ui-path> by selecting the <control>File Templates (schemes)</control> checkbox.
-The exported ZIP file will contain the <path>fileTemplates</path> directory with the created templates.
-The <path>fileTemplates</path> directory should be moved to the plugin project's <path>resources</path> folder, and the <path>.ft</path> extension must be added to the template files, e.g., <path>My Class.java</path> must be renamed to <path>My Class.java.ft</path>.
+一旦文件模板创建并保存，应将其复制到插件项目中的 <path>resources</path> 目录。
+创建的模板可以在 [IDE 配置目录](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html#config-directory) 目录下的 <path>fileTemplates</path> 目录中找到，或者通过 <ui-path>File | Manage IDE Settings | Export Settings</ui-path> 导出，选中 <control>File Templates (schemes)</control> 复选框。
+导出的 ZIP 文件将包含 <path>fileTemplates</path> 目录及其内的创建模板。
+<path>fileTemplates</path> 目录应移动到插件项目中的 <path>resources</path> 文件夹，且 <path>.ft</path> 扩展点必须添加到模板文件中，例如<path>My Class.java</path> 必须重命名为 <path>My Class.java.ft</path>。
 
-The template name and extension displayed in the IDE settings will automatically be extracted from the file name.
-The <control>Enable Live Templates</control> option will be enabled if the template's content includes a `#[[$` fragment.
-Note that [live templates](live_templates.md) expressions should be surrounded with `#[[` and `]]#` tokens to avoid being parsed by the Apache Velocity template engine.
+在 IDE 设置中显示的模板名称和扩展名将自动从文件名中提取。
+如果模板内容包含 `#[[$` 片段，则 <control>Enable Live Templates</control> 选项将被启用。
+请注意，[实时模板](live_templates.md) 表达式应使用 `#[[` 和 `]]#` 标记包围，以避免被 Apache Velocity 模板引擎解析。
 
-> Please note that adding templates with child/multiple files in custom plugins is currently not supported.
+> 请注意，目前在自定义插件中添加包含子文件/多个文件的模板是不被支持的。
 >
 {style="note"}
 
-### File Templates Categories
+### 文件模板类别 {id="file-templates-categories"}
 
-File templates can be assigned to one of the predefined categories depending on their purpose and type.
+文件模板可以根据其用途和类型分配到预定义的类别中。
 
-#### Files
+#### 文件 {id="files"}
 
-The <control>Files</control> category contains templates used for creating new files.
-This is the main category, and it includes all templates placed directly in the <path>fileTemplates</path> directory.
-It should contain only templates for given language core entities, e.g., a class, an interface, or other items that users very frequently create.
-If the language defines a lot of core entities, see [](using_file_templates.md#custom-create-file-from-template-actions) for a more user-friendly solution.
+<control>Files</control> 类别包含用于创建新文件的模板。
+这是主分类，包含所有直接放置在 <path>fileTemplates</path> 目录中的模板。
+它应仅包含给定语言核心实体的模板，如 例如、类、接口或其他用户频繁创建的项目。
+如果该语言定义了大量核心实体，请参阅 [](using_file_templates.md#custom-create-file-from-template-actions) 以获得更友好的解决方案。
 
-#### Includes
+#### 包含 {id="includes"}
 
-The <control>Includes</control> category contains reusable fragments used for including in other file templates using the Apache Velocity `#parse()` directive, e.g., license header or documentation comment skeleton.
-It includes templates located in the <path>fileTemplates/includes</path> directory.
+<control>Includes</control> 分类包含使用 Apache Velocity `#parse()` 指令 例如、许可证头或文档注释骨架的可复用片段。
+包含位于 <path>fileTemplates/includes</path> 目录中的模板。
 
-#### Code
+#### 代码 {id="code"}
 
-The <control>Code</control> category contains templates used for inserting in existing files, e.g., a code fragment used in an [intention action](code_intentions.md) or [quick fix](code_inspections.md#quick-fix-implementation).
-It includes templates located in the <path>fileTemplates/code</path> directory.
+<control>Code</control> 分类包含用于在现有文件中插入的模板，如 例如、在 [意图操作](code_intentions.md) 或 [快速修复](code_inspections.md#quick-fix-implementation) 中使用的代码片段。
+包含位于 <path>fileTemplates/code</path> 目录中的模板。
 
-#### Internal
+#### 内部 {id="internal"}
 
-The <control>Internal</control> category contains templates that are not visible in the IDE settings by default and cannot be edited by users.
-It includes templates located in the <path>fileTemplates/internal</path> directory.
+<control>Internal</control> 类别包含默认情况下在 IDE设置中不可见且无法由用户编辑的模板。
+包含位于 <path>fileTemplates/internal</path> 目录中的模板。
 
-#### Other
+#### 其他 {id="other"}
 
-The <control>Other</control> category contains other templates organized in groups.
-It includes templates located in the <path>fileTemplates/j2ee</path> directory and registered via the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileTemplateGroup"/></include>.
-Note that the <path>j2ee</path> directory name is historical and unrelated to the J2EE technology.
-This category is intended for templates that are not used for creating core language entities or are used less frequently by users, e.g., a specific XML configuration file, a framework-specific class in Java language, etc.
-To include file templates in the <control>Other</control> section of the <ui-path>Settings | Editor | File and Code Templates</ui-path> settings page, provide an implementation of the
+<control>Other</control> 类别包含其他按组组织的模板。
+它包含位于 <path>fileTemplates/j2ee</path> 目录中的模板，并通过 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileTemplateGroup"/></include> 进行注册。
+注意，<path>j2ee</path> 目录名称是历史遗留的，与J2EE技术无关。
+该类别适用于不用于创建核心语言实体或用户使用频率较低的模板，例如 例如特定的XML配置文件，Java语言中的框架特定类等。
+为了将文件模板包含在 <control>Other</control> 部分的 <ui-path>Settings | Editor | File and Code Templates</ui-path> 设置页面中，请提供一个扩展点的实现
 [`FileTemplateGroupDescriptorFactory`](%gh-ic%/platform/lang-api/src/com/intellij/ide/fileTemplates/FileTemplateGroupDescriptorFactory.java)
-and register it via the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileTemplateGroup"/></include>.
+并通过 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.fileTemplateGroup"/></include> 进行注册。
 
-**Example:**
+**示例：**
 [`MavenFileTemplateGroupFactory`](%gh-ic%/plugins/maven/src/main/java/org/jetbrains/idea/maven/utils/MavenFileTemplateGroupFactory.java)
 
-Note that
+注意
 [`FileTemplateGroupDescriptor`](%gh-ic%/platform/lang-api/src/com/intellij/ide/fileTemplates/FileTemplateGroupDescriptor.java)
-is a subclass of
+是 的子类
 [`FileTemplateDescriptor`](%gh-ic%/platform/core-api/src/com/intellij/ide/fileTemplates/FileTemplateDescriptor.java),
-which allows creating nested groups.
+允许创建嵌套组。
 
-## Creating File Template Description
+## 创建文件模板描述 {id="creating-file-template-description"}
 
-By default, the description contains generic text about the syntax and properties of the given template.
-It is highly recommended to provide a custom description explaining its purpose and any available properties.
-Overriding the default description is achieved by creating an HTML file with the name matching template's name but with the <path>.html</path> extension.
-Example:
-* Template file name: <path>My Class.java.ft</path>
-* Description file name: <path>My Class.java.html</path>
+默认情况下，描述内容包含关于该模板语法和属性的通用文本。
+高度建议提供自定义描述，说明其用途以及所有可用属性。
+通过创建一个名称与模板名称相同但扩展名为 <path>.html</path> 的 HTML 文件来覆盖默认描述。
+示例：
+* 模板文件名：<path>My Class.java.ft</path>
+* 描述文件名：<path>My Class.java.html</path>
 
-The description file must be located in the same directory as the template file.
-It is recommended to follow the convention from the
+描述文件必须与模板文件位于同一目录下。
+建议遵循来自
 [`default.html`](%gh-ic%/platform/platform-resources-en-file-templates/src/fileTemplates/default.html)
-file.
+文件的约定。
 
-> If a plugin project is multi-module, and it combines resources into a single JAR, make sure that all template description files have unique names or paths.
-> Otherwise, only the last packed description file will exist in the distribution package.
+> 如果插件项目是多模块结构，并且将资源合并为单个 JAR 文件，请确保所有模板描述文件具有唯一名称或路径。
+> 否则，仅最后一个打包的描述文件将在分发包中存在。
 >
 {style="warning"}
 
-> See the [](providing_translations.md#bundled-translations) section for information about how to provide file template description translations in plugins.
+> 请参阅 [](providing_translations.md#bundled-translations) 部分，了解如何在插件中提供文件模板描述文件的翻译。
 
-## Providing Default File Template Properties
+## 提供默认文件模板属性 {id="providing-default-file-template-properties"}
 
-A file template body can use a set of [predefined properties](https://www.jetbrains.com/help/idea/file-template-variables.html#predefined_template_variables) exposed by the IntelliJ Platform out of the box.
-Some languages or frameworks may require additional properties exposed to existing templates.
-To provide custom properties, implement
+一个文件模板体可以使用 IntelliJ 平台内置的 [预定义属性](https://www.jetbrains.com/help/idea/file-template-variables.html#predefined_template_variables) 集合。
+某些语言或框架可能需要向现有模板暴露额外的属性。
+为了提供自定义属性，需实现
 [`DefaultTemplatePropertiesProvider`](%gh-ic%/platform/lang-api/src/com/intellij/ide/fileTemplates/DefaultTemplatePropertiesProvider.java)
-and register it via the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultTemplatePropertiesProvider"/></include>.
+并通过 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.defaultTemplatePropertiesProvider"/></include> 进行注册。
 
-**Example:** Java Plugin's
+**示例：** Java 插件的
 [`TemplatePackagePropertyProvider`](%gh-ic%/java/java-impl/src/com/intellij/ide/fileTemplates/TemplatePackagePropertyProvider.java)
-providing `PACKAGE_NAME` property based on the directory a file is created in.
+基于文件创建目录提供 `PACKAGE_NAME` 属性。

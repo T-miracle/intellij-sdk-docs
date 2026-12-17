@@ -4,12 +4,12 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 <topic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
-       title="IntelliJ Platform SDK" id="welcome">
+       title="IntelliJ 平台 SDK" id="welcome">
 
     <link-summary>使用插件、自定义语言和主题扩展 IntelliJ 平台。</link-summary>
 
     <section-starting-page>
-        <title>IntelliJ 平台 SDK（逐步翻译中...）</title>
+        <title>IntelliJ 平台 SDK（中文版）</title>
         <description>
             通过创建插件、自定义语言支持或 UI 主题来扩展 IntelliJ 平台。
         </description>
@@ -52,7 +52,7 @@
 
             <cards>
                 <title>工具</title>
-                <card href="https://jb.gg/ipe" summary="探索开源插件中的扩展和监听器。">IntelliJ 平台资源管理器</card>
+                <card href="https://jb.gg/ipe" summary="探索开源插件中的扩展和监听器。">IntelliJ Platform Explorer</card>
                 <card href="https://plugins.jetbrains.com/plugin-ideas/"
                    summary="浏览新插件的建议并对其进行投票。">插件创意</card>
             </cards>

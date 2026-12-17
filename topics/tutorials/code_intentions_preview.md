@@ -1,121 +1,121 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Intention Action Preview
+# 意图操作预览
 
-<link-summary>Guide for the preview of Intention and Quick Fix actions.</link-summary>
+<link-summary>意图操作和快速修复操作预览的使用指南。</link-summary>
 <primary-label ref="2022.3"/>
 
-> [Intention](code_intentions.md) previews are supposed to work out-of-the-box in most cases.
-> This page gives guidance to plugin authors in situations where this is not the case and to encourage thorough [testing](writing_tests.md) of intention actions.
+> [意图操作](code_intentions.md) 预览在大多数情况下应能即开即用。
+> 本页为插件开发者提供了在该情况不成立时的指导，并鼓励对意图操作进行彻底的 [测试](writing_tests.md)。
 
 
-The IntelliJ Platform can show a preview for
+IntelliJ 平台可以在
 [`IntentionAction`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java)
-and
+以及
 [`LocalQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java).
-That means when the user shows [available context actions](https://www.jetbrains.com/help/idea/intention-actions.html#apply-intention-actions),
-an additional small popup highlights the differences between the current code and the code after executing the intention.
+这意味着当用户显示 [可用的上下文操作](https://www.jetbrains.com/help/idea/intention-actions.html#apply-intention-actions) 时，
+一个额外的小弹窗会突出显示当前代码与执行意图操作后代码之间的差异。
 
-Under the hood, this preview is created using a copy of the current file inside a separate,
-headless editor where the intention is applied to get the result.
-The difference between this result and the original code is used to build the preview where changes that are about to happen are highlighted.
+底层实现中，此预览是使用当前文件的一个副本在单独的
+无头编辑器，其中意图操作被应用以获得结果。
+此结果与原始代码之间的差异用于构建预览，其中将要发生的变更会被高亮显示。
 
-The IntelliJ Platform has a default implementation for the preview,
-which works out of the box when existing intentions fulfill specific requirements,
-make only localized changes to the code, and require no further user input.
+IntelliJ 平台为预览提供了默认实现，
+在现有意图满足特定要求时，该功能可直接使用，
+仅对代码进行局部修改，并且无需额外用户输入。
 
-However, in specific cases, plugin authors will need to adapt their intentions to prepare them for the correct display of the preview.
-In the following, plugin authors can learn the requirements for intention previews in detail and the alternative options for previews the IntelliJ Platform provides.
+然而，在某些特定情况下，插件作者需要调整其意图以确保预览的正确显示。
+在以下内容中，插件作者可以详细了解意图预览的要求以及 IntelliJ 平台提供的预览替代方案。
 
-## Implementation
+## 实现 {id="implementation"}
 
-> While this page focuses on the preview for `IntentionAction`,
-> the `generatePreview()` method exists also for `LocalQuickFix` and the documentation and all discussed points are valid for both use cases.
+> 尽管本页重点介绍 `IntentionAction` 的预览，
+> `generatePreview()` 方法也适用于 `LocalQuickFix`，且文档中所有讨论的内容对两种使用场景均有效。
 >
 {style="note"}
 
-> Intentions and quick fixes implemented with the [](mod_command.md) API get a preview built from the resulting command and usually don't need to implement `generatePreview()`.
+> 使用 [](mod_command.md)API 实现的意图和快速修复通常会基于生成的命令构建预览，通常无需实现 `generatePreview()`。
 >
 {style="tip"}
 
-The entry point for previews is `generatePreview()` available in
+预览的入口点是 `generatePreview()`，在
 [`IntentionAction`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java)
-and
+以及
 [`LocalQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java).
-The default implementation will load the intention or quick fix and call its `invoke()` or `applyFix()` method on a copy of the original file.
-It returns an instance of [`IntentionPreviewInfo`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/preview/IntentionPreviewInfo.java).
-When the diff could be computed successfully it returns `IntentionPreviewInfo.DIFF`
-and when it was unsuccessful it returns `IntentionPreviewInfo.EMPTY`.
+默认实现会加载意图或快速修复，并在原始文件的副本上调用其 `invoke()` 或 `applyFix()` 方法。
+它返回一个 [`IntentionPreviewInfo`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/preview/IntentionPreviewInfo.java) 的实例。
+当成功计算出差异时，它返回 `IntentionPreviewInfo.DIFF`。
+当计算失败时，它返回 `IntentionPreviewInfo.EMPTY`。
 
-The preferred way for plugin authors is to keep using their intentions or quick fixes as is
-and only adapt the code if the default implementation of `generatePreview()` does not succeed.
-Further down, this page gives detailed information about necessary code changes and requirements.
-However, sometimes it might not be viable to create the diff for the preview automatically.
-In such cases, plugin authors have several options to override `generatePreview()` and return a different `IntentionPreviewInfo`.
-The following options are available and described in the paragraphs below:
+对于插件开发者而言，首选方式是继续使用现有的意图或快速修复。
+仅在默认实现的 `generatePreview()` 无法成功时才修改代码。
+后面的页面将详细说明必要的代码变更和要求。
+然而，有时可能无法自动为预览创建差异。
+在这种情况下，插件开发者可以有多种方式覆盖 `generatePreview()` 并返回不同的 `IntentionPreviewInfo`。
+以下选项可供选择，并在下文段落中进行描述：
 
-- Return an instance of `IntentionPreviewInfo.Html` to show a customized message that is dynamically generated from the available information.
-- Return an instance of `IntentionPreviewInfo.CustomDiff` to provide an original and changed text that is used to show the diff.
-- Return `IntentionPreviewInfo.EMPTY` in cases where it is not possible to show any preview.
+- 返回一个 `IntentionPreviewInfo.Html` 实例，以显示从可用信息动态生成的自定义消息。
+- 返回一个 `IntentionPreviewInfo.CustomDiff` 实例，以提供原始和修改后的文本，用于显示差异。
+- 在无法显示任何预览的情况下，返回 `IntentionPreviewInfo.EMPTY`。
 
-See [`IntentionPreviewUtils`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/preview/IntentionPreviewUtils.java) for a number of useful helper methods.
+参阅 [`IntentionPreviewUtils`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/preview/IntentionPreviewUtils.java) 以获取一系列有用的辅助方法。
 
-### HTML Preview
+### HTML 预览 {id="html-preview"}
 
-To show a dynamically generated HTML description as a preview,
-return an instance of `IntentionPreviewInfo.Html` from `generatePreview()`.
-Some important tips are:
+为了以动态生成的 HTML 描述作为预览显示，
+请从 `generatePreview()` 返回一个 `IntentionPreviewInfo.Html` 实例。
+一些重要提示是：
 
-- Use the
-  [`HtmlChunk`](%gh-ic%/platform/util/src/com/intellij/openapi/util/text/HtmlChunk.java) API to build the description.
-  To display an icon, use `HtmlChunk#icon` but be careful because converting it to text and back (via `HtmlChunk.raw`) would remove the icon.
-  Consider using `HtmlChunk.template` if necessary.
-- Note that the description pane has a fixed width of 300px for the default font, so make the description as concise as possible.
-- Any user interaction with the description pane is hardly possible and should not be relied upon.
-  The first reason for that is that previews are usually displayed as a reaction to <shortcut>Alt+Enter</shortcut> by users who avoid using the mouse.
-  Secondly, even with the mouse, it happens to hover over a different intention accidentally,
-  which would close the current preview and make an interaction hard.
-  Therefore, adding clickable links or buttons in previews is highly discouraged.
-- When possible, use generic preview methods available in `IntentionPreviewInfo` (e.g., `rename()`, `navigate()`, `movePsi()`).
-  They provide a uniform preview for common cases.
+- 使用
+  [`HtmlChunk`](%gh-ic%/platform/util/src/com/intellij/openapi/util/text/HtmlChunk.java) API 来构建描述。
+  要显示图标，请使用 `HtmlChunk#icon`，但需谨慎，因为通过 `HtmlChunk.raw` 转换为文本再转换回会丢失图标。
+  如有必要，请考虑使用 `HtmlChunk.template`。
+- 注意，描述区域默认字体的宽度固定为 300px，因此请尽量使描述简洁明了。
+- 对描述面板的任何用户交互几乎不可能实现，不应依赖于此。
+  其首要原因是预览通常是在用户 <shortcut>Alt+Enter</shortcut> 操作后显示的，而用户往往避免使用鼠标。
+  第二，即使使用鼠标，也可能意外地悬停在另一个意图上，
+  这将关闭当前预览，使交互变得困难。
+  因此，在预览中添加可点击链接或按钮是强烈不推荐的。
+- 当可能时，请使用 `IntentionPreviewInfo` 中提供的通用预览方法（例如、`rename()`、`navigate()`、`movePsi()`）。
+  它们为常见情况提供了统一的预览。
 
-### Custom Diff Preview
+### 自定义差异预览 {id="custom-diff-preview"}
 
-For situations where the changes of an intention are not bound to the current file,
-a custom diff-like preview can be generated by returning `IntentionPreviewInfo.CustomDiff` from `generatePreview()`.
-The diff is then generated by comparing `originalText` with `modifiedText`.
-In many cases, `originalText` can be an empty string and then only the `modifiedText` will be displayed in the preview.
-However, crafting some `originalText` might be helpful if:
+在意图的变更与当前文件无关的情况下，
+可通过从 `generatePreview()` 返回 `IntentionPreviewInfo.CustomDiff` 生成自定义的差异式预览。
+差分随后通过比较 `originalText` 与 `modifiedText` 生成。
+在许多情况下，`originalText` 可以为空字符串，此时仅显示 `modifiedText` 在预览中。
+然而，构造某些 `originalText` 可能是有帮助的，如果：
 
-- The diff should highlight the exact parts that were changed from `originalText` to `modifiedText`.
-- The code changed in several unrelated lines.
-  The preview can show several parts without then unchanged lines in the middle and separate the parts nicely.
+- 差分应突出显示从 `originalText` 到 `modifiedText` 中实际被修改的部分。
+- 代码在多行不相关的行中发生了变更。
+  预览可以显示多个部分，且中间不包含未变更的行，从而将各部分清晰分开。
 
-Finally, when returning a custom diff, plugin authors should specify a file name if possible.
+最后，当返回自定义差分时，插件作者应尽可能指定文件名。
 
-## Testing
+## 测试 {id="testing"}
 
-When using [`CodeInsightTestFixture`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/fixtures/CodeInsightTestFixture.java),
-note the following useful methods:
+当使用 [`CodeInsightTestFixture`](%gh-ic%/platform/testFramework/src/com/intellij/testFramework/fixtures/CodeInsightTestFixture.java) 时，
+请注意以下有用的方法：
 
-- `checkPreviewAndLaunchAction()` is a replacement for `launchAction()`.
-  If `launchAction()` is called directly and the action should generate a diff-preview identical to the result of the action execution,
-  use `checkPreviewAndLaunchAction()` instead, and the preview will be checked as well.
-- `checkIntentionPreviewHtml()` asserts that HTML preview is generated and that it equals to the supplied text.
-- `getIntentionPreviewText()` returns the preview text for a given action.
+- `checkPreviewAndLaunchAction()` 是 `launchAction()` 的替代方案。
+  如果直接调用 `launchAction()`，且该操作应生成与操作执行结果完全相同的差分预览，
+  则应使用 `checkPreviewAndLaunchAction()`，并且预览将被检查。
+- `checkIntentionPreviewHtml()` 断言 HTML 预览已生成，并且其内容与提供的文本相等。
+- `getIntentionPreviewText()` 返回给定操作的预览文本。
 
-If these methods are not sufficient, or a custom framework needs to support preview testing,
-look through the implementations of the aforementioned methods.
+如果这些方法不足以满足需求，或者需要自定义框架支持预览测试，
+请查看上述方法的实现细节。
 
-When using
+当使用
 [`LightQuickFixTestCase`](%gh-ic%/java/testFramework/src/com/intellij/codeInsight/daemon/quickFix/LightQuickFixTestCase.java)
-or
+或
 [`LightQuickFixParameterizedTestCase`](%gh-ic%/java/testFramework/src/com/intellij/codeInsight/daemon/quickFix/LightQuickFixParameterizedTestCase.java)
-with the usual setup of having the test-input as `beforeXyz` and `afterXyz`, previews can be tested as well.
-A special suffix `-preview` should be added to the comment line in the test-data to test preview.
-For example:
+采用常规设置，即测试输入为 `beforeXyz` 和 `afterXyz` 时，也可以进行预览测试。
+在测试数据的注释行末尾添加一个特殊后缀 `-preview` 以测试预览功能。
+例如：
 
-<compare type="top-bottom" first-title="First line before" second-title="First line after">
+<compare type="top-bottom" first-title="修改前的第一行" second-title="修改后的第一行">
 <code-block>
 // "Replace Arrays.asList().stream() with Stream.of()" "true"
 </code-block>
@@ -124,88 +124,88 @@ For example:
 </code-block>
 </compare>
 
-This explicitly allows for preview testing and checks that the text generated by preview on a non-physical file is the same as the text generated by actual action.
+这明确允许预览测试，并验证在非物理文件上由预览生成的文本与实际操作生成的文本是否一致。
 
-For a customized preview text or HTML, create a `previewXyz` file (preserve the original extension) near `beforeXyz` and `afterXyz`.
-Now, the preview (no matter if it is a diff or HTML) will be compared to the content of that file.
+为了自定义预览文本或 HTML，创建一个 `previewXyz` 文件（保持原始扩展名），置于 `beforeXyz` 和 `afterXyz` 附近。
+现在，预览（无论它是差异对比还是 HTML）都将与该文件的内容进行比较。
 
-Finally,
+最后，
 [`IntentionPreviewPopupUpdateProcessor`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/intention/impl/preview/IntentionPreviewPopupUpdateProcessor.kt)
-provides useful helper functions.
+提供了有用的辅助函数。
 
-## Preparation for the Default Diff Preview
+## 为默认差异预览做准备 {id="preparation-for-the-default-diff-preview"}
 
-To prepare existing intentions for the normal diff preview, plugin authors must understand the underlying framework and how it works to a certain degree.
-This section will provide these details and guide developers through possible scenarios.
+为了使现有意图操作支持正常的差异预览，插件作者必须理解底层框架及其工作原理。
+本节将提供这些详细信息，并指导开发者了解可能的使用场景。
 
-Normally, a non-physical copy of the file is provided to the `generatePreview()` method.
-When overriding `generatePreview()`, apply any changes to that file and return `IntentionPreviewInfo.DIFF`.
-The diff between the original file content and the changed file content will be shown in the preview.
+通常，会向 `generatePreview()` 方法提供文件的非物理副本。
+在重写 `generatePreview()` 时，对该文件进行任何修改并返回 `IntentionPreviewInfo.DIFF`。
+原始文件内容与修改后文件内容之间的差异将在预览中显示。
 
-The default implementation of `generatePreview()` employs further checks to ensure the action is safe.
-These checks consist of the following:
+`generatePreview()` 的默认实现会进行额外检查以确保操作的安全性。
+这些检查包括以下内容：
 
-1. Verify that [`startsInWriteAction()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java) returns `true`.
-2. Verify that [`getElementToMakeWritable()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/FileModifier.java) returns its argument.
-3. Check if all instance fields in the class are either marked as `@SafeFieldForPreview` (defined in
+1. 验证 [`startsInWriteAction()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java) 返回 `true`。
+2. 验证 [`getElementToMakeWritable()`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/FileModifier.java) 返回其参数。
+3. 检查类中的所有实例字段是否均已标记为 `@SafeFieldForPreview`（在
    [`FileModifier`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/FileModifier.java)),
-   their types are marked as `@SafeTypeForPreview`, or used types are known to be safe (primitives, strings, enums, classes, arrays of these, etc.)
-   If this is the case, then the original `invoke()` or `applyFix()` method is called in a background thread on a non-physical copy of the file and with a mock editor
+   它们的类型被标记为 `@SafeTypeForPreview`，或者已知使用的类型是安全的（原始类型、字符串、枚举、类、这些类型的数组等）
+   如果情况属实，那么原始的 `invoke()` 或 `applyFix()` 方法将在一个后台线程中，基于文件的非物理副本，并配合一个模拟编辑器来调用
    ([`IntentionPreviewEditor`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/intention/impl/preview/IntentionPreviewEditor.kt)).
 
-If the above does not show a preview, there could be further problems of the following kind:
+如果上述情况未显示预览，可能存在以下类型的进一步问题：
 
-1. There are fields that are safe but have not been marked with `@SafeFieldForPreview`.
-   Safe fields are ones which do [not hold references to real PSI elements](dynamic_plugins.md#do-not-store-psi),
-   and if they do, these references are used for reading only.
-2. There are fields that actually hold references to a physical `PsiElement` and they are modified by the action/fix.
-   Try to get rid of them by extracting the necessary PSI from the [`ProblemDescriptor`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/ProblemDescriptor.java)
-   or using `PsiFile.getElementAt()` with the editor caret position.
-   Another option is to override `getFileModifierForPreview(target)`.
-   In this method, remap all the PSI elements to the target file (which is the copy of the source file) using `PsiTreeUtil.findSameElementInCopy()`
-   and create a new instance of the action/fix.
-   Example: [`DeleteMultiCatchFix.getFileModifierForPreview()`](%gh-ic%/java/java-impl/src/com/intellij/codeInsight/daemon/impl/quickfix/DeleteMultiCatchFix.java)
-   Be careful, as there could be subclasses.
-   Better play safe and declare the action/fix class as final.
-3. `invoke()`/`applyFix()` starts a write action.
-   If `startsInWriteAction()` returns `true`, then this is unnecessary, and the write action can be removed.
-4. `invoke()`/`applyFix()` asserts (directly or indirectly) that it is invoked in the dispatch thread or inside a write action (see also [](threading_model.md)).
-   The preview is applied in a background thread without a write action as it works on non-physical elements.
-   Consider removing these assertions or keeping them only if the preview is not active (use `IntentionPreviewUtils.isIntentionPreviewActive()`).
-5. `PsiDocumentManager.getDocument(psiFile)` is used which isn't supported for a non-physical `psiFile`.
-   Instead, use `psiFile.getViewProvider().getDocument()`.
-6. `PsiDocumentManager.commitAllDocuments()` is used.
-   It’s unlikely that this call is required, and it probably slows down the action.
-   Instead, commit only the current document via `PsiDocumentManager.commitDocument()`.
-7. `FileEditorManager.openTextEditor()` or `FileEditorManager.getSelectedEditor()` is used to access the current editor (e.g., to start a template, position caret, add highlighting).
-   Instead, use `FileEditorManager.getSelectedTextEditor()`, which should work in the preview and will point to a fake editor (where templates work).
-   Alternatively, branch on `IntentionPreviewUtils.isIntentionPreviewActive()` and skip all editor-related operations because they won’t affect the preview anyway.
-8. `Application.invokeLater()` is used.
-   Currently, it’s prohibited in the preview and will fail with an exception.
-   Branch on `IntentionPreviewUtils.isIntentionPreviewActive()` and avoid doing this for preview, or generate a custom preview as explained above.
-   Also, note the tips in the paragraph below this list.
-9. Non-trivial operations with the editor are used that are currently not implemented for the mock editor.
-   Many operations are mocked, but not all.
-   E.g., `getFoldingModel()` is not currently supported.
-   Avoid using these operations for non-physical files or for `IntentionPreviewEditor`.
-10. The action produces a side effect outside the current file.
-    Examples include actions trying to change other PSI elements, changing the project or IDE settings, or launching an external process.
-    In this case, `startsInWriteAction()` returning `true` and/or `getElementToMakeWritable()` returning its argument is incorrect.
-    Override these methods properly and [create a custom preview](#custom-diff-preview).
-11. The action uses non-physical elements for some purpose and branches on `PsiElement.isPhysical()` already, so in preview mode, this branch is wrongly taken.
-    Instead, use `IntentionPreviewUtils.isPreviewElement()`.
-12. The action modifies the results of `ReferencesSearch.search(declaration)`, which always belongs to the original physical file, no matter if the passed declaration is a copy or an original.
-    If all the results to update are expected to belong to the current file, traverse the file (`PsiTreeUtil.processElements()`, `SyntaxTraverser.psiTraverser()`, etc.) instead.
-    Alternatively, remap the results of the search to the file copy using `PsiTreeUtil.findSameElementInCopy()`.
-    If something outside the current file needs to be updated, a single file preview won’t work anyway.
-    Either avoid updating the elements for the preview or create a custom preview.
+1. 存在安全的字段但未标记为 `@SafeFieldForPreview`。
+   安全字段是那些在 [不持有对真实 PSI 元素的引用](dynamic_plugins.md#do-not-store-psi) 中被处理的字段。
+   而如果确实有预览，这些引用仅用于读取。
+2. 存在字段实际持有对物理 `PsiElement` 的引用，并且这些字段会由操作/修复进行修改。
+   尝试通过从 [`ProblemDescriptor`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/ProblemDescriptor.java) 中提取必要的 PSI 来消除它们
+   或者使用 `PsiFile.getElementAt()` 结合编辑器光标位置。
+   另一个选项是重写 `getFileModifierForPreview(target)`。
+   在此方法中，使用 `PsiTreeUtil.findSameElementInCopy()` 将所有 PSI 元素映射到目标文件（即源文件的副本）
+   并创建一个新的操作/修复实例。
+   示例：[`DeleteMultiCatchFix.getFileModifierForPreview()`](%gh-ic%/java/java-impl/src/com/intellij/codeInsight/daemon/impl/quickfix/DeleteMultiCatchFix.java)
+   注意，可能存在子类。
+   更安全的做法是将操作/修复类声明为 final。
+3. `invoke()`/`applyFix()` 启动一个写操作。
+   如果 `startsInWriteAction()` 返回 `true`，则此操作是多余的，可以移除写操作。
+4. `invoke()`/`applyFix()` 断言（直接或间接）其在分发线程或写操作内部被调用（另参见 [](threading_model.md)）。
+   预览在后台线程中执行，且不涉及写操作，因为它作用于非物理元素。
+   考虑移除这些断言，或者仅在预览未激活时保留它们（使用 `IntentionPreviewUtils.isIntentionPreviewActive()`）。
+5. `PsiDocumentManager.getDocument(psiFile)` 被使用，但不支持在非物理 `psiFile` 上使用。
+   相反，请使用 `psiFile.getViewProvider().getDocument()`。
+6. 正在使用 `PsiDocumentManager.commitAllDocuments()`。
+   这个调用很可能不需要，而且可能会减慢操作的执行速度。
+   相反，仅通过 `PsiDocumentManager.commitDocument()` 提交当前文档。
+7. 使用 `FileEditorManager.openTextEditor()` 或 `FileEditorManager.getSelectedEditor()` 来访问当前编辑器（例如用于启动模板、定位光标、添加高亮）。
+   相反，请使用 `FileEditorManager.getSelectedTextEditor()`，它在预览中也能正常工作，并会指向一个虚拟编辑器（其中模板可以正常运行）。
+   另一种方案是根据 `IntentionPreviewUtils.isIntentionPreviewActive()` 进行分支判断，并跳过所有与编辑器相关的操作，因为这些操作对预览本身没有影响。
+8. 正在使用 `Application.invokeLater()`。
+   当前在预览中是被禁止的，且会抛出异常。
+   在 `IntentionPreviewUtils.isIntentionPreviewActive()` 上分支，并避免在预览中执行此操作，或如上所述生成自定义预览。
+   同时，请注意列表下方段落中的提示。
+9. 使用了当前在模拟编辑器中未实现的复杂编辑操作。
+   许多操作被模拟，但并非全部。
+   E.g., `getFoldingModel()` 目前不支持。
+   避免在非物理文件或 `IntentionPreviewEditor` 上使用这些操作。
+10. 该操作会在当前文件之外产生副作用。
+    例如，尝试修改其他 PSI 元素、更改项目或 IDE 设置，或启动外部进程的操作。
+    在这种情况下，`startsInWriteAction()` 返回 `true` 和/或 `getElementToMakeWritable()` 返回其参数是错误的。
+    正确重写这些方法，并 [创建自定义预览](#custom-diff-preview)。
+11. 该操作为某些目的使用了非物理元素，并在 `PsiElement.isPhysical()` 处已进行分支，因此在预览模式下，该分支会被错误地选择。
+    相反，请使用 `IntentionPreviewUtils.isPreviewElement()`。
+12. 该操作修改了 `ReferencesSearch.search(declaration)` 的结果，而这些结果始终属于原始物理文件，无论传入的声明是副本还是原始文件本身。
+    如果所有需要更新的结果都预期属于当前文件，则应遍历文件（`PsiTreeUtil.processElements()`、`SyntaxTraverser.psiTraverser()` 等）。
+    另一种方案是使用 `PsiTreeUtil.findSameElementInCopy()` 将搜索结果映射到文件副本上。
+    如果需要更新的内容位于当前文件之外，则单文件预览根本无法满足需求。
+    要么避免在预览中更新元素，要么创建一个自定义预览。
 
-If the action returns `false` from `startsInWriteAction()`, override `generatePreview()` and provide a custom diff or HTML preview.
-However, sometimes the default implementation of `generatePreview()` can still work.
-Here are two common scenarios:
+如果该操作从 `startsInWriteAction()` 返回 `false`，则应重写 `generatePreview()`，并提供自定义的差异或 HTML 预览。
+然而，在某些情况下，`generatePreview()` 的默认实现仍然可以正常工作。
+以下是两种常见场景：
 
-1. The action displays an additional popup or dialog but makes only changes to the current file after that.
-   A solution here could be to display the preview assuming that the user selected default options in the UI and delegate to a method that is called after the UI is displayed, providing the default options.
-2. The action modifies a declaration in the current file and then updates all the call sites/overrides/references (probably involving slow search operation).
-   One solution is to show only the modified declaration in the preview, ignoring all updated call sites or restricting them to the current file.
-   Use `IntentionPreviewUtils.isIntentionPreviewActive()` to restrict the search scope when in preview.
+1. 该操作会显示一个额外的弹出窗口或对话框，但在之后仅对当前文件进行修改。
+   一种解决方案是显示预览，假设用户在 UI 中选择了默认选项，并将实际的修改委托给一个在 UI 显示后被调用的方法，该方法提供默认选项。
+2. 该操作会修改当前文件中的声明，然后更新所有调用位置/重写位置/引用（可能涉及耗时的搜索操作）。
+   一种解决方案是仅在预览中显示被修改的声明，忽略所有更新的调用位置，或将其限制在当前文件内。
+   使用 `IntentionPreviewUtils.isIntentionPreviewActive()` 在预览时限制搜索范围。

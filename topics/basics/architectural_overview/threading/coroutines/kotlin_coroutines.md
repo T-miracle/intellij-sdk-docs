@@ -1,51 +1,51 @@
 <!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Kotlin Coroutines
+# Kotlin 协程
 <primary-label ref="2024.1"/>
 
-<link-summary>Introduction to Kotlin Coroutines in the IntelliJ Platform.</link-summary>
+<link-summary>Kotlin 协程在 IntelliJ 平台中的介绍。</link-summary>
 
-The IntelliJ Platform is a multithreading environment that executes many asynchronous and non-blocking tasks to avoid UI freezes.
-These tasks are usually executed in background threads, which is a standard approach in the JVM world.
+IntelliJ 平台是一个多线程环境，用于执行许多异步和非阻塞任务，以避免 UI 冻结。
+这些任务通常在后台线程中执行，这是 JVM 世界中的标准做法。
 
-Since version 1.1, [Kotlin](using_kotlin.md) has introduced coroutines as a lightweight and cleaner abstraction over threads, allowing them to be utilized more efficiently.
-The IntelliJ Platform started adapting coroutines in its APIs and internal code, and since 2024.1 it is recommended to use the coroutines approach over threads.
+自版本 1.1 起，[Kotlin](using_kotlin.md) 引入了协程作为对线程的轻量级且更简洁的抽象，使其能够更高效地被使用。
+IntelliJ 平台已开始在其 API 和内部代码中采用协程，自 2024.1 版本起，建议优先使用协程而非线程。
 
-> Plugins _must_ use the bundled Kotlin Coroutines library, see [](using_kotlin.md#coroutinesLibraries).
+> 插件 _必须_ 使用内置的 Kotlin 协程库，详情参阅 [](using_kotlin.md#coroutinesLibraries)。
 >
 {style="warning"}
 
-### Coroutines Advantages
+### 协程的优势 {id="coroutines-advantages"}
 
-The reason for coroutines being lightweight is the fact that they aren't bound to OS native threads, as opposed to the JVM threads.
-It enables much less memory consumption and more efficient context switching, which makes the platform and plugins more performant.
-For example, it is straightforward to run 100.000 coroutines on a standard computer, which is not possible with threads as it would cause `OutOfMemoryError`.
+协程轻量化的根本原因在于它们不绑定到操作系统原生线程，而 JVM 线程是绑定的。
+这使得内存消耗更少，上下文切换更高效，从而让平台和插件表现更出色。
+例如，在标准计算机上运行 100,000 个协程是完全可行的，而使用线程则会导致 `OutOfMemoryError`。
 
-Besides performance, there are more advantages of using coroutines:
-- Coroutines greatly simplify the way of writing non-blocking code.
-  What was usually implemented with hard to understand, implement, and maintain callbacks, with coroutines looks like regular sequential/imperative code.
-- Coroutines allow for implementing structured concurrency (coroutines can spawn child coroutines), which allows for easily managing the lifecycle of concurrent tasks and error handling.
-  For example, cancelling a parent coroutine automatically cancels all child coroutines.
-- It is trivial to switch execution of the code parts between [UI and background threads](threading_model.md).
+除了性能之外，使用协程还有更多优势：
+- 协程极大地简化了编写非阻塞代码的方式。
+  以往需要通过难以理解、实现和维护的回调函数来实现的功能，使用协程后看起来就像普通的顺序/命令式代码。
+- 协程允许实现结构化并发（协程可以创建子协程），从而方便地管理并发任务的生命周期和错误处理。
+  例如，取消父协程会自动取消所有子协程。
+- 在 [UI 和后台线程](threading_model.md) 之间切换代码部分的执行非常简单。
 
-### Java Interoperability
+### Java 互操作性 {id="java-interoperability"}
 
-Coroutines provide very limited Java interoperability, and coroutine-based APIs can’t be used to the full extent from Java code.
+协程提供的 Java 互操作性非常有限，基于协程的 API 无法在 Java 代码中被充分使用。
 
-Kotlin Coroutines are relatively new to the IntelliJ Platform and aren't yet widely adopted in public APIs.
-In the future, the number of coroutine-based APIs will grow, and using only Java may not be enough to implement a fully functional plugin.
-It will be required to use [Kotlin](using_kotlin.md), at least partially, for example, to implement coroutine-based [extension points](plugin_extension_points.md).
+Kotlin 协程对 IntelliJ 平台来说是相对较新的特性，目前尚未广泛应用于公开 API 中。
+未来，基于协程的 API 数量将增加，仅使用 Java 可能不足以实现一个功能完整的插件。
+需要使用 [Kotlin](using_kotlin.md)，至少部分地，例如，实现基于协程的 [扩展点](plugin_extension_points.md)。
 
-## Learning Resources
+## 学习资源 {id="learning-resources"}
 
-Before going to the next coroutine-related sections, it is highly recommended to go through the following resources.
-It will help understand coroutines and become fluent with available APIs:
+在进入接下来与协程相关的部分之前，强烈建议先阅读以下资源。
+这将有助于理解协程并熟练掌握可用的 API：
 
-- [Official Kotlin Coroutines Guide](https://kotlinlang.org/docs/coroutines-guide.html)
-- KotlinConf talks by Roman Elizarov (Kotlin Coroutines architect):
-  - [Introduction to Coroutines](https://www.youtube.com/watch?v=_hfBv0a09Jc)
-  - [Deep Dive into Coroutines on JVM](https://www.youtube.com/watch?v=YrrUCSi72E8)
-  - [Coroutines in Practice](https://www.youtube.com/watch?v=a3agLJQ6vt8)
-  - [Asynchronous Data Streams with Flow](https://www.youtube.com/watch?v=tYcqn48SMT8)
+- [官方 Kotlin 协程指南](https://kotlinlang.org/docs/coroutines-guide.html)
+- Roman Elizarov（Kotlin 协程架构师）的 KotlinConf 讲座：
+  - [协程简介](https://www.youtube.com/watch?v=_hfBv0a09Jc)
+  - [JVM 上协程的深入解析](https://www.youtube.com/watch?v=YrrUCSi72E8)
+  - [实践中使用协程](https://www.youtube.com/watch?v=a3agLJQ6vt8)
+  - [使用 Flow 实现异步数据流](https://www.youtube.com/watch?v=tYcqn48SMT8)
 
 <include from="snippets.topic" element-id="missingContent"/>

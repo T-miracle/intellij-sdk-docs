@@ -1,45 +1,45 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Group Header
+# 组标题
 
-<link-summary>UI guidelines on using group headers.</link-summary>
+<link-summary>使用组标题的 UI 规范。</link-summary>
 
 <tldr>
 
-**Implementation**: [`TitledSeparator`](%gh-ic%/platform/platform-api/src/com/intellij/ui/TitledSeparator.java)
+**实现**：[`TitledSeparator`](%gh-ic%/platform/platform-api/src/com/intellij/ui/TitledSeparator.java)
 
 </tldr>
 
-A group header clearly labels a group of UI controls.
+一个组标题明确标识一组 UI 控件。
 
 ![](01_group_header.png){width=455}
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-Follow the rules in [Groups of controls](groups_of_controls.md).
+遵循规则 [控件组](groups_of_controls.md)。
 
-Do **not** use group headers when each group contains 3 controls and less.
-Separate with [vertical insets](layout.md#organize-with-insets) instead.
+当每个组包含 3 个控件及以下时，请**不要**使用组标题。
+此时请使用 [垂直内边距](layout.md#organize-with-insets) 进行分隔。
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](6_03_group_incorrect.png){width=569 style=block}
-*Each group has less than 3 controls.
-Group headers only add noise in this case because control labels are enough to understand their purpose.*
+*每个组的控件少于 3 个。*。
+此情况下组标题只会增加噪音，因为控件标签已足够说明其用途。
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](6_03_group_correct.png){width=569}
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-Use title capitalization for the label.
+标签使用标题大小写格式。
 
-Make the label short, preferably no more than 4 words.
-Avoid generic words, such as "General" or "Options".
-See [Writing short and clear](writing_short.md).
+标签应简洁，最好不超过 4 个词。
+避免使用通用词汇，如“通用”或“选项”。
+请参阅 [编写简短且清晰的](writing_short.md)。
 
-If a group contains rarely used or advanced settings, use a **collapsible group header** and collapse it by default.
+如果组中包含很少使用或高级设置，请使用**可折叠的组标题**，并默认折叠。
 
 ![](02_collapsed_header.png){width=455}
 

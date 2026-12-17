@@ -1,25 +1,25 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Messaging Infrastructure
+# 消息基础设施
 
-<link-summary>Subscribing and publishing messages via message bus.</link-summary>
+<link-summary>通过消息总线订阅和发布消息。</link-summary>
 
-IntelliJ Platform's messaging infrastructure is an implementation of [Publisher Subscriber Pattern](https://w.wiki/5xaV) that provides additional features like _broadcasting on hierarchy_ and special _nested events_ processing (a _nested event_ is an event directly or indirectly fired from the callback of another event).
+IntelliJ 平台的消息基础设施是 [发布者-订阅者模式](https://w.wiki/5xaV) 的实现，提供了诸如 _层级广播_ 和特殊 _嵌套事件_ 处理（_嵌套事件_ 是从另一个事件的回调中直接或间接触发的事件）等额外功能。
 
-> All available listeners/topics are listed on [](intellij_platform_extension_point_list.md) under _Listeners_ sections.
+> 所有可用的监听器/主题在 [](intellij_platform_extension_point_list.md) 的 _监听器_ 部分中列出。
 
-## Design
+## 设计 {id="design"}
 
-The following sections describe the main components of the messaging API:
-- [Topic](#topic)
-- [Message Bus](#message-bus)
-- [Connection](#connection)
+以下部分描述了消息 API 的主要组件：
+- [主题](#topic)
+- [消息总线](#message-bus)
+- [连接](#connection)
 
-### Topic
+### 主题 {id="topic"}
 
-[`Topic`](%gh-ic%/platform/extensions/src/com/intellij/util/messages/Topic.java) serves as an endpoint at the messaging infrastructure.
-Clients are allowed to subscribe to a specific topic within a bus and send messages to that topic within that particular bus.
-To clarify the corresponding message bus, a `Topic` field declaration should be annotated with `@Topic.AppLevel` and/or `@Topic.ProjectLevel`.
+[`Topic`](%gh-ic%/platform/extensions/src/com/intellij/util/messages/Topic.java) 作为消息基础设施中的一个端点。
+客户端被允许在总线内订阅特定主题，并向该主题发送消息。
+为了明确对应的消息总线，`Topic` 字段声明应使用 `@Topic.AppLevel` 和/或 `@Topic.ProjectLevel` 进行注解。
 
 ```plantuml
 @startuml
@@ -49,25 +49,25 @@ Topic o--> "1 " ListenerClass
 @enduml
 ```
 
-#### Topic Properties
+#### 主题属性 {id="topic-properties"}
 
-Display name
-: Human-readable name used for logging/monitoring purposes.
+显示名称
+: 用于日志/监控的可读名称。
 
-Broadcast direction
-: See [](#broadcasting) for more details.
-  The default value is `TO_CHILDREN`.
+广播方向
+: 请参阅 [](#broadcasting) 以获取更多详情。
+  默认值是 `TO_CHILDREN`。
 
-Listener class
-: A business interface for a particular topic.
-  Subscribers register an implementation of this interface at the messaging infrastructure.
-  Publishers later retrieve objects that conform to the interface (IS-A) and call any methods defined on those implementations.
-  The messaging infrastructure takes care of dispatching the message to all subscribers of the topic by calling the same method with the same arguments on the registered implementation callbacks.
+监听器类
+: 某个主题的业务接口。
+  订阅者在消息基础设施中注册该接口的实现。
+  发布者随后获取符合该接口（IS-A）的对象，并调用这些实现上定义的任何方法。
+  消息基础设施负责将消息分发到该主题的所有订阅者，通过在注册的实现回调上调用相同方法和相同参数来完成。
 
-### Message Bus
+### 消息总线 {id="message-bus"}
 
-[`MessageBus`](%gh-ic%/platform/extensions/src/com/intellij/util/messages/MessageBus.kt) is the core of the messaging system.
-It is used in the following scenarios:
+[`MessageBus`](%gh-ic%/platform/extensions/src/com/intellij/util/messages/MessageBus.kt) 是消息系统的核心。
+它在以下场景中使用：
 
 ```plantuml
 @startuml
@@ -88,9 +88,9 @@ Publisher --> Publish
 @enduml
 ```
 
-### Connection
+### 连接 {id="connection"}
 
-Connection is represented by [`MessageBusConnection`](%gh-ic%/platform/extensions/src/com/intellij/util/messages/MessageBusConnection.kt) and manages all subscriptions for a particular client within a particular bus.
+连接由 [`MessageBusConnection`](%gh-ic%/platform/extensions/src/com/intellij/util/messages/MessageBusConnection.kt) 表示，并管理特定客户端在特定总线内的所有订阅。
 
 ```plantuml
 @startuml
@@ -113,21 +113,21 @@ MessageBusConnection *-- "*" TH
 @enduml
 ```
 
-Connection stores *topic-handler* mappings - callbacks to invoke when message for the target topic is received (not more than one handler per topic within the same connection is allowed).
+连接存储 *主题-处理器* 映射 - 当接收到目标主题的消息时调用的回调（同一连接内每个主题最多允许一个处理器）。
 
-It's possible to specify *default handler* and subscribe to the target topic without explicitly provided callback.
-Connection will use that *default handler* when storing a topic-handler mapping.
+可以指定 *默认处理器* 并订阅目标主题，而无需显式提供回调。
+当存储主题-处理器映射时，连接将使用该 *默认处理器*。
 
-It's possible to explicitly release acquired resources (see `disconnect()`).
-Also, it can be plugged to standard semi-automatic disposing ([`Disposable`](%gh-ic%/platform/util/src/com/intellij/openapi/Disposable.java)).
+可以显式释放已获取的资源（参阅 `disconnect()`）。
+同时，可以接入标准的半自动释放机制（[`Disposable`](%gh-ic%/platform/util/src/com/intellij/openapi/Disposable.java)）。
 
-## Messaging API Usage
+## 消息 API 使用方式 {id="messaging-api-usage"}
 
-The sample below assumes a Project-level topic.
+下面示例假设为项目级主题。
 
-### Defining a Business Interface and a Topic
+### 定义一个业务接口和一个主题 {id="defining-a-business-interface-and-a-topic"}
 
-Create an interface with the business methods and a topic field bound to the business interface:
+创建一个包含业务方法和绑定到业务接口的主题字段的接口：
 
 ```java
 public interface ChangeActionNotifier {
@@ -141,7 +141,7 @@ public interface ChangeActionNotifier {
 }
 ```
 
-### Subscribing to a Topic
+### 订阅一个主题 {id="subscribing-to-a-topic"}
 
 ```plantuml
 @startuml
@@ -166,7 +166,7 @@ endif
 @enduml
 ```
 
-> Use [declarative registration](plugin_listeners.md) whenever possible.
+> 尽可能使用 [声明式注册](plugin_listeners.md)。
 >
 {style="note"}
 
@@ -185,10 +185,10 @@ project.getMessageBus().connect().subscribe(
 });
 ```
 
-`MessageBus` instances are available via [`ComponentManager.getMessageBus()`](%gh-ic%/platform/extensions/src/com/intellij/openapi/components/ComponentManager.java).
-Many standard interfaces implement returning a message bus, e.g., [`Application.getMessageBus()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java) and [`Project.getMessageBus()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java).
+`MessageBus` 实例可通过 [`ComponentManager.getMessageBus()`](%gh-ic%/platform/extensions/src/com/intellij/openapi/components/ComponentManager.java) 获取。
+许多标准接口实现返回一个消息总线，例如[`Application.getMessageBus()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java) 和 [`Project.getMessageBus()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/project/Project.java)。
 
-### Publishing Messages
+### 发布消息 {id="publishing-messages"}
 
 ```plantuml
 @startuml
@@ -223,10 +223,10 @@ public void doChange(Context context) {
 }
 ```
 
-## Broadcasting
+## 广播 {id="broadcasting"}
 
-Message buses can be organised into hierarchies.
-Moreover, the IntelliJ Platform has them already:
+消息总线可以组织成层次结构。
+此外，IntelliJ 平台已经内置了它们：
 
 ```plantuml
 @startuml
@@ -250,9 +250,9 @@ PB o-- "*" MB
 @enduml
 ```
 
-That allows to notify subscribers registered in one message bus on messages sent to another message bus.
+这使得可以通知在其中一个消息总线注册的订阅者，关于发送到另一个消息总线的消息。
 
-Example setup:
+示例配置：
 
 ```plantuml
 @startuml
@@ -288,34 +288,34 @@ C3 *-- T1H3
 @enduml
 ```
 
-The example setup presents a simple hierarchy (the *application bus* is a parent of the *project bus*) with three subscribers for the same topic.
+示例配置展示了一个简单的层次结构（*application bus* 是 *project bus* 的父级），该结构中存在三个针对同一主题的订阅者。
 
-If *topic1* defines broadcast direction as `TO_CHILDREN`, the following happens:
-1. A message is sent to *topic1* via *application bus*.
-2. *handler1* is notified about the message.
-3. The message is delivered to the subscribers of the same topic within *project bus* (*handler2* and *handler3*).
+如果 *topic1* 定义广播方向为 `TO_CHILDREN`，则会发生以下情况：
+1. 通过 *application bus* 向 *topic1* 发送一条消息。
+2. *handler1* 被通知到该消息。
+3. 该消息被传递给 *project bus* 中同一主题的订阅者（*handler2* 和 *handler3*）。
 
-The main benefit of broadcasting is managing subscribers that are bound to child buses but interested in parent bus-level events.
-In the example above, there may be project-specific functionality that reacts to the application-level events.
-All it needs to do is to subscribe to the target topic within the *project bus*.
-No hard reference to the project-level subscriber will be stored at application-level then, i.e., a memory leak is avoided on project re-opening.
+广播的主要优势在于管理订阅了子总线但对父总线级别事件感兴趣的订阅者。
+在上述示例中，可能存在项目特定的功能，会响应应用级别的事件。
+它只需在 *项目总线* 中订阅目标主题即可。
+在应用级别不会存储对项目级别订阅者的硬引用，即从而在重新打开项目时避免内存泄漏。
 
-Broadcast configuration is defined per-topic.
-The following options are available:
+广播配置是按主题定义的。
+可用的选项如下：
 
-- `TO_CHILDREN` (default)
+- `TO_CHILDREN`（默认）
 - `TO_DIRECT_CHILDREN`
 - `NONE`
 - `TO_PARENT`
 
-See [`Topic.BroadcastDirection`](%gh-ic%/platform/extensions/src/com/intellij/util/messages/Topic.java) for detailed description of each option.
+请参阅 [`Topic.BroadcastDirection`](%gh-ic%/platform/extensions/src/com/intellij/util/messages/Topic.java) 以了解每个选项的详细说明。
 
-## Nested Messages
+## 嵌套消息 {id="nested-messages"}
 
-_Nested message_ is a message sent (directly or indirectly) during another message processing.
-The IntelliJ Platform's messaging infrastructure guarantees that all messages sent to particular topic will be delivered at the sending order.
+_嵌套消息_ 是在另一个消息处理过程中（直接或间接）发送的消息。
+IntelliJ 平台的消息基础设施保证，发送到特定主题的所有消息都将按照发送顺序被送达。
 
-Consider the following configuration:
+考虑以下配置：
 
 ```plantuml
 @startuml
@@ -344,53 +344,53 @@ C2 *-- TH2
 @enduml
 ```
 
-When a message is sent to the target topic, the following happens:
+当一条消息被发送到目标主题时，会发生如下情况：
 
-- _message1_ is sent
-- _handler1_ receives _message1_ and sends _message2_ to the same topic
-- _handler2_ receives _message1_
-- _handler2_ receives _message2_
-- _handler1_ receives _message2_
+- _message1_ 被发送
+- _handler1_ 接收到 _message1_，并向同一主题发送 _message2_
+- _handler2_ 接收到 _message1_
+- _handler2_ 接收到 _message2_
+- _handler1_ 接收到 _message2_
 
-## Tips and Tricks
+## 技巧与提示 {id="tips-and-tricks"}
 
-### Relief Listeners Management
+### 监听器管理优化 {id="relief-listeners-management"}
 
-Messaging infrastructure is very light-weight, so it's possible to reuse it at local sub-systems in order to relieve [Subscribers](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern){ignore-vars="true"} construction.
-The following steps are necessary then:
+消息基础设施非常轻量，因此可以在本地子系统中复用它，以减轻 [订阅者](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern){ignore-vars="true"} 的构建负担。
+需要执行以下步骤：
 
-1. Define business interface to work with.
-2. Create shared message bus and topic that uses the interface above (_shared_ here means that either _subject_ or _subscribers_ know about them).
+1. 定义用于业务交互的接口。
+2. 创建共享消息总线和主题，使用上述接口（这里的 _shared_ 指的是 _subject_ 或 _subscribers_ 会知晓它们）。
 
-A manual implementation would require:
+手动实现需要：
 
-1. Define listener interface (business interface).
-2. Provide reference to the _subject_ to all interested listeners.
-3. Add listeners storage and listeners management methods (add/remove) to the _subject_.
-4. Manually iterate all listeners and call target callback in all places where new event is fired.
+1. 定义监听器接口（业务接口）。
+2. 向所有感兴趣的监听器提供对 _subject_ 的引用。
+3. 在 _subject_ 中添加监听器存储和监听器管理方法（添加/移除）。
+4. 手动遍历所有监听器，并在每次新事件触发时调用目标回调。
 
-### Avoid Shared Data Modification from Subscribers
+### 避免订阅者对共享数据的修改 {id="avoid-shared-data-modification-from-subscribers"}
 
-A problem occurred in a situation when two subscribers tried to modify the same document
+一个问题是当两个订阅者试图同时修改同一文档时发生。
 ([IDEA-71701](https://youtrack.jetbrains.com/issue/IDEA-71701)).
 
-The thing is that every document change is performed by the following scenario:
+事实是，每次文档变更都通过以下流程进行：
 
-1. _before change_ event is sent to all document listeners and some of them publish new messages during that;
-2. actual change is performed;
-3. _after change_ event is sent to all document listeners;
+1. 在 _变更之前_ 会向所有文档监听器发送事件，其中一些监听器在此期间发布新消息；
+2. 实际变更已执行；
+3. 在变更之后，向所有文档监听器发送 _after change_ 事件；
 
-The following happened then:
+随后发生以下情况：
 
-1. _message1_ is sent to the topic with two subscribers;
-2. _message1_ is queued for both subscribers;
-3. _message1_ delivery starts;
-4. _subscriber1_ receives _message1_;
-5. _subscriber1_ issues document modification request at particular range (e.g. _document.delete(startOffset, endOffset)_);
-6. _before change_ notification is sent to the document listeners;
-7. _message2_ is sent by one of the standard document listeners to another topic within the same message bus during _before change_ processing;
-8. the bus tries to deliver all pending messages before queuing _message2_;
-9. _subscriber2_ receives _message1_ and also modifies a document;
-10. the call stack is unwound and _actual change_ phase of document modification operation requested by _subscriber1_ begins;
+1. _message1_ 被发送到具有两个订阅者的主题；
+2. _message1_ 被同时排队发送给两个订阅者；
+3. _message1_ 的分发开始；
+4. _subscriber1_ 接收到 _message1_；
+5. _subscriber1_ 在特定范围发起文档修改请求（例如 _document.delete(startOffset, endOffset)_）；
+6. 向文档监听器发送 _before change_ 通知；
+7. 在 _before change_ 处理过程中，其中一个标准文档监听器向同一消息总线内的另一个主题发送 _message2_；
+8. 总线尝试在排队 _message2_ 之前交付所有待处理消息；
+9. _subscriber2_ 接收到 _message1_，并也对文档进行了修改；
+10. 调用栈被弹出，_实际变更_ 阶段的文档修改操作由 _subscriber1_ 请求开始；
 
-**The problem** is that document range used by _subscriber1_ for initial modification request is invalid if _subscriber2_ has changed document's range before it.
+**问题** 是，如果 _subscriber2_ 在 _subscriber1_ 发出初始修改请求前已更改了文档的范围，则 _subscriber1_ 使用的文档范围将无效。

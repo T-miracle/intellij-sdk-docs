@@ -1,23 +1,23 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Deploying a Theme
+# 部署主题
 
-<link-summary>Building and deploying a theme in IDE.</link-summary>
+<link-summary>在 IDE 中构建并部署主题。</link-summary>
 
-Before a custom theme plugin can be [uploaded to JetBrains Marketplace](publishing_plugin.md#uploading-a-plugin-to-jetbrains-marketplace) and used by users, it should be packaged and verified in the actual IDE.
+在自定义主题插件能够 [上载至 JetBrains Marketplace](publishing_plugin.md#uploading-a-plugin-to-jetbrains-marketplace) 并被用户使用之前，应将其打包并在实际 IDE 中进行验证。
 
-The deployment process prepares the plugin artifact that can be installed in IDE.
+部署过程会准备一个可安装到 IDE 的插件构件。
 
-<procedure title="Deploying Theme Plugin">
+<procedure title="部署主题插件">
 
-1. Build the theme by invoking <ui-path>Build | Build Project</ui-path> or <ui-path>Build | Build Module \$MODULE_NAME\$</ui-path>.
-2. Create the deployment artifact by invoking <ui-path>Build | Prepare Plugin Module \$MODULE_NAME\$ for Deployment</ui-path>.
+1. 通过调用 <ui-path>Build | Build Project</ui-path> 或 <ui-path>Build | Build Module \$MODULE_NAME\$</ui-path> 来构建主题。
+2. 通过调用 <ui-path>Build | Prepare Plugin Module \$MODULE_NAME\$ for Deployment</ui-path> 创建部署构件。
 
-   The resulting theme JAR file will be created in the project or module directory.
+   最终生成的主题 JAR 文件将被创建在项目或模块目录中。
 
-   In the case of developing a regular plugin, and it specifies additional dependencies, a&nbsp;ZIP archive is created, including all the plugin libraries.
-3. [Install](https://www.jetbrains.com/help/idea/managing-plugins.html#installing-plugins-from-disk) the newly created JAR or ZIP file from disk.
-4. Click the <control>Apply</control> button.
-5. Select the theme in <ui-path>Settings | Appearance & Behavior | Appearance</ui-path> and apply the changes.
+   在开发常规插件且指定额外依赖时，会创建一个 &nbsp;ZIP 归档文件，包含所有插件库。
+3. 从磁盘 [安装](https://www.jetbrains.com/help/idea/managing-plugins.html#installing-plugins-from-disk) 新创建的 JAR 或 ZIP 文件。
+4. 点击 <control>Apply</control> 按钮。
+5. 在 <ui-path>Settings | Appearance & Behavior | Appearance</ui-path> 中选择主题并应用更改。
 
 </procedure>

@@ -1,144 +1,144 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Combo Box
+# 组合框
 
-<link-summary>UI guidelines on using combo boxes.</link-summary>
+<link-summary>使用组合框的用户界面指南。</link-summary>
 
 <tldr>
 
-**Implementation**: [`ComboBox`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/ComboBox.java)
+**实现**：[`ComboBox`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/ComboBox.java)
 
 </tldr>
 
-A combo box combines a [drop down list](drop_down.md) and an [input field](input_field.md), allowing the user to select a value from the list or enter a custom value.
+组合框结合了 [下拉列表](drop_down.md) 和 [输入字段](input_field.md)，用户既可以从列表中选择值，也可以输入自定义值。
 
-![A preview of a combo box](combobox.png){width=706}
+![一个组合框的预览](combobox.png){width=706}
 
-Use [`ComboBox`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/ComboBox.java) instead of `javax.swing.JComboBox`.
-To make combo box editable invoke:
+使用 [`ComboBox`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/ComboBox.java) 代替 `javax.swing.JComboBox`。
+要使组合框可编辑，请调用：
 
 ```java
 comboBox.setEditable(true);
 ```
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
 
-### Select value or enter custom
+### 选择值或输入自定义值 {id="select-value-or-enter-custom"}
 
-When the user needs to select a value or enter a custom value, use the combo box:
+当用户需要选择一个值或输入自定义值时，使用组合框：
 
-![A font size  that allows selecting predefined values as well as entering a custom value](combobox_when_to_use_1.png){width=706}
+![一个允许选择预定义值以及输入自定义值的字体大小](combobox_when_to_use_1.png){width=706}
 
-### Return to previous states
-Use a combo box if users may need to revisit previous values, such as saving entered paths for quick selection later:
+### 返回到之前的状态 {id="return-to-previous-states"}
+如果用户可能需要重新访问之前的值，例如保存输入的路径以供后续快速选择，请使用组合框：
 
-![A  with an open menu with previously selected values](combobox_when_to_use_2.png){width=706}
+![一个带有打开菜单和之前选择值的输入框](combobox_when_to_use_2.png){width=706}
 
-## When not to use
+## 不适用的情况 {id="when-not-to-use"}
 
-### The number of options is finite
+### 选项数量是有限的 {id="the-number-of-options-is-finite"}
 
-If the number of options is finite, and there is no need to enter custom values, use a [dropdown list](drop_down.md) or [radio buttons](radio_button.md):
+如果选项数量是有限的，且不需要输入自定义值，请使用一个 [下拉列表](drop_down.md) 或 [单选按钮](radio_button.md)：
 
-![The Theme dropdown with a predefined list of values](combobox_when_not_to_use_1.png){width="706"}
+![主题下拉列表，包含预定义的值列表](combobox_when_not_to_use_1.png){width="706"}
 
-### Impossible to list values
+### 无法列出所有值 {id="impossible-to-list-values"}
 
-If it is not possible to list the most likely choices, use an [input field](input_field.md) instead:
+如果无法列出最可能的选项，请使用一个 [输入字段](input_field.md)：
 
-![A port number input](combobox_when_not_to_use_2.png){width=706}
+![端口号输入框](combobox_when_not_to_use_2.png){width=706}
 
-### Large list with expected values
+### 包含大量选项且预期有具体值的情况 {id="large-list-with-expected-values"}
 
-If the list is big, and the user knows what value they need and won’t review the list, use an input field with completion:
+如果列表较大，且用户已知所需值且不会查看列表内容，则使用带补全功能的输入字段：
 
-![An input field with a completion popup](combobox_when_not_to_use_3.png){width=706}
+![带补全弹出窗口的输入字段](combobox_when_not_to_use_3.png){width=706}
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-### Label and default value
+### 标签和默认值 {id="label-and-default-value"}
 
-For the [label](drop_down.md#label) and the [default value](drop_down.md#default-value) apply the same rules as for the [dropdown list](drop_down.md).
+对 [标签](drop_down.md#label) 和 [默认值](drop_down.md#default-value) 应遵循 [下拉列表](drop_down.md) 的相同规则。
 
-### Initial state
+### 初始状态 {id="initial-state"}
 
-If there are no values in the list initially, replace the combo box with an input field.
-This way, users won't waste their time clicking the empty combo box to find out that there are no options available.
-
-<table style="none" border="false">
-  <tr>
-    <td width="50%">
-      <format color="Red" style="bold">Incorrect</format><img src="combobox_how_to_use_1_incorrect.png" alt="An incorrect example of a repository input field without values"/>
-    </td>
-    <td width="50%">
-      <format color="Green" style="bold">Correct</format><img src="combobox_how_to_use_1_correct.png" alt="A correct example of a repository input field without values"/>
-    </td>
-  </tr>
-</table>
-
-Replace the input field with a combo box after a value has been entered and confirmed:
+如果列表初始时没有值，则将组合框替换为输入字段。
+这样用户就不会浪费时间点击空的组合框，去发现没有可用选项。
 
 <table style="none" border="false">
   <tr>
     <td width="50%">
-      <format color="Red" style="bold">Incorrect</format><img src="combobox_how_to_use_2_incorrect.png" alt="An incorrect example of a repository input field without values"/>
+      <format color="Red" style="bold">错误 </format><img src="combobox_how_to_use_1_incorrect.png" alt="一个错误的仓库输入字段示例，未填写值"/>
     </td>
     <td width="50%">
-      <format color="Green" style="bold">Correct</format><img src="combobox_how_to_use_2_correct.png" alt="A correct example of a repository input field without values"/>
+      <format color="Green" style="bold">修正 </format><img src="combobox_how_to_use_1_correct.png" alt="一个正确的仓库输入字段示例，未填写值"/>
     </td>
   </tr>
 </table>
 
-### Menu items
+当用户输入并确认值后，将输入字段替换为组合框：
 
-#### Predefined options
+<table style="none" border="false">
+  <tr>
+    <td width="50%">
+      <format color="Red" style="bold">错误 </format><img src="combobox_how_to_use_2_incorrect.png" alt="一个错误的仓库输入字段示例，未填写值"/>
+    </td>
+    <td width="50%">
+      <format color="Green" style="bold">修正 </format><img src="combobox_how_to_use_2_correct.png" alt="一个正确的仓库输入字段示例，未填写值"/>
+    </td>
+  </tr>
+</table>
 
-Show the predefined or most likely options in the list.
-Follow the rules for [dropdown menu items](drop_down.md#menu-items).
+### 菜单项 {id="menu-items"}
 
-#### Previous inputs
+#### 预定义选项 {id="predefined-options"}
 
-If the user needs to return to previous inputs, add such values to the end of the list when the confirmation button in the dialog is clicked:
+在列表中显示预定义或最可能的选项。
+遵循 [下拉菜单项](drop_down.md#menu-items) 的规则。
 
-![A combo box with previously entered values in the menu](combobox_menu_items_1.png){width=706}
+#### 历史输入 {id="previous-inputs"}
 
-#### Built-in button
+如果用户需要返回之前的输入内容，当对话框中的确认按钮被点击时，请将这些值添加到列表末尾：
 
-Use [built-in buttons](built_in_button.md) to add values or expand the combo box, e.g., the browse button:
+![下拉组合框，菜单中包含之前输入的值](combobox_menu_items_1.png){width=706}
 
-![A combo box with the browse built-in button](combobox_menu_items_2.png){width=706}
+#### 内置按钮 {id="built-in-button"}
 
-## Validation
+使用 [内置按钮](built_in_button.md) 来添加值或展开组合框，例如浏览按钮：
 
-If the user enters an invalid value, highlight the combo box with red and show an error message in a tooltip.
-For more details, see [validation errors](validation_errors.md).
+![带浏览内置按钮的组合框](combobox_menu_items_2.png){width=706}
 
-![A combo box with an error message](combobox_validation.png){width=706}
+## 验证 {id="validation"}
 
-## How to layout
+如果用户输入了无效值，请将组合框高亮为红色，并在工具提示中显示错误消息。
+详情请参阅 [验证错误](validation_errors.md)。
 
-Follow the [labeled input controls](layout.md#labeled-input-controls).
+![带错误信息的组合框](combobox_validation.png){width=706}
 
-## Built-in behaviour
+## 布局方式 {id="how-to-layout"}
 
-### Opening the menu
+遵循 [标记输入控件](layout.md#labeled-input-controls) 的规范。
 
-The combo box menu opens by clicking on the arrow button on the right or pressing the <shortcut>Down</shortcut> arrow key when the combo box is focused.
-   The menu opens down by default.
-   If there is not enough space, the menu opens up.
+## 内置行为 {id="built-in-behaviour"}
 
-### Selected value
+### 打开菜单 {id="opening-the-menu"}
 
-The value that was shown in the closed combo box is selected in the open menu.
-A value in the list is not selected if a custom value was entered.
+当组合框获得焦点时，点击右侧的箭头按钮或按下 <shortcut>Down</shortcut> 箭头键可打开菜单。
+   菜单默认向下打开。
+   如果空间不足，菜单将向上打开。
 
-### Moving the selection
+### 选中值 {id="selected-value"}
 
-The selection is moved and the value in the combo box is updated by pressing the <control>Up</control> and <control>Down</control> arrow keys.
-When using a mouse, the selection is changed on mouse hover, the value is updated by clicking the mouse button or pressing <shortcut>Enter</shortcut>.
+在关闭状态下的组合框中显示的值，在打开菜单中将被选中。
+如果用户输入了自定义值，则列表中的值不会被选中。
 
-### Closing the menu
+### 移动选择项 {id="moving-the-selection"}
 
-The menu remains opened until the user clicks the item in the list, presses <shortcut>Enter</shortcut> or <shortcut>Esc</shortcut>, clicks outside the menu,
-   or switches to another app.
+按 <control>Up</control> 和 <control>Down</control> 方向键时，选择项被移动，组合框中的值也会更新。
+使用鼠标时，鼠标悬停会改变选择项，点击鼠标按钮或按 <shortcut>Enter</shortcut> 时会更新值。
+
+### 关闭菜单 {id="closing-the-menu"}
+
+菜单在用户点击列表中的项目、按 <shortcut>Enter</shortcut> 或 <shortcut>Esc</shortcut>、点击菜单外部，或切换到其他应用程序时才会关闭。
+   或切换到另一个应用程序。

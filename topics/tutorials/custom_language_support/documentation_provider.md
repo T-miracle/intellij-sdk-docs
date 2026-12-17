@@ -1,43 +1,43 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 20. Documentation
+# 20. 文档
 
-<link-summary>Sample implementation of documentation provider showing definitions of the Simple language properties.</link-summary>
+<link-summary>展示文档提供者样例实现，包含 Simple 语言属性的定义。</link-summary>
 
 <tldr>
 
-**Reference**: [](documentation.md)
+**引用**: [](documentation.md)
 
-**Code**: [`SimpleDocumentationProvider`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleDocumentationProvider.java),
+**代码**：[`SimpleDocumentationProvider`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleDocumentationProvider.java)，
 [`SimpleUtil`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleUtil.java)
 
-**Testing**: [](documentation_test.md)
+**测试**：[](documentation_test.md)
 
 </tldr>
 
 <include from="language_and_filetype.md" element-id="custom_language_tutorial_header"></include>
 
-> For plugins targeting IntelliJ Platform version 2023.1 or later, it is recommended to use the
+> 针对 IntelliJ 平台 2023.1 或更高版本的插件，建议使用
 > [](documentation.md#documentation-target-api).
 >
 {style="note"}
 
-A [`DocumentationProvider`](%gh-ic%/platform/analysis-api/src/com/intellij/lang/documentation/DocumentationProvider.java)
-helps users by showing documentation for symbols like method calls inside the editor.
-This tutorial implements a version of this extension point (EP) for the Simple Language that shows the key/value,
-the file where it is defined, and any related documentation comment.
+[`DocumentationProvider`](%gh-ic%/platform/analysis-api/src/com/intellij/lang/documentation/DocumentationProvider.java)
+通过在编辑器中显示方法调用等符号的文档来帮助用户。
+本教程为 Simple 语言实现该扩展点，
+以显示键值对、定义它们的文件以及相关文档注释。
 
-## Implement a Documentation Provider and Register the EP
+## 实现一个文档提供者并注册该扩展点 {id="implement-a-documentation-provider-and-register-the-ep"}
 
-In the first step, create an empty class that extends
+在第一步中，创建一个空类并扩展
 [`AbstractDocumentationProvider`](%gh-ic%/platform/analysis-api/src/com/intellij/lang/documentation/AbstractDocumentationProvider.java)
-and register it in the <path>[plugin.xml](plugin_configuration_file.md)</path>.
+并将其注册到 <path>[plugin.xml](plugin_configuration_file.md)</path> 中。
 
 ```java
 final class SimpleDocumentationProvider extends AbstractDocumentationProvider { }
 ```
 
-Make sure the extension is registered in the <path>plugin.xml</path> as shown below:
+确保扩展在 <path>plugin.xml</path> 中注册，如下所示：
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -48,16 +48,16 @@ Make sure the extension is registered in the <path>plugin.xml</path> as shown be
 </extensions>
 ```
 
-## Ensure That the Correct PSI Element Is Used
+## 确保使用正确的 PSI 元素 {id="ensure-that-the-correct-psi-element-is-used"}
 
-For the Simple Language, consider two use-cases:
+对于 Simple 语言，考虑两种使用场景：
 
-1. A Simple key is [used inside a Java string literal](reference_contributor.md),
-   and the documentation for the key/value should be shown right from the reference inside the Java file.
-2. The cursor is already over a key/value definition inside a Simple file, in which case its documentation should also be shown.
+1. 一个简单的键是 [用于 Java 字符串字面量内部](reference_contributor.md)，
+   并且键/值的文档应在 Java 文件中的引用处立即显示。
+2. 光标已经位于 Simple 文件中的某个键/值定义上，此时也应显示其文档说明。
 
-To ensure that the IntelliJ Platform chooses the correct element of type `SimpleProperty` when <ui-path>View | Quick Documentation</ui-path> is called,
-create a dummy implementation of `generateDoc()`:
+为确保 IntelliJ 平台在调用 <ui-path>View | Quick Documentation</ui-path> 时选择正确的 `SimpleProperty` 类型元素，
+创建一个 `generateDoc()` 的占位实现：
 
 ```java
 @Override
@@ -67,23 +67,23 @@ public @Nullable String generateDoc(PsiElement element,
 }
 ```
 
-Now, set a breakpoint in the dummy implementation, debug the plugin, and call <ui-path>View | Quick Documentation</ui-path>
-for the Simple property both in the Java file and the Simple file.
-Do this by placing the cursor over the key and invoking <ui-path>View | Quick Documentation</ui-path> to show the documentation.
+现在在占位实现中设置断点，调试插件，并调用 <ui-path>View | Quick Documentation</ui-path>
+对 Simple 属性在 Java 文件和 Simple 文件中均进行调用。
+通过将光标置于键上并调用 <ui-path>View | Quick Documentation</ui-path> 来显示文档说明。
 
-In both cases, the element provided is `SimplePropertyImpl`, which is exactly the expected element.
-However, there are two drawbacks: inside a Java string, the cursor needs to be directly over `key` in the string `"simple:key"` to make <emphasis>Quick Documentation</emphasis> work.
-Since the Simple Language only allows for one property per string,
-it would be nice if <emphasis>Quick Documentation</emphasis> worked no matter where the cursor was positioned in the string as long as the string contained a Simple property.
-Inside a Simple file, the situation is similar, and calling <ui-path>View | Quick Documentation</ui-path> only works when the cursor is positioned on the key.
+在两种情况下，提供的元素均为 `SimplePropertyImpl`，这正是预期的元素。
+然而，存在两个缺点：在 Java 字符串内部，光标必须直接位于字符串中的 `key` 位置 `"simple:key"` 才能使 <emphasis> 快速文档 </emphasis> 功能生效。
+由于 Simple 语言仅允许每个字符串中定义一个属性，
+如果 <emphasis> 快速文档 </emphasis> 无论光标在字符串中的哪个位置，只要字符串包含一个 Simple 属性，都能正常工作，那就太好了。
+在 Simple 文件内部，情况类似，只有当光标位于键上时，调用 <ui-path>View | Quick Documentation</ui-path> 才能生效。
 
-Refer to the [Addendum](#addendum) below, which explains how to improve on this situation by additionally overriding the `getCustomDocumentationElement()` method.
+参阅 [补充说明](#addendum) 下方内容，其中说明了如何通过额外重写 `getCustomDocumentationElement()` 方法来改善此情况。
 
-## Extract Documentation Comments from Key/Value Definitions
+## 从键/值定义中提取文档注释 {id="extract-documentation-comments-from-keyvalue-definitions"}
 
-While `SimpleProperty` elements provide their key and value, there is no direct access to a possible comment that is preceding the key/value definition.
-To show this comment in the documentation as well, add a small helper function that extracts the text from the comment.
-This function will reside in `SimpleUtil` and will find, for instance, the comment preceding `apikey` in the following short example:
+虽然 `SimpleProperty` 元素提供了其键和值，但无法直接访问可能位于键/值定义之前的注释文本。
+为了在文档中也显示该注释，可添加一个小型辅助函数来提取注释文本。
+该函数将位于 `SimpleUtil` 中，并能查找例如以下简短示例中位于 `apikey` 之前的注释：
 
 ```properties
 # An application programming interface key (API key) is a unique
@@ -92,80 +92,80 @@ This function will reside in `SimpleUtil` and will find, for instance, the comme
 apikey=ph342m91337h4xX0r5k!11Zz!
 ```
 
-The following implementation will check if there is any comment preceding a `SimpleProperty`, and if there is,
-it will collect all comment lines until it reaches either the previous key/value definition or the beginning of the file.
-One caveat is that since the comment lines are collected backwards, the list must be reversed before joining them into a single string.
-A simple regex is used to remove the leading hash characters and whitespaces from each line.
+以下实现将检查是否存在位于 `SimpleProperty` 之前的任何注释，如果存在，
+将收集所有注释行，直到遇到前一个键/值定义或文件开头。
+一个需要注意的点是，由于注释行是反向收集的，因此在将它们合并为单个字符串之前必须反转列表。
+使用一个简单的正则表达式来移除每行开头的井号字符和空白字符。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleUtil.java" include-symbol="findDocumentationComment"}
 
 
-## Render the Documentation
+## 渲染文档 {id="render-the-documentation"}
 
-With easy ways to access the key, the value, the file, and a possible documentation comment,
-everything is in place to provide a useful implementation of `generateDoc()`.
+通过便捷方式访问键、值、文件以及可能的文档注释，
+所有要素均已就位，可以提供一个实用的 `generateDoc()` 实现。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleDocumentationProvider.java" include-symbol="generateDoc"}
 
 
-The creation of the rendered documentation is done in a separate method for clarity.
-It uses `DocumentationMarkup` to align and format the contents.
+渲染文档的创建在单独的方法中完成，以提高可读性。
+它使用 `DocumentationMarkup` 来对齐和格式化内容。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleDocumentationProvider.java" include-symbol="renderFullDoc"}
 
 
-The `addKeyValueSection()` method used is just a small helper function to reduce repetition.
+使用的 `addKeyValueSection()` 方法只是一个用于减少重复的辅助函数。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleDocumentationProvider.java" include-symbol="addKeyValueSection"}
 
 
-After implementing all the steps above, the IDE will show the rendered documentation for a Simple key when called with <ui-path>View | Quick Documentation</ui-path>.
+在完成上述所有步骤后，当调用 <ui-path>View | Quick Documentation</ui-path> 时，IDE会显示Simple键的渲染文档。
 
 
-## Implement Additional Functionality
+## 实现额外功能 {id="implement-additional-functionality"}
 
-A `DocumentationProvider` can also implement additional functionality.
-For instance, when simply hovering the mouse over the code, it also shows documentation after a short delay.
-It's not necessary that this popup shows the exact same information as when calling <ui-path>View | Quick Documentation</ui-path>, but this tutorial does just that.
+一个 `DocumentationProvider` 也可以实现额外功能。
+例如，当简单地将鼠标悬停在代码上时，也会在短暂延迟后显示文档。
+这个弹出窗口显示的信息不必与调用 <ui-path>View | Quick Documentation</ui-path> 时完全相同，但本教程恰好如此。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleDocumentationProvider.java" include-symbol="generateHoverDoc"}
 
 
-When the mouse hovers over code with <shortcut>Ctrl</shortcut>/<shortcut>Cmd</shortcut> pressed, the IDE shows navigation information of the symbol under the cursor,
-such as its namespace or package.
-The implementation below will show the Simple key and the file where it is defined.
+当鼠标悬停在代码上且按住 <shortcut>Ctrl</shortcut>/<shortcut>Cmd</shortcut> 时，IDE会显示光标下符号的导航信息，
+例如其命名空间或包名。
+下面的实现将显示Simple键及其定义的文件。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleDocumentationProvider.java" include-symbol="getQuickNavigateInfo"}
 
 
-Finally, <ui-path>View | Quick Documentation</ui-path> can also be called from a selected entry within the autocompletion popup.
-In that case, language developers need to ensure that the correct PSI element for generating the documentation is provided.
-In the case of Simple Language, the lookup element is already a `SimpleProperty` and no additional work needs to be done.
-In other circumstances, override `getDocumentationElementForLookupItem() `and return the correct PSI element.
+最后，<ui-path>View | Quick Documentation</ui-path> 也可以从自动补全弹出框中选中的条目处调用。
+在这种情况下，语言开发者需要确保为生成文档提供正确的 PSI 元素。
+在 Simple 语言的情况下，查找元素本身已经是 `SimpleProperty`，无需额外工作。
+在其他情况下，重写 `getDocumentationElementForLookupItem() ` 并返回正确的 PSI 元素。
 
-## Addendum: Choosing a Better Target Element
+## 附注：选择更好的目标元素
 {id="addendum"}
 
-To be able to call <ui-path>View | Quick Documentation</ui-path> for Simple properties in all places of a Java string literal, two steps are required:
+为了在 Java 字符串字面量的任何位置都能调用 <ui-path>View | Quick Documentation</ui-path> 用于简单属性，需要完成两个步骤：
 
-1. The extension point needs to be changed from `com.intellij.lang.documentationProvider` to `com.intellij.documentationProvider` because only then the Simple DocumentationProvider is called for PSI elements with a different language.
-2. The `getCustomDocumentationElement()` method needs to be implemented to find the correct target PSI element for creating the documentation.
+1. 扩展点需要从 `com.intellij.lang.documentationProvider` 更改为 `com.intellij.documentationProvider`，因为只有这样，当 PSI 元素属于不同语言时才会调用简单 DocumentationProvider。
+2. 需要实现 `getCustomDocumentationElement()` 方法，以找到创建文档的正确目标 PSI 元素。
 
-Therefore, the current version of the code could be extended to check whether <ui-path>View | Quick Documentation</ui-path> was called from inside a Java string or a Simple file.
-It then uses PSI and `PsiReference` functionalities to determine the correct target element.
-This allows getting documentation for a Simple property no matter where it was called inside a Java string literal or a Simple property definition.
+因此，当前代码版本可以扩展以检查 <ui-path>View | Quick Documentation</ui-path> 是否在 Java 字符串或 Simple 文件内部被调用。
+然后它使用 PSI 和 `PsiReference` 的功能来确定正确的目标元素。
+这使得无论在 Java 字符串字面量还是 Simple 属性定义中如何调用，都能获取 Simple 属性的文档。
 
 ```java
 @Override

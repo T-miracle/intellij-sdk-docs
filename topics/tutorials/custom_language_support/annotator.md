@@ -1,29 +1,29 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 7. Annotator
+# 7. 注解器
 
-<link-summary>Sample implementation of annotator highlighting resolved and unresolved Simple language properties in Java strings.</link-summary>
+<link-summary>Java 字符串中 Simple 语言属性的已解析和未解析注释的示例实现。</link-summary>
 
 <tldr>
 
-**Reference**: [](syntax_highlighting_and_error_highlighting.md#annotator)
+**引用**: [](syntax_highlighting_and_error_highlighting.md#annotator)
 
-**Code**: [`SimpleAnnotator`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleAnnotator.java)
+**代码**：[`SimpleAnnotator`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleAnnotator.java)
 
-**Testing**: [](annotator_test.md)
+**测试**：[](annotator_test.md)
 </tldr>
 
 <include from="language_and_filetype.md" element-id="custom_language_tutorial_header"></include>
 
-An `Annotator` helps highlight and annotate any code based on specific rules.
-This section adds annotation functionality to support the Simple Language in the context of Java code.
+一个 `Annotator` 可根据特定规则突出显示和注释任意代码。
+本节添加注释功能，以支持 Java 代码中的 Simple 语言。
 
-## Required Project Configuration Changes
+## 所需项目配置更改 {id="required-project-configuration-changes"}
 
-Classes defined in this step of the tutorial depend on `com.intellij.psi.PsiLiteralExpression` (the PSI representation for String literals in Java code) at runtime.
+本节定义的类在运行时依赖于 `com.intellij.psi.PsiLiteralExpression`（Java 代码中字符串字面量的 PSI 表示）。
 
-A dependency on the [Java plugin](idea.md#java-plugin) must be [declared explicitly](plugin_dependencies.md).
-First, add a dependency on the Java plugin in the Gradle build script:
+必须在 [显式声明](plugin_dependencies.md) 中声明对 [Java 插件](idea.md#java-plugin) 的依赖。
+首先，在 Gradle 构建脚本中添加对 Java 插件的依赖：
 
 ```kotlin
 dependencies {
@@ -34,33 +34,33 @@ dependencies {
 }
 ```
 
-See <path>[build.gradle.kts](%gh-sdk-samples-master%/simple_language_plugin/build.gradle.kts)</path> for the reference.
+请参阅 <path>[build.gradle.kts](%gh-sdk-samples-master%/simple_language_plugin/build.gradle.kts)</path> 以获取参考信息。
 
-Then, declare the dependency in <path>[plugin.xml](plugin_configuration_file.md)</path> (use code insight):
+然后在 <path>[plugin.xml](plugin_configuration_file.md)</path> 中声明依赖（使用代码洞察功能）：
 
 ```xml
 <depends>com.intellij.java</depends>
 ```
 
-## Define an Annotator
+## 定义注解器 {id="define-an-annotator"}
 
-The [`SimpleAnnotator`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleAnnotator.java) subclasses [`Annotator`](%gh-ic%/platform/analysis-api/src/com/intellij/lang/annotation/Annotator.java).
-Consider a literal string that starts with "simple:" as a prefix of a Simple Language key.
-It isn't part of the Simple Language, but it is a useful convention for detecting Simple Language keys embedded as string literals in other languages, like Java.
-Annotate the `simple:key` literal expression and differentiate between a well-formed vs. an unresolved property.
+[`SimpleAnnotator`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleAnnotator.java) 继承自 [`Annotator`](%gh-ic%/platform/analysis-api/src/com/intellij/lang/annotation/Annotator.java)。
+考虑以 "simple:" 为前缀的字面字符串，作为 Simple 语言键的标识。
+它不属于 Simple 语言本身，但是一种在其他语言（如 Java）中检测嵌入的 Simple 语言键的有用约定。
+为 `simple:key` 字面表达式添加注解，并区分良好格式与未解析的属性。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleAnnotator.java" include-symbol="SimpleAnnotator"}
 
-> If the above code is copied at this stage of the tutorial, then remove the line below the comment _** Tutorial step 19. …_ as
-> `SimpleCreatePropertyQuickFix` is not defined until [later](quick_fix.md) in the tutorial.
+> 如果在此教程阶段复制了上述代码，则请移除注释 _** 教程步骤 19. …_ 下面的那行。
+> `SimpleCreatePropertyQuickFix` 在教程中的 [之后](quick_fix.md) 处之前未被定义。
 >
 {title="SimpleCreatePropertyQuickFix"}
 
-## Register the Annotator
+## 注册注解器 {id="register-the-annotator"}
 
-Using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.annotator"/></include> in the plugin configuration file, register the Simple Language annotator class for `JAVA` language:
+使用插件配置文件中的 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.annotator"/></include>，为 `JAVA` 语言注册 Simple 语言的注解器类：
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -70,11 +70,11 @@ Using the <include from="snippets.topic" element-id="ep"><var name="ep" value="c
 </extensions>
 ```
 
-## Run the Project
+## 运行项目 {id="run-the-project"}
 
-[Run](creating_plugin_project.md#running-the-plugin) the plugin.
+安装插件 [运行](creating_plugin_project.md#running-the-plugin)。
 
-As a test, define the following Java file containing a Simple Language `prefix:value` pair:
+作为测试，定义一个包含 Simple 语言 `prefix:value` 对的 Java 文件：
 
 ```java
 public class Test {
@@ -84,12 +84,12 @@ public class Test {
 }
 ```
 
-Open this Java file in an IDE Development Instance running the `simple_language_plugin` to check if the IDE resolves a property:
+在运行 `simple_language_plugin` 的 IDE 开发实例中打开此 Java 文件，以检查 IDE 是否能解析属性：
 
-![Annotator](annotator.png){width="800"}
+![注解器](annotator.png){width="800"}
 
-If the property is an undefined name, the annotator flags the code with an error.
+如果属性是未定义的名称，注解器会为代码标记错误。
 
-![Unresolved property](unresolved_property.png){width="800"}
+![未解析的属性](unresolved_property.png){width="800"}
 
-Try changing the Simple Language [color settings](syntax_highlighter_and_color_settings_page.md#run-the-project) to differentiate the annotation from the default language color settings.
+尝试将 Simple 语言 [颜色设置](syntax_highlighter_and_color_settings_page.md#run-the-project) 更改为区分注解与默认语言颜色设置。

@@ -1,89 +1,89 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Internationalization
+# 国际化
 
-<link-summary>Tips about implementing message bundles, organizing translations, etc.</link-summary>
+<link-summary>关于实现消息包、组织翻译等的提示。</link-summary>
 
-To enable IntelliJ-based IDEs and plugins for _National Language Support (NLS)_, all `String` instances in the code can be split into three categories:
-- **NLS strings** - strings which are shown to users in the UI: texts in dialogs, menu items, descriptions of inspections, error messages, etc.
-- **non-NLS strings** - strings which are used internally and aren't shown in UI: attributes in configuration files, keys in indices and caches, etc.
-- **NLS-safe strings** - strings which don't need to be localized but can be shown in UI: strings written by users (e.g., parts of program code, file names, URLs, etc.), names of frameworks (in some cases names of frameworks may be translated, e.g., if they consist of multiple words), etc.
+为了启用基于 IntelliJ 的 IDE 和插件的 _国家语言支持 (NLS)_，代码中的所有 `String` 实例可以分为三类：
+- **NLS 字符串** - 在 UI 中显示给用户的字符串：对话框中的文本、菜单项、检查的描述、错误消息等。
+- **非 NLS 字符串** - 用于内部且不显示在 UI 中的字符串：配置文件中的属性、索引和缓存中的键等。
+- **NLS 安全字符串** - 无需本地化但可显示在 UI 中的字符串：用户编写的字符串（例如）、程序代码部分、文件名、URL 等，框架名称（在某些情况下框架名称可能被翻译，例如如果包含多个单词）等。
 
-By default, a string is considered as non-NLS.
+默认情况下，字符串被视为非 NLS。
 
-## NLS Annotations
+## NLS 注解 {id="nls-annotations"}
 
-There is a set of NLS-related annotations, which can be used for annotating strings in the IDE or plugin code.
-Annotating strings enables inspecting NLS string content correctness.
+有一组与 NLS 相关的注解，可用于标注 IDE 或插件代码中的字符串。
+标注字符串可检查 NLS 字符串内容的正确性。
 
-For example, if an API method parameter is annotated as an NLS string, any hardcoded string passed as a value will be reported and extracting it to a message bundle will be proposed as a quick fix.
-Another example is inspecting whether a given string value is properly capitalized for the usage context.
+例如，如果 API 方法参数被标注为 NLS 字符串，任何硬编码的字符串作为值传递都将被报告，并建议提取到消息包中作为快速修复。
+另一个例子是检查给定字符串值是否符合其使用场景的正确大小写格式。
 
-> Internationalization-related inspections can be enabled in <ui-path>Settings | Editor | Inspections</ui-path> in the following groups (some inspections require enabling _Java Internationalization_ bundled plugin):
+> 与国际化相关的检查可在 <ui-path>Settings | Editor | Inspections</ui-path> 中启用，以下组别中（部分检查需要启用 _Java Internationalization_ 内置插件）：
 > - <ui-path>Java | Internationalization</ui-path>
 > - <ui-path>Java | Properties files</ui-path>
 > - <ui-path>Properties files</ui-path>
 
-Consider using the following annotations:
-- [`@Nls`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/Nls.java) - for NLS strings.
-  The `capitalization` attribute allows to specify required capitalization.
-- [`@NonNls`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/NonNls.java) - for non-NLS strings
-- [`NlsSafe`](%gh-ic%/platform/util/base/multiplatform/src/com/intellij/openapi/util/NlsSafe.kt) - for NLS-safe strings
+建议使用以下注解：
+- [`@Nls`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/Nls.java)- 用于 NLS 字符串。
+  `capitalization` 属性可用于指定所需的大小写格式。
+- [`@NonNls`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/NonNls.java)- 用于非 NLS 字符串
+- [`NlsSafe`](%gh-ic%/platform/util/base/multiplatform/src/com/intellij/openapi/util/NlsSafe.kt) - 用于 NLS 安全字符串
 
-### NLS Context Annotations
+### NLS 上下文注解 {id="nls-context-annotations"}
 
-NLS context annotations are semantic annotations describing the context where the annotated strings are intended to be used.
-For example, [`@InspectionMessage`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/util/InspectionMessage.java) should be used for strings displayed as messages reported by inspections.
+NLS 上下文注解是描述注解字符串预期使用场景的语义注解。
+例如，[`@InspectionMessage`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/util/InspectionMessage.java) 应用于由检查报告的提示消息显示的字符串。
 
-NLS context annotations must be annotated with `@Nls` and they can define:
-- capitalization requirement - via `@Nls.capitalization` attribute
-- [`NlsContext`](%gh-ic%/platform/util/multiplatform/src/com/intellij/openapi/util/NlsContext.kt) - specifies default prefix and suffix for property keys, which will be suggested by the <control>I18nize hardcoded string literal</control> quick fix provided by <ui-path>Java | Internationalization | Hardcoded strings</ui-path> inspection
+NLS 上下文注解必须带有 `@Nls` 注解，并且可以定义：
+- 大小写要求 - 通过 `@Nls.capitalization` 属性
+- [`NlsContext`](%gh-ic%/platform/util/multiplatform/src/com/intellij/openapi/util/NlsContext.kt) - 指定属性键的默认前缀和后缀，将由 <control>I18nize hardcoded string literal</control> 提供的 <ui-path>Java | Internationalization | Hardcoded strings</ui-path> 检查中的快速修复建议
 
-The IntelliJ Platform provides NLS context annotations, including:
-- general contexts: [`NlsContexts`](%gh-ic%/platform/util/multiplatform/src/com/intellij/openapi/util/NlsContexts.kt) nested annotations
-- action contexts: [`NlsActions`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/util/NlsActions.java) nested annotations
-- miscellaneous contexts:
+IntelliJ 平台提供了 NLS 上下文注解，包括：
+- 通用上下文：[`NlsContexts`](%gh-ic%/platform/util/multiplatform/src/com/intellij/openapi/util/NlsContexts.kt) 嵌套注解
+- 操作上下文：[`NlsActions`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/util/NlsActions.java) 嵌套注解
+- 其他上下文：
   [`@InspectionMessage`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/util/InspectionMessage.java),
   [`@IntentionFamilyName`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/util/IntentionFamilyName.java),
   [`@IntentionName`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/util/IntentionName.java),
   [`@GutterName`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/daemon/GutterName.java),
   [`@TooltipTitle`](%gh-ic%/platform/platform-api/src/com/intellij/ide/TooltipTitle.java)
 
-To find all available annotations, search for `@NlsContext` usages in the [intellij-community](%gh-ic%/README.md) source code.
+要查找所有可用注解，请在 [intellij-community](%gh-ic%/README.md) 源代码中搜索 `@NlsContext` 的使用情况。
 
-If the provided set of NLS context annotations are not sufficient, create custom annotations.
+如果提供的 NLS 上下文注解不足以满足需求，则创建自定义注解。
 
-### A Single NLS Category Restriction
+### 单一 NLS 类别限制 {id="a-single-nls-category-restriction"}
 
-It is important not to use the same string instance for both NLS and non-NLS categories.
-If it is required to use some class as a key in configuration files and present it in the UI, create two separate methods (`getId`, `getDisplayName`) even if they return the same value in the default locale.
+避免将同一字符串实例同时用于 NLS 和非 NLS 类别。
+如果需要将某个类作为配置文件中的键并在 UI 中显示，应创建两个独立的方法（`getId`，`getDisplayName`），即使它们在默认语言环境中返回相同值。
 
-### Avoiding Non-NLS Strings in Message Bundle
+### 避免在消息包中使用非 NLS 字符串 {id="avoiding-non-nls-strings-in-message-bundle"}
 
-To enable localization, all NLS strings must be placed in [resource bundle](#message-bundles) files.
-It is important to avoid adding non-NLS strings to a resource bundle.
-At best, this will add unnecessary work for translators, but it is also quite possible that if such a string is translated, it could break some features.
+为了启用本地化，所有 NLS 字符串必须放置在 [资源包](#message-bundles) 文件中。
+避免将非 NLS 字符串添加到资源包中。
+最坏的情况是为翻译人员增加不必要的工作量，而且如果此类字符串被翻译，可能会导致某些功能失效。
 
-## Message Bundles
+## 消息包 {id="message-bundles"}
 
-All NLS strings from a module should be added to a <path>*.properties</path> file.
-A standard location of message files in JAR is <path>/messages/\*.properties</path>.
-In [Gradle-based plugin](creating_plugin_project.md) project sources, message files are located in <path>\$MODULE_ROOT\$/src/main/resources/messages/\*.properties</path>.
+模块中的所有 NLS 字符串都应添加到一个 <path>*.properties</path> 文件中。
+JAR 中消息文件的标准位置是 <path>/messages/\*.properties</path>。
+在 [基于 Gradle 的插件](creating_plugin_project.md) 项目源码中，消息文件位于 <path>\$MODULE_ROOT\$/src/main/resources/messages/\*.properties</path>。
 
-> A standard convention for naming a message bundle properties file is <path>*Bundle.properties</path>.
+> 命名消息包属性文件的标准约定是 <path>*Bundle.properties</path>。
 >
-> If a plugin project is multi-module, and it combines resources into a single JAR, make sure that all bundle files have unique names or paths.
-> Otherwise, only the last packed bundle file will exist in the distribution package.
+> 如果插件项目是多模块结构，并且将资源合并到单个 JAR 中，请确保所有包文件具有唯一的名称或路径。
+> 否则，仅最后一个打包的包文件将在分发包中存在。
 >
 {style="warning"}
 
-A corresponding [bundle class](#message-bundle-class) should be used to access the strings from the code.
+应使用相应的 [捆绑类](#message-bundle-class) 来从代码中访问字符串。
 
-> Enable <control>Plugin DevKit | Plugin descriptor | Plugin.xml i18n verification</control> inspection for reporting hardcoded texts in [plugin descriptor files](plugin_configuration_file.md).
+> 启用 <control>Plugin DevKit | Plugin descriptor | Plugin.xml i18n verification</control> 检查以报告在 [插件描述文件](plugin_configuration_file.md) 中的硬编码文本。
 
-### Message Bundle Class
+### 消息包类 {id="message-bundle-class"}
 
-The recommended approach to create a bundle class is to delegate getting messages to [`DynamicBundle`](%gh-ic%/platform/core-api/src/com/intellij/DynamicBundle.java), e.g.:
+创建包类的推荐方法是将获取消息的逻辑委托给 [`DynamicBundle`](%gh-ic%/platform/core-api/src/com/intellij/DynamicBundle.java)、e.g：
 
 <tabs group="languages">
 
@@ -142,114 +142,114 @@ final class ExampleBundle {
 
 </tabs>
 
-Do not extend `DynamicBundle` in bundle classes.
+不要在包类中扩展 `DynamicBundle`。
 
-Annotating message key parameter with [`@PropertyKey`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/PropertyKey.java) adds the IDE support in the client code, e.g., reporting unresolved message keys.
+使用 [`@PropertyKey`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/PropertyKey.java) 注解消息键参数，可在客户端代码中启用 IDE 支持，例如报告未解析的消息键。
 
-### Moving Strings to Message Bundles
+### 将字符串移动到消息包中 {id="moving-strings-to-message-bundles"}
 
-> Make sure the encoding for bundle files is set to UTF-8 in <ui-path>Settings | Editor | File Encodings | Properties Files (*.properties)</ui-path>.
+> 确保包文件的编码设置为 UTF-8（在 <ui-path>Settings | Editor | File Encodings | Properties Files (*.properties)</ui-path> 中）。
 
-IntelliJ IDEA provides inspections with fixes which help with moving strings to message bundles, e.g. <ui-path>Editor | Inspections | Java | Internationalization | Hardcoded strings</ui-path> for Java and Kotlin code.
+IntelliJ IDEA 提供带有修复的检查，可帮助将字符串移动到消息包中，例如<ui-path>Editor | Inspections | Java | Internationalization | Hardcoded strings</ui-path> 适用于 Java 和 Kotlin 代码。
 
-It is possible to move multiple hardcoded strings to a message bundle in batch mode.
+可以批量将多个硬编码字符串移动到消息包中。
 
-<procedure title="Moving Hardcoded Strings to a Message Bundle">
+<procedure title="将硬编码字符串移动到消息包中">
 
-1. Invoke the <ui-path>Code | Analyse Code | Run Inspection by Name...</ui-path> action.
-2. Select the <control>Hardcoded strings</control> inspection.
-3. Select the inspection scope and run the inspection.
-4. In the <control>Problems</control> tool window, select the items to internationalize.
-5. Invoke the <control>I18nize hardcoded string literal</control> quick fix.
-6. Provide the message bundle file and resource bundle expression.
-7. Review the internationalized messages.
-   It is possible to delete items and adjust their keys.
-8. Click the <control>OK</control> button.
+1. 调用 <ui-path>Code | Analyse Code | Run Inspection by Name...</ui-path> 操作。
+2. 选择 <control>Hardcoded strings</control> 检查。
+3. 选择检查范围并运行检查。
+4. 在 <control>Problems</control> 工具窗口中，选择需要本地化的项目。
+5. 调用 <control>I18nize hardcoded string literal</control> 快速修复。
+6. 提供消息包文件和资源包表达式。
+7. 审查本地化后的消息。
+   可以删除项目并调整其键。
+8. 点击 <control>OK</control> 按钮。
 
 </procedure>
 
-## Internationalization Tips
+## 本地化提示 {id="internationalization-tips"}
 
-### Property Keys
+### 属性键 {id="property-keys"}
 
-It is important to specify a prefix for the property key describing the context in which UI string is used, especially for short strings.
+为描述 UI 字符串使用上下文的属性键指定前缀非常重要，特别是对于短字符串。
 
-For example, `set=Set` property is hard to translate as the message usage context is unclear.
-It is required to find usages of such a message to properly translate it, which is a very time-consuming process.
-Also, other developers may reuse the same property for a different meaning of the word, and after that it will be impossible to translate it correctly.
+例如，`set=Set` 属性难以翻译，因为消息的使用上下文不明确。
+必须查找该消息的使用情况，才能正确翻译，这是非常耗时的过程。
+此外，其他开发者可能会为不同的含义重用相同的属性，之后将无法正确翻译它。
 
-The simplest way to specify the prefix is annotating the parameter with one of [`@NlsContext` annotations](#nls-context-annotations).
-It will cause the IDE to generate prefix and suffix automatically when the string is moved to a message bundle.
+为属性指定前缀最简单的方法是使用其中一个 [`@NlsContext` annotations](#nls-context-annotations) 对参数进行注解。
+这将导致 IDE 在字符串被移动到消息包时自动生成前缀和后缀。
 
-### Using `&` in Messages
+### 在 Messages 中使用 `&` {id="using-in-messages"}
 
-The `&` symbol in message bundles is used to specify [mnemonic](mnemonics.md) characters for buttons and labels.
-To use `&` in a value, escape it by a backslash (note that the backslash symbol also needs to be escaped):
+消息包中的 `&` 符号用于指定 [缩写词](mnemonics.md) 字符，用于按钮和标签。
+在值中使用 `&` 时，需用反斜杠进行转义（注意，反斜杠符号本身也需要转义）：
 
 ```properties
 section.title=Drag \\\& Drop
 ```
 
-### Long Values
+### 长值 {id="long-values"}
 
-To wrap a long value in a message bundle, put a backslash at the end of the line, and continue the value on the next line with an indent.
-Starting spaces on the next line are ignored, so if a space character is required before the word in the next line, add a space before the backslash:
+若要将长值包裹在消息包中，可在行尾添加反斜杠，并在下一行缩进后继续该值：
+下一行的起始空格会被忽略，因此如果需要在下一行的单词前添加空格，请在反斜杠前添加一个空格：
 
 ```properties
 key=very, very long \
   description
 ```
 
-In the above example, `message("key")` evaluates to `very, very long description`.
+在上述示例中，`message("key")` 的值为 `very, very long description`。
 
-Note that the backslash at the end of a line doesn't add a line break into the resulting value.
-For line breaks, use `\n`.
+注意，行尾的反斜杠不会在结果值中产生换行。
+若要插入换行，使用 `\n`。
 
-### Avoid Programmatic String Transformations
+### 避免程序化字符串转换 {id="avoid-programmatic-string-transformations"}
 
-They include but are not limited to:
-- capitalization (e.g., "usage" and "Usage")
-- pluralization (e.g., "child" and "children")
-- grammatical casing ("das Projekt" and "dem Projekt" - "the project" in German used for different grammatical cases: "the project" and "of the project" accordingly)
-- gender-based modification (e.g., "nuevo" and "nueva" - "new" in Spanish used for a masculine and feminine subject accordingly)
+这些转换包括但不限于：
+- 大小写转换（例如 "usage" 和 "Usage"）
+- 复数形式转换（例如 "child" 和 "children"）
+- 语法格。例如，德语中的“项目”随语法格变化，主格为“das Projekt”，与格为“dem Projekt”。
+- 基于性别的变体（例如 "nuevo" 和 "nueva" —— 西班牙语中“new”根据主语是阳性和阴性而变化）
 
-Such transformations make the incorrect assumption about:
-- existence of a transformation in another language (e.g., there might be no casing in some language)
-- rules of transformation in another language (e.g., capitalization rules may differ)
-- context of the transformed string (e.g., the same word might be used in different contexts)
+这些转换基于错误的假设：
+- 另一种语言中存在转换（例如 某些语言中可能根本没有大小写规则）
+- 另一种语言中转换规则（例如 大小写规则可能不同）
+- 转换字符串的上下文（例如 相同的词可能在不同语境中使用）
 
-In all above cases, it is better to put the result string into the bundle.
-Example:
+在以上所有情况下，最好将结果字符串放入资源包中。
+示例：
 
 <table>
     <tr>
         <td width="50%">
-            <b>Wrong</b>
+            <b>错误</b>
         </td>
         <td>
-            <b>Correct</b>
+            <b>正确</b>
         </td>
     </tr>
     <tr>
         <td width="50%">
-            Message bundle:
+            消息资源包：
             <code-block>
               term.node=node
               ‎
             </code-block>
-            Code:
+            代码：
             <code-block lang="java">
               message("term.node")
               pluralize(message("term.node"))
             </code-block>
         </td>
         <td>
-            Message bundle:
+            消息资源包：
             <code-block>
               term.node=node
               term.nodes=nodes
             </code-block>
-            Code:
+            代码：
             <code-block lang="java">
               message("term.node")
               message("term.nodes")
@@ -258,25 +258,25 @@ Example:
     </tr>
 </table>
 
-### Internationalization of String Concatenations
+### 字符串拼接的国际化 {id="internationalization-of-string-concatenations"}
 
-#### Concatenation of Localized Strings and User Input
+#### 定义本地化字符串与用户输入的拼接 {id="concatenation-of-localized-strings-and-user-input"}
 
-If an NLS string is not a simple literal but obtained as a concatenation of several values, always use [MessageFormat](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/text/MessageFormat.html) pattern to extract it to a message bundle.
+如果 NLS 字符串不是简单的字面量，而是由多个值拼接而成，始终使用 [MessageFormat](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/text/MessageFormat.html) 模式将其提取到消息包中。
 
-For example, to internationalize `"Delete Class " + className` add the following property:
+例如，为了本地化 `"Delete Class " + className`，请添加以下属性：
 
 ```properties
 title.delete.class=Delete Class {0}
 ```
 
-and access it with `message("title.delete.class", className)` in the client code.
+并在客户端代码中使用 `message("title.delete.class", className)` 访问该字符串。
 
-Patterns should be used even if the changing part of the string is the last or the first element in the concatenation, because this may change when the message is translated to a language with a different grammar.
+即使字符串中变化的部分是拼接中的最后一个或第一个元素，也应使用此类模式，因为当消息翻译到语法不同的语言时，这部分可能发生变化。
 
-> Note that single quotes are used for escaping in `MessageFormat` patterns, and to use `'` character it is required to double it: `''`.
+> 注意，在 `MessageFormat` 模式中使用单引号进行转义，若要使用 `'` 字符，则需将其转义为 `''`。
 >
-> For example, below are the correct sentences:
+> 例如，以下为正确的句子：
 > ```
 > # single quote in the value below is not escaped,
 > # because MessageFormat pattern is not used:
@@ -287,18 +287,18 @@ Patterns should be used even if the changing part of the string is the last or t
 > error.message.file.does.not.exist=File {0} doesn''t exist
 > ```
 >
-{title="Escaping Single Quotes in MessageFormat Patterns"}
+{title="在 MessageFormat 模式中转义单引号"}
 
-#### Avoid Composing NLS Strings from Parts
+#### 避免从部分拼接生成 NLS 字符串 {id="avoid-composing-nls-strings-from-parts"}
 
-If it is required to include a dynamically obtained string in a message, it is necessary to use message patterns as described above.
-However, in other cases, it is better to avoid composing NLS strings from smaller parts stored in separate properties:
-- the concatenation of words in the sentence incorrectly assumes that the translated sentence will have the same words in the same order and form in other languages
-- it is harder to properly translate messages
+如果需要将动态获取的字符串包含在消息中，必须如上所述使用消息模式。
+然而，在其他情况下，最好避免从单独的属性中拼接 NLS 字符串：
+- 句子中单词的拼接错误地假设翻译后的句子在其他语言中会保持相同的单词和顺序及形式
+- 正确翻译消息会更加困难
 
-The following example won't be translated correctly into the languages which use word cases:
+以下示例在使用单词大小写的语言中将无法正确翻译：
 
-English messages:
+英文消息：
 
 ```properties
 dialog.title.add.0=Add {0}
@@ -308,7 +308,7 @@ concept.library=Library
 concept.dependency=Dependency
 ```
 
-Polish translations:
+波兰语翻译：
 
 ```properties
 dialog.title.add.0=Dodaj {0}
@@ -317,14 +317,14 @@ concept.library=Bibilioteka
 concept.dependency=Zależność
 ```
 
-Correct result:
+正确结果：
 
 ```kotlin
 message("dialog.title.name.0.1", message("concept.library"), "foo")
 // Biblioteka 'foo'
 ```
 
-Wrong result:
+错误结果：
 
 ```kotlin
 message("dialog.title.add.0", message("concept.library"))
@@ -332,25 +332,25 @@ message("dialog.title.add.0", message("concept.library"))
 // wrong case and capitalization (correct: "Dodaj bibliotekę")
 ```
 
-If several localized strings (non-user input) are used to concatenate the string, then the following techniques can be used (in order of preference):
-1. Consider reworking the UI to avoid the string concatenation (consult the UX expert if the organization has any, or check [IntelliJ Platform UI Guidelines](ui_guidelines_welcome.topic)).
-   - Put string parts into different UI elements.
-   - Remove a UI element which shows the concatenated string.
-2. Rephrase the string.
-   - Use a generic term:
-     `"Select " + term + " to preview"` where term is `"usage"` or `"occurrence"` or `"match"` → `"Select result to preview"`.
-   - Don't use the term at all:
+如果使用多个本地化字符串（非用户输入）进行字符串拼接，则可以采用以下技术（按优先级顺序）：
+1. 考虑重新设计用户界面以避免字符串拼接（如果组织中有用户体验专家，请咨询，或参阅 [IntelliJ 平台 UI 设计指南](ui_guidelines_welcome.topic)）。
+   - 将字符串部分放入不同的 UI 元素中。
+   - 移除显示拼接字符串的 UI 元素。
+2. 重新表述该字符串。
+   - 使用通用术语：
+     `"Select " + term + " to preview"` 其中 term 为 `"usage"` 或 `"occurrence"` 或 `"match"`→ `"Select result to preview"`。
+   - 完全不使用该术语：
      `"Preview " + term` → `"Preview"`
 
-     The UI might still need a slight rework to be clear what will be previewed (consult the UX expert if possible).
-   - In some cases, it might be correct to use the sentence concatenation:
+     用户界面仍可能需要轻微调整，以明确将预览什么（如有条件，建议咨询用户体验专家）。
+   - 在某些情况下，使用句子拼接可能是正确的：
 
      ```properties
      guidelines.browser.tab.name={0} | IntelliJ Platform UI Guidelines
      google.docs.browser.tab.name={0} - Google Docs
      ```
 
-3. Provide the whole string for each context and term pair:
+3. 为每个上下文和术语对提供完整的字符串：
 
    ```properties
    dialog.title.add.library=Add Library
@@ -361,70 +361,70 @@ If several localized strings (non-user input) are used to concatenate the string
    dialog.title.name.dependency.0=Dependency ''{0}''
    ```
 
-   This approach is the least preferred:
-   - Given X terms and Y contexts, it will result in X*Y strings.
-     It is acceptable to have several strings for small X and Y.
-     For more cases, the translations may become unmaintainable.
-   - If plugins provide terms via an extension point, the extension point API would require a change to provide full strings.
+   此方法是最不推荐的：
+   - 给定 X 个术语和 Y 个上下文，将生成 X*Y 个字符串。
+     当 X 和 Y 较小时，拥有多个字符串是可以接受的。
+     对于更多情况，翻译可能会变得难以维护。
+   - 如果插件通过扩展点提供术语，扩展点 API 将需要变更以提供完整字符串。
 
-#### Messages Depending on Numbers
+#### 依赖数字的消息 {id="messages-depending-on-numbers"}
 
-Sometimes it is required to change a message depending on a number, for example, to pluralize a noun or use a proper form for a verb.
-In that case, use ChoiceFormat patterns.
+有时需要根据数字改变消息，例如对名词进行复数化或使用动词的正确形式。
+在这种情况下，请使用 ChoiceFormat 模式。
 
-It starts with an index of the argument which will be used for choosing a variant, then the `choice` word follows,
-and the rest specifies pairs of numbers and corresponding values separated by `|`.
+它以用于选择变体的参数索引开始，然后是 `choice` 字词，
+后续部分指定数字与对应值的配对，由 `|` 分隔。
 
-For example, for pattern:
+例如，对于模式：
 
 ```properties
 title.selected.files=Selected {0,choice,1#File|2#Files}
 ```
 
-the expression `message("title.selected.files", count)` will evaluate to:
-- `"Selected File"` if `count` is `1` or less
-- `"Selected Files"` if `count` is `2` or greater
+表达式 `message("title.selected.files", count)` 将评估为：
+- `"Selected File"` 如果 `count` 小于或等于 `1`
+- `"Selected Files"` 如果 `count` 大于或等于 `2`
 
-The number before `#` characters does not specify the exact value but start of the range.
-The corresponding variant will be used if the argument is greater or equal to the number in this clause and less than the number in the next clause.
-For example, for pattern:
+`#` 前的数字不指定确切值，而是表示范围的起始点。
+如果参数大于或等于本条款中的数字且小于下一个条款中的数字，则将使用相应的变体。
+例如，对于模式：
 
 ```properties
 label.selected.files={0,choice,0#No files are|1#One file is|2#A few files are|10#Many files are} selected
 ```
 
-the expression `message("label.selected.files", 6)` will evaluate to `"A few files are selected"`.
+表达式 `message("label.selected.files", 6)` 将评估为 `"A few files are selected"`。
 
-If an argument is referred in one of the choice's variants, it becomes a message pattern itself, and this **adds additional layer of escaping of single quotes**, so to add `'` character in such a variant, add: `''''`.
-For example, below is the correct sentence:
+如果某个变体中引用了参数，则该参数本身会成为消息模式，这**会增加单引号的转义层级**，因此要在这样的变体中添加 `'` 字符，应添加：`''''`。
+例如，下面是一个正确的句子：
 
 ```properties
 warning.message={0,choice,1#One person doesn''t|2#{0} people don''''t} like MessageFormat
 ```
 
-In some cases, the ordinal format can be useful.
-It adds an appropriate ending to numbers, so it turns into `1st`, `2nd`, `3rd`, `10th`, and so on:
+在某些情况下，序数格式可能很有用。
+它为数字添加了适当的结尾，因此会变成 `1st`，`2nd`，`3rd`，`10th`，依此类推：
 
 ```properties
 parameter.cast.fix=Cast {0,number,ordinal} parameter to {1}
 ```
 
-### Formatting Non-Textual Values
+### 非文本值的格式化 {id="formatting-non-textual-values"}
 
-Different countries and languages display numbers, dates and times, durations, file sizes, and other values, in a localized way.
-The IntelliJ Platform provides some utils to display them properly.
+不同国家和语言以本地化方式显示数字、日期和时间、持续时间、文件大小等值。
+IntelliJ 平台提供了一些工具来正确地显示这些值。
 
-#### Date and Time
+#### 日期和时间 {id="date-and-time"}
 
-- [`DateFormatUtil`](%gh-ic%/platform/platform-api/src/com/intellij/util/text/DateFormatUtil.java) ([IDE's locale](providing_translations.md#getting-the-current-locale-programmatically) is supported since 2024.1)
+- [`DateFormatUtil`](%gh-ic%/platform/platform-api/src/com/intellij/util/text/DateFormatUtil.java)（[IDE 的区域设置](providing_translations.md#getting-the-current-locale-programmatically) 自 2024.1 版本起支持）
 - [`NlsMessages.formatDateLong()`](%gh-ic%/platform/ide-core-impl/src/com/intellij/ide/nls/NlsMessages.java)
 
-#### Durations
+#### 持续时间 {id="durations"}
 
 - [`NlsMessages.formatDuration()`](%gh-ic%/platform/ide-core-impl/src/com/intellij/ide/nls/NlsMessages.java)
 
-#### File Sizes
+#### 文件大小 {id="file-sizes"}
 
-- [`Formats.formatFileSize()`](%gh-ic%/platform/util/base/src/com/intellij/openapi/util/text/Formats.java) (the units are not localized and the default JVM locale is used instead of the [IDE's locale](providing_translations.md#getting-the-current-locale-programmatically))
+- [`Formats.formatFileSize()`](%gh-ic%/platform/util/base/src/com/intellij/openapi/util/text/Formats.java)（单位未本地化，使用默认 JVM 本地化设置而非 [IDE 的区域设置](providing_translations.md#getting-the-current-locale-programmatically)）
 
 <include from="snippets.topic" element-id="missingContent"/>

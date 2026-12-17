@@ -1,11 +1,11 @@
 <!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 所需经验
+# 插件开发所需的知识和经验
 
-<link-summary>所需的技术知识。</link-summary>
+<link-summary>了解开发 IntelliJ 平台插件需要掌握哪些技术和概念。</link-summary>
 
-IntelliJ 平台是一个 JVM 应用，主要使用 [Java](https://www.oracle.com/java/) 和 [Kotlin](https://kotlinlang.org) 实现的。  
-目前，无法使用非 JVM 语言为 IntelliJ 平台开发插件。
+IntelliJ 平台运行在 JVM 上，主要使用 [Java](https://www.oracle.com/java/) 和 [Kotlin](https://kotlinlang.org) 实现。
+开发插件时需要使用面向 JVM 的语言。
 
 <include from="intellij_platform.md" element-id="pluginAlternatives"/>
 

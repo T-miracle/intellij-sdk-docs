@@ -1,103 +1,103 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Progress Text
+# 进度文本
 
-<link-summary>UI guidelines on writing progress texts.</link-summary>
+<link-summary>编写进度文本的 UI 指南。</link-summary>
 
 ![](desc.png){width=632}
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-Follow the rules for [progress indicators](progress_indicators.md).
+遵循 [进度指示器](progress_indicators.md) 的规则。
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-### Process name
+### 进程名称 {id="process-name"}
 
-Use the progressive form of the verb which describes the process, for example:
+使用描述过程的动词进行时形式，例如：
 
 ![](progressive_form.png){width=288}
 
-Add an ellipsis at the end to show that an action is in progress.
+在末尾添加省略号，以表明操作正在进行。
 
-Use sentence case for process names.
+过程名称使用句子大小写。
 
-A process name remains unchanged while the process runs.
+过程名称在操作运行期间保持不变。
 
-Do not animate the ellipsis, as it attracts too much attention.
-The progressive verb form, the text position and the style are enough to understand that this is an action in progress.
+不要动画化省略号，因为它会吸引过多注意力。
+动词进行时形式、文本位置和样式足以表明这是一个正在进行的操作。
 
-### Details
+### 详情 {id="details"}
 
-Use sentence case for details.
+详情部分使用句子大小写。
 
-Do not provide details that are meaningless for the user, for example, "Please wait":
+不提供对用户无意义的详情，例如："请等待"：
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](meaningless.png){width=288}
 
-Add time units if the remaining time can be predicted.
+如果可以预测剩余时间，则添加时间单位。
 
-Round up the first time unit to one of the following numeric anchors: 1, 2, 3, 5, 10, 15, 20 and 30.
-For example, if there are 7 minutes and 50 seconds remaining, the progress text should read "About 10 minutes left".
-If less than 5 seconds are left, it should say "About 5 seconds left".
+将第一个时间单位向上舍入到以下数值锚点之一：1、2、3、5、10、15、20 和 30。
+例如，如果剩余 7 分钟 50 秒，则进度文本应显示为 "约 10 分钟剩余"。
+如果剩余时间少于 5 秒，则应显示为 "约 5 秒剩余"。
 
 ![](time.png){width=288}
 
-Use work units if the remaining time cannot be predicted, as they help the user understand why the process takes so long.
+如果无法预测剩余时间，请使用工作单位，因为它们有助于用户理解为何该过程耗时较长。
 
-Work units: the current step, the currently processed file, the number of processed files/tde amount of information, the percentage of work completed, and so on:
+工作单位：当前步骤、当前处理的文件、已处理文件的数量/信息量、已完成工作的百分比等：
 
 ![](work.png){width=288}
 
-The time passed if the user controls the process, for example, needs to stop it after a certain time:
+用户控制进程时所经过的时间，例如需要在特定时间后停止进程：
 
 ![](passed.png){width=288}
 
-<p>Update the timer every second.</p>
+<p>每秒更新一次计时器。</p>
 
-### Cancellation action
+### 取消操作 {id="cancellation-action"}
 
-If the process can be cancelled, add a [link](link.md) for the cancel action for an empty state:
+如果该过程可以被取消，请为空状态添加一个 [链接](link.md) 用于取消操作：
 
 ![](cancellation.png){width=475}
 
-Use title case for the cancel action.
+取消操作的文本使用首字母大写格式（Title Case）。
 
-Replace progress text with the loaded data or an [empty state](empty_state.md) when the process has finished.
-Show another progress indicator, e.g., a loader as in the example below, if loading continues after some data has been displayed.
+当过程完成时，将进度文本替换为已加载的数据或一个 [空状态](empty_state.md)。
+如果在显示部分数据后加载仍持续进行，请显示另一个进度指示器，例如例如一个加载图标，如下所示。
 
 ![](empty_state_text.png){width=708}
 
-### Trees
+### 树形结构 {id="trees"}
 
-Do not show details or a link to cancel the operation for progress in trees and lists.
-Only show the process name since space is limited here.
+在树和列表中，不要显示详细信息或取消操作的链接。
+由于空间有限，仅显示进程名称。
 
-## Sizes and placement
+## 尺寸和位置 {id="sizes-and-placement"}
 
-### Empty state
+### 空状态 {id="empty-state"}
 
-Center-align the first line of the progress text if it is no longer than 200px.
-If it is longer than 200px, center-align characters from the first 200px and put the rest of the characters to the right.
+如果进度文本的第一行长度不超过 200px，请将其居中对齐。
+如果超过 200px，请将前 200px 的字符居中对齐，其余字符向右对齐。
 
-Left-align subsequent lines with the first line.
+从第二行开始，将后续行与第一行左对齐。
 
-The minimum text width is 40 characters.
-If an area is too narrow to fit the minimum text width, show text using the whole width, including margins.
-If no space is left, hide the text under area borders.
+文本的最小宽度为 40 个字符。
+如果区域宽度不足以容纳最小文本宽度，则使用整个宽度（包括边距）显示文本。
+如果没有剩余空间，则隐藏区域边框下的文本。
 
-Wrap text when the area’s width changes.
+当区域宽度变化时，自动换行文本。
 
-Fields and vertical spaces:
+字段和垂直间距：
 
 ![](fields.png){width=757}
 
-### Tree
+### 树形结构 {id="tree"}
 
 ![](progress_text_tree.png){width=261}
 
-## Style
+## 样式 {id="style"}
 
-Font color is the same as for [Empty state](empty_state.md) text.
+字体颜色与 [空状态](empty_state.md) 文本的字体颜色相同。

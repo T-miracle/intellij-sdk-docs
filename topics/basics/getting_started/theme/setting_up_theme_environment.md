@@ -8,7 +8,7 @@
 
 <include from="snippets.topic" element-id="pluginDevKitAvailability"/>
 
-使用以下检查列表确保您已准备好开发自定义主题：
+使用以下检查清单确保环境已准备就绪，可用于自定义主题开发：
 
 1. **[IntelliJ IDEA](https://www.jetbrains.com/idea/download/)** 已安装。
 2. 已安装 **Plugin DevKit** 插件并[在 IntelliJ IDEA 中启用](https://www.jetbrains.com/help/idea/managing-plugins.html).
@@ -23,7 +23,7 @@
 ## 获取 IntelliJ IDEA CE 源代码 {id="get-intellij-idea-ce-source-code"}
 
 获取 IntelliJ IDEA CE 源代码并不是主题开发的必要条件，因为在开发主题时调试平台代码的情况很少见。
-如果您正在开发扩展 IDE 行为的插件，或者您需要了解某些组件的内部工作原理，那么拥有源代码可以使调试变得更加简单。
+在开发扩展 IDE 行为的插件或研究某些组件内部工作原理时，拥有源代码会使调试变得更加直接。
 
 有关如何高效查看代码的详细说明，请参阅 [IntelliJ IDEA 社区版 README 文件](%gh-ic%/README.md) 的 _获取 IntelliJ IDEA 社区版 源代码_ 部分。
 请注意，在这种情况下不需要构建签出的源。
@@ -48,10 +48,10 @@
 
 1. 跳转到 <ui-path>File（文件） | Project Structure（项目结构） | Platform Settings（平台设置） | SDKs（SDK）</ui-path>.
 2. 点击 <control>添加</control> 按钮 (<control>+</control>).
-3. 如果您的计算机上安装了所需的 JDK，并且检测到了它，请从 <control>检测到的 SDK</control> 列表中选择它。
-   如果未检测到您的 JDK，请选择 <control>添加 JDK...</control> 选项并选择安装文件夹。
+3. 如果你的计算机上安装了所需的 JDK，并且检测到了它，请从 <control>检测到的 SDK</control> 列表中选择它。
+   如果未检测到你的 JDK，请选择 <control>添加 JDK...</control> 选项并选择安装文件夹。
 
-   如果您的计算机上未安装所需的 JDK，最简单的选择是使用 <control>下载 JDK...</control> 并选择分发选项。
+   如果你的计算机上未安装所需的 JDK，最简单的选择是使用 <control>下载 JDK...</control> 并选择分发选项。
 4. 点击 <control>应用</control> 按钮.
 
 </procedure>
@@ -64,8 +64,8 @@
 2. 点击 <control>添加</control> 按钮 (<control>+</control>).
 3. 选择 <control>添加 IntelliJ 平台插件 SDK...</control> 选项。
 4. 选择 IDE 的安装文件夹[之前下载](#download-intellij-based-ide)（在 macOS 上，选择 <path>/Applications/</path> 中的应用程序图标）。
-   > On macOS, in the file chooser, select <path>/Applications/</path> and switch the view to <control>Show items as: List</control>.
-   > Then, expand the IDE item and select the <path>Contents</path> folder.
+   > 在 macOS 中，文件选择器中选择 <path>/Applications/</path>，并切换视图至 <control>Show items as: List</control>。
+   > 然后展开 IDE 菜单项并选择 <path>Contents</path> 文件夹。
    >
    {style="tip"}
 5. 在 <control>选择内部Java平台</control> 对话框中，选择[上一步](#add-jdk)中配置的JDK，然后单击 <control>确定</control> 按钮。

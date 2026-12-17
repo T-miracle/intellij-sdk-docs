@@ -1,250 +1,250 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Layout
+# 布局
 
-<link-summary>UI guidelines on laying out the controls in dialogs.</link-summary>
+<link-summary>对话框中控件布局的 UI 指南。</link-summary>
 
-Arrange UI controls in dialogs according to the rules below to help people locate the necessary settings faster and understand how they are related. <br/>
+根据以下规则排列对话框中的 UI 控件，以帮助用户更快找到所需设置，并理解它们之间的关系。<br/>
 
-Independent controls:
+独立控件：
 
-- [Labeled input controls](#labeled-input-controls): fields, combo boxes, text areas, etc.
-- [Checkboxes and radio buttons](#checkboxes-and-radio-buttons)
-- [Buttons and links](#buttons-and-links)
-- [Lists, trees, tables](#lists-trees-and-tables)
+- [带标签的输入控件](#labeled-input-controls): 字段、组合框、文本区域等。
+- [复选框和单选按钮](#checkboxes-and-radio-buttons)
+- [按钮和链接](#buttons-and-links)
+- [列表、树形结构、表格](#lists-trees-and-tables)
 
-[Dependent controls ](#dependent-controls)— controls that depend on a parent control. <br/><br/>
+[依赖控件](#dependent-controls)— 依赖于父控件的控件。<br/><br/>
 
-Organize controls into easily readable groups with [vertical and horizontal insets](layout.md#organize-with-insets).
+使用 [垂直和水平内边距](layout.md#organize-with-insets) 将控件组织成易于阅读的组。
 
 [//]: # (TODO: See [Dialog window]&#40;dialog_window.md&#41; for buttons and other controls at the bottom of a dialog.)
 
-## Independent controls
+## 独立控件 {id="independent-controls"}
 
-### Labeled input controls
+### 带标签的输入控件 {id="labeled-input-controls"}
 
-Labeled input controls are: [input field](input_field.md), [combo box](combo_box.md), [drop-down list](drop_down.md), [text area](text_area.md), and spinner.
+带标签的输入控件包括：[输入字段](input_field.md)、[组合框](combo_box.md)、[下拉列表](drop_down.md)、[文本区域](text_area.md) 和微调框。
 
-By default, put input controls with labels of similar length on different lines and align their input boxes on the left side.
+默认情况下，将标签长度相似的输入控件放在不同行，并将输入框左对齐。
 
 ![](1_01_input_similar_labels.png){width=391}
 
-Do **not** align input boxes on the left side if one label is twice as long as the other one or even longer.
+如果一个标签长度是另一个的两倍甚至更长，请**不要**将输入框左对齐。
 
 ![](1_02_input_different_labels_incorrect.png){width=391}
 
 ![](1_02_input_different_labels_correct.png){width=391}
 
-If several related input controls have labels of up to 10 characters and their input boxes are short, organize them in two columns.
-Do **not** use more than two columns.
+如果多个相关输入控件的标签长度不超过10个字符，且输入框较短，应将其组织成两列。
+**不要**使用超过两列。
 
 ![](1_03_short_inputs.png){width=391}
 
-If an input box is long, and the horizontal space is limited, place the label above the box.
-Otherwise, always put the label and the box on the same line.
+如果输入框较长且水平空间有限，请将标签置于输入框上方。
+否则，始终将标签和输入框放在同一行。
 
 ![](1_04_input_top_label.png){width=412}
 
-#### Separated by other controls
+#### 与其他控件分隔开 {id="separated-by-other-controls"}
 
-If there are two input controls with labels of similar length that are separated from each other by a single control, align their input boxes on the left side.
+如果有两个输入控件，其标签长度相似，并且之间仅由一个控件分隔，则将它们的输入框对齐到左侧。
 
 ![](1_05_separated_by_one.png){width=452}
 
-Align only the input boxes of the neighboring input controls.
-If there are several input controls on a page, and they are separated from each other by two or more other UI elements, do **not** align their input boxes.
+仅对相邻输入控件的输入框进行对齐。
+如果页面上有多个输入控件，并且它们之间由两个或更多其他 UI 元素分隔，则不要对齐它们的输入框。
 
 ![](1_06_separated_by_two.png){width=452}
 
-If input groups are separated by a group of other UI controls, align only the boxes located within one group.
+如果输入组之间由一组其他 UI 控件分隔，则仅对齐同一组内的输入框。
 
 ![](1_07_separated_groups.png){width=616}
 
-#### Labels and right borders
+#### 标签和右边界 {id="labels-and-right-borders"}
 
-Always left-align labels.
+标签始终左对齐。
 
-> This alignment is inconsistent with macOS guidelines, but the aim is to maintain consistency in all JetBrains IDEs on all supported platforms.
+> 此对齐方式与 macOS 指南不一致，但目的是在所有 JetBrainsIDE 上保持所有支持平台的一致性。
 >
 {style="note"}
 
 ![](1_08_label_alignment.png){width=464}
 
-Align the right borders of input boxes that have a similar length.
-For alignment, use [built-in icons](built_in_button.md).
-Do **not** use buttons.
+将长度相似的输入框右边界对齐。
+对齐时使用 [内置图标](built_in_button.md)。
+请勿使用按钮。
 
 ![](1_09_built_in_button.png){width=302}
 
-### Checkboxes and radio buttons
+### 复选框和单选按钮 {id="checkboxes-and-radio-buttons"}
 
-By default, put independent checkboxes and radio button groups on different lines.
+默认情况下，将独立的复选框和单选按钮组放在不同的行上。
 
 ![](2_01_checkbox_radio_column.png){width=358}
 
-If there is a group of 2–3 checkboxes with short labels (1–3 words), place them on the same line.
-The same rule applies to radio buttons.
-With this alignment, controls form a short sentence, making it easier to understand their meaning compared to when they are split into several lines.
+如果有 2–3 个带有短标签（1–3 个词）的复选框，将它们放在同一行。
+单选按钮也遵循相同的规则。
+通过这种对齐方式，控件形成一个简短的句子，相比被拆分成多行时，更易于理解其含义。
 
 ![](2_02_checkbox_radio_line.png){width=358}
 
-When there is an input control on one line and a group of checkboxes or radio buttons on the next line, and their labels are of similar length
-(one is no more than 5 characters longer than the other), align the input box with the checkbox/radio button.
+当一行有输入控件，下一行有复选框或单选按钮组，且它们的标签长度相似
+（一个标签不超过另一个标签多出 5 个字符），将输入框与复选框/单选按钮对齐。
 
-If one label is much longer than the other, do **not** align these UI elements.
+如果其中一个标签明显比另一个长，请不要对齐这些 UI 元素。
 
 ![](2_03_align_group_labels.png){width=461}
 
-If a checkbox group does not have a label, align it with other independent controls by the left side.
+如果复选框组没有标签，请将其与其它独立控件左对齐。
 
 ![](2_03_align_without_group_labels.png){width=417}
 
-4 and more checkboxes can be arranged in columns:
+4 个或更多复选框可以排列成列：
 
-* Arrange checkboxes with labels of up to 30 characters in 2 columns.
+* 标签长度不超过 30 个字符的复选框可排列为 2 列。
 
 ![](2_04_checkbox_2_columns.png){width=417}
 
-* Arrange checkboxes with labels of up to 15 characters in 3 columns.
+* 标签长度不超过 15 个字符的复选框可排列为 3 列。
 
 ![](2_05_checkbox_3_columns.png){width=417}
 
-Do **not** arrange radio buttons from one group in several columns.
-Splitting a group of radio buttons into two or more columns makes it unclear that all these radio buttons belong to the same setting.
+请不要将同一组的单选按钮排列在多个列中。
+将单选按钮组拆分为两列或更多列会使这些单选按钮属于同一设置的关联关系变得不明确。
 
 ![](2_06_radio_columns_incorrect.png){width=417}
 
-### Buttons and links
+### 按钮和链接 {id="buttons-and-links"}
 
-Align an independent button or link to the left with other controls.
+将独立的按钮或链接与其它控件左对齐。
 
 ![](3_01_button_column.png){width=361}
 
 ![](3_01_link_column.png){width=361}
 
-If there are 2–3 buttons or links with labels of up to 30 characters each, place them on one line.
+如果有 2–3 个按钮或链接，每个标签长度不超过 30 个字符，可将它们放在同一行。
 
 ![](3_02_button_line.png){width=361}
 
-Do **not** arrange buttons or links in several columns.
-Such a layout takes more time to parse visually.
+请不要将按钮或链接排列在多个列中。
+这样的布局在视觉解析上需要更多时间。
 
 ![](3_03_button_columns.png){width=361}
 
-### Lists, trees and tables
+### 列表、树形结构和表格 {id="lists-trees-and-tables"}
 
-Choose a control width such that most of the common values are visible.
-Take the whole width of the dialog if necessary.
+选择一个控件宽度，使得大多数常见值都能可见。
+如有必要，使用对话框的全部宽度。
 
 ![](4_01_table_full_width.png){width=638}
 
-If the dialog containing the control is noticeably wider than the control itself, reduce the length of the control.
+如果包含该控件的对话框明显比控件本身更宽，则缩短控件的长度。
 
-Do **not** put other independent controls to the right of a list, tree, or table.
-They would look like dependent controls in the master-detail layout.
+**不要**将其他独立控件放置在列表、树形结构或表格的右侧。
+否则它们会看起来像依赖控件，类似主-详情布局。
 
 ![](4_02_table_fixed_width.png){width=638}
 
-If there are several lists, trees, or tables in a dialog, make them of the same width.
+如果对话框中包含多个列表、树形结构或表格，应使它们宽度相同。
 
 ![](4_03_aligned_lists.png){width=452}
 
-## Dependent controls
+## 依赖控件 {id="dependent-controls"}
 
-<p>Align controls according to the rules below to show that they are related.</p>
+<p>根据以下规则对齐控件，以表明它们之间存在关联。</p>
 
-Place 2–3 related UI controls on the same line if each control takes up to 30 characters.
-This way the user needs to read just one line, and it is quicker to see that the controls depend on each other.
+如果每个控件占用不超过30个字符，将2到3个相关的UI控件放在同一行上。
+这样用户只需阅读一行内容，就能更快地看出控件之间的相互依赖关系。
 
 ![](5_01_dependent_one_line.png){width=497}
 
-<p>In all other cases, place interrelated controls on different lines:</p>
+<p>在其他所有情况下，将相互关联的控件放在不同的行上：</p>
 
-Main control: **labeled input control**.
+主控件：**带标签的输入控件**。
 
-* Align other dependent elements with the left border of the input box.
+* 将其他依赖的元素对齐到输入框的左侧边框。
 
 ![](5_03_dependent_on_field_checkbox.png){width=281}
 
 ![](5_03_dependent_on_field_button.png){width=281}
 
-* If an input's label is long or the input box is very short, align by the label and add a horizontal inset.
+* 如果输入控件的标签较长或输入框非常短，应以标签为对齐基准，并添加水平内边距。
 
 ![](5_04_dependent_on_field_long_label.png){width=489}
 
-Main control: **checkbox** or **radio button**.
-Align dependent controls by the label.
+主控件：**复选框** 或 **单选按钮**。
+将依赖的控件对齐到标签的位置。
 
 ![](5_02_dependent_on_checkbox.png){width=342}
 
-When the main control or one of the dependent controls takes the whole width of a panel, left align all elements.
+当主控件或其中一个依赖控件占据面板的整个宽度时，将所有元素左对齐。
 
 ![](5_05_whole_width_text_area.png){width=475 style=block}
-*The text area is the main control, the button is the dependent control.*
+*文本区域是主控件，按钮是依赖控件。*
 
 ![](5_06_whole_width_checkbox.png){width=475 style=block}
-*The checkbox is the main control, the table is the dependent control.*
+*复选选框是主控件，表格是依赖控件。*
 
-When the main control takes the whole width of a panel, and there is one small dependent control (for example, a drop-down list), place this dependent control to the top-right corner, above the main control.
+当主控件占据面板的全部宽度，且存在一个较小的从属控件（例如下拉列表）时，请将该从属控件放置在右上角，位于主控件之上。
 
 ![](5_07_whole_width_top_right_corner.png){width=475}
 
 [//]: # (TODO: See [Master-detail layout]&#40;masterdetail_layout.md&#41; for more information on how to lay out controls if they depend on lists or trees.)
 
-See the [Inline help text](inline_help_text.md#placement) and [Tooltip](tooltip.md#question-mark-icon-for-help-tooltips) articles for details on how to arrange help information in dialogs.
+请参阅 [内联帮助文本](inline_help_text.md#placement) 和 [提示文本](tooltip.md#question-mark-icon-for-help-tooltips) 文章，了解如何在对话框中布局帮助信息。
 
-If controls do **not** depend on each other, left-align them all.
-Otherwise, the user might think that controls are linked.
+如果控件之间**不相互依赖**，请将所有控件左对齐。
+否则，用户可能会误以为这些控件是关联的。
 
 ![](5_09_incorrect_alignment.png){width=517 style=block}
-*The spinners do not depend on the top checkbox.*
+*微调框与顶部复选框之间没有依赖关系。*
 
-## Organize with insets
+## 使用内边距进行布局组织 {id="organize-with-insets"}
 
-Use vertical insets to break a list of controls into easily readable groups.
-Compare:
+使用垂直内边距将一组控件划分为易于阅读的组。
+对比：
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](6_02_group_insets_incorrect.png){width=396 style=block}
-*The list of controls is hard to scan quickly because the controls "stick" together.*
+*由于控件“粘连”在一起，控件列表难以快速扫描。*
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](6_02_group_insets_correct.png){width=396 style=block}
-*Scanning a list of controls becomes easier when vertical insets are added between the groups of controls.*
+*当在控件组之间添加垂直内边距时，扫描控件列表变得更加容易。*
 
-Treat insets with extra care and make sure that elements within a group are actually related.
-An unnecessary inset may create a false impression that the controls are grouped.
-This complicates the UI and might cause confusion.
+请特别注意内边距，并确保组内元素确实具有关联性。
+一个不必要的内边距可能会产生控件被分组的错误印象。
+这会复杂化用户界面，可能导致混淆。
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](6_04_inset_incorrect.png){width=396 style=block}
-*The first checkbox depends on the combo box which is shown with the horizontal inset.
-However, the checkboxes appear grouped because they are closer.*
+*第一个复选框依赖于带有水平内边距的组合框。*。
+然而，复选框看起来被分组了，因为它们彼此距离较近。
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](6_04_inset_correct.png){width=396 style=block}
-*The first checkbox is closer to its main control, and it is easier to see that the combo box and checkbox are related.*
+*第一个复选框更靠近其主控件，更容易看出组合框和复选框之间的关联性。*
 
-Horizontal insets also matter for grouping controls.
+水平内边距在控件分组中也起重要作用。
 
-<format color="Red" style="bold">Incorrect</format>
+<format color="Red" style="bold">错误</format>
 
 ![](6_05_hor_inset_incorrect.png){width=396 style=block}
-*The checkboxes and the "Length" fields look independent because the horizontal inset between them is bigger than the vertical inset below the second checkbox.*
+*复选框和“长度”字段看起来是独立的，因为它们之间的水平内边距大于第二个复选框下方的垂直内边距。*
 
-<format color="DarkOrange" style="bold">Better</format>
+<format color="DarkOrange" style="bold">更好</format>
 
 ![](6_05_hor_inset_better.png){width=396 style=block}
-*With smaller horizontal and bigger vertical insets, the checkboxes and the "Length" fields look related.
-However, it could be made better if the repeating word "Separator" appears only once.*
+*水平方向的内边距更小、垂直方向的内边距更大时，复选框和“长度”字段看起来更相关。*。
+然而，如果“分隔符”这个词仅出现一次，界面会更清晰。*
 
-<format color="Green" style="bold">Correct</format>
+<format color="Green" style="bold">正确</format>
 
 ![](6_05_hor_inset_correct.png){width=396 style=block}
-*Correct grouping and no duplicates help understand the UI quicker.*
+*正确的分组且无重复项有助于更快理解界面。*
 
-See [Groups of controls](groups_of_controls.md) for how to organize a bigger group of controls.
+请参阅 [控件组](groups_of_controls.md) 了解如何组织一组较大的控件。

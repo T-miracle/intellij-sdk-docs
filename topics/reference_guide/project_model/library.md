@@ -1,45 +1,45 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Library
+# 库
 
-<link-summary>Accessing and managing libraries.</link-summary>
+<link-summary>访问和管理库。</link-summary>
 
 <tldr>
 
-**Product Help**: [Libraries](https://www.jetbrains.com/help/idea/library.html)
+**产品帮助**：[库](https://www.jetbrains.com/help/idea/library.html)
 
 </tldr>
 
-A library is an archive of compiled code (such as JAR files) that modules depend on.
+库是模块依赖的编译代码归档（例如 JAR 文件）。
 
-A particular type of programmatically defined libraries is [Predefined Libraries](#predefined-libraries).
+一种特定类型的程序化定义库是 [预定义库](#predefined-libraries)。
 
-## Library Types
+## 库类型 {id="library-types"}
 
-The IntelliJ Platform supports three types of libraries:
+IntelliJ 平台支持三种类型的库：
 
-### Module Library
+### 模块库 {id="module-library"}
 
-The library classes are visible only in this module, and the library information is recorded in the module <path>.iml</path> file.
+库类仅在该模块中可见，库信息记录在模块的 <path>.iml</path> 文件中。
 
-### Project Library
+### 项目库 {id="project-library"}
 
-The library classes are visible within the project, and the library information is recorded under the <path>.idea/libraries</path> directory or in the project <path>.ipr</path> file.
+库类在项目范围内可见，库信息记录在 <path>.idea/libraries</path> 目录下或项目 <path>.ipr</path> 文件中。
 
-### Global Library
+### 全局库 {id="global-library"}
 
-The library information is recorded in the <path>applicationLibraries.xml</path> file in <path>\$USER_HOME\$/.IntelliJIdea/config/options</path> directory.
-Global libraries are similar to project libraries but are visible for different projects.
+库信息记录在 <path>applicationLibraries.xml</path> 文件中，位于 <path>\$USER_HOME\$/.IntelliJIdea/config/options</path> 目录下。
+全局库与项目库类似，但对不同项目可见。
 
-## Working with Libraries
+## 使用库的相关操作 {id="working-with-libraries"}
 
 <include from="project.md" element-id="useWorkspaceModelAPI"/>
 
-Package [`com.intellij.openapi.roots.libraries`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/libraries) provides functionality for working with project libraries and JAR files.
+包 [`com.intellij.openapi.roots.libraries`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/libraries) 提供了处理项目库和 JAR 文件的功能。
 
-### Getting Module Dependency Libraries
+### 获取模块依赖库 {id="getting-module-dependency-libraries"}
 
-To get the list of libraries that a module depends on, use `OrderEnumerator.forEachLibrary` as follows.
+要获取模块依赖的库列表，请使用 `OrderEnumerator.forEachLibrary` 如下。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -79,23 +79,23 @@ Messages.showInfoMessage(
 </tab>
 </tabs>
 
-This sample code outputs a list of libraries that the given module depends on.
+该示例代码会输出指定模块所依赖的库列表。
 
-### Getting a List of All Libraries
+### 获取所有库的列表 {id="getting-a-list-of-all-libraries"}
 
-To manage the lists of application and project libraries, use [`LibraryTable`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/libraries/LibraryTable.java).
-The list of application-level library tables is accessed by calling [`LibraryTablesRegistrar.getLibraryTable()`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/libraries/LibraryTablesRegistrar.java), whereas the list of project-level library tables is accessed via `LibraryTablesRegistrar.getLibraryTable(Project)`.
-Get the list of libraries in it via `LibraryTable.getLibraries()`.
+为了管理应用和项目库的列表，请使用 [`LibraryTable`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/libraries/LibraryTable.java)。
+应用级库表列表通过调用 [`LibraryTablesRegistrar.getLibraryTable()`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/libraries/LibraryTablesRegistrar.java) 访问，而项目级库表列表则通过 `LibraryTablesRegistrar.getLibraryTable(Project)` 访问。
+通过 `LibraryTable.getLibraries()` 获取其中的库列表。
 
-To get the list of all module libraries defined in a given module, use API from [`OrderEntryUtil`](%gh-ic%/platform/projectModel-impl/src/com/intellij/openapi/roots/impl/OrderEntryUtil.java):
+要获取给定模块中定义的所有模块库列表，请使用 [`OrderEntryUtil`](%gh-ic%/platform/projectModel-impl/src/com/intellij/openapi/roots/impl/OrderEntryUtil.java) 中的 API：
 
 ```kotlin
 OrderEntryUtil.getModuleLibraries(ModuleRootManager.getInstance(module))
 ```
 
-### Getting the Library Content
+### 获取库内容 {id="getting-the-library-content"}
 
-[`Library`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/libraries/Library.java) provides the `getUrls()` method to get a list of source roots and classes the library includes.
+[`Library`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/libraries/Library.java) 提供了 `getUrls()` 方法，用于获取库包含的源根和类列表。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -134,64 +134,64 @@ Messages.showInfoMessage(roots.toString(), "Library Info");
 </tab>
 </tabs>
 
-### Creating a Library
+### 创建一个库 {id="creating-a-library"}
 
-For module-level libraries, use the simplified APIs from [`ModuleRootModificationUtil`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootModificationUtil.java) to add a library with a single API call.
-An example of using these APIs can be found in the [project_model](%gh-sdk-samples-master%/project_model/src/main/java/org/intellij/sdk/project/model/ModificationAction.java) code sample.
+对于模块级库，使用 [`ModuleRootModificationUtil`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ModuleRootModificationUtil.java) 中的简化 API 通过单个 API 调用添加一个库。
+这些 API 的使用示例可以在 [项目模型](%gh-sdk-samples-master%/project_model/src/main/java/org/intellij/sdk/project/model/ModificationAction.java) 代码示例中找到。
 
-<procedure title="Library Creation Steps">
+<procedure title="创建库的步骤">
 
-1. Get a [write action](threading_model.md#write-actions).
-2. Get the library table add the library to.
-   Use one of the following, depending on the library level:
+1. 获取一个 [写操作](threading_model.md#write-actions)。
+2. 获取库表并将其添加到该表中。
+   根据库的层级选择以下之一：
     * `LibraryTablesRegistrar.getInstance().getLibraryTable()`
     * `LibraryTablesRegistrar.getInstance().getLibraryTable(Project)`
     * `ModuleRootManager.getInstance(module).getModifiableModel().getModuleLibraryTable()`
-3. Create the library by calling `LibraryTable.createLibrary()`.
-4. Add contents to the library (see below).
-5. For a module-level library, commit the modifiable model returned by `ModuleRootManager.getInstance(module).getModifiableModel()`.
+3. 通过调用 `LibraryTable.createLibrary()` 创建库。
+4. 向库中添加内容（见下文）。
+5. 对于模块级库，提交由 `ModuleRootManager.getInstance(module).getModifiableModel()` 返回的可修改模型。
 
 </procedure>
 
-### Adding Contents or Modifying a Library
+### 添加内容或修改库 {id="adding-contents-or-modifying-a-library"}
 
-<procedure title="Adding/Changing Library Roots">
+<procedure title="添加/修改库根路径">
 
-1. Get a [write action](threading_model.md#write-actions).
-2. Get a **modifiable model** for the library, using `Library.getModifiableModel()`.
-3. Use methods such as `Library.ModifiableModel.addRoot()` to perform the necessary changes.
-4. Commit the model using `Library.ModifiableModel.commit()`.
+1. 获取一个 [写操作](threading_model.md#write-actions)。
+2. 使用 `Library.getModifiableModel()` 获取库的 **可修改模型**。
+3. 使用如 `Library.ModifiableModel.addRoot()` 等方法执行必要的变更。
+4. 使用 `Library.ModifiableModel.commit()` 提交模型。
 
 </procedure>
 
-### Adding a Library Dependency to a Module
+### 向模块添加库依赖 {id="adding-a-library-dependency-to-a-module"}
 
-Use `ModuleRootModificationUtil.addDependency(Module, Library)` from under a [write action](threading_model.md#write-actions).
+从一个 [写操作](threading_model.md#write-actions) 下使用 `ModuleRootModificationUtil.addDependency(Module, Library)`。
 
-### Checking Belonging to a Library
+### 检查属于库的归属 {id="checking-belonging-to-a-library"}
 
-[`ProjectFileIndex`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectFileIndex.java) provides a number of methods that can be used to check whether the specified file belongs to the project library classes or library sources.
+[`ProjectFileIndex`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/ProjectFileIndex.java) 提供了若干方法，可用于检查指定文件是否属于项目库类或库源。
 
-* To check if a specified virtual file is a compiled class file use
+* 用于检查指定虚拟文件是否为编译后的类文件
   ```kotlin
     ProjectFileIndex.isLibraryClassFile(virtualFile)
   ```
-* To check if a specified virtual file or directory belongs to library classes use
+* 用于检查指定虚拟文件或目录是否属于库类
   ```kotlin
     ProjectFileIndex.isInLibraryClasses(virtualFileorDirectory)
   ```
-* To check if the specified virtual file or directory belongs to library sources use
+* 用于检查指定虚拟文件或目录是否属于库源
   ```kotlin
     ProjectFileIndex.isInLibrarySource(virtualFileorDirectory)
   ```
 
-See the [project_model](%gh-sdk-samples-master%/project_model/src/main/java/org/intellij/sdk/project/model/ProjectFileIndexSampleAction.java) sample plugin to see how the method mentioned above can be applied.
+参阅 [项目模型](%gh-sdk-samples-master%/project_model/src/main/java/org/intellij/sdk/project/model/ProjectFileIndexSampleAction.java) 示例插件，了解上述方法如何应用。
 
-More details on libraries can be found in the [plugin_model](%gh-sdk-samples-master%/project_model/src/main/java/org/intellij/sdk/project/model/LibrariesAction.java) code sample.
+关于库的更多详情请参阅 [插件模型](%gh-sdk-samples-master%/project_model/src/main/java/org/intellij/sdk/project/model/LibrariesAction.java) 代码示例。
 
-## Predefined Libraries
+## 预定义库 {id="predefined-libraries"}
 
 [`AdditionalLibraryRootsProvider`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/AdditionalLibraryRootsProvider.java)
-registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.additionalLibraryRootsProvider"/></include> allows providing synthetic/predefined libraries
-([`SyntheticLibrary`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/SyntheticLibrary.java)) in a project without exposing them in the model.
-By default, they're also hidden from the UI.
+在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.additionalLibraryRootsProvider"/></include> 中注册允许提供合成/预定义的库
+在项目中使用（[`SyntheticLibrary`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/SyntheticLibrary.java)）而无需将其暴露在模型中。
+默认情况下，它们也会从 UI 中隐藏。

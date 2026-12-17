@@ -68,7 +68,7 @@
 : [`StartupActivity.Background`](%gh-ic%/platform/core-api/src/com/intellij/openapi/startup/StartupActivity.kt)，在后台线程中延迟 5 秒执行（2019.3 或更高版本）。
 
 任何长时间运行或 CPU 密集型的任务应通过 `ProgressManager.run(Task.Backgroundable)` 显示给用户（参见 [](background_processes.md)）。  
-访问索引必须通过 [`DumbService`](indexing_and_psi_stubs.md#dumb-mode) 包装，另请参见 [](threading_model.md)。
+访问索引必须通过 [`DumbService`](indexing_and_psi_stubs.md#dumb-mode) 包装，另请参阅 [](threading_model.md)。
 
 另请参阅 [](ide_infrastructure.md#running-tasks-once)。
 

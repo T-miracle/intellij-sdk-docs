@@ -1,6 +1,6 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
-# Incompatible Changes in IntelliJ Platform and Plugins API 2020.*
+# IntelliJ 平台和插件 API 2020.* 中的不兼容变更
 
 <!--
 Before documenting a breaking API change, please make sure that the change cannot be avoided in an alternative way.
@@ -61,7 +61,7 @@ NOTE: You are allowed to prettify the pattern using links: [`org.example.Foo`](h
 NOTE: Entries not starting with code quotes (`name`) can be added to document non-code changes and will be skipped in API verification.
 -->
 
-<link-summary>List of known Breaking API Changes in 2020.*</link-summary>
+<link-summary>2020.* 版本中已知的不兼容 API 变更列表</link-summary>
 
 <include from="snippets.topic" element-id="apiChangesHeader"/>
 
@@ -69,311 +69,311 @@ NOTE: Entries not starting with code quotes (`name`) can be added to document no
 
 ## 2020.3
 
-### IntelliJ Platform 2020.3
+### IntelliJ 平台 2020.3 {id="intellij-platform-20203"}
 
 `com.intellij.openapi.application.NonBlockingReadAction.finishOnUiThread` method parameter type changed from ``Consumer<T>`` to ``Consumer<? super T>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.openapi.diagnostic.ErrorReportSubmitter.submit` method parameter type changed from ``Consumer<SubmittedReportInfo>`` to ``Consumer<? super SubmittedReportInfo>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.execution.ui.ConsoleView.attachToProcess` method `ProcessHandler` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare parameter type as nullable.
+: 如果继承类将参数类型声明为可空，这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.util.indexing.FileContentImpl(VirtualFile, byte[])` constructor removed
-: Constructors of `FileContentImpl` were replaced with factory methods, use `FileContentImpl#createByContent(VirtualFile, byte[])`.
+: `FileContentImpl` 的构造函数已被工厂方法替代，请使用 `FileContentImpl#createByContent(VirtualFile, byte[])`.
 
 `com.intellij.spellchecker.quickfixes.ChangeTo(String)` constructor removed
-: Replaced with `ChangeTo(String, PsiElement, TextRange)`.
+: 已被 `ChangeTo(String, PsiElement, TextRange)` 替代.
 
 `com.intellij.spellchecker.tokenizer.SpellcheckingStrategy.getDefaultRegularFixes(boolean, String, PsiElement)` method removed
-: Replaced with `SpellcheckingStrategy.getDefaultRegularFixes(boolean, String, PsiElement, TextRange)`.
+: 已被 `SpellcheckingStrategy.getDefaultRegularFixes(boolean, String, PsiElement, TextRange)` 替代.
 
 `com.intellij.psi.stubs.IStubElementType.createStub` method parameter type changed from `StubElement` to ``StubElement<?>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.execution.application.ApplicationConfiguration.isSwingInspectorEnabled()` method removed
-: The Swing Inspector functionality has been removed from the product.
+: Swing Inspector 功能已从产品中移除.
 
 `com.intellij.execution.application.ApplicationConfiguration.setSwingInspectorEnabled(boolean)` method removed
-: The Swing Inspector functionality has been removed from the product.
+: Swing Inspector 功能已从产品中移除.
 
 `show.swing.inspector` property removed from resource bundle `messages.ExecutionBundle`
-: The Swing Inspector functionality has been removed from the product.
+: Swing Inspector 功能已从产品中移除.
 
 `show.swing.inspector.disabled` property removed from resource bundle `messages.ExecutionBundle`
-: The Swing Inspector functionality has been removed from the product.
+: Swing Inspector 功能已从产品中移除.
 
-### Java Plugin 2020.3
+### Java 插件 2020.3 {id="java-plugin-20203"}
 
 The PSI structure of multi-dimensional arrays in Java source files changed (see `com.intellij.psi.PsiTypeElement`)
-: Now the children are flattened: brackets for all the dimensions are direct children of the `PsiTypeElement` that represent the multi-dimensional array.
-  This change doesn't break source or binary compatibility but may produce behavioral changes in the code that traverses the tree of Java source files.
+: 现在子节点被展平：所有维度的括号均作为 `PsiTypeElement` 的直接子节点，表示多维数组.
+  此变更不会破坏源代码或二进制兼容性，但可能在遍历 Java 源文件树的代码中产生行为变化。
 
 The `com.intellij.psi.PsiAnnotation.getOwner` method now returns `PsiType` instead of `PsiTypeElement` for type annotations in Java source files
-: This change supports identifying whether a type annotation is attached to an inner class or a particular dimension of a multi-dimensional array.
-This change doesn't break source or binary compatibility but may produce behavioral changes for callers.
+: 该变更支持判断类型注解是附加在内部类上，还是附加在多维数组的特定维度上.
+该变更不破坏源码或二进制兼容性，但可能对调用方产生行为上的变化。
 
-### PhpStorm and PHP Plugin 2020.3
+### PhpStorm 和 PHP 插件 2020.3 {id="phpstorm-and-php-plugin-20203"}
 
 Added PHP 8 support
-: See [Breaking Changes in PhpStorm 2020.3](php_open_api_breaking_changes_203.md).
+: 请参阅 [PhpStorm 2020.3 中的不兼容变更](php_open_api_breaking_changes_203.md).
 
-### Python Plugin 2020.3
+### Python 插件 2020.3 {id="python-plugin-20203"}
 
 All parameters in `com.jetbrains.python.psi.PyElementVisitor` marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.jetbrains.python.parsing.ParsingContext(SyntaxTreeBuilder, LanguageLevel, StatementParsing.FUTURE)` method parameter `StatementParsing.FUTURE` removed
-: It is no longer used in parsing.
+: 它在解析中已不再使用.
 
 `com.jetbrains.python.parsing.StatementParsing(ParsingContext, StatementParsing.FUTURE)` method parameter `StatementParsing.FUTURE` removed
-: It is no longer used in parsing.
+: 它在解析中已不再使用.
 
 `com.jetbrains.python.parsing.StatementParsing.FUTURE` class removed
-: Use `com.jetbrains.python.psi.FutureFeature` instead.
+: 请使用 `com.jetbrains.python.psi.FutureFeature` 代替.
 
 `com.jetbrains.python.sdk.PythonSdkUpdater.updateOrShowError(Sdk, SdkModificator, Project, Component)` method parameter `SdkModificator` removed
-: It was not processed carefully, it should be enough to pass editable SDK instead.
+: 该处理不够严谨，只需传递可编辑的 SDK 即可.
 
 `python.sdk.interpreter.field.is.empty` property removed from resource bundle `messages.PyBundle`
-: Use `python.sdk.field.is.empty` from `messages.PySdkBundle` instead.
+: 请使用 `python.sdk.field.is.empty` 来自 `messages.PySdkBundle` 代替.
 
 `base.interpreter` property removed from resource bundle `messages.PyBundle`
-: Use `python.venv.base.label` from `messages.PySdkBundle` instead.
+: 请使用 `python.venv.base.label` 来自 `messages.PySdkBundle` 代替.
 
 `interpreter` property removed from resource bundle `messages.PyBundle`
-: Use `python.interpreter.label` from `messages.PySdkBundle` instead.
+: 请使用 `python.interpreter.label` 来自 `messages.PySdkBundle` 代替.
 
 `com.jetbrains.python.psi.LanguageLevel.hasWithStatement()` method removed
-: It is `true` for all supported python versions.
+: 它对所有支持的 Python 版本都是 `true`.
 
 ### CLion/AppCode 2020.3
 
 Required changes in project setup
-: When targeting 2020.3, please see this [migration guide](https://blog.jetbrains.com/clion/2020/12/migration-guide-for-plugins-2020-3/).
+: 针对 2020.3 版本，请参阅 [迁移指南](https://blog.jetbrains.com/clion/2020/12/migration-guide-for-plugins-2020-3/).
 
 ## 2020.2
 
-### IntelliJ Platform 2020.2
+### IntelliJ 平台 2020.2 {id="intellij-platform-20202"}
 
 Support for JavaFX deprecated
-: Plugins should migrate to [JCEF](embedded_browser_jcef.md).
-  Alternatively, add an explicit dependency on [JavaFX Runtime for Plugins](https://plugins.jetbrains.com/plugin/14250-javafx-runtime-for-plugins).
+: 插件应迁移到 [JCEF](embedded_browser_jcef.md).
+  或者，显式添加对 [插件的 JavaFX 运行时](https://plugins.jetbrains.com/plugin/14250-javafx-runtime-for-plugins) 的依赖。
 
 `com.intellij.psi.util.PsiTreeUtil.processElements(element, processor)` method parameter type changed from `PsiElementProcessor` to `PsiElementProcessor<PsiElement>`
-: This may break source-compatibility with clients that pass a more specific processor.
-  Passing a more specific processor was illegal before because the `processElements` passes every descendant `PsiElement` to the processor regardless of its type.
-  However, this worked with some poorly written clients, e.g. `PsiElementProcessor.CollectFilteredElements` and `PsiElementProcessor.FindFilteredElement` (both deprecated now).
-  To simplify the migration, a new three-arg `processElements(element, elementClass, processor)` is introduced that filters by element class.
-  In most cases, the simplest migration would be to add a wanted element class as a second argument.
-  However, it's advised to use `SyntaxTraverser` API instead, which is more rich and flexible.
+: 这可能会破坏与传递更具体处理器的客户端的源兼容性.
+  在之前，传递更具体的处理器是非法的，因为 `processElements` 会将每个子项 `PsiElement` 传递给处理器，无论其类型如何。
+  然而，这在一些编写不佳的客户端中是有效的，例如`PsiElementProcessor.CollectFilteredElements` 和 `PsiElementProcessor.FindFilteredElement`（现在均已弃用）。
+  为简化迁移，引入了一个新的三参数 `processElements(element, elementClass, processor)`，可按元素类进行过滤。
+  在大多数情况下，最简单的迁移方式是将所需的元素类作为第二个参数添加。
+  但建议使用 `SyntaxTraverser`API，它更丰富且更灵活。
 
 `com.maddyhome.idea.copyright.util.FileTypeUtil.getFileTypeByName(String)` method removed
-: This was an internal utility method not intended for use in plugins.
-  Use `FileTypeManager.getInstance().findFileTypeByName()` instead.
+: 这是一个内部工具方法，不建议在插件中使用.
+  请使用 `FileTypeManager.getInstance().findFileTypeByName()` 代替。
 
 `javassist` package removed
-: [Javassist](https://github.com/jboss-javassist/javassist) library was removed, bundle it with the plugin instead.
+: [Javassist](https://github.com/jboss-javassist/javassist) 库已被移除，请将其与插件捆绑使用.
 
 `com.intellij.compiler.backwardRefs.LanguageCompilerRefAdapter.INSTANCES` field removed
-: This field leaked instances of plugin's extensions on plugin unloading.
-  Use `com.intellij.compiler.backwardRefs.LanguageCompilerRefAdapter#EP_NAME.getExtensionList()` directly instead.
+: 该字段在插件卸载时会泄漏插件扩展的实例.
+  请直接使用 `com.intellij.compiler.backwardRefs.LanguageCompilerRefAdapter#EP_NAME.getExtensionList()`。
 
 `groovy.util.AntBuilder` class removed
-: Add `org.codehaus.groovy:groovy-ant` dependency.
+: 需要添加 `org.codehaus.groovy:groovy-ant` 依赖.
 
 `groovy.util.GroovyTestCase` class removed
-: Add `org.codehaus.groovy:groovy-test` dependency.
+: 需要添加 `org.codehaus.groovy:groovy-test` 依赖.
 
 `groovy.util.GroovyTestSuite` class removed
-: Add `org.codehaus.groovy:groovy-test` dependency.
+: 需要添加 `org.codehaus.groovy:groovy-test` 依赖.
 
 `groovy.json.internal` package removed
-: Use classes from `org.apache.groovy.json.internal` package.
+: 请使用来自 `org.apache.groovy.json.internal` 包中的类.
 
 `com.intellij.openapi.externalSystem.service.execution.TaskCompletionProvider(Project, ProjectSystemId, TextAccessor, Options)` constructor parameter type changed from `groovyjarjarcommonscli.Options` to `org.apache.commons.cli.Options`
-: Update inheritors accordingly.
+: 相关继承类需要相应更新.
 
 `org.jetbrains.plugins.gradle.service.execution.cmd.GradleCommandLineOptionsProvider.getSupportedOptions()` method return type changed from `groovyjarjarcommonscli.Options` to `org.apache.commons.cli.Options`
-: Update call sites accordingly.
+: 相关调用位置需要相应更新.
 
 `com.intellij.openapi.editor.markup.MarkupModel.addLineHighlighter(TextAttributesKey, int, int)` abstract method added
-: Use it instead of `MarkupModel.addLineHighlighter(int, int, TextAttributes)`.
+: 请改用 `MarkupModel.addLineHighlighter(int, int, TextAttributes)`.
 
 `com.intellij.openapi.editor.markup.MarkupModel.addRangeHighlighter(TextAttributesKey, int, int, int, HighlighterTargetArea)` abstract method added
-: Use it instead of `MarkupModel.addRangeHighlighter(int, int, int, TextAttributes, HighlighterTargetArea)`.
+: 请改用 `MarkupModel.addRangeHighlighter(int, int, int, TextAttributes, HighlighterTargetArea)`.
 
 `com.intellij.codeInsight.daemon.LineMarkerProvider.getLineMarkerInfo` method return type changed from ``LineMarkerInfo`` to ``LineMarkerInfo<?>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.codeInsight.daemon.LineMarkerProvider.collectSlowLineMarkers` method parameter type changed from ``List<PsiElement>`` to ``List<? extends PsiElement>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.codeInsight.daemon.LineMarkerProvider.collectSlowLineMarkers` method parameter type changed from ``List<PsiElement>`` to ``Collection<? super LineMarkerInfo<?>>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.util.indexing.FileBasedIndex.FileTypeSpecificInputFilter.registerFileTypesUsedForIndexing` method parameter type changed from ``Consumer<FileType>`` to ``Consumer<? super FileType>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.psi.impl.include.FileIncludeProvider.registerFileTypesUsedForIndexing` method parameter type changed from ``Consumer<FileType>`` to ``Consumer<? super FileType>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.codeInsight.highlighting.HighlightUsagesHandlerBase.selectTargets` method parameter type changed from ``List<T>`` to ``List<? extends T>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.codeInsight.highlighting.HighlightUsagesHandlerBase.selectTargets` method parameter type changed from ``Consumer<List<? extends T>>`` to ``Consumer<? super List<? extends T>>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.codeInsight.highlighting.HighlightUsagesHandlerBase.computeUsages` method parameter type changed from ``List<T>`` to ``List<? extends T>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.pom.java.LanguageLevel.JDK_13_PREVIEW` field removed
-: Please remove the plugin code supporting Java 13 language level features.
-IntelliJ IDEA supports preview features of the latest Java release and one upcoming release (if available).
+: 请移除支持 Java 13 语言级别特性的插件代码.
+IntelliJ IDEA 支持最新 Java 版本的预览特性以及一个即将发布的版本（如果可用）。
 
 #### VCS
 
 `com.intellij.diff.util.DiffUserDataKeysEx.REVISION_INFO` field removed
-: Use `com.intellij.diff.DiffVcsDataKeys.REVISION_INFO` instead.
+: 请使用 `com.intellij.diff.DiffVcsDataKeys.REVISION_INFO` 代替.
 
 `com.intellij.codeInsight.actions.FormatChangedTextUtil.getChangedElements(Project, Change[], Function)` method removed
-: Use `com.intellij.codeInsight.actions.VcsFacadeImpl.getVcsInstance().getChangedElements(...)` instead.
+: 请使用 `com.intellij.codeInsight.actions.VcsFacadeImpl.getVcsInstance().getChangedElements(...)` 代替.
 
-### GitHub Plugin 2020.2
+### GitHub 插件 2020.2 {id="github-plugin-20202"}
 
 `org.jetbrains.plugins.github.util.LazyCancellableBackgroundProcessValue(ProgressManager)` constructor removed
-: Required for more tight control of task scheduling.
-  Use `org.jetbrains.plugins.github.util.LazyCancellableBackgroundProcessValue.Companion#create(ProgressManager, (ProgressIndicator) -> T)` instead of subclassing.
+: 为更精确地控制任务调度所需.
+  请使用 `org.jetbrains.plugins.github.util.LazyCancellableBackgroundProcessValue.Companion#create(ProgressManager, (ProgressIndicator) -> T)` 而非继承子类。
 
 `org.jetbrains.plugins.github.util.LazyCancellableBackgroundProcessValue.compute(ProgressIndicator)` method return type changed from `T` to `CompletableFuture<T>`
-: Required for more tight control of task scheduling.
-  Use `org.jetbrains.plugins.github.util.LazyCancellableBackgroundProcessValue.Companion#create(ProgressManager, (ProgressIndicator) -> T)` instead of subclassing.
+: 为更精确地控制任务调度所需.
+  请使用 `org.jetbrains.plugins.github.util.LazyCancellableBackgroundProcessValue.Companion#create(ProgressManager, (ProgressIndicator) -> T)` 而非继承子类。
 
 `org.jetbrains.plugins.github.pullrequest.ui.GHCompletableFutureLoadingModel()` constructor removed
-: Model was made disposable and it is now required to pass parent disposable in constructor.
+: 模型已变为可释放对象，现在构造函数中必须传递父级可释放对象.
 
 `org.jetbrains.plugins.github.util.GithubGitHelper.getPossibleRemoteUrlCoordinates()` method removed
-: Use `org.jetbrains.plugins.github.util.GHProjectRepositoriesManager.getKnownRepositories()` instead.
+: 请使用 `org.jetbrains.plugins.github.util.GHProjectRepositoriesManager.getKnownRepositories()` 代替.
 
-### Groovy Plugin 2020.2
+### Groovy 插件 2020.2 {id="groovy-plugin-20202"}
 
 `org.jetbrains.plugins.groovy.formatter.AlignmentProvider.addPair` method parameter type changed from `Boolean` to `boolean`
-: Please adjust/recompile the code.
+: 请调整或重新编译代码.
 
-### Java EE Plugins 2020.2
+### Java EE 插件 2020.2 {id="java-ee-plugins-20202"}
 
 Java EE plugins split
-: Plugin `com.intellij.javaee` _Java EE: EJB, JPA, Servlets_ has been split to:
-- `com.inteellij.javaee` _Java EE Platform_ - main plugin other JavaEE/Jakarta plugins depend on
-- `com.intellij.javaee.app.servers.integration` _Java EE: Application Servers Integration_
-- `com.intellij.javaee.ejb` _Java EE: Enterprise Java Beans (EJB)_
+: 插件 `com.intellij.javaee` _Java EE: EJB, JPA, Servlets_ 已拆分为：
+- `com.inteellij.javaee` _Java EE 平台_ - 主插件，其他 JavaEE/Jakarta 插件依赖于此
+- `com.intellij.javaee.app.servers.integration` _Java EE: 应用服务器集成_
+- `com.intellij.javaee.ejb` _Java EE: 企业 Java Bean (EJB)_
 - `com.intellij.javaee.jpa` _Java EE: JPA_
 - `com.intellij.javaee.web` _Java EE: Web/Servlets_
 
-### JavaScript Plugin 2020.2
+### JavaScript 插件 2020.2 {id="javascript-plugin-20202"}
 
 `com.intellij.lang.javascript.linter.jslint` package removed
-: JSLint functionality has been unbundled and moved to a separate plugin.
-  [Issue](https://youtrack.jetbrains.com/issue/WEB-44511)
+: JSLint 功能已从内置中移除，并移至独立插件.
+  [问题](https://youtrack.jetbrains.com/issue/WEB-44511)
 
-### PhpStorm and PHP Plugin 2020.2
+### PhpStorm 与 PHP 插件 2020.2 {id="phpstorm-and-php-plugin-20202"}
 
 Added Union Types Support
-: See [Breaking Changes in PhpStorm 2020.2](php_open_api_breaking_changes_202.md).
+: 请参阅 [PhpStorm 2020.2 中的不兼容变更](php_open_api_breaking_changes_202.md).
 
-### Kotlin Plugin 1.4
+### Kotlin 插件 1.4 {id="kotlin-plugin-14"}
 
 `org.jetbrains.kotlin.idea.core.formatter.KotlinCodeStyleSettings.PACKAGES_TO_USE_STAR_IMPORTS` field type changed from `PackageEntryTable` to `KotlinPackageEntryTable`
-: This change was required to implement import layout order for Kotlin.
-  `KotlinPackageEntryTable` can be used in the same manner as `PackageEntryTable`.
+: 此变更是为了实现 Kotlin 的导入布局顺序.
+  `KotlinPackageEntryTable` 可以与 `PackageEntryTable` 以相同方式使用。
 
-### Python Plugin 2020.2
+### Python 插件 2020.2 {id="python-plugin-20202"}
 
 `com.jetbrains.python.PythonDialectsTokenSetProvider.INSTANCE` field removed
-: `PythonDialectsTokenSetProvider` became an application service, use `PythonDialectsTokenSetProvider.getInstance()` instead.
+: `PythonDialectsTokenSetProvider` 已成为应用服务，请改用 `PythonDialectsTokenSetProvider.getInstance()`.
 
 `com.jetbrains.python.psi.PyUtil.getLanguageLevelForVirtualFile(Project, VirtualFile)` method removed
-: Use `PythonLanguageLevelPusher.getLanguageLevelForVirtualFile(Project, VirtualFile)` instead.
+: 请使用 `PythonLanguageLevelPusher.getLanguageLevelForVirtualFile(Project, VirtualFile)` 代替.
 
 ## 2020.1
 
-### IntelliJ Platform 2020.1
+### IntelliJ 平台 2020.1 {id="intellij-platform-20201"}
 
 `com.intellij.compiler.ant` package removed
-: 'Generate Ant build' functionality is removed from the IDE.
-  Delete the code extending this or replace it with a dependency on the `generate-ant` plugin.
+: “生成 Ant 构建”功能已从 IDE 中移除.
+  删除扩展此类的代码，或改用对 `generate-ant` 插件的依赖。
 
 `org.jetbrains.jps.incremental.ModuleLevelBuilder.getCompilableFileExtensions` marked abstract
-: Implement it in `ModuleLevelBuilder`'s implementation.
+: 在 `ModuleLevelBuilder` 的实现中进行实现.
 
 `com.intellij.codeInsight.TargetElementUtilBase` class removed
-: Use `com.intellij.codeInsight.TargetElementUtil` instead.
+: 请使用 `com.intellij.codeInsight.TargetElementUtil` 代替.
 
 `com.intellij.psi.stubs.PrebuiltStubsProviderBase` class now extends `com.intellij.index.PrebuiltIndexProvider` and inherits its abstract method `getIndexRoot()`
-: Use `com.intellij.psi.stubs.PlatformPrebuiltStubsProviderBase` instead.
+: 请使用 `com.intellij.psi.stubs.PlatformPrebuiltStubsProviderBase` 代替.
 
 `com.intellij.psi.PsiElementVisitor.visitElement` method `PsiElement` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare parameter type as nullable.
+: 如果继承类将参数类型声明为可空，这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.psi.PsiElementVisitor.visitFile` method `PsiFile` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare parameter type as nullable.
+: 如果继承类将参数类型声明为可空，这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.psi.PsiElementVisitor.visitBinaryFile` method `PsiBinaryFile` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare parameter type as nullable.
+: 如果继承类将参数类型声明为可空，这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.psi.PsiElementVisitor.visitPlainTextFile` method `PsiPlainTextFile` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare parameter type as nullable.
+: 如果继承类将参数类型声明为可空，这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.psi.PsiElementVisitor.visitErrorElement` method `PsiErrorElement` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare parameter type as nullable.
+: 如果继承类将参数类型声明为可空，这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.psi.PsiElementVisitor.visitPlainText` method `PsiPlainText` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare parameter type as nullable.
+: 如果继承类将参数类型声明为可空，这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.psi.PsiElementVisitor.visitDirectory` method `PsiDirectory` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare parameter type as nullable.
+: 如果继承类将参数类型声明为可空，这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.psi.PsiElementVisitor.visitComment` method `PsiComment` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare parameter type as nullable.
+: 如果继承类将参数类型声明为可空，这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.psi.PsiElementVisitor.visitWhiteSpace` method `PsiWhiteSpace` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare parameter type as nullable.
+: 如果继承类将参数类型声明为可空，这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.psi.PsiElementVisitor.visitOuterLanguageElement` method `OuterLanguageElement` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare parameter type as nullable.
+: 如果继承类将参数类型声明为可空，这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.codeInspection.unused.ImplicitPropertyUsageProvider.isUsed` method `Property` parameter marked `@NotNull`
-: This may break source-compatibility with inheritors written in Kotlin if they declare parameter type as nullable.
+: 如果继承类将参数类型声明为可空，这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.lang.ReadOnlyASTNode` class removed
-: Use `com.intellij.testFramework.ReadOnlyLightVirtualFile`-based PSI instead.
+: 使用基于 `com.intellij.testFramework.ReadOnlyLightVirtualFile` 的 PSI.
 
 Java code migrated to use `TYPE_USE` nullability annotations
-: In rare cases existing Kotlin code might become uncompilable due to some problems in the Kotlin compiler: if a method is used or overridden, and is written in Java, and returns an array annotated as `@Nullable` or `@NotNull`.
+: 在极少数情况下，现有的 Kotlin 代码可能由于 Kotlin 编译器中的某些问题而变得无法编译：如果一个方法被使用或重写，且该方法是用 Java 编写的，并返回一个被标注为 `@Nullable` 或 `@NotNull` 的数组.
 
 `com.intellij.navigation.ChooseByNameContributorEx.processNames` method parameter type changed from `Processor<String>` to ``Processor<? extends String>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 `com.intellij.navigation.ChooseByNameContributorEx.processElementsWithName` method parameter type changed from `Processor<NavigationItem>` to ``Processor<? extends NavigationItem>``
-: This may break source-compatibility with inheritors written in Kotlin.
+: 这可能会破坏使用 Kotlin 编写的继承类的源代码兼容性.
 
 Images module functionality (package `org.intellij.images.*`) extracted to plugin
-: The dependency [must be declared](plugin_dependencies.md) explicitly now by the [`<depends>`](plugin_configuration_file.md#idea-plugin__depends) element:
-  * Add `<depends>com.intellij.platform.images</depends>` in <path>[plugin.xml](plugin_configuration_file.md)</path>
-  * Add to <path>build.gradle</path>:
+: 通过 [`<depends>`](plugin_configuration_file.md#idea-plugin__depends) 元素显式声明依赖 [必须声明](plugin_dependencies.md)：
+  * 在 <path>[plugin.xml](plugin_configuration_file.md)</path> 中添加 `<depends>com.intellij.platform.images</depends>`
+  * 添加到 <path>build.gradle</path>：
 
     ```groovy
     intellij {
       plugins = ['platform-images']
     }
     ```
-  * If a plugin depends on other plugins using `com.intellij.platform.images` (e.g., CSS), please make sure to use `gradle-intellij-plugin` >=0.4.19
+  * 如果插件通过 `com.intellij.platform.images` 依赖其他插件（例如 CSS），请确保使用 `gradle-intellij-plugin` 0.4.19 或更高版本
 
-### Python Plugin 2020.1
+### Python 插件 2020.1 {id="python-plugin-20201"}
 
 `com.jetbrains.python.psi.PyCallExpression.PyMarkedCallee` class removed
-: Use `com.jetbrains.python.psi.types.PyCallableType` instead.
+: 请使用 `com.jetbrains.python.psi.types.PyCallableType` 代替.
 
 `com.jetbrains.python.psi.PyCallExpression.multiResolveCallee` method return type changed from `List<PyMarkedCallee>` to `List<PyCallableType>`
-: Use `com.jetbrains.python.psi.types.PyCallableType` instead of `com.jetbrains.python.psi.PyCallExpression.PyMarkedCallee`.
+: 使用 `com.jetbrains.python.psi.types.PyCallableType` 代替 `com.jetbrains.python.psi.PyCallExpression.PyMarkedCallee`.

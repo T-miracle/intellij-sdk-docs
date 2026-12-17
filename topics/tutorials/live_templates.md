@@ -1,22 +1,22 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Live Templates
+# 实时模板
 
-<link-summary>Live templates support overview.</link-summary>
+<link-summary>实时模板支持概述。</link-summary>
 
 <tldr>
 
-**Product Help**: [Live templates](https://www.jetbrains.com/help/idea/using-live-templates.html)
+**产品帮助**：[实时模板](https://www.jetbrains.com/help/idea/using-live-templates.html)
 
 </tldr>
 
-*Live Templates* are customizable rules that allow developers to abbreviate repetitive text patterns or surround code fragments with repetitive constructs in the editor.
+*实时模板* 是可定制的规则，允许开发者用缩写形式表示重复的文本模式，或在编辑器中用重复的构造包围代码片段。
 
-When a user types the designated abbreviation followed by a configurable *expansion key* (usually <shortcut>Tab</shortcut>), the IDE transforms the preceding input sequence to its full-length output, and update the cursor position.
+当用户输入指定的缩写后跟一个可配置的 *扩展键*（通常为 <shortcut>Tab</shortcut>）时，IDE 会将前面的输入序列转换为其完整长度的输出，并更新光标位置。
 
-For example, consider a Java `for` loop.
-Typically, the end user would need to type `for (int i = 0; i < 10; i++) {<Enter><Tab><Enter><Enter>}<Up>`.
-This pattern may be shortened to `fori<Tab>` and the remaining contents will be expanded, leaving the following structure:
+例如，考虑一个 Java `for` 循环。
+通常，最终用户需要输入 `for (int i = 0; i < 10; i++) {<Enter><Tab><Enter><Enter>}<Up>`。
+此模式可缩短为 `fori<Tab>`，其余内容将被展开，形成以下结构：
 
 ```java
 for (int i = [|]; i < []; i++) {
@@ -24,12 +24,12 @@ for (int i = [|]; i < []; i++) {
 }
 ```
 
-As the user completes each section of the `for` loop and presses `Tab`, the cursor advances to the next position in the editor.
+当用户完成 `for` 循环的每一部分并按下 `Tab` 时，光标会移动到编辑器中的下一个位置。
 
-Another use-case for live templates is surrounding the selected code with additional constructs.
-When a user selects a code fragment and invokes the <ui-path>Code | Surround With...</ui-path> action and chooses the template from the list, the code is wrapped with the content defined in the template.
+实时模板的另一个使用场景是围绕选中的代码添加额外的构造。
+当用户选中一段代码并调用 <ui-path>Code | Surround With...</ui-path> 操作，从列表中选择模板时，该代码将被包裹在模板定义的内容中。
 
-Consider the following Java method with the selected fragment inside `<selection>`:
+考虑以下 Java 方法，其中 `<selection>` 处为选中片段：
 
 ```java
 public void testMethod() {
@@ -37,7 +37,7 @@ public void testMethod() {
 }
 ```
 
-Invoking the <ui-path>Code | Surround With...</ui-path> action and selecting the <control>Iterate Iterable or array</control> template would transform the code to:
+调用 <ui-path>Code | Surround With...</ui-path> 操作并选择 <control>Iterate Iterable or array</control> 模板将把代码转换为：
 
 ```java
 public void testMethod() {
@@ -47,13 +47,13 @@ public void testMethod() {
 }
 ```
 
-> See the [](surround_with.md) section for the information on how to implement more advanced code surrounding.
+> 请参阅 [](surround_with.md) 部分以了解如何实现更高级的代码周围内容。
 >
 {style="note"}
 
-For more information about creating Custom Live Templates, refer to the [corresponding documentation](https://www.jetbrains.com/idea/help/creating-and-editing-live-templates.html).
+关于创建自定义实时模板的更多信息，请参阅 [对应的文档](https://www.jetbrains.com/idea/help/creating-and-editing-live-templates.html)。
 
-These sections describe how to add Live Templates, and their associated building blocks, to plugins.
+这些部分描述了如何将实时模板及其相关构建模块添加到插件中。
  * [](providing_live_templates.md)
    * [](live_templates_configuration_file.md)
  * [](creating_live_template_functions.md)

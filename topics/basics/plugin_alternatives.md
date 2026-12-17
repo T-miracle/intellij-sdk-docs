@@ -4,11 +4,11 @@
 
 <link-summary>避免构建“完整”插件的替代策略和工具。</link-summary>
 
-在某些情况下，实现实际的 IntelliJ 平台插件可能有些过大，使用下面列出的替代方法之一可能会在更短的时间内为您提供所需的值。
-如果您需要特定于您的项目域、约定或实践的功能，您可以避免实现和发布插件所需的所有步骤，并将这些功能作为项目或 IDE 配置文件的一部分提供。
+在某些情况下，实现实际的 IntelliJ 平台插件可能有些过大，使用下面列出的替代方法之一可能会在更短的时间内为你提供所需的值。
+如果你需要特定于你的项目域、约定或实践的功能，你可以避免实现和发布插件所需的所有步骤，并将这些功能作为项目或 IDE 配置文件的一部分提供。
 
-在开始 IntelliJ 平台插件开发之前，请定义您的需求并验证它们是否可以通过下面描述的任何替代方案来满足。
-仅当所描述的解决方案不足以满足您的情况并且有大量开发人员可以从中受益时，才考虑实现实际的插件。
+在开始 IntelliJ 平台插件开发之前，请定义你的需求并验证它们是否可以通过下面描述的任何替代方案来满足。
+仅当所描述的解决方案不足以满足你的情况并且有大量开发人员可以从中受益时，才考虑实现实际的插件。
 
 ## 结构搜索和替换检查 {id="structural-search-and-replace-inspections"}
 
@@ -43,7 +43,7 @@ Flora 扩展可以访问所有可用的 IntelliJ 平台 API，就像常规插件
 
 每个扩展都由单个文件表示，并直接存储在项目的 <path>.plugins</path> 目录中。
 通过将 <path>.plugins</path> 目录添加到 VCS，可以轻松地与其他团队成员共享扩展。
-另外，在 <ui-path>Settings | Build, Execution, Deployment | Required Plugins</ui-path> 中添加Flora插件并将此配置作为项目的一部分共享，可以轻松地向您的团队提供额外的 IDE 功能，而无需任何手动设置。
+另外，在 <ui-path>Settings | Build, Execution, Deployment | Required Plugins</ui-path> 中添加Flora插件并将此配置作为项目的一部分共享，可以轻松地向你的团队提供额外的 IDE 功能，而无需任何手动设置。
 
 > 请注意，Flora 插件处于实验状态。
 
@@ -69,18 +69,18 @@ Flora 扩展可以访问所有可用的 IntelliJ 平台 API，就像常规插件
 [项目文件的一部分](https://www.jetbrains.com/help/phpstorm/ide-advanced-metadata.html#create-metadata-files-inside-your-project)，
 这使得通过版本控制轻松在团队成员之间共享。
 
-## Kotlin Notebook Integration
+## Kotlin Notebook 集成 {id="kotlin-notebook-integration"}
 <primary-label ref="2025.2"/>
 
 <include from="tools_kotlin_notebook.md" element-id="kotlinNotebookSunset"/>
 
-[](tools_kotlin_notebook.md) offers an interactive environment for testing IntelliJ Platform APIs directly within the IDE.
-By declaring `%use intellij-platform` in a notebook cell and switching to "Run in IDE Process" mode, you can run IntelliJ Platform code within the active IDE runtime without needing to create a full plugin project.
+[](tools_kotlin_notebook.md) 提供了一个在 IDE 内部直接测试 IntelliJ 平台 API 的交互环境。
+通过在笔记本单元格中声明 `%use intellij-platform` 并切换到“在 IDE 进程中运行”模式，可以在当前 IDE 运行时中直接运行 IntelliJ 平台代码，而无需创建完整的插件项目。
 
-This integration is especially helpful for:
-- Quickly prototyping IDE features and UI components
-- Testing platform APIs and behaviors
-- Building interactive documentation and tutorials
-- Trying out plugin ideas before formal development
+此集成尤其有助于：
+- 快速原型设计 IDE 功能和 UI 组件
+- 测试平台 API 和行为
+- 构建交互式文档和教程
+- 在正式开发前尝试插件想法
 
-The notebook environment provides direct access to the IntelliJ Platform APIs, UI rendering features, resource management via the Disposer mechanism, and the ability to load and interact with installed plugins.
+笔记本环境提供了对 IntelliJ 平台 API、UI 渲染功能、资源管理（通过 Disposer 机制）以及加载和交互已安装插件的能力。

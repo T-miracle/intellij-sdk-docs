@@ -1,19 +1,19 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Typography
+# 字体规范
 
-<link-summary>UI guidelines on using proper fonts in different contexts.</link-summary>
+<link-summary>关于在不同场景中使用合适字体的用户界面指南。</link-summary>
 
 <tldr>
 
-**Implementation**: [`JBFont`](%gh-ic%/platform/util/ui/src/com/intellij/util/ui/JBFont.java)
+**实现**：[`JBFont`](%gh-ic%/platform/util/ui/src/com/intellij/util/ui/JBFont.java)
 
 </tldr>
 
-## UI font
+## UI 字体 {id="ui-font"}
 
-[Inter](https://github.com/rsms/inter) is used for the IDE user interface by default.
-The default font size is the same for all supported OS: 13.
+[Inter](https://github.com/rsms/inter) 默认用于 IDE 用户界面。
+默认字体大小在所有支持的操作系统中均为 13。
 
 <!--<table style="header-column">
   <tr>
@@ -33,128 +33,128 @@ The default font size is the same for all supported OS: 13.
   </tr>
 </table>-->
 
-Users can change the default font in <control>Settings | Appearance</control>.
-If the default font size is changed, other font sizes used in the UI are scaled respectively.
+用户可以在 <control>Settings | Appearance</control> 中更改默认字体。
+如果默认字体大小发生改变，UI 中其他字体大小也会相应缩放。
 
-Use the built-in text styles from the table below whenever possible.
+尽量使用下表中提供的内置文本样式。
 
-> Implementation example for font styles: [`LabelSizeDemoAction`](%gh-ic%/plugins/devkit/devkit-core/src/internal/ui/LabelSizeDemoAction.kt)
+> 字体样式的实现示例：[`LabelSizeDemoAction`](%gh-ic%/plugins/devkit/devkit-core/src/internal/ui/LabelSizeDemoAction.kt)
 >
 {style="note"}
 
 <table>
 
   <tr>
-  <td width="20%"> Font </td>
-  <td width="27%"> Font size </td>
-  <td width="53%"> Usage Examples </td></tr>
+  <td width="20%"> 字体 </td>
+  <td width="27%"> 字体大小 </td>
+  <td width="53%"> 使用示例 </td></tr>
 
   <tr>
     <td> H1 <p><code>JBFont.h1().asBold()</code></p></td>
-    <td> Default +5 </td>
+    <td> 默认 +5 </td>
     <td>
-        Main page header.
-        Example: Plugin name
+        主页标题。
+        示例：插件名称
     </td>
   </tr>
 
   <tr>
     <td> H2 <p><code>JBFont.h2().asBold()</code></p></td>
-    <td> Default +3 </td>
+    <td> 默认 +3 </td>
     <td>
-        Small page header.
-        Example: Headers in a plugin description
+        小页面标题。
+        示例：插件描述中的标题
     </td>
   </tr>
 
   <tr>
-    <td> Default <p><code>JBFont.regular()</code></p></td>
-    <td> Default </td>
+    <td> 默认 <p><code>JBFont.regular()</code></p></td>
+    <td> 默认值 </td>
     <td>
-        Main UI font.
-        Examples: Labels, inputs, links, trees, tables, and other controls
+        主 UI 字体。
+        示例：标签、输入框、链接、树形结构、表格及其他控件
     </td>
   </tr>
 
   <tr>
-    <td> Default semibold <p> <code>JBFont.regular().asBold()</code></p> </td>
-    <td> Default </td>
+    <td> 默认粗体 <p> <code>JBFont.regular().asBold()</code></p> </td>
+    <td> 默认值 </td>
     <td>
-        <p>Header in dialogs, popups, notifications, tool windows, Got It tooltips</p>
+        <p>对话框、弹出窗口、通知、工具窗口、"知道了" 提示框中的标题</p>
     </td>
   </tr>
 
   <tr>
-    <td> Paragraph </td>
+    <td> 段落 </td>
     <td>
-         <p>Default</p>
-         <p>Line height default +3</p>
+         <p>默认值</p>
+         <p>行高默认值 +3</p>
     </td>
     <td>
-        Multiline description text
-    </td>
-  </tr>
-
-  <tr>
-    <td>Medium <p><code>JBFont.medium()</code></p></td>
-    <td>Default –1</td>
-    <td>
-        Help text
+        多行描述文本
     </td>
   </tr>
 
   <tr>
-    <td> Medium semibold <p><code>JBFont.medium().asBold()</code></p> </td>
-    <td>Default –1</td>
+    <td>中等 <p><code>JBFont.medium()</code></p></td>
+    <td>默认值 –1</td>
     <td>
-        Group headers in popups
+        帮助文本
+    </td>
+  </tr>
+
+  <tr>
+    <td> 中等粗体 <p><code>JBFont.medium().asBold()</code></p> </td>
+    <td>默认值 –1</td>
+    <td>
+        弹出窗口中的组标题
     </td>
   </tr>
 </table>
 
-If none of the built-in sizes work and a custom one is needed, define it as the default size +/- constant value.
-Do **not** hardcode font sizes.
+如果内置尺寸都不适用且需要自定义尺寸，请将其定义为默认尺寸 ± 常量值。
+请**不要**硬编码字体大小。
 
-### Examples in UI
+### 用户界面中的示例 {id="examples-in-ui"}
 
-Run popup:
+运行弹出窗口：
 
 ![](typography_example_1.png){width=706}
 
-Plugin page:
+插件页面：
 
 ![](typography_example_2.png){width=706}
 
-## Editor font
+## 编辑器字体 {id="editor-font"}
 
-[JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) font is used by default for the Editor.
+[JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) 默认用于编辑器的字体。
 
 <table>
-<tr><td width="20%"> Name </td>
-<td width="20%"> Font size </td>
-<td> Usage </td>  </tr>
+<tr><td width="20%"> 名称 </td>
+<td width="20%"> 字体大小 </td>
+<td> 用法 </td>  </tr>
   <tr>
-    <td> Default </td>
-    <td> Default </td>
-    <td> Code in the editor, code snippets, completion popup, and documentation popup </td>
+    <td> 默认值 </td>
+    <td> 默认值 </td>
+    <td> 编辑器中的代码、代码片段、补全弹出窗口和文档弹出窗口 </td>
   </tr>
   <tr>
-    <td> Small </td>
-    <td> Default –1 </td>
-    <td> Line number in the editor</td>
+    <td> 小型 </td>
+    <td> 默认值 –1 </td>
+    <td> 编辑器中的行号</td>
   </tr>
 </table>
 
-Users can change the editor font in <control>Editor | Color scheme | Color Scheme Font</control>.
-If the default font size is changed, other font sizes used in the editor are scaled respectively.
+用户可以在 <control>Editor | Color scheme | Color Scheme Font</control> 中更改编辑器字体。
+如果更改了默认字体大小，编辑器中其他字体大小也会相应缩放。
 
-### Examples in editor
+### 编辑器中的示例 {id="examples-in-editor"}
 
-Line numbers in the gutter and code in the editor:
+侧边栏的行号和编辑器中的代码：
 
 ![](typography_example_4.png){width=706}
 
-Editor font and paragraph UI font in the documentation popup:
+文档弹出窗口中的编辑器字体和段落 UI 字体：
 
 ![](typography_example_5.png){width=706}
 

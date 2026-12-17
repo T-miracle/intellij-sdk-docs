@@ -1,63 +1,63 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Icon Button
+# 图标按钮
 
-<link-summary>UI guidelines on using icon buttons.</link-summary>
+<link-summary>使用图标按钮的 UI 规范。</link-summary>
 
 <tldr>
 
-**Implementation**: [`ActionButton`](%gh-ic%/platform/platform-impl/src/com/intellij/openapi/actionSystem/impl/ActionButton.java)
+**实现**：[`ActionButton`](%gh-ic%/platform/platform-impl/src/com/intellij/openapi/actionSystem/impl/ActionButton.java)
 
 </tldr>
 
 <table style="none" border="false" column-width="fixed">
     <tr>
-        <td><img src="toolbar_icon_button.png" alt="Using links instead of buttons" width="378"/></td>
+        <td><img src="toolbar_icon_button.png" alt="使用链接替代按钮" width="378"/></td>
         <td>
-            A toolbar icon button contains only an icon.
-            There are three types of icon buttons:
+            一个工具栏的图标按钮仅包含一个图标。
+            图标按钮有三种类型：
             <list>
-                <li> An <b>action</b> triggers immediately.</li>
-                <li> A <b>toggle</b> switches between on and off states.</li>
-                <li> A <b>drop-down</b> opens a menu.</li>
+                <li> 一个 <b> 操作 </b> 会立即触发。</li>
+                <li> 一个 <b> 切换 </b> 会在开启和关闭状态之间切换。</li>
+                <li> 一个 <b> 下拉菜单 </b> 会打开一个菜单。</li>
             </list>
         </td>
     </tr>
 </table>
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-Follow the guidelines for the [Toolbar](toolbar.md#what-items-to-add-on-toolbar).
+请遵循 [工具栏](toolbar.md#what-items-to-add-on-toolbar) 的指南。
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-### Icon
-Use an [existing icon](https://intellij-icons.jetbrains.design) or create a new one following the [icon guidelines](icons_style.md).
+### 图标 {id="icon"}
+使用一个 [现有图标](https://intellij-icons.jetbrains.design) 或根据 [图标规范](icons_style.md) 创建一个新的。
 
-### Tooltip
+### 提示文本 {id="tooltip"}
 <table style="none" border="false" column-width="fixed">
     <tr>
-        <td><img src="toolbar_icon_button_tooltip.png" alt="Using links instead of buttons" width="378"/></td>
-        <td>Always provide a tooltip for an icon button. Include a shortcut if there is one. See <a href="tooltip.md">Tooltip</a> for details.</td>
+        <td><img src="toolbar_icon_button_tooltip.png" alt="使用链接替代按钮" width="378"/></td>
+        <td>为图标按钮始终提供提示文本。如果存在快捷键，请一并包含。详情参阅 <a href="tooltip.md"> 提示文本 </a>。</td>
     </tr>
 </table>
 
-### States
+### 状态 {id="states"}
 <table style="none" border="false" column-width="fixed">
     <tr>
-        <td><img src="toolbar_icon_button_states.png" alt="Using links instead of buttons" width="378"/></td>
-        <td>When an action is not available in a particular context, disable the icon button.</td>
+        <td><img src="toolbar_icon_button_states.png" alt="使用链接替代按钮" width="378"/></td>
+        <td>当某个操作在特定上下文中不可用时，应禁用图标按钮。</td>
     </tr>
 </table>
 
-### Filter badge
-<img src="toolbar_icon_button_badge.png" alt="Using links instead of buttons" width="706"/>
+### 过滤标签 {id="filter-badge"}
+<img src="toolbar_icon_button_badge.png" alt="使用链接替代按钮" width="706"/>
 
-For filter actions, show a badge over an icon when a non-default option is selected.
-The badge helps to see if the content is in its default state or filtered.
+对于过滤操作，当选择非默认选项时，在图标上显示一个标签。
+标签有助于判断内容是处于默认状态还是已过滤状态。
 
-### Search option icon
-<img src="toolbar_icon_button_search_option.png" alt="Using links instead of buttons" width="706"/>
+### 搜索选项图标 {id="search-option-icon"}
+<img src="toolbar_icon_button_search_option.png" alt="使用链接替代按钮" width="706"/>
 
-Search option icons have a more noticeable pressed state to allow quickly seeing what affects the search results.
-See [Search options](search_field.md#search-options) for details.
+搜索选项图标具有更明显的按下状态，以便快速识别哪些内容会影响搜索结果。
+详情请参阅 [搜索选项](search_field.md#search-options)。

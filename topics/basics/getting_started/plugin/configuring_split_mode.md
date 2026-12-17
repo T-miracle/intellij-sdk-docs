@@ -1,21 +1,21 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Configuring a Plugin for Split Mode
+# 为插件配置分离模式
 
-<link-summary>Configure Gradle so a plugin can run, debug, and test with separate frontend and backend processes.</link-summary>
+<link-summary>配置 Gradle，使插件能够以独立的前端和后端进程进行运行、调试和测试。</link-summary>
 
-> Plugins created using the [IDE Plugin generator](creating_plugin_project.md#create-ide-plugin) with the <control>Split Mode (Remote Dev)</control> feature enabled are configured for split mode by default.
+> 使用 [IDE 插件生成器](creating_plugin_project.md#create-ide-plugin) 且启用 <control>Split Mode (Remote Dev)</control> 功能创建的插件，默认配置为分离模式。
 
-Split Mode configuration in the Gradle build script allows for running development sandbox IDEs in mode emulating the [remote development](split_mode_and_remote_development.md) scenario, with both frontend and backend processes running locally.
-To make a plugin work natively in split mode, see [plugin modularization](modular_plugins.md).
+在 Gradle 构建脚本中配置分离模式，可使开发沙箱 IDE 运行在模拟 [远程开发](split_mode_and_remote_development.md) 场景的模式下，前端和后端进程均在本地运行。
+要使插件在分离模式下原生运行，请参阅 [插件模块化](modular_plugins.md)。
 
-## Basic Configuration
+## 基本配置 {id="basic-configuration"}
 
-> Split Mode requires [IntelliJ Platform Gradle Plugin **2.x**](tools_intellij_platform_gradle_plugin.md).
+> 分离模式需要 [IntelliJ 平台 Gradle 插件 **2.x**](tools_intellij_platform_gradle_plugin.md)。
 >
 {style="warning"}
 
-Enable Split Mode in the `intellijPlatform {}` extension:
+在 `intellijPlatform {}` 扩展点中启用分离模式：
 
 ```kotlin
 intellijPlatform {
@@ -24,30 +24,30 @@ intellijPlatform {
 }
 ```
 
-The two relevant properties are:
+两个相关属性为：
 
-- [`splitMode`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-splitMode) – starts separate frontend and backend processes
-- [`pluginInstallationTarget`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginInstallationTarget) – selects where the plugin is installed
+- [`splitMode`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-splitMode)– 启动独立的前端和后端进程
+- [`pluginInstallationTarget`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginInstallationTarget)– 选择插件的安装位置
 
-## Choosing the Installation Target
+## 选择安装目标 {id="choosing-the-installation-target"}
 
-Choose `pluginInstallationTarget` according to the code being exercised:
+根据被测试的代码选择 `pluginInstallationTarget`：
 
-- `BACKEND` for backend-only functionality
-- `FRONTEND` for frontend-only functionality
-- `BOTH` for typical modular plugins that contain frontend, backend, and shared modules
+- `BACKEND` 用于仅后端功能
+- `FRONTEND` 用于仅前端功能
+- `BOTH` 适用于包含前端、后端和共享模块的典型模块化插件
 
-For split plugin development, `BOTH` is the most common choice.
+在拆分插件开发中，`BOTH` 是最常用的选择。
 
-> `pluginInstallationTarget` only controls where the plugin is placed in locally run development sandboxes.
-> It doesn't describe end-user installation or synchronization behavior in split mode.
-> See [Plugin Management](plugin_management_in_split_mode.md).
+> `pluginInstallationTarget` 仅控制插件在本地运行开发沙箱中的放置位置。
+> 它不描述分离模式下的最终用户安装或同步行为。
+> 请参阅 [插件管理](plugin_management_in_split_mode.md)。
 >
 {style="note"}
 
-## Custom Run and Test Tasks
+## 自定义运行和测试任务 {id="custom-run-and-test-tasks"}
 
-Custom split-mode tasks can be declared with `intellijPlatformTesting`:
+可使用 `intellijPlatformTesting` 声明自定义分离模式任务：
 
 ```kotlin
 val runIdeCustomSplitMode by intellijPlatformTesting.runIde.registering {
@@ -61,14 +61,14 @@ val testIdeUiSplitMode by intellijPlatformTesting.testIdeUi.registering {
 }
 ```
 
-These tasks get dedicated sandboxes and can be used like other development or test tasks.
-See [](tools_intellij_platform_gradle_plugin_testing_extension.md) for more details.
-The Gradle `splitMode` and `pluginInstallationTarget` properties configure the sandbox for these Gradle tasks; they do not tell Starter to launch a Split Mode IDE.
-For a Starter-based UI test, configure `ConfigurationStorage.splitMode(...)` before creating the Starter context, as shown in this [parameterized example](https://github.com/JetBrains/ide-starter-examples/blob/main/intellij.tools.ide.starter.examples.plugins/src/integrationTest/kotlin/PluginTest.kt#L73-L104).
+这些任务拥有专用沙箱，可像其他开发或测试任务一样使用。
+请参阅 [](tools_intellij_platform_gradle_plugin_testing_extension.md) 以获取更多详情。
+Gradle `splitMode` 和 `pluginInstallationTarget` 属性配置这些 Gradle 任务的沙箱；它们不会告诉 Starter 启动分离模式 IDE。
+对于基于 Starter 的 UI 测试，在创建 Starter 上下文之前需配置 `ConfigurationStorage.splitMode(...)`，如本 [参数化示例](https://github.com/JetBrains/ide-starter-examples/blob/main/intellij.tools.ide.starter.examples.plugins/src/integrationTest/kotlin/PluginTest.kt#L73-L104) 所示。
 
-## Configuring Debug and Trace Logs
+## 配置调试和跟踪日志 {id="configuring-debug-and-trace-logs"}
 
-Starting with IntelliJ Platform Gradle Plugin 2.15.0, Split Mode provides dedicated `runIdeBackend` and `runIdeFrontend` tasks, so additional log categories can be enabled separately for each process.
+从 IntelliJ Platform Gradle Plugin 2.15.0 开始，Split Mode 提供了专用的 `runIdeBackend` 和 `runIdeFrontend` 任务，因此可以分别为每个进程启用额外的日志类别。
 
 ```kotlin
 tasks {
@@ -82,22 +82,22 @@ tasks {
 }
 ```
 
-Set `idea.log.debug.categories` or `idea.log.trace.categories` to the package or logger category names that should be enabled in the corresponding IDE process.
-Use a comma-separated list to enable multiple categories.
-If needed, either property can be applied to either task.
+将 `idea.log.debug.categories` 或 `idea.log.trace.categories` 设置为应在相应 IDE 进程中启用的包或日志类别名称。
+使用逗号分隔的列表来启用多个类别。
+如需，任一属性均可应用于任一任务。
 
-## Typical Next Step
+## 典型下一步 {id="typical-next-step"}
 
-After the Gradle configuration is in place, the next step is deciding how the plugin code should be distributed between frontend, backend, and shared modules.
-See [](split_mode_feature_development.md).
+在 Gradle 配置完成后，下一步是决定插件代码应如何在前端、后端和共享模块之间进行分布。
+请参阅 [](split_mode_feature_development.md)。
 
-## Required Gradle Plugin and Library Versions
+## 所需的 Gradle 插件和库版本 {id="required-gradle-plugin-and-library-versions"}
 
-The following tables list recommended versions of Gradle plugins and libraries for split mode development, tailored for compatibility with the specified IntelliJ Platform versions.
+下表列出了针对特定 IntelliJ 平台版本推荐的 Gradle 插件和库版本，以确保与 split mode 开发的兼容性。
 
-### Gradle Plugins
+### Gradle 插件 {id="gradle-plugins"}
 
-| **IntelliJ Platform** | `rpc`          | `org.jetbrains.kotlin.plugin.serialization` |
+| **IntelliJ 平台** | `rpc`          | `org.jetbrains.kotlin.plugin.serialization` |
 |-----------------------|----------------|---------------------------------------------|
 | **2026.3**            | 2.4.0-RC-0.1   | 2.4.0                                       |
 | **2026.2**            | 2.4.0-RC-0.1   | 2.4.0                                       |
@@ -107,9 +107,9 @@ The following tables list recommended versions of Gradle plugins and libraries f
 {style=header-column}
 
 
-### Libraries
+### 库 {id="libraries"}
 
-| **IntelliJ Platform** | `kotlinx-serialization-core-jvm` | `kotlinx-serialization-json-jvm` |
+| **IntelliJ 平台** | `kotlinx-serialization-core-jvm` | `kotlinx-serialization-json-jvm` |
 |-----------------------|----------------------------------|----------------------------------|
 | **2026.3**            | 1.11.0                            | 1.11.0                            |
 | **2026.2**            | 1.9.0                            | 1.9.0                            |

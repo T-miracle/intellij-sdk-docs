@@ -13,7 +13,7 @@
 
 > 译者注：
 >
-> 具体位置点击 [此处](https://github.com/JetBrains/intellij-sdk-code-samples/blob/main/theme_basics/resources/META-INF/plugin.xml) 查看
+> 参阅 [主题插件的配置文件示例](https://github.com/JetBrains/intellij-sdk-code-samples/blob/main/theme_basics/resources/META-INF/plugin.xml) 查看
 
 ## 附加插件配置文件 { id=additional-plugin-configuration-files }
 
@@ -25,7 +25,7 @@
 
 ## 实用的资源 {id="useful-resources"}
 
-请确保遵循 [插件概述页面](https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html) 的指南，以便在 JetBrains Marketplace 上以最佳方式展示您的插件。  
+请确保遵循 [插件概述页面](https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html) 的指南，以便在 JetBrains Marketplace 上以最佳方式展示插件。<br/>
 _Busy Plugin Developers. Episode 2_ 详细讨论了 [优化 JetBrains Marketplace 插件页面的 5 个技巧](https://youtu.be/oB1GA9JeeiY?t=52)。
 
 另请参阅 [](marketing.md) 了解小部件和徽章。
@@ -1964,6 +1964,6 @@ if it is required to load a component in the default project.
 
 [//]: # (GENERATED CONTENT END)
 
-[deprecated]: https://img.shields.io/badge/-已弃用-7f7f7f?style=flat-square
-[experimental]: https://img.shields.io/badge/-Experimental-violet?style=flat-square
-[internal]: https://img.shields.io/badge/-Internal-8b8b8b?style=flat-square
+[已弃用]: https://img.shields.io/badge/-已弃用-7f7f7f?style=flat-square
+[实验性]: https://img.shields.io/badge/-Experimental-violet?style=flat-square
+[内部]: https://img.shields.io/badge/-Internal-8b8b8b?style=flat-square

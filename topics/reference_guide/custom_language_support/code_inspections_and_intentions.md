@@ -1,60 +1,60 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Code Inspections and Intentions
+# 代码检查与意图操作
 
-<link-summary>Introduction to analyzing the code and providing quick fixes for the found issues.</link-summary>
+<link-summary>介绍如何分析代码并为发现的问题提供快速修复方案。</link-summary>
 
 <tldr>
 
-**Product Help**: [Code inspections](https://www.jetbrains.com/help/idea/code-inspection.html), [Intention actions](https://www.jetbrains.com/help/idea/intention-actions.html)
+**产品帮助**：[代码检查](https://www.jetbrains.com/help/idea/code-inspection.html)，[意图操作](https://www.jetbrains.com/help/idea/intention-actions.html)
 
-**UI Guidelines**: [](inspections.md)
+**UI 规范**：[](inspections.md)
 
 </tldr>
 
-Code inspections analyze code for potential issues, such as errors, inefficiencies, or code smells.
-Code intentions suggest improvements and refactorings to enhance readability and maintainability.
+代码检查会分析代码中可能存在的问题，例如错误、低效代码或代码异味。
+代码意图会建议改进和重构，以提升代码的可读性和可维护性。
 
-While inspections focus on detecting problems, intentions provide optional enhancements to improve code structure.
-Inspections are run on a full PSI tree and report found problems, while intention actions are run only on elements under the cursor.
+虽然检查专注于发现问题，但意图操作可提供可选的优化，以改善代码结构。
+检查在完整的 PSI 树上运行并报告发现的问题，而意图操作仅在光标所在元素上运行。
 
-## Inspections
+## 代码检查 {id="inspections"}
 
-The code inspections for custom languages use the same API as all other code inspections, based on [`LocalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalInspectionTool.java).
+自定义语言的代码检查使用与所有其他代码检查相同的 API，基于 [`LocalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalInspectionTool.java)。
 
-The functionality of [`LocalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalInspectionTool.java) partially duplicates that of [Annotator](syntax_highlighting_and_error_highlighting.md#annotator).
+[`LocalInspectionTool`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalInspectionTool.java) 的功能部分与 [注解器](syntax_highlighting_and_error_highlighting.md#annotator) 的功能重复。
 
-The main differences are:
-- supports batch analysis of code (through the <ui-path>Code | Inspect Code...</ui-path> action)
-- the possibility to turn off the inspection (globally or by suppressing them on various levels)
-- ability to configure the inspection options.
+主要区别如下：
+- 支持对代码进行批量分析（通过 <ui-path>Code | Inspect Code...</ui-path> 操作）
+- 关闭检查的可能性（全局关闭，或在不同层级上抑制检查）
+- 可以配置检查选项。
 
-If none of that is required and the analysis only needs to run in the active editor, [Annotator](syntax_highlighting_and_error_highlighting.md#annotator) provides better performance (because it supports incremental analysis) and more flexibility for highlighting errors.
+如果不需要上述功能，仅在当前编辑器中运行分析，[注解器](syntax_highlighting_and_error_highlighting.md#annotator) 能提供更好的性能（因为它支持增量分析）以及更灵活的错误高亮。
 
-**Examples:**
-- [Code Inspections Tutorial](code_inspections.md)
-- A [simple inspection](%gh-ic%/plugins/properties/properties-psi-impl/src/com/intellij/lang/properties/codeInspection/TrailingSpacesInPropertyInspection.java) for the [Properties language plugin](%gh-ic%/plugins/properties)
+**示例：**
+- [代码检查教程](code_inspections.md)
+- 一个 [简单检查](%gh-ic%/plugins/properties/properties-psi-impl/src/com/intellij/lang/properties/codeInspection/TrailingSpacesInPropertyInspection.java) 用于 [属性语言插件](%gh-ic%/plugins/properties)
 
-> See changes in the [order of running highlighting](syntax_highlighting_and_error_highlighting.md#order-of-running-highlighting) introduced in 2024.1.
+> 参阅 2024.1 版本中引入的 [高亮运行顺序](syntax_highlighting_and_error_highlighting.md#order-of-running-highlighting) 变更。
 
-### Inspections Performance
+### 检查性能 {id="inspections-performance"}
 <primary-label ref="2023.3"/>
 
-A [custom language plugin](custom_language_support.md) providing many inspections (>100) can register the default [`PsiElementVisitor`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiElementVisitor.java)
-for its language in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.inspection.basicVisitor"/></include> to optimize processing.
+如果 [自定义语言插件](custom_language_support.md) 提供的检查超过 100 项，可以注册默认的 [`PsiElementVisitor`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiElementVisitor.java)
+为在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.inspection.basicVisitor"/></include> 中的语言优化处理。
 
-## Intentions
+## 意图操作 {id="intentions"}
 
-The code intentions for custom languages also use the standard API for intentions.
-The intention classes implement [`IntentionAction`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java)
-or [`ModCommandAction`](mod_command.md) and are registered using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.intentionAction"/></include>.
+自定义语言的代码意图也使用标准的意图 API。
+意图类实现 [`IntentionAction`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/intention/IntentionAction.java)
+或 [`ModCommandAction`](mod_command.md)，并通过 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.intentionAction"/></include> 注册。
 
-> Implement new intentions and quick fixes with the [](mod_command.md) API instead of `IntentionAction` and [`LocalQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java).
-> Use the classic API only if the action needs UI or modifications that the ModCommand API doesn't support, such as a custom dialog.
+> 使用 [](mod_command.md)API 实现新的意图操作和快速修复，而不是 `IntentionAction` 和 [`LocalQuickFix`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInspection/LocalQuickFix.java)。
+> 仅在操作需要 UI 或 ModCommandAPI 不支持的修改（例如自定义对话框）时，才使用经典 API。
 >
 {style="tip"}
 
-**Examples:**
-- [Code Intentions Tutorial](code_intentions.md)
-- A [simple intention action](%gh-ic%/plugins/groovy/src/org/jetbrains/plugins/groovy/intentions/control/SplitIfIntention.java) for Groovy
-- [Custom Language Support Tutorial: Quick Fix](quick_fix.md)
+**示例：**
+- [代码意图教程](code_intentions.md)
+- Groovy 的 [简单意图操作](%gh-ic%/plugins/groovy/src/org/jetbrains/plugins/groovy/intentions/control/SplitIfIntention.java)
+- [自定义语言支持教程：快速修复](quick_fix.md)

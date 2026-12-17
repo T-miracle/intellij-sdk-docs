@@ -1,29 +1,29 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Loader
+# 加载器
 
-<link-summary>UI guidelines on using loaders.</link-summary>
+<link-summary>使用加载器的 UI 指南。</link-summary>
 
 <tldr>
 
-**Implementation**: [`AnimatedIcon.Default`](%gh-ic%/platform/ide-core/src/com/intellij/ui/AnimatedIcon.java)
+**实现**：[`AnimatedIcon.Default`](%gh-ic%/platform/ide-core/src/com/intellij/ui/AnimatedIcon.java)
 
-**Related**: [](icons.md#animated-icons)
+**相关**: [](icons.md#animated-icons)
 
 </tldr>
 
-A loader informs users about performing a lengthy operation.
+加载器用于向用户告知正在执行长时间操作。
 
 ![](loader.png){width=330}
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-Follow the rules for [progress indicators](progress_indicators.md).
+遵循 [进度指示器](progress_indicators.md) 的规则。
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-The loader form and sizes are the same in all themes.
-Use the default 16&times;16 loader in all cases.
+加载器的界面和尺寸在所有主题中保持一致。
+所有情况下均使用默认的 16&times;16 加载器。
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
 
@@ -51,19 +51,19 @@ new JLabel(
 
 
 
-A loader may have a label if the process is long and the loader is shown in an empty area.
-In this case, use a [progress text](progress_text.md) as the label:
+如果操作时间较长且加载器显示在空白区域，则加载器可带有标签。
+在这种情况下，使用一个 [进度文本](progress_text.md) 作为标签：
 
 ![](loader_with_progress_text.png){width=597}
 
-Remove the loader as soon as the process completes.
+进程完成后立即移除加载器。
 
-## Placement
+## 位置 {id="placement"}
 
 <table style="none">
 
 <tr>
-    <td> Inside a field </td>
+    <td> 在一个字段内 </td>
     <td> <img src="placement_field.png" width="161"/> </td>
 </tr>
 
@@ -79,18 +79,18 @@ Remove the loader as soon as the process completes.
 </tr>
 
 <tr>
-    <td>In a corner</td>
+    <td>在角落处</td>
     <td> <img src="placement_corner.png" width="32" />
     </td>
 </tr>
 
 <tr>
-    <td>  Next to an item </td>
+    <td>  在一项内容旁边 </td>
     <td> <img src="placement_item.png" width="55" /> </td>
 </tr>
 
 <tr>
-    <td> Before a progress text </td>
+    <td> 在进度文本之前 </td>
     <td> <img src="placement_progress_text.png" width="110" />
     </td>
 </tr>

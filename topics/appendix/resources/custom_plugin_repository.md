@@ -1,58 +1,58 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Custom Plugin Repository
+# 自定义插件仓库
 
-<link-summary>Creating custom plugin repositories other than JetBrains Marketplace.</link-summary>
+<link-summary>创建除 JetBrains Marketplace 之外的自定义插件仓库。</link-summary>
 
 <tldr>
 
-**Product Help**: [Repository Settings](https://www.jetbrains.com/help/idea/managing-plugins.html#repos)
+**产品帮助**：[仓库设置](https://www.jetbrains.com/help/idea/managing-plugins.html#repos)
 
 </tldr>
 
-> [IDE Provisioner](https://www.jetbrains.com/ide-services/ide-provisioner/) comes with a local built-in repository of IntelliJ Platform plugins that allows choosing specific plugins to be approved within an organization.
-> It also allows uploading and distributing private plugins inside an organization, as well as any publicly available plugin from the internet.
+> [IDE 配置器](https://www.jetbrains.com/ide-services/ide-provisioner/) 内置了一个本地插件仓库，允许在组织内部选择特定插件进行审批。
+> 它还支持在组织内部上传和分发私有插件，以及从互联网上获取任何公开可用的插件。
 >
 {title="JetBrains IDE Services: IDE Provisioner"}
 
-To use a plugin repository _other than_ the [JetBrains Marketplace](https://plugins.jetbrains.com), perform the following steps:
+要使用除 [JetBrains Marketplace](https://plugins.jetbrains.com) 之外的插件仓库，请执行以下步骤：
 
-<procedure title="Setting Up Custom Plugin Repository">
+<procedure title="配置自定义插件仓库">
 
-1. Create and maintain an <path>updatePlugins.xml</path><sup>1</sup> file on the HTTPS web server used for the custom repository.
-   This file describes all the plugins available in the custom repository and each plugin's download URL.
-2. Upload the plugin distribution JAR/ZIP file to an HTTPS web server.
-   This can be the same web server used for the custom repository or a different HTTPS web server.
-3. Add the URL for the custom repository to the JetBrains IDE [Repository Settings](https://www.jetbrains.com/help/idea/managing-plugins.html#repos).
+1. 在用于自定义仓库的 HTTPS Web 服务器上创建并维护一个 <path>updatePlugins.xml</path><sup>1</sup> 文件。
+   该文件描述了自定义仓库中所有可用插件及其下载 URL。
+2. 将插件分发的 JAR/ZIP 文件上传到 HTTPS Web 服务器。
+   该服务器可以是用于自定义仓库的同一服务器，也可以是另一台 HTTPS Web 服务器。
+3. 将自定义仓库的 URL 添加到 JetBrainsIDE [仓库设置](https://www.jetbrains.com/help/idea/managing-plugins.html#repos) 中。
 
-<sup>1</sup> The <path>updatePlugin.xml</path> filename is not fixed and can be different.
+<sup>1</sup> <path>updatePlugin.xml</path> 的文件名并不固定，可以使用其他名称。
 
 </procedure>
 
-> Gradle plugin [IntelliJ plugin uploader](https://github.com/brian-mcnamara/plugin_uploader) can be used to automate deployment.
+> Gradle 插件 [IntelliJ 插件上传器](https://github.com/brian-mcnamara/plugin_uploader) 可用于自动化部署。
 >
-{title="Automating Deployment"}
+{title="自动部署"}
 
-To avoid collisions between private plugins and those hosted on JetBrains Marketplace, an organization can [reserve plugin IDs](https://plugins.jetbrains.com/docs/marketplace/reserved-plugin-ids.html).
+为了避免私有插件与托管在 JetBrains Marketplace 上的插件发生冲突，组织可以 [预留插件 ID](https://plugins.jetbrains.com/docs/marketplace/reserved-plugin-ids.html)。
 
-To provide custom authentication, implement [`PluginRepositoryAuthProvider`](%gh-ic%/platform/platform-impl/src/com/intellij/ide/plugins/auth/PluginRepositoryAuthProvider.java)
-registered in <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.pluginRepositoryAuthProvider"/></include>.
+为了提供自定义认证，需实现 [`PluginRepositoryAuthProvider`](%gh-ic%/platform/platform-impl/src/com/intellij/ide/plugins/auth/PluginRepositoryAuthProvider.java)
+在 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.pluginRepositoryAuthProvider"/></include> 中注册。
 
-## Describing Plugins in `updatePlugins.xml` File
+## 在 `updatePlugins.xml` 文件中描述插件 {id="describing-plugins-in-updatepluginsxml-file"}
 
-Every custom plugin repository must have at least one <path>updatePlugins.xml</path> file to describe every hosted plugin's latest available version.
-The description in <path>updatePlugins.xml</path> is used by JetBrains IDEs to locate plugins by attributes such as identifier, IDE version, and plugin version.
-These attributes are displayed by JetBrains IDEs to help users select or upgrade plugins.
-The description also tells the JetBrains IDE where to download the plugin itself.
+每个自定义插件仓库必须至少有一个 <path>updatePlugins.xml</path> 文件，用于描述每个托管插件的最新可用版本。
+<path>updatePlugins.xml</path> 文件中的描述信息被 JetBrains IDE 用于根据标识符、IDE 版本和插件版本等属性定位插件。
+这些属性由 JetBrains IDE 显示，以帮助用户选择或升级插件。
+描述文件还告知 JetBrains IDE 如何下载插件本身。
 
-A custom plugin repository's <path>updatePlugins.xml</path> file is constructed and maintained by the repository administrator.
-More than one <path>updatePlugins.xml</path> file may be required if the custom repository consumers are using more than one version of a JetBrains IDE.
-For example, <path>updatePlugins-182.xml</path>, <path>updatePlugins-183.xml</path> for IntelliJ IDEA 2018.2 and 2018.3, respectively.
-Each <path>updatePlugins-*.xml</path> file will have a unique URL that is added to the JetBrains IDE [Repository Settings](https://www.jetbrains.com/help/idea/managing-plugins.html#repos).
+自定义插件仓库的 <path>updatePlugins.xml</path> 文件由仓库管理员构建并维护。
+如果自定义仓库的消费者使用了多个版本的 JetBrainsIDE，则可能需要多个 <path>updatePlugins.xml</path> 文件。
+例如，<path>updatePlugins-182.xml</path>、<path>updatePlugins-183.xml</path> 分别对应 IntelliJ IDEA2018.2和2018.3版本。
+每个 <path>updatePlugins-*.xml</path> 文件将有一个唯一的URL，该URL会被添加到 JetBrainsIDE 的 [仓库设置](https://www.jetbrains.com/help/idea/managing-plugins.html#repos) 中。
 
-### Format of `updatePlugins.xml` File
+### `updatePlugins.xml` 文件格式 {id="format-of-updatepluginsxml-file"}
 
-The format of an <path>updatePlugins.xml</path> file is simply a list of sequential elements that describe each plugin:
+<path>updatePlugins.xml</path> 文件的格式只是一个描述每个插件的顺序元素列表：
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -91,35 +91,35 @@ available at this repository.
 </plugins>
 ```
 
-**Notes:**
+**注意：**
 
-* An <path>updatePlugins.xml</path> file must contain at least one `<plugin>` element.
-* A plugin `id` may be listed only once in an <path>updatePlugins.xml</path> file.
-* Multiple plugins with the same `id` but different `idea-version` attributes must be split into separate <path>updatePlugins-*.xml</path> files.
-  The requesting IDE's version is passed as `build` parameter and can be used for server-side filtering.
+* <path>updatePlugins.xml</path> 文件必须包含至少一个 `<plugin>` 元素。
+* 一个插件 `id` 在 <path>updatePlugins.xml</path> 文件中只能出现一次。
+* 具有相同 `id` 但不同 `idea-version` 属性的多个插件必须拆分为不同的 <path>updatePlugins-*.xml</path> 文件。
+  请求的IDE版本作为 `build` 参数传递，可用于服务器端过滤。
 
-### Optional `updatePlugin.xml` Elements
+### 可选 `updatePlugin.xml` 元素 {id="optional-updatepluginxml-elements"}
 
 <tldr>
 
-**Reference**: [](plugin_configuration_file.md)
+**引用**: [](plugin_configuration_file.md)
 
 </tldr>
 
-During plugin installation, the IDE reads the plugin JAR/ZIP file and thereafter displays more information about the plugin.
-In some cases, additional information included in <path>updatePlugins.xml</path> might help a user select a plugin when [browsing the custom plugin repository](https://www.jetbrains.com/help/idea/managing-plugins.html#repos) before installation.
-The decision on what elements should be included in the file depends on the plugins and repository consumers.
-It is recommended to avoid adding unnecessary elements as they will have to be synchronized with each plugin's <path>[plugin.xml](plugin_configuration_file.md)</path> file.
+在插件安装期间，IDE 会读取插件 JAR/ZIP 文件，并随后显示有关插件的更多信息。
+在某些情况下，<path>updatePlugins.xml</path> 中包含的额外信息可能有助于用户在 [浏览自定义插件仓库](https://www.jetbrains.com/help/idea/managing-plugins.html#repos) 时选择插件。
+决定哪些元素应包含在文件中的决策取决于插件和仓库消费者。
+建议避免添加不必要的元素，因为它们需要与每个插件的 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件同步。
 
-The additional candidate elements:
+额外的候选元素：
 
 <table>
     <tr>
         <td>
-            Element
+            元素
         </td>
         <td>
-            Effects &amp; Requirements
+            影响 &amp; 要求
         </td>
     </tr>
     <tr>
@@ -131,9 +131,9 @@ The additional candidate elements:
             </code-block>
         </td>
         <td>
-            <p>By default, the name of the plugin JAR/ZIP file is displayed before installation.</p>
-            <p>Using the <code>&lt;name></code> element displays the name of the plugin.</p>
-            <p>Contents should match the <a href="plugin_configuration_file.md#idea-plugin__name"><code>&lt;name></code></a> element contents in the plugin's <path>plugin.xml</path> file to avoid confusion.</p>
+            <p>默认情况下，插件 JAR/ZIP 文件的名称在安装前会显示。</p>
+            <p>使用 <code>&lt;name></code> 元素显示插件的名称。</p>
+            <p>内容应与插件的 <a href="plugin_configuration_file.md#idea-plugin__name"><code>&lt;name></code></a> 元素内容在 <path>plugin.xml</path> 文件中一致，以避免混淆。</p>
         </td>
     </tr>
     <tr>
@@ -145,10 +145,10 @@ The additional candidate elements:
             </code-block>
         </td>
         <td>
-            <p>By default, no description for the plugin is displayed before installation.</p>
-            <p>Using the <code>&lt;description></code> element will cause a description to be displayed before installation.</p>
-            <p>Contents should match the <a href="plugin_configuration_file.md#idea-plugin__description"><code>&lt;description></code></a> element contents in the plugin's <path>plugin.xml</path> file to avoid confusion.</p>
-            <p>Optionally, an enclosing <code>&lt;![CDATA[ ]]></code> element can be used if the description needs to contain HTML tags.</p>
+            <p>默认情况下，安装前不会显示插件的描述。</p>
+            <p>使用 <code>&lt;description></code> 元素将导致在安装前显示描述。</p>
+            <p>内容应与插件的 <a href="plugin_configuration_file.md#idea-plugin__description"><code>&lt;description></code></a> 元素内容在 <path>plugin.xml</path> 文件中一致，以避免混淆。</p>
+            <p>可选地，如果描述需要包含 HTML 标签，可以使用包裹的 <code>&lt;![CDATA[ ]]></code> 元素。</p>
         </td>
     </tr>
     <tr>
@@ -160,10 +160,10 @@ The additional candidate elements:
             </code-block>
         </td>
         <td>
-            <p>By default, no change notes for the plugin are displayed before installation.</p>
-            <p>Using the <code>&lt;change-notes></code> element will cause a description of changes to be displayed before installation.</p>
-            <p>Contents should match the <a href="plugin_configuration_file.md#idea-plugin__change-notes"><code>&lt;change-notes></code></a> element contents in the plugin's <path>plugin.xml</path> file to avoid confusion.</p>
-            <p>Optionally, an enclosing <code>&lt;![CDATA[ ]]></code> element can be used if the change notes need to contain HTML tags.</p>
+            <p>默认情况下，安装前不会显示插件的变更说明。</p>
+            <p>使用 <code>&lt;change-notes></code> 元素将导致在安装前显示变更说明。</p>
+            <p>内容应与插件的 <a href="plugin_configuration_file.md#idea-plugin__change-notes"><code>&lt;change-notes></code></a> 元素内容在 <path>plugin.xml</path> 文件中一致，以避免混淆。</p>
+            <p>可选地，如果变更说明需要包含 HTML 标签，可以使用包裹的 <code>&lt;![CDATA[ ]]></code> 元素。</p>
         </td>
     </tr>
     <tr>
@@ -175,10 +175,10 @@ The additional candidate elements:
             </code-block>
         </td>
         <td>
-            <p>Adding a plugin dependency in the <code>&lt;depends></code> element will cause asking a user about enabling the dependency plugin, if it is installed and disabled in the IDE.
-            A plugin can specify multiple <code>&lt;depends></code> elements.</p>
-            <p>A plugin entry should include only the dependencies on other plugins that are defined by the <a href="plugin_configuration_file.md#idea-plugin__depends"><code>&lt;depends></code></a> elements in the plugin's <path>plugin.xml</path> file.
-            The <code>optional</code> and <code>config-file</code> attributes are ignored and shouldn't be specified.</p>
+            <p>在 <code>&lt;depends></code> 元素中添加插件依赖，如果该依赖插件在 IDE 中已安装但被禁用，则会提示用户是否启用该依赖插件。
+            一个插件可以指定多个 <code>&lt;depends></code> 元素。</p>
+            <p>插件条目只应列出插件的 <path>plugin.xml</path> 文件中通过 <a href="plugin_configuration_file.md#idea-plugin__depends"><code>&lt;depends></code></a> 元素声明的其他插件依赖项。
+            <code>optional</code> 和 <code>config-file</code> 属性会被忽略，不应指定。</p>
         </td>
     </tr>
 </table>

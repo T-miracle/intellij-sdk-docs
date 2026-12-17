@@ -1,221 +1,221 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# User interface overview
+# 用户界面概览
 
-<link-summary>An introduction to IntelliJ IDE layout and core UI components</link-summary>
+<link-summary>IntelliJ IDE 布局及核心 UI 组件简介</link-summary>
 
-By default, all IntelliJ-based IDEs use the following layout:
+默认情况下，所有基于 IntelliJ 的 IDE 均使用以下布局：
 
-<img src="ui_overview_main_window.png" alt="Main Window" width="1000"/>
+<img src="ui_overview_main_window.png" alt="主窗口" width="1000"/>
 
-The main application window of all IntelliJ-based IDEs by default includes the following parts:
-* [Main toolbar](#main-toolbar) at the top
-* [Stripes](#stripes) on the left and right sides that provide quick access to tool windows
-* [Tool windows](#tool-windows) that surround the editor on the right, left, and bottom
-* [Editor area](#editor-area)
-* [Status bar](#status-bar) at the bottom
+所有基于 IntelliJ 的 IDE 的主应用窗口默认包含以下部分：
+* [主工具栏](#main-toolbar) 位于顶部
+* [条带](#stripes) 位于左侧和右侧，提供对工具窗口的快速访问
+* [工具窗口](#tool-windows) 环绕编辑器的右侧、左侧和底部
+* [编辑区域](#editor-area)
+* [状态栏](#status-bar) 位于底部
 
 
-IntelliJ Platform also provides the following container elements:
-* [Dialogs](#dialogs)
-* [Popups](#popups)
-* [Notifications](#notifications)
-* [Context menus](#context-menus)
+IntelliJ 平台还提供了以下容器元素：
+* [对话框](#dialogs)
+* [弹出窗口](#popups)
+* [通知](#notifications)
+* [上下文菜单](#context-menus)
 
-See the full list of UI components in [](Components.topic).
+请参阅 [](Components.topic) 中的完整 UI 组件列表。
 
-## Main toolbar
-The main toolbar provides quick access to the most commonly used tools for managing the IDE and projects.
-The main toolbar is fully [customizable](https://www.jetbrains.com/help/idea/customize-actions-menus-and-toolbars.html#customize-main-toolbar),
-which means that the user may hide unnecessary widgets and buttons and add new ones.
+## 主工具栏 {id="main-toolbar"}
+主工具栏提供对管理 IDE 和项目最常用工具的快速访问。
+主工具栏是完全 [可定制](https://www.jetbrains.com/help/idea/customize-actions-menus-and-toolbars.html#customize-main-toolbar) 的，
+这意味着用户可以隐藏不需要的控件和按钮，并添加新的控件。
 
-<img src="ui_overview_main_toolbar.png" alt="Main toolbar" width="1000"/>
+<img src="ui_overview_main_toolbar.png" alt="主工具栏" width="1000"/>
 
-### Project widget
-A drop-down control that allows opening existing projects or creating new ones:
+### 项目小部件 {id="project-widget"}
+一个下拉控件，用于打开现有项目或创建新项目：
 
-<img src="ui_overview_project_widget.png" width="706" alt="Project widget"/>
+<img src="ui_overview_project_widget.png" width="706" alt="项目小部件"/>
 
-### VCS widget
-A drop-down control for managing VCS branches:
+### VCS 小部件 {id="vcs-widget"}
+一个用于管理 VCS 分支的下拉控件：
 
-<img src="ui_overview_vcs_widget.png" width="706" alt="VCS widget"/>
+<img src="ui_overview_vcs_widget.png" width="706" alt="VCS 小部件"/>
 
-### Run widget
-A drop-down control for choosing run configurations and buttons for running and debugging the code:
+### 运行小部件 {id="run-widget"}
+一个用于选择运行配置的下拉控件，以及用于运行和调试代码的按钮：
 
-<img src="ui_overview_run_widget.png" alt="Run widget" width="706"/>
+<img src="ui_overview_run_widget.png" alt="运行小部件" width="706"/>
 
-### Toolbar buttons
-The icon buttons that provide quick access to Search, Settings, and other important IDE features.
+### 工具栏按钮 {id="toolbar-buttons"}
+提供快速访问搜索、设置及其他重要 IDE 功能的图标按钮。
 
-<img src="ui_overview_main_toolbar_buttons.png" alt="Main toolbar buttons" width="706"/>
+<img src="ui_overview_main_toolbar_buttons.png" alt="主工具栏按钮" width="706"/>
 
-### Main menu (on Windows and Linux)
-On Windows and Linux, the toolbar also includes the Hamburger button:
+### 主菜单（在 Windows 和 Linux 上） {id="main-menu-on-windows-and-linux"}
+在 Windows 和 Linux 上，工具栏还包含汉堡按钮：
 
-<img src="ui_overview_main_toolbar_windows.png" alt="Main toolbar on Windows" width="1000"/>
+<img src="ui_overview_main_toolbar_windows.png" alt="Windows 系统上的主工具栏" width="1000"/>
 
-On clicking the Hamburger button, the menu items are shown on the right:
+点击汉堡按钮后，菜单项会显示在右侧：
 
-<img src="ui_overview_main_toolbar_windows_expanded.png" alt="Main menu expanded" width="1000"/>
+<img src="ui_overview_main_toolbar_windows_expanded.png" alt="主菜单展开" width="1000"/>
 
-The user can also opt for showing the menu above the toolbar:
+用户也可以选择将菜单显示在工具栏上方：
 
-<img src="ui_overview_main_toolbar_windows_expanded_dark_down.png" alt="Main menu expanded on a separate line" width="1000"/>
+<img src="ui_overview_main_toolbar_windows_expanded_dark_down.png" alt="主菜单在单独一行上展开" width="1000"/>
 
 
-## Tool windows
-Tool windows are the panes inside the main application window that serve for solving different tasks,
-for example, navigating through the project files in the Project tool window or working with Terminal in the
-Terminal tool window:
+## 工具窗口 {id="tool-windows"}
+工具窗口是主应用程序窗口内的面板，用于解决不同任务，
+例如，在项目工具窗口中导航项目文件，或在终端工具窗口中使用终端：
+终端工具窗口：
 
-<img src="ui_overview_tool_window.png" alt="Terminal tool window" width="706"/>
+<img src="ui_overview_tool_window.png" alt="终端工具窗口" width="706"/>
 
-See more in [Tool windows](tool_window.md).
+详情请参阅 [工具窗口](tool_window.md)。
 
-## Stripes
+## 条带 {id="stripes"}
 
-The left and right sides of the main window feature vertical stripes containing tool window buttons.
-These appear as icons by default but can be configured to display tool window names beneath them:
+主窗口的左右两侧包含垂直条带，其中包含工具窗口按钮。
+默认情况下这些按钮以图标形式显示，但可以配置为在图标下方显示工具窗口名称：
 
-<img src="ui_overview_stripes.png" alt="Stripes" width="706"/>
+<img src="ui_overview_stripes.png" alt="条带" width="706"/>
 
-See more in [Show and hide tool windows names](https://www.jetbrains.com/help/idea/tool-windows.html#show_or_hide_tool_window_names).
+详情请参阅 [显示和隐藏工具窗口名称](https://www.jetbrains.com/help/idea/tool-windows.html#show_or_hide_tool_window_names)。
 
-## Editor area
+## 编辑区域 {id="editor-area"}
 
-Editor area is the main working area in IntelliJ IDEs that is used to write, read, and modify code:
+编辑器区域是 IntelliJ IDE 中用于编写、阅读和修改代码的主要工作区域：
 
-<img src="ui_overview_editor.png" alt="Editor" width="1000"/>
+<img src="ui_overview_editor.png" alt="编辑器" width="1000"/>
 
-### Code editor
+### 代码编辑器 {id="code-editor"}
 
-The IntelliJ code editor provides highlighting, navigation, refactorings, and other powerful code insights features.
-See implementation details in [Editor basics](editor_basics.md).
+IntelliJ 代码编辑器提供高亮显示、导航、重构以及其他强大的代码洞察功能。
+有关实现细节，请参阅 [编辑器基础功能](editor_basics.md)。
 
-### Editor tabs
+### 编辑器选项卡 {id="editor-tabs"}
 
-Tabs display the file name and extension.
-They can be [pinned](https://www.jetbrains.com/help/idea/using-code-editor.html#pin-or-unpin-a-tab), [opened in separate windows](https://www.jetbrains.com/help/idea/using-code-editor.html#detach_tab) or in a [split view](https://www.jetbrains.com/help/idea/using-code-editor.html#split_screen).
+选项卡显示文件名和扩展名。
+它们可以是 [固定显示](https://www.jetbrains.com/help/idea/using-code-editor.html#pin-or-unpin-a-tab)、[在独立窗口中打开](https://www.jetbrains.com/help/idea/using-code-editor.html#detach_tab) 或在 [分屏视图](https://www.jetbrains.com/help/idea/using-code-editor.html#split_screen) 中。
 
-<img src="ui_overview_tabs.png" alt="Editor tabs" width="706"/>
+<img src="ui_overview_tabs.png" alt="编辑器选项卡" width="706"/>
 
-See more details on working with tabs in the editor in [Editor tabs](https://www.jetbrains.com/help/idea/using-code-editor.html#manage_tabs).
-For UI component reference, go to [Tabs](tabs.md).
+有关编辑器中选项卡操作的更多细节，请参阅 [编辑器选项卡](https://www.jetbrains.com/help/idea/using-code-editor.html#manage_tabs)。
+如需 UI 组件参考，请参阅 [选项卡](tabs.md)。
 
-### Inspection widget
-A small control in the top-right corner of the editor shows the number of errors, warnings, and typos and allows navigating to the detailed view in the Project tool window.
+### 检查小部件 {id="inspection-widget"}
+编辑器右上角的小控件显示错误、警告和拼写错误的数量，并允许导航到项目工具窗口中的详细视图。
 
-<img src="ui_overview_inspection_widget.png" alt="Inspection widget" width="706"/>
+<img src="ui_overview_inspection_widget.png" alt="检查小部件" width="706"/>
 
-See more in [File and project analysis](https://www.jetbrains.com/help/idea/file-and-project-analysis.html#analysis-current-file).
+详情请参阅 [文件和项目分析](https://www.jetbrains.com/help/idea/file-and-project-analysis.html#analysis-current-file)。
 
-### Gutter
-A vertical area along the left side of the editor that provides important information and action icons within easy reach.
-It shows line numbers and buttons for folding, navigating, and running and debugging code along with VCS stripes and other controls.
+### 编辑器边栏（Gutter） {id="gutter"}
+编辑器左侧的垂直区域，提供重要信息和操作图标，便于快速访问。
+显示行号以及折叠、导航和运行及调试代码的按钮，以及版本控制（VCS）条带和其他控件。
 
-<img src="ui_overview_gutter.png" alt="Editor gutter" width="706"/>
+<img src="ui_overview_gutter.png" alt="编辑器边距" width="706"/>
 
-See more in [Editor gutter](https://www.jetbrains.com/help/idea/editor-gutter.html).
+详情请参阅 [编辑器边距](https://www.jetbrains.com/help/idea/editor-gutter.html)。
 
-### Inlays
+### 内联提示 {id="inlays"}
 
-Hints that show additional information like parameter types or variable values and interactive controls for showing annotations, usages, and more.
+提示信息，显示额外内容如参数类型或变量值，并提供交互控件以显示注解、使用情况等。
 
-<img src="ui_overview_inlays.png" alt="Inlays" width="706"/>
+<img src="ui_overview_inlays.png" alt="内联提示" width="706"/>
 
-See more in [implementation details](inlay_hints.md) and [user guidelines](https://www.jetbrains.com/help/idea/inlay-hints.html).
+请参阅 [实现细节](inlay_hints.md) 和 [用户指南](https://www.jetbrains.com/help/idea/inlay-hints.html)。
 
-### Floating toolbar
-A small toolbar that appears when the user selects a code fragment in the editor.
-It contains buttons and controls for the most popular actions relevant in the current context,
-such as quick fixes, AI-actions, basic refactorings, and code-formatting options:
+### 浮动工具栏 {id="floating-toolbar"}
+当用户在编辑器中选择一段代码时出现的小工具栏。
+包含当前上下文中最常用操作的按钮和控件。
+例如快速修复、AI 操作、基础重构以及代码格式化选项：
 
-<img src="ui_overview_floating_toolbar.png" alt="Floating toolbar" width="706"/>
+<img src="ui_overview_floating_toolbar.png" alt="浮动工具栏" width="706"/>
 
-See more in [Floating toolbar](https://www.jetbrains.com/help/idea/working-with-source-code.html#floating_toolbar).
+详情请参阅 [浮动工具栏](https://www.jetbrains.com/help/idea/working-with-source-code.html#floating_toolbar)。
 
-## Status bar
+## 状态栏 {id="status-bar"}
 
-The status bar on the bottom of the main window displays information on the current state of the project and the IDE as well as the path to the currently opened file:
+主窗口底部的状态栏显示项目和 IDE 当前状态以及当前打开文件的路径信息：
 
-<img src="ui_overview_status_bar.png" alt="Status bar" width="706"/>
+<img src="ui_overview_status_bar.png" alt="状态栏" width="706"/>
 
-### Navigation bar
-The left part of the status bar by default is occupied by the navigation bar that is a compact alternative for the Project tool window.
-It shows a path to the selected file and allows the user to go to other files and directories using this path:
+### 导航栏 {id="navigation-bar"}
+状态栏左侧默认由导航栏占据，这是项目工具窗口的紧凑替代方案。
+它显示所选文件的路径，并允许用户通过该路径跳转到其他文件和目录：
 
-<img src="ui_overview_navigation_bar.png" alt="Navigation bar" width="706"/>
+<img src="ui_overview_navigation_bar.png" alt="导航栏" width="706"/>
 
-### Status bar widgets
-The right part of the status bar contains status bar widgets which show statuses of various IDE and project settings and provide actions for changing these settings.
-For example, the indent widget shows the number of spaces for code formatting in the current file and allows users to change this number:
+### 状态栏组件 {id="status-bar-widgets"}
+状态栏右侧包含状态栏组件，用于显示各种 IDE 和项目设置的状态，并提供修改这些设置的操作。
+例如，缩进组件显示当前文件代码格式化使用的空格数，并允许用户更改该数值：
 
-<img src="ui_overview_status_bar_widget.png" alt="Status bar widget" width="706"/>
+<img src="ui_overview_status_bar_widget.png" alt="状态栏组件" width="706"/>
 
-See more information on status bar widgets implementation in [Status Bar Widgets](status_bar_widgets.md).
+请参阅关于状态栏小部件实现的更多详细信息在 [状态栏组件](status_bar_widgets.md)。
 
-## Dialogs
+## 对话框 {id="dialogs"}
 
-In the IntelliJ Platform, dialogs are modal windows that appear over the main application screen and require user actions to proceed.
-The dialogs might be used for different purposes, such as setting up the IDE and projects, creating new instances, asking for confirmations, and so on.
+在 IntelliJ 平台中，对话框是模态窗口，会覆盖主应用程序屏幕，并需要用户操作才能继续。
+对话框可能用于不同的目的，例如设置 IDE 和项目、创建新实例、请求确认等。
 
-### Dialog examples
+### 对话框示例 {id="dialog-examples"}
 
-Settings:
+设置：
 
-<img src="ui_overview_settings.png" alt="Settings dialog" width="706"/>
+<img src="ui_overview_settings.png" alt="设置对话框" width="706"/>
 
-Welcome screen:
+欢迎屏幕：
 
-<img src="ui_overview_welcome_screen.png" alt="Welcome screen" width="706"/>
+<img src="ui_overview_welcome_screen.png" alt="欢迎屏幕" width="706"/>
 
-New project wizard:
+新项目向导：
 
-<img src="ui_overview_new_project.png" alt="New project wizard" width="706"/>
+<img src="ui_overview_new_project.png" alt="新项目向导" width="706"/>
 
 
-## Popups
+## 弹出窗口 {id="popups"}
 
-A popup is a lightweight window that appears above the application screen.
-Unlike the dialogs, popups do not have the standard OS title bar and are usually dismissed by clicking outside.
+弹出窗口是一种轻量级窗口，会出现在应用程序屏幕之上。
+与对话框不同，弹出窗口没有标准的 OS 标题栏，通常通过点击外部区域关闭。
 
-### Popup examples
+### 弹出窗口示例 {id="popup-examples"}
 
-Completion popup:
+补全弹出窗口：
 
-<img src="ui_overview_completion.png" alt="Completion popup" width="706"/>
+<img src="ui_overview_completion.png" alt="补全弹出框" width="706"/>
 
-Documentation popup:
+文档弹出窗口：
 
-<img src="ui_overview_documentation.png" alt="Documentation popup" width="706"/>
+<img src="ui_overview_documentation.png" alt="文档弹出框" width="706"/>
 
 
-## Notifications
+## 通知 {id="notifications"}
 
-In IntelliJ Platform, different components are used to inform users about various events and status changes, depending on the severity and context of the message.
+在 IntelliJ 平台中，不同的组件会根据消息的严重程度和上下文，向用户传达各种事件和状态变更。
 
-### Balloons
+### 气泡提示 {id="balloons"}
 
-[Notification balloons](balloon.md) inform users on the events or system states related to a project or IDE:
+[通知气泡](balloon.md) 用于向用户提示与项目或 IDE 相关的事件或系统状态：
 
-<img src="ui_overview_balloon.png" alt="Notification balloon" width="706"/>
+<img src="ui_overview_balloon.png" alt="通知气泡" width="706"/>
 
-### Alerts
+### 提示 {id="alerts"}
 
-Alerts are modal windows that draw the user's attention to crucial information or ask for confirmation before proceeding:
+提示是模态窗口，会吸引用户的注意力，以传达关键信息或在继续之前要求确认：
 
-<img src="ui_overview_alert.png" alt="Alert" width="706"/>
+<img src="ui_overview_alert.png" alt="提示" width="706"/>
 
-### Banners
-[Banners](banner.md) appear on top of the editor or in tool windows.
-They inform the user about the state of a specific context and suggest context-related actions and quick fixes.
+### 提示横幅 {id="banners"}
+[提示横幅](banner.md) 出现在编辑器上方或工具窗口中。
+它们告知用户特定上下文的状态，并建议与该上下文相关的操作和快速修复。
 
-<img src="ui_overview_banner.png" alt="Banner" width="706"/>
+<img src="ui_overview_banner.png" alt="顶部横幅" width="706"/>
 
-## Context menus
+## 上下文菜单 {id="context-menus"}
 
-Context menus list actions available in the current context and open on right-click:
+上下文菜单列出当前上下文可用的操作，并在右键点击时打开：
 
-<img src="ui_overview_menu.png" alt="Context menu" width="706"/>
+<img src="ui_overview_menu.png" alt="上下文菜单" width="706"/>

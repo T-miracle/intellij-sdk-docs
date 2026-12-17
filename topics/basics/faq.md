@@ -1,6 +1,6 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 插件开发常见问题
+# 插件开发常见问题解答
 
 <link-summary>插件开发中有关 XML、重构和编辑器的常见问题。</link-summary>
 

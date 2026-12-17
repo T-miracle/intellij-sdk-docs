@@ -1,18 +1,18 @@
 <!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Testing a Custom Language Plugin
+# 测试自定义语言插件
 
-<link-summary>Tutorial demonstrating how to develop tests for custom language plugin features.</link-summary>
+<link-summary>演示如何为自定义语言插件功能开发测试。</link-summary>
 
-> Please see [](testing_plugins.md) for a general introduction.
+> 请参阅 [](testing_plugins.md) 以获取一般性介绍。
 >
 {style="note"}
 
-This tutorial demonstrates how to write and run automated tests for a custom language plugin.
+本教程演示如何编写和运行自定义语言插件的自动化测试。
 
-As an example, the plugin implemented in the [Custom Language Support Tutorial](custom_language_support_tutorial.md) is used to demonstrate functional test development.
+以 [自定义语言支持教程](custom_language_support_tutorial.md) 中实现的插件为例，演示功能测试的开发。
 
-> Corresponding parts are linked under **Tested Functionality** on top of each page in this tutorial.
+> 每页顶部的“测试功能”部分会链接对应的内容。
 >
 
 * [](tests_prerequisites.md)

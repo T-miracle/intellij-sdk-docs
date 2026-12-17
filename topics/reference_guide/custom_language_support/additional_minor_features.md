@@ -1,232 +1,232 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
-# Additional Minor Features
+# 其他辅助功能
 
-<link-summary>Additional minor features for custom languages.</link-summary>
+<link-summary>为自定义语言添加的额外次要功能。</link-summary>
 
-A number of commonly used minor features are listed in the following format:
+以下格式列出了若干常用次要功能：
 
-_EP: `fully.qualified.extensionPointName`_ — Extension Point Name (must be specified in <path>[plugin.xml](plugin_configuration_file.md)</path>).
-Click to browse usages in existing implementations of open-source plugins.
+_EP: `fully.qualified.extensionPointName`_ — 扩展点名称（必须在 <path>[plugin.xml](plugin_configuration_file.md)</path> 中指定）。
+点击以浏览开源插件现有实现中的使用情况。
 
-_`com.extensionPoint.class`_ _description text_ — Extension Point class/interface to provide functionality
+_`com.extensionPoint.class`_ _描述文本_ — 提供功能的扩展点类/接口
 
-> See also [](intellij_platform_extension_point_list.md) to discover more Language-related Extension Points as well as the general guide [](explore_api.md).
+> 参阅 [](intellij_platform_extension_point_list.md) 以发现更多与语言相关的扩展点，以及通用指南 [](explore_api.md)。
 >
-{title="Locating more Language EPs"}
+{title="查找更多语言相关的扩展点"}
 
-## Editing
+## 编辑 {id="editing"}
 
-### Brace Matching
+### 大括号匹配 {id="brace-matching"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.lang.braceMatcher"/></include>
 
 [`PairedBraceMatcher`](%gh-ic%/platform/analysis-api/src/com/intellij/lang/PairedBraceMatcher.java)
-returns an array of brace pairs ([`BracePair`](%gh-ic%/platform/analysis-api/src/com/intellij/lang/BracePair.java)) specifying the characters for the opening and closing braces and the lexer token types for these characters.
-(In principle, it is possible to return multi-character tokens, like "begin" and "end", as the start and end tokens of a brace pair.
-The IDE will match such braces, but the highlighting for such braces will not be entirely correct.)
+返回一个大括号对数组（[`BracePair`](%gh-ic%/platform/analysis-api/src/com/intellij/lang/BracePair.java)），指定开闭括号的字符以及这些字符对应的词法分析器标记类型。
+（原则上，可以返回多字符标记，例如 "begin" 和 "end"，作为一对大括号的起始和结束标记。
+IDE 会匹配这些大括号，但它们的高亮显示可能不完全正确。
 
-Certain types of braces can be marked as structural.
-Structural braces have higher priority than regular braces: they are matched with each other even if there are unmatched braces of different types between them.
-An opening non-structural brace is not matched with a closing one if one of them is inside a pair of matched structural braces and another is outside.
-See also [](#recognizing-complex-multi-block-expressions).
+某些类型的大括号可以被标记为结构型。
+结构型大括号的优先级高于普通大括号：即使它们之间存在未匹配的其他类型大括号，它们也会相互匹配。
+如果一个非结构型开括号位于一对匹配的结构型大括号内部，而另一个闭括号位于外部，则该开括号不会与该闭括号匹配。
+参阅 [](#recognizing-complex-multi-block-expressions)。
 
-#### "Heavy" Brace Matching
+#### “重型”大括号匹配 {id="heavy-brace-matching"}
 
 <primary-label ref="2022.3"/>
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.heavyBracesHighlighter"/></include>
 
-If the brace matching is "too heavy" and should not be executed in [EDT](threading_model.md), implement
+如果括号匹配逻辑“过于复杂”且不应在 [EDT](threading_model.md) 中执行，请实现
 [`HeavyBraceHighlighter`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/highlighting/HeavyBraceHighlighter.java).
 
-### Quote Handling
+### 引号处理 {id="quote-handling"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.lang.quoteHandler"/></include>
 
-To support the <control>Insert pair quote</control> feature, provide [`QuoteHandler`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/editorActions/QuoteHandler.java).
-In most cases, [`SimpleTokenSetQuoteHandler`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/editorActions/SimpleTokenSetQuoteHandler.java) base implementation will be suitable.
+为了支持 <control>Insert pair quote</control> 功能，需提供 [`QuoteHandler`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/editorActions/QuoteHandler.java)。
+在大多数情况下，[`SimpleTokenSetQuoteHandler`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/editorActions/SimpleTokenSetQuoteHandler.java) 的基础实现是合适的。
 
-### Comment Code
+### 注释代码 {id="comment-code"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.lang.commenter"/></include>
 
-[`Commenter`](%gh-ic%/platform/core-api/src/com/intellij/lang/Commenter.java) returns the prefix for the line comment, and the prefix and suffix for the block comment if supported by the language.
-For more complex logic, use [`SelfManagingCommenter`](%gh-ic%/platform/core-api/src/com/intellij/codeInsight/generation/SelfManagingCommenter.java).
+[`Commenter`](%gh-ic%/platform/core-api/src/com/intellij/lang/Commenter.java) 返回行注释的前缀，以及如果语言支持，则返回块注释的前缀和后缀。
+对于更复杂的逻辑，使用 [`SelfManagingCommenter`](%gh-ic%/platform/core-api/src/com/intellij/codeInsight/generation/SelfManagingCommenter.java)。
 
-- [Custom Language Support Tutorial: Commenter](commenter.md)
+- [自定义语言支持教程：Commenter](commenter.md)
 
-### Code Folding
+### 代码折叠 {id="code-folding"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.lang.foldingBuilder"/></include>
 
-[`FoldingBuilder`](%gh-ic%/platform/core-api/src/com/intellij/lang/folding/FoldingBuilder.java) returns the list of foldable text ranges (as an array of [`FoldingDescriptor`](%gh-ic%/platform/core-api/src/com/intellij/lang/folding/FoldingDescriptor.java) objects), the replacement text which is shown for each range when it is folded, and the default state of each folding region (folded or unfolded).
+[`FoldingBuilder`](%gh-ic%/platform/core-api/src/com/intellij/lang/folding/FoldingBuilder.java) 返回可折叠文本范围的列表（作为 [`FoldingDescriptor`](%gh-ic%/platform/core-api/src/com/intellij/lang/folding/FoldingDescriptor.java) 对象的数组），每个范围折叠时显示的替换文本，以及每个折叠区域的默认状态（折叠或展开）。
 
-- [Custom Language Support Tutorial: Folding Builder](folding_builder.md)
+- [自定义语言支持教程：Folding Builder](folding_builder.md)
 
-### Join Lines
+### 合并行 {id="join-lines"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.joinLinesHandler"/></include>
 
-[`JoinLinesHandlerDelegate`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/editorActions/JoinLinesHandlerDelegate.java) allows extending support smart/semantic <ui-path>Edit | Join Lines</ui-path> (e.g., String literal split on multiple lines).
+[`JoinLinesHandlerDelegate`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/editorActions/JoinLinesHandlerDelegate.java) 允许扩展对智能/语义化 <ui-path>Edit | Join Lines</ui-path>（例如字符串字面量在多行上拆分）的支持。
 
-### Smart Enter
+### 智能回车 {id="smart-enter"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.lang.smartEnterProcessor"/></include>
 
-[`SmartEnterProcessor`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/editorActions/smartEnter/SmartEnterProcessor.java) handles <ui-path>Edit | Complete Statement</ui-path> (e.g., autocomplete missing semicolon/parentheses).
+[`SmartEnterProcessor`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/editorActions/smartEnter/SmartEnterProcessor.java) 处理 <ui-path>Edit | Complete Statement</ui-path>（例如自动补全缺失的分号/括号）。
 
-### Move Element Left/Right
+### 移动元素左/右 {id="move-element-leftright"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.moveLeftRightHandler"/></include>
 
-Return children of the given element from [`MoveElementLeftRightHandler`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/editorActions/moveLeftRight/MoveElementLeftRightHandler.java) for <ui-path>Code | Move Element Left|Right</ui-path>, e.g., method call parameters.
-Alternatively, implement [`PsiListLikeElement`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiListLikeElement.java) in the PSI element.
+从 [`MoveElementLeftRightHandler`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/editorActions/moveLeftRight/MoveElementLeftRightHandler.java) 中返回给定元素的子元素，用于 <ui-path>Code | Move Element Left|Right</ui-path>、例如、方法调用参数。
+另一种方式是在 PSI 元素中实现 [`PsiListLikeElement`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiListLikeElement.java)。
 
-### Move Statements Up and Down in the Editor
+### 在编辑器中上移和下移语句 {id="move-statements-up-and-down-in-the-editor"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.statementUpDownMover"/></include>
 
 [`StatementUpDownMover`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/editorActions/moveUpDown/StatementUpDownMover.java)
-allows for customizing the behavior of moving statements up and down.
-This can be used to keep code syntactically correct when moving code in the editor, e.g., when moving a variable declaration.
+允许自定义将语句向上和向下移动的行为。
+可用于在编辑器中移动代码时保持代码语法正确，例如特别是在移动变量声明时。
 
-### Splitting and Joining List Constructs
+### 列表构造的拆分与合并 {id="splitting-and-joining-list-constructs"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.listSplitJoinContext"/></include>
 
 [`ListSplitJoinContext`](%gh-ic%/platform/lang-impl/src/com/intellij/openapi/editor/actions/lists/ListSplitJoinContext.kt)
-needs to be implemented to define the exact behavior of splitting and joining list-like constructs in a language.
-The UI will show implementations of this EP as an [intention action](https://www.jetbrains.com/help/idea/intention-actions.html) at appropriate locations.
-Developers can use the abstract classes in
+需要实现以定义语言中列表类构造的拆分和合并的具体行为。
+界面将在适当位置显示该扩展点的实现作为 [意图操作](https://www.jetbrains.com/help/idea/intention-actions.html)。
+开发者可以使用中的抽象类
 [`DefaultListSplitJoinContext`](%gh-ic%/platform/lang-impl/src/com/intellij/openapi/editor/actions/lists/DefaultListSplitJoinContext.kt)
-for their implementation.
+用于其实现。
 
 - [`XmlAttributesSplitJoinContext`](%gh-ic%/xml/impl/src/com/intellij/codeInsight/intentions/XmlAttributesSplitJoinContext.kt)
 
-### Recognizing Complex Multi-Block Expressions
+### 识别复杂多块表达式 {id="recognizing-complex-multi-block-expressions"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.codeBlockSupportHandler"/></include>
 
 [`CodeBlockSupportHandler`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/highlighting/CodeBlockSupportHandler.java)
-allows providing text ranges for more complex code blocks like, e.g., in `if`/`elsif`/`else` blocks.
-It is used to highlight markers and keywords if one is under the cursor, and for navigation to the beginning/end of blocks.
-See also [](#brace-matching).
+允许为更复杂的代码块（如，例如）提供文本范围，例如在 `if`/`elsif`/`else` 块中。
+用于在光标位于其下时突出显示标记和关键字，并用于导航到块的开始/结束位置。
+参阅 [](#brace-matching)。
 
-## Highlighting
+## 高亮显示 {id="highlighting"}
 
-### Reference Injection
+### 引用注入 {id="reference-injection"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.referenceInjector"/></include>
 
-[`ReferenceInjector`](%gh-ic%/platform/analysis-api/src/com/intellij/psi/injection/ReferenceInjector.java) allows users to inject pre-defined references (e.g., "Encoding", "File Reference") into `PsiLanguageInjectionHost` elements (IntelliLang plugin required).
+[`ReferenceInjector`](%gh-ic%/platform/analysis-api/src/com/intellij/psi/injection/ReferenceInjector.java) 允许用户将预定义的引用（例如"编码"，"文件引用"）注入到 `PsiLanguageInjectionHost` 元素中（IntelliLang 插件需要）。
 
-### Prevent Error Highlighting of Files
+### 防止文件错误高亮 {id="prevent-error-highlighting-of-files"}
 
-EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.problemHighlightFilter"/></include>, <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.problemFileHighlightFilter"/></include>
+扩展点：<include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.problemHighlightFilter"/></include>，<include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.problemFileHighlightFilter"/></include>
 
 [`ProblemHighlightFilter`](%gh-ic%/platform/analysis-api/src/com/intellij/codeInsight/daemon/ProblemHighlightFilter.java)
-and the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.problemFileHighlightFilter"/></include>
-(which implements [`Condition<VirtualFile>`](%gh-ic%/platform/util/src/com/intellij/openapi/util/Condition.java))
-are used to filter out files that should not be error-highlighted because they are, e.g., outside the current project scope.
-Note that these filters should be permissive and only prevent highlighting for files that are absolutely known to be outside the scope.
+以及 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.problemFileHighlightFilter"/></include>
+（实现 [`Condition<VirtualFile>`](%gh-ic%/platform/util/src/com/intellij/openapi/util/Condition.java)）
+用于排除不应高亮显示错误的文件，例如当前项目作用域之外的文件。
+这些过滤器应尽量宽松，只排除确定在作用域之外的文件。
 
-### Semantic Highlight Usages
+### 语义高亮用法 {id="semantic-highlight-usages"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.highlightUsagesHandlerFactory"/></include>
 
-[`HighlightUsagesHandlerFactory`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/highlighting/HighlightUsagesHandlerFactory.java) allows highlighting e.g., Exit Points or Exceptions.
-Can be [](indexing_and_psi_stubs.md#DumbAwareAPI) (2024.3+).
+[`HighlightUsagesHandlerFactory`](%gh-ic%/platform/lang-impl/src/com/intellij/codeInsight/highlighting/HighlightUsagesHandlerFactory.java) 允许高亮 例如、退出点或异常。
+可以在 [](indexing_and_psi_stubs.md#DumbAwareAPI) 中启用（2024.3+）。
 
-## Navigation
+## 导航 {id="navigation"}
 
-### Context Info
+### 上下文信息 {id="context-info"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.declarationRangeHandler"/></include>
 
-[`DeclarationRangeHandler`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hint/DeclarationRangeHandler.java) provides <ui-path>View | Context Info</ui-path> for custom languages with structure view implementation based on a [`TreeBasedStructureViewBuilder`](%gh-ic%/platform/editor-ui-api/src/com/intellij/ide/structureView/TreeBasedStructureViewBuilder.java).
+[`DeclarationRangeHandler`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/hint/DeclarationRangeHandler.java) 为基于 [`TreeBasedStructureViewBuilder`](%gh-ic%/platform/editor-ui-api/src/com/intellij/ide/structureView/TreeBasedStructureViewBuilder.java) 的自定义语言提供 <ui-path>View | Context Info</ui-path>。
 
-### Breadcrumbs
+### 路径面包屑 {id="breadcrumbs"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.breadcrumbsInfoProvider"/></include>
 
 [`BreadcrumbsProvider`](%gh-ic%/platform/editor-ui-api/src/com/intellij/ui/breadcrumbs/BreadcrumbsProvider.java)
-allows for language-specific [breadcrumbs](https://www.jetbrains.com/help/idea/navigating-through-the-source-code.html#editor_breadcrumbs).
-[Sticky Lines](https://www.jetbrains.com/help/idea/sticky-lines.html) feature also uses this data.
+支持语言特定的 [面包屑](https://www.jetbrains.com/help/idea/navigating-through-the-source-code.html#editor_breadcrumbs)。
+[粘性行](https://www.jetbrains.com/help/idea/sticky-lines.html) 功能也使用这些数据。
 
-## IDE Integration
+## IDE 集成 {id="ide-integration"}
 
-### TODO View
+### 待办事项视图 {id="todo-view"}
 
-[`ParserDefinition.getCommentTokens()`](%gh-ic%/platform/core-api/src/com/intellij/lang/ParserDefinition.java) must return the set of tokens treated as comments to populate the <control>TODO</control> tool window.
+[`ParserDefinition.getCommentTokens()`](%gh-ic%/platform/core-api/src/com/intellij/lang/ParserDefinition.java) 必须返回被视为注释的标记集合，以填充 <control>TODO</control> 工具窗口。
 
-### Color Preview/Chooser
+### 颜色预览/选择器 {id="color-previewchooser"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.colorProvider"/></include>
 
-[`ElementColorProvider`](%gh-ic%/platform/lang-api/src/com/intellij/openapi/editor/ElementColorProvider.java) renders a gutter icon for an element containing color information.
+[`ElementColorProvider`](%gh-ic%/platform/lang-api/src/com/intellij/openapi/editor/ElementColorProvider.java) 为包含颜色信息的元素渲染一个边栏图标。
 
-### File Includes
+### 文件包含 {id="file-includes"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.include.provider"/></include>
 
-[`FileIncludeProvider`](%gh-ic%/platform/lang-api/src/com/intellij/psi/impl/include/FileIncludeProvider.java) provides information about _include_ statements resolving to files (e.g., `<xi:include>` in XML).
-Including/included files can then be obtained via [`FileIncludeManager`](%gh-ic%/platform/lang-api/src/com/intellij/psi/impl/include/FileIncludeManager.java).
+[`FileIncludeProvider`](%gh-ic%/platform/lang-api/src/com/intellij/psi/impl/include/FileIncludeProvider.java) 提供关于解析为文件的_include_语句的信息（例如 XML 中的 `<xi:include>`）。
+包含/被包含的文件可通过 [`FileIncludeManager`](%gh-ic%/platform/lang-api/src/com/intellij/psi/impl/include/FileIncludeManager.java) 获取。
 
-### Plain Text Completion
+### 纯文本补全 {id="plain-text-completion"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.completion.plainTextSymbol"/></include>
 
 [`PlainTextSymbolCompletionContributor`](%gh-ic%/platform/lang-api/src/com/intellij/codeInsight/completion/PlainTextSymbolCompletionContributor.java)
-provides a simple way to extract lookup elements from a file so that users have completion available in, e.g., plain text editors like VCS commit messages.
+提供一种简单方式，从文件中提取查找元素，以便用户在 例如、纯文本编辑器（如 VCS 提交信息）中获得补全功能。
 
-### Reader Mode
+### 阅读模式 {id="reader-mode"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.readerModeMatcher"/></include>
 
 [`ReaderModeMatcher`](%gh-ic%/platform/editor-ui-api/src/com/intellij/codeInsight/actions/ReaderModeMatcher.kt)
-provides a way to decide if files are shown in the correct mode: reader mode vs. normal editor mode.
-Please see [the documentation](https://www.jetbrains.com/help/idea/reader-mode.html) to get familiar with reader mode.
+提供一种方式，决定文件是以正确模式显示：阅读模式还是正常编辑模式。
+请参阅 [文档说明](https://www.jetbrains.com/help/idea/reader-mode.html) 以熟悉阅读模式。
 
-### Provide Fully Qualified Names (FQN) for Elements
+### 为元素提供完全限定名称（FQN） {id="provide-fully-qualified-names-fqn-for-elements"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.qualifiedNameProvider"/></include>
 
 [`QualifiedNameProvider`](%gh-ic%/platform/refactoring/src/com/intellij/ide/actions/QualifiedNameProvider.java)
-provides features like copying and pasting references of FQN for, e.g., classes, functions, or methods.
-Therefore, the `QualifiedNameProvider` implementation needs to provide logic to convert from and to FQN.
+提供复制和粘贴 FQN 引用的功能，例如 例如、类、函数或方法。
+因此，`QualifiedNameProvider` 的实现需要提供从 FQN 转换为 FQN 以及反之的逻辑。
 
-### Customized "Copy Path"
+### 自定义“复制路径” {id="customized-copy-path"}
 
-Extend from [`CopyPathProvider`](%gh-ic%/platform/lang-impl/src/com/intellij/ide/actions/CopyPathProvider.kt)
-[action](action_system.md) (or `DumbAwareCopyPathProvider` if [no indexes are needed](indexing_and_psi_stubs.md#DumbAwareAPI))
-and return a custom (language-specific) path from `getPathToElement()`.
-Register the action with the popup menu group `<add-to-group group-id="CopyReferencePopupGroup"/>`.
+继承自 [`CopyPathProvider`](%gh-ic%/platform/lang-impl/src/com/intellij/ide/actions/CopyPathProvider.kt)
+[操作](action_system.md)（或 `DumbAwareCopyPathProvider` 如果 [无需索引](indexing_and_psi_stubs.md#DumbAwareAPI)）
+并返回一个自定义（语言特定）的路径，来自 `getPathToElement()`。
+将该操作注册到弹出菜单组 `<add-to-group group-id="CopyReferencePopupGroup"/>` 中。
 
 - [`CopyRepositoryRootPathProvider`](%gh-ic%/plugins/git4idea/backend/src/actions/CopyRepositoryRootPathProvider.kt)
 
-### Label Files as Test Files
+### 标记文件为测试文件 {id="label-files-as-test-files"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.testSourcesFilter"/></include>
 
 [`TestSourcesFilter`](%gh-ic%/platform/projectModel-api/src/com/intellij/openapi/roots/TestSourcesFilter.java)
-allows for telling the IDE that a file is a test file; even it's not located in a directory marked as test root.
-This can be used in situations where test files are located next to source files.
-If these files can be distinguished either by filename or content from source files, implementing this EP will mark them as test files for the IDE.
+允许 IDE 识别某个文件为测试文件，即使它不在标记为测试根目录的目录中。
+这在测试文件位于源文件旁边时非常有用。
+如果这些文件可以通过文件名或内容与源文件区分开来，实现此扩展点将使 IDE 将它们标记为测试文件。
 
-## Refactoring
+## 重构 {id="refactoring"}
 
-### Naming Suggestions
+### 命名建议 {id="naming-suggestions"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.nameSuggestionProvider"/></include>
 
-[`NameSuggestionProvider`](%gh-ic%/platform/refactoring/src/com/intellij/refactoring/rename/NameSuggestionProvider.java) provides name suggestions for the given element, e.g., for [Rename refactoring](rename_refactoring.md).
+[`NameSuggestionProvider`](%gh-ic%/platform/refactoring/src/com/intellij/refactoring/rename/NameSuggestionProvider.java) 为给定元素提供名称建议，例如针对 [重命名重构](rename_refactoring.md)。
 
-### Suggesting Rename and Change Signature Refactorings
+### 建议重命名和修改签名的重构 {id="suggesting-rename-and-change-signature-refactorings"}
 
 EP: <include from="snippets.topic" element-id="epLink"><var name="ep" value="com.intellij.suggestedRefactoringSupport"/></include>
 
 [`SuggestedRefactoringSupport`](%gh-ic%/platform/lang-api/src/com/intellij/refactoring/suggested/SuggestedRefactoringSupport.kt)
-provides functionality for suggesting rename and change signature refactorings for custom languages.
+为自定义语言提供建议重命名和修改签名重构的功能。
 
 <include from="snippets.topic" element-id="missingContent"/>

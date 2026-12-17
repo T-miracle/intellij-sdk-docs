@@ -1,14 +1,14 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
-# 5. Syntax Highlighter and Color Settings Page
+# 5. 语法高亮和颜色设置页面
 
-<link-summary>Sample implementation of a syntax highlighter and color settings page allowing to edit Simple language syntax element colors.</link-summary>
+<link-summary>一个用于编辑 Simple 语言语法元素颜色的语法高亮和颜色设置页面的示例实现。</link-summary>
 
 <tldr>
 
-**Reference**: [](syntax_highlighting_and_error_highlighting.md)
+**引用**: [](syntax_highlighting_and_error_highlighting.md)
 
-**Code**: [`SimpleSyntaxHighlighter`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSyntaxHighlighter.java),
+**代码**：[`SimpleSyntaxHighlighter`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSyntaxHighlighter.java)，
 [`SimpleSyntaxHighlighterFactory`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSyntaxHighlighterFactory.java),
 [`SimpleColorSettingsPage`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleColorSettingsPage.java)
 
@@ -16,32 +16,32 @@
 
 <include from="language_and_filetype.md" element-id="custom_language_tutorial_header"></include>
 
-The first level of syntax highlighting is based on the lexer output, and is provided by `SyntaxHighlighter`.
-A plugin can also define color settings based on `ColorSettingPage` so the user can configure highlight colors.
+第一层语法高亮基于词法分析器输出，由 `SyntaxHighlighter` 提供。
+插件也可以基于 `ColorSettingPage` 定义颜色设置，使用户能够配置高亮颜色。
 
-## Define a Syntax Highlighter
+## 定义一个语法高亮器 {id="define-a-syntax-highlighter"}
 
-[`SimpleSyntaxHighlighter`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSyntaxHighlighter.java) extends [`SyntaxHighlighterBase`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/fileTypes/SyntaxHighlighterBase.java).
-As recommended in [Color Scheme Management](color_scheme_management.md#text-attribute-key-dependency), the Simple Language highlighting text attributes are specified as a dependency on one of standard IntelliJ Platform keys.
-For the Simple Language, define only one scheme.
+[`SimpleSyntaxHighlighter`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSyntaxHighlighter.java) 扩展了 [`SyntaxHighlighterBase`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/fileTypes/SyntaxHighlighterBase.java)。
+如 [颜色方案管理](color_scheme_management.md#text-attribute-key-dependency) 中所建议，Simple 语言的高亮文本属性被指定为对IntelliJ平台标准键之一的依赖。
+对于 Simple 语言，仅定义一个方案。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSyntaxHighlighter.java" include-symbol="SimpleSyntaxHighlighter"}
 
-### Define a Syntax Highlighter Factory
+### 定义一个语法高亮器工厂 {id="define-a-syntax-highlighter-factory"}
 
-The factory provides a standard way for the IntelliJ Platform to instantiate the syntax highlighter for Simple Language files.
-Here, [`SimpleSyntaxHighlighterFactory`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSyntaxHighlighterFactory.java)
-subclasses [`SyntaxHighlighterFactory`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/fileTypes/SyntaxHighlighterFactory.java).
+工厂为IntelliJ平台提供了一种标准方式，用于实例化 Simple 语言文件的语法高亮器。
+这里，[`SimpleSyntaxHighlighterFactory`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSyntaxHighlighterFactory.java)
+继承了 [`SyntaxHighlighterFactory`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/fileTypes/SyntaxHighlighterFactory.java)。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleSyntaxHighlighterFactory.java" include-symbol="SimpleSyntaxHighlighterFactory"}
 
-### Register the Syntax Highlighter Factory
+### 注册语法高亮工厂 {id="register-the-syntax-highlighter-factory"}
 
-Register the factory with the IntelliJ Platform in the plugin configuration file using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.syntaxHighlighterFactory"/></include>.
+在插件配置文件中使用 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.lang.syntaxHighlighterFactory"/></include> 将工厂注册到 IntelliJ 平台。
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -51,24 +51,24 @@ Register the factory with the IntelliJ Platform in the plugin configuration file
 </extensions>
 ```
 
-### Run the Project with Default Colors
+### 使用默认颜色运行项目 {id="run-the-project-with-default-colors"}
 
-Open the example Simple Language [properties file ](lexer_and_parser_definition.md#run-the-project) (`test.simple`) in the IDE Development Instance.
-The colors for Simple Language Key, Separator, and Value highlighting default to the IDE _Language Defaults_ for Keyword, Braces, Operators, and Strings, respectively.
+在 IDE 开发实例中打开示例 Simple Language [属性文件](lexer_and_parser_definition.md#run-the-project) (`test.simple`)。
+Simple Language 关键字、分隔符和值的高亮颜色默认采用 IDE _语言默认设置_ 中的关键词、括号、运算符和字符串设置。
 
-![Syntax highlighter](syntax_highlighter.png)
+![语法高亮器](syntax_highlighter.png)
 
-## Define a Color Settings Page
+## 定义一个颜色设置页面 {id="define-a-color-settings-page"}
 
-The color settings page adds the ability for users to customize color settings for the highlighting in Simple Language files.
-The [`SimpleColorSettingsPage`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleColorSettingsPage.java)
-implements [`ColorSettingsPage`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/options/colors/ColorSettingsPage.java).
+颜色设置页面使用户能够自定义 Simple Language 文件中高亮的颜色设置。
+[`SimpleColorSettingsPage`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleColorSettingsPage.java)
+实现 [`ColorSettingsPage`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/options/colors/ColorSettingsPage.java)。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/SimpleColorSettingsPage.java" include-symbol="SimpleColorSettingsPage"}
 
-It is supported to group related attributes like operators or braces by separating the nodes with `//`, e.g.:
+支持通过 `//`、例如 分隔节点来分组相关属性，例如运算符或括号：
 
 ```java
 AttributesDescriptor[] DESCRIPTORS = new AttributesDescriptor[] {
@@ -80,9 +80,9 @@ AttributesDescriptor[] DESCRIPTORS = new AttributesDescriptor[] {
 };
 ```
 
-### Register the Color Settings Page
+### 注册颜色设置页面 {id="register-the-color-settings-page"}
 
-Register the Simple Language color settings page with the IntelliJ Platform in the plugin configuration file using the <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.colorSettingsPage"/></include>.
+使用 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.colorSettingsPage"/></include> 在插件配置文件中将 Simple 语言颜色设置页面注册到 IntelliJ 平台。
 
 ```xml
 <extensions defaultExtensionNs="com.intellij">
@@ -91,17 +91,17 @@ Register the Simple Language color settings page with the IntelliJ Platform in t
 </extensions>
 ```
 
-> The Simple Language sample plugin targets a version earlier than 2026.3.
-> Plugins targeting 2026.3 or later should register the page in the `com.intellij.colorSettings` extension point instead.
-> See [](syntax_highlighting_and_error_highlighting.md#registering-a-color-settings-page) for details.
+> Simple 语言示例插件的目标版本早于 2026.3。
+> 目标版本为 2026.3 或更高版本的插件应使用 `com.intellij.colorSettings` 扩展点注册该页面。
+> 详情请参阅 [](syntax_highlighting_and_error_highlighting.md#registering-a-color-settings-page)。
 >
 {style="note"}
 
-### Run the Project
+### 运行项目 {id="run-the-project"}
 
-[Run](creating_plugin_project.md#running-the-plugin) the plugin.
+安装插件 [运行](creating_plugin_project.md#running-the-plugin)。
 
-In the IDE Development Instance, open the Simple Language highlight settings page: <ui-path>Settings | Editor | Color Scheme | Simple</ui-path>.
-Each color initially inherits from a <control>Language Defaults</control> value.
+在 IDE 开发实例中，打开 Simple 语言高亮设置页面：<ui-path>Settings | Editor | Color Scheme | Simple</ui-path>。
+每个颜色最初继承自一个 <control>Language Defaults</control> 值。
 
-![Color Settings Page](color_settings_page.png)
+![颜色设置页面](color_settings_page.png)

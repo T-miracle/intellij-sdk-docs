@@ -162,7 +162,7 @@ Use of this source code is governed by the Apache 2.0 license. -->
     <toc-element topic="accessibility.md"/>
     <!--<toc-element toc-title="图表"/>--> <!--TODO-->
   </toc-element>
-  <toc-element toc-title="Project Structure">
+  <toc-element toc-title="项目结构">
     <toc-element topic="project_model.md" accepts-web-file-names="project-structure.html">
       <toc-element topic="project.md">
         <toc-element topic="trusted_projects.md"/>
@@ -216,7 +216,7 @@ Use of this source code is governed by the Apache 2.0 license. -->
       <toc-element topic="dom_based_gui.md"/>
     </toc-element>
   </toc-element>
-  <toc-element toc-title="Features">
+  <toc-element toc-title="功能">
     <!--<toc-element toc-title="导航"/>--> <!--TODO-->
     <toc-element topic="editing.md">
       <toc-element toc-title="代码补全"/>
@@ -245,9 +245,9 @@ Use of this source code is governed by the Apache 2.0 license. -->
       <toc-element toc-title="注解器"/>
       <toc-element topic="code_inspections.md" toc-title="检查">
         <toc-element topic="inspection_options.md"/>
-        <toc-element toc-title="Profiles"/>
+        <toc-element toc-title="配置方案"/>
         <toc-element toc-title="作用域"/>
-        <toc-element toc-title="Suppressing Highlights"/>
+        <toc-element toc-title="抑制高亮"/>
         <toc-element toc-title="结构搜索"/>
       </toc-element>
       <toc-element topic="controlling_highlighting.md"/>
@@ -404,7 +404,7 @@ Use of this source code is governed by the Apache 2.0 license. -->
       <toc-element topic="supporting_islands_theme.md"/>
     </toc-element>
   </toc-element>
-  <toc-element toc-title="Resources">
+  <toc-element toc-title="资源">
     <toc-element topic="glossary.md"/>
     <toc-element topic="explore_api.md" toc-title="探索 API"/>
     <toc-element topic="build_number_ranges.md"/>
@@ -463,7 +463,7 @@ Use of this source code is governed by the Apache 2.0 license. -->
     </toc-element>
     <toc-element topic="api_internal.md"/>
   </toc-element>
-  <toc-element toc-title="Tooling">
+  <toc-element toc-title="开发工具">
     <toc-element topic="tools_intellij_platform_gradle_plugin.md">
       <toc-element topic="tools_intellij_platform_gradle_plugin_plugins.md"/>
       <toc-element topic="tools_intellij_platform_gradle_plugin_extension.md"/>
@@ -477,12 +477,12 @@ Use of this source code is governed by the Apache 2.0 license. -->
       <toc-element topic="tools_intellij_platform_gradle_plugin_jetbrains_runtime.md"/>
       <toc-element topic="tools_intellij_platform_gradle_plugin_migration.md"/>
       <toc-element topic="tools_intellij_platform_gradle_plugin_recipes.md"/>
-      <toc-element topic="tools_intellij_platform_gradle_plugin_faq.md" toc-title="Frequently Asked Questions"/>
+      <toc-element topic="tools_intellij_platform_gradle_plugin_faq.md" toc-title="常见问题"/>
     </toc-element>
     <toc-element topic="tools_gradle_intellij_plugin.md">
-      <toc-element topic="tools_gradle_intellij_plugin_examples.md" toc-title="Usage Examples"/>
-      <toc-element topic="tools_gradle_intellij_plugin_build_features.md" toc-title="Build Features"/>
-      <toc-element topic="tools_gradle_intellij_plugin_faq.md" toc-title="Frequently Asked Questions"/>
+      <toc-element topic="tools_gradle_intellij_plugin_examples.md" toc-title="使用示例"/>
+      <toc-element topic="tools_gradle_intellij_plugin_build_features.md" toc-title="构建功能"/>
+      <toc-element topic="tools_gradle_intellij_plugin_faq.md" toc-title="常见问题"/>
     </toc-element>
     <toc-element topic="tools_gradle_grammar_kit_plugin.md"/>
     <toc-element toc-title="IDE 工具">
@@ -520,17 +520,17 @@ Use of this source code is governed by the Apache 2.0 license. -->
       <toc-element topic="group_header.md"/>
       <toc-element topic="input_field.md"/>
       <toc-element topic="link.md"/>
-      <toc-element toc-title="List"/> <!--TODO-->
-      <toc-element toc-title="Menu">
-        <toc-element toc-title="Context Menu"/> <!--TODO-->
-        <toc-element toc-title="Main Menu"/> <!--TODO-->
+      <toc-element toc-title="列表"/> <!--TODO-->
+      <toc-element toc-title="菜单">
+        <toc-element toc-title="上下文菜单"/> <!--TODO-->
+        <toc-element toc-title="主菜单"/> <!--TODO-->
       </toc-element>
       <toc-element topic="notification_types.md">
-        <toc-element toc-title="Alert"/> <!--TODO-->
+        <toc-element toc-title="警告对话框"/> <!--TODO-->
         <toc-element topic="balloon.md"/>
         <toc-element topic="banner.md"/>
       </toc-element>
-      <toc-element toc-title="Popup"/> <!--TODO-->
+      <toc-element toc-title="弹出窗口"/> <!--TODO-->
       <toc-element topic="progress_indicators.md">
         <toc-element topic="loader.md"/>
         <toc-element topic="progress_bar.md"/>
@@ -539,8 +539,8 @@ Use of this source code is governed by the Apache 2.0 license. -->
       <toc-element topic="radio_button.md"/>
       <toc-element topic="scrollbar.md"/>
       <toc-element topic="search_field.md"/>
-      <toc-element toc-title="Slider"/> <!--TODO-->
-      <toc-element toc-title="Status Bar"/> <!--TODO-->
+      <toc-element toc-title="滑块"/> <!--TODO-->
+      <toc-element toc-title="状态栏"/> <!--TODO-->
       <toc-element topic="table.md"/>
       <toc-element topic="tabs.md"/>
       <toc-element topic="text_area.md"/>
@@ -551,44 +551,44 @@ Use of this source code is governed by the Apache 2.0 license. -->
         <toc-element topic="toolbar_drop_down.md"/>
       </toc-element>
       <toc-element topic="tool_window.md"/>
-      <toc-element toc-title="Tree"/> <!--TODO-->
+      <toc-element toc-title="树形视图"/> <!--TODO-->
     </toc-element>
     <toc-element topic="Principles.md">
-      <toc-element toc-title="Dangerous Actions"/> <!--TODO-->
+      <toc-element toc-title="危险操作"/> <!--TODO-->
       <toc-element topic="data_formats.md"/>
-      <toc-element toc-title="Default Values"/>
+      <toc-element toc-title="默认值"/>
       <!--TODO-->
-      <toc-element toc-title="Discoverability"/> <!--TODO-->
+      <toc-element toc-title="可发现性"/> <!--TODO-->
       <toc-element topic="icons_style.md"/>
       <!--      <toc-element topic="icons.md"/>-->
       <toc-element topic="layout.md">
         <toc-element topic="groups_of_controls.md"/>
-        <toc-element toc-title="Master-detail Layout"/> <!--TODO-->
-        <toc-element toc-title="Sizes and Insets"/> <!--TODO-->
+        <toc-element toc-title="主从布局"/> <!--TODO-->
+        <toc-element toc-title="尺寸和内边距"/> <!--TODO-->
       </toc-element>
       <toc-element topic="mnemonics.md"/>
       <toc-element topic="platform_theme_colors.md"/>
-      <toc-element toc-title="Search"> <!--TODO-->
-        <toc-element toc-title="Search Results"/> <!--TODO-->
-        <toc-element toc-title="Speed Search"/> <!--TODO-->
+      <toc-element toc-title="搜索"> <!--TODO-->
+        <toc-element toc-title="搜索结果"/> <!--TODO-->
+        <toc-element toc-title="快速搜索"/> <!--TODO-->
       </toc-element>
-      <toc-element toc-title="Sharing Settings"/> <!--TODO-->
+      <toc-element toc-title="共享设置"/> <!--TODO-->
       <toc-element topic="typography.md"/>
-      <toc-element toc-title="UI Feedback"/>
+      <toc-element toc-title="界面反馈"/>
       <!--TODO-->
       <toc-element topic="validation_errors.md"/>
       <toc-element topic="Window-sizes.md"/>
     </toc-element>
-    <toc-element toc-title="Writing UI Texts">
+    <toc-element toc-title="编写界面文案">
       <toc-element topic="capitalization.md"/>
       <toc-element topic="inspections.md"/>
       <toc-element topic="punctuation.md"/>
-      <toc-element toc-title="Notification and Error Texts"/> <!--TODO-->
-      <toc-element toc-title="Terminology"/> <!--TODO-->
+      <toc-element toc-title="通知和错误文案"/> <!--TODO-->
+      <toc-element toc-title="术语"/> <!--TODO-->
       <toc-element topic="writing_short.md"/>
     </toc-element>
-    <toc-element toc-title="Resources">
-      <toc-element href="https://intellij-icons.jetbrains.design" toc-title="Icons List"/>
+    <toc-element toc-title="资源">
+      <toc-element href="https://intellij-icons.jetbrains.design" toc-title="图标列表"/>
       <toc-element topic="icons_list.md" hidden="true"/>
       <toc-element topic="how_to_write_guidelines.topic"/>
       <toc-element topic="UI_kit.md"/>

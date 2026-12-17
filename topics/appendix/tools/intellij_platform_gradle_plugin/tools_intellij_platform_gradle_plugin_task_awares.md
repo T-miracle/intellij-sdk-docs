@@ -1,18 +1,18 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Task Awares
+# 任务的 Aware 接口
 
-<link-summary>IntelliJ Platform Gradle Plugin task `*Aware` interfaces.</link-summary>
+<link-summary>IntelliJ Platform Gradle Plugin 任务 `*Aware` 接口。</link-summary>
 
 <include from="tools_intellij_platform_gradle_plugin.md" element-id="faq"/>
 
-Task Awares are interfaces that add IntelliJ Platform capabilities and conventions to Gradle tasks.
-They extend the [`IntelliJPlatformAware`](#IntelliJPlatformAware) marker and can be used with standard Gradle task registration when the IntelliJ Platform Gradle Plugin is applied.
-Implementing an interface does not execute its associated tools; dependencies and conventions depend on the capability.
-In particular, sandbox consumers must be associated with a producer using [`applySandboxFrom()`](#SandboxAware-applySandboxFrom).
+`*Aware` 接口为 Gradle 任务提供 IntelliJ 平台相关功能和默认约定。
+它们扩展了 [`IntelliJPlatformAware`](#IntelliJPlatformAware) 标记接口，并且在应用 IntelliJ Platform Gradle Plugin 时，可以与标准 Gradle 任务注册一起使用。
+实现接口本身不会运行关联的工具。具体的依赖项和约定取决于该接口提供的功能。
+尤其是，沙箱消费者必须使用 [`applySandboxFrom()`](#SandboxAware-applySandboxFrom) 与生产者关联。
 
-IntelliJ Platform Gradle Plugin supports creating custom tasks which can use `*Aware` interfaces.
-Example:
+IntelliJ Platform Gradle Plugin 支持创建自定义任务，这些任务可以使用 `*Aware` 接口。
+示例：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -59,28 +59,28 @@ tasks.register('retrievePluginName', RetrievePluginNameTask)
 
 <tldr>
 
-**Inherited by**: [`RunnableIdeAware`](#RunnableIdeAware)
+**继承自**：[`RunnableIdeAware`](#RunnableIdeAware)
 
-**Sources**: [`AutoReloadAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/AutoReloadAware.kt)
+**源码**：[`AutoReloadAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/AutoReloadAware.kt)
 
 </tldr>
 
-Provides the possibility to auto-reload plugin when run in the IDE.
+提供在 IDE 中运行时自动重新加载插件的可能性。
 
 
 ### `autoReload`
 {#AutoReloadAware-autoReload}
 
-Enables auto-reload of dynamic plugins.
-Dynamic plugin will be reloaded automatically when its content is modified.
+启用动态插件的自动重新加载。
+动态插件在内容修改时将自动重新加载。
 
-This allows a much faster development cycle by avoiding a full restart of the development instance after code changes.
+这可以显著加快开发周期，避免在代码更改后需要重新启动整个开发实例。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : [`intellijPlatform.autoReload`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-autoReload)
 
 
@@ -92,43 +92,43 @@ Default value
 
 <tldr>
 
-**Depends on**: [`initializeIntelliJPlatformPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#initializeIntelliJPlatformPlugin) in non-module projects
+**依赖于**：[`initializeIntelliJPlatformPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#initializeIntelliJPlatformPlugin) 在非模块项目中
 
-**Inherited by**: [`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde), [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend), [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend), [`runIdeSplitMode`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeSplitMode)
+**被继承于**：[`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde)，[`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend)，[`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend)，[`runIdeSplitMode`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeSplitMode)
 
-**Sources**: [`ComposeHotReloadAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/ComposeHotReloadAware.kt)
+**源码**：[`ComposeHotReloadAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/ComposeHotReloadAware.kt)
 
 </tldr>
 
-Provides the path to the Java Agent file for the Compose Hot Reload agent required to enable hot reloading of Compose UIs.
+提供 Compose 热重载代理所需的 Java Agent 文件路径，以启用 Compose UI 的热重载功能。
 
 
 ### `composeHotReload`
 {#ComposeHotReloadAware-composeHotReload}
 
-Enables auto-reload of Compose UIs after code changes for the task.
-The agent is not attached to split-mode frontend processes, even when this property is enabled.
+在任务中启用代码变更后自动重载 Compose UI。
+即使启用了此属性，代理也不会附加到分离模式前端进程。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : `false`
 
-Command-line option
+命令行选项
 : `--compose-hot-reload`
 
 ### `composeHotReloadAgentConfiguration`
 {#ComposeHotReloadAware-composeHotReloadAgentConfiguration}
 
-Holds Compose Hot Reload agent JAR dependency configuration.
-When hot reload is enabled, this collection must resolve to exactly one agent JAR.
-The launch adds `-XX:+AllowEnhancedClassRedefinition` and `-javaagent:<agent path>`; the selected runtime must support enhanced class redefinition.
+包含 Compose 热重载代理 JAR 依赖配置。
+当启用热重载时，该集合必须解析为恰好一个代理 JAR。
+启动时添加 `-XX:+AllowEnhancedClassRedefinition` 和 `-javaagent:<agent path>`；所选运行时必须支持增强类重定义。
 
 
 {type="narrow"}
-Type
+类型
 : `ConfigurableFileCollection`
 
 
@@ -137,28 +137,28 @@ Type
 
 <tldr>
 
-**Depends on**: [`initializeIntelliJPlatformPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#initializeIntelliJPlatformPlugin) in non-module projects
+**依赖于**：[`initializeIntelliJPlatformPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#initializeIntelliJPlatformPlugin) 在非模块项目中
 
-**Inherited by**: [`RunnableIdeAware`](#RunnableIdeAware), [`TestableAware`](#TestableAware)
+**被继承于**：[`RunnableIdeAware`](#RunnableIdeAware)，[`TestableAware`](#TestableAware)
 
-**Sources**: [`CoroutinesJavaAgentAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/CoroutinesJavaAgentAware.kt)
+**源码**：[`CoroutinesJavaAgentAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/CoroutinesJavaAgentAware.kt)
 
 </tldr>
 
-Provides the path to the Java Agent file for the Coroutines library required to enable coroutines debugging.
+提供用于启用协程调试的协程库 Java Agent 文件路径。
 
 
 ### `coroutinesJavaAgentFile`
 {#CoroutinesJavaAgentAware-coroutinesJavaAgentFile}
 
-The path to the coroutines Java Agent file.
+协程 Java Agent 文件的路径。
 
 {type="narrow"}
-Type
+类型
 : `RegularFileProperty`
 
-Default value
-: Resolved automatically and stored under [`intellijPlatform.caching.path`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-caching-path)
+默认值
+: 自动解析并存储在 [`intellijPlatform.caching.path`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-caching-path) 中。
 
 
 
@@ -167,13 +167,13 @@ Default value
 
 <tldr>
 
-**Sources**: [`IntelliJPlatformAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/IntelliJPlatformAware.kt)
+**源码**：[`IntelliJPlatformAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/IntelliJPlatformAware.kt)
 
 </tldr>
 
-Marker for tasks requiring IntelliJ Platform Gradle Plugin preconfiguration.
-It declares no properties or methods.
-The capability interfaces on this page extend it directly or transitively; [`SandboxStructure`](#SandboxStructure) alone does not.
+标记需要 IntelliJ Platform Gradle Plugin 预配置的任务。
+未声明任何属性或方法。
+本页的能力接口直接或间接扩展了它；仅 [`SandboxStructure`](#SandboxStructure) 本身并不具备此特性。
 
 
 ## `IntelliJPlatformVersionAware`
@@ -181,93 +181,93 @@ The capability interfaces on this page extend it directly or transitively; [`San
 
 <tldr>
 
-**Inherited by**: [`RuntimeAware`](#RuntimeAware), [`CoroutinesJavaAgentAware`](#CoroutinesJavaAgentAware), [`SplitModeAware`](#SplitModeAware), [`patchPluginXml`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml), [`prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox), [`printBundledModules`](tools_intellij_platform_gradle_plugin_tasks.md#printBundledModules), [`printBundledPlugins`](tools_intellij_platform_gradle_plugin_tasks.md#printBundledPlugins), [`dumpBundledModules`](tools_intellij_platform_gradle_plugin_tasks.md#dumpBundledModules), [`dumpBundledPlugins`](tools_intellij_platform_gradle_plugin_tasks.md#dumpBundledPlugins), [`intellijPlatformDoctor`](tools_intellij_platform_gradle_plugin_tasks.md#intellijPlatformDoctor), [`intellijPlatformSdk`](tools_intellij_platform_gradle_plugin_tasks.md#intellijPlatformSdk)
+**继承自**：[`RuntimeAware`](#RuntimeAware)，[`CoroutinesJavaAgentAware`](#CoroutinesJavaAgentAware)，[`SplitModeAware`](#SplitModeAware)，[`patchPluginXml`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml)，[`prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox)，[`printBundledModules`](tools_intellij_platform_gradle_plugin_tasks.md#printBundledModules)，[`printBundledPlugins`](tools_intellij_platform_gradle_plugin_tasks.md#printBundledPlugins)，[`dumpBundledModules`](tools_intellij_platform_gradle_plugin_tasks.md#dumpBundledModules)，[`dumpBundledPlugins`](tools_intellij_platform_gradle_plugin_tasks.md#dumpBundledPlugins)，[`intellijPlatformDoctor`](tools_intellij_platform_gradle_plugin_tasks.md#intellijPlatformDoctor)，[`intellijPlatformSdk`](tools_intellij_platform_gradle_plugin_tasks.md#intellijPlatformSdk)
 
-**Sources**: [`IntelliJPlatformVersionAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/IntelliJPlatformVersionAware.kt)
+**源码**：[`IntelliJPlatformVersionAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/IntelliJPlatformVersionAware.kt)
 
 </tldr>
 
-Provides a task with the possibility of accessing information about the IntelliJ Platform currently used in the project.
+提供一个任务，使其能够访问项目中当前使用的 IntelliJ 平台信息。
 
-The [`intelliJPlatformConfiguration`](#IntelliJPlatformVersionAware-intelliJPlatformConfiguration) input property receives the task's IntelliJ Platform dependency files.
-Resolving them provides details such as [`ProductInfo`](tools_intellij_platform_gradle_plugin_types.md#ProductInfo) and the IntelliJ Platform directory.
+[`intelliJPlatformConfiguration`](#IntelliJPlatformVersionAware-intelliJPlatformConfiguration) 输入属性接收任务的 IntelliJ 平台依赖文件。
+解析这些文件可提供诸如 [`ProductInfo`](tools_intellij_platform_gradle_plugin_types.md#ProductInfo) 和 IntelliJ 平台目录等详细信息。
 
-It is required to have a dependency on the IntelliJ Platform added to the project with helpers available in [](tools_intellij_platform_gradle_plugin_dependencies_extension.md).
+需要在项目中添加对 IntelliJ 平台的依赖，并可通过 [](tools_intellij_platform_gradle_plugin_dependencies_extension.md) 中的辅助工具获取。
 
 
 
 ### `intelliJPlatformConfiguration`
 {#IntelliJPlatformVersionAware-intelliJPlatformConfiguration}
 
-Holds the selected IntelliJ Platform dependency files.
+存储所选的 IntelliJ 平台依赖文件。
 
-It should not be directly accessed.
+它不应被直接访问。
 
 {type="narrow"}
-Type
+类型
 : `ConfigurableFileCollection`
 
 
 ### `intelliJPlatformPluginConfiguration`
 {#IntelliJPlatformVersionAware-intelliJPlatformPluginConfiguration}
 
-Holds the task's optional IntelliJ Platform plugin dependency files.
-It should not be directly accessed.
+包含任务的可选 IntelliJ 平台插件依赖文件。
+它不应被直接访问。
 
 {type="narrow"}
-Type
+类型
 : `ConfigurableFileCollection`
 
 
 ### `intelliJPlatformTestRuntimeFixClasspathConfiguration`
 {#IntelliJPlatformVersionAware-intelliJPlatformTestRuntimeFixClasspathConfiguration}
 
-Holds the `intellijPlatformTestRuntimeFixClasspath` configuration with the custom IntelliJ Platform core dependency required for running tests.
-It is populated during [`TestableAware`](#TestableAware) preconfiguration, not for every platform-aware task.
-It should not be directly accessed.
+包含带有自定义 IntelliJ 平台核心依赖的 `intellijPlatformTestRuntimeFixClasspath` 配置，用于运行测试。
+在 [`TestableAware`](#TestableAware) 预配置期间填充，而非为每个平台感知任务填充。
+它不应被直接访问。
 
 {type="narrow"}
-Type
+类型
 : `ConfigurableFileCollection`
 
 
 ### `platformPath`
 {#IntelliJPlatformVersionAware-platformPath}
 
-Provides a direct path to the IntelliJ Platform dependency artifact.
+提供直接指向 IntelliJ 平台依赖构件的路径。
 
 {type="narrow"}
-Access
-: Read-only
+访问
+: 只读
 
-Type
+类型
 : `Path`
 
 
 ### `productInfo`
 {#IntelliJPlatformVersionAware-productInfo}
 
-Provides information about the IntelliJ Platform product.
+提供关于 IntelliJ 平台产品的信息。
 
-The information is retrieved from the <path>product-info.json</path> file in the IntelliJ Platform directory.
+该信息从 IntelliJ 平台目录中的 <path>product-info.json</path> 文件中获取。
 
 {type="narrow"}
-Access
-: Read-only
+访问
+: 只读
 
-Type
+类型
 : [`ProductInfo`](tools_intellij_platform_gradle_plugin_types.md#ProductInfo)
 
 
 ### `validateIntelliJPlatformVersion()`
 {#IntelliJPlatformVersionAware-validateIntelliJPlatformVersion}
 
-Validates that the resolved IntelliJ Platform is supported by checking against the minimal supported IntelliJ Platform version.
+验证解析的 IntelliJ 平台是否受支持，通过与最低支持的 IntelliJ 平台版本进行比对。
 
-Invokes [`ProductInfo.validateSupportedVersion()`](tools_intellij_platform_gradle_plugin_types.md#ProductInfo-validateSupportedVersion).
+调用 [`ProductInfo.validateSupportedVersion()`](tools_intellij_platform_gradle_plugin_types.md#ProductInfo-validateSupportedVersion)。
 
 {type="narrow"}
-Throws
+抛出
 : `IllegalArgumentException`
 
 
@@ -277,22 +277,22 @@ Throws
 
 <tldr>
 
-**Inherited by**: [`instrumentCode`](tools_intellij_platform_gradle_plugin_tasks.md#instrumentCode), [`instrumentTestCode`](tools_intellij_platform_gradle_plugin_tasks.md#instrumentTestCode)
+**被继承于**：[`instrumentCode`](tools_intellij_platform_gradle_plugin_tasks.md#instrumentCode)，[`instrumentTestCode`](tools_intellij_platform_gradle_plugin_tasks.md#instrumentTestCode)
 
-**Sources**: [`JavaCompilerAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/JavaCompilerAware.kt)
+**源码**：[`JavaCompilerAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/JavaCompilerAware.kt)
 
 </tldr>
 
-Provides the dependency on Java Compiler required for the [code instrumentation](tools_intellij_platform_gradle_plugin_tasks.md#instrumentCode) to properly configure Ant tasks provided by the IntelliJ Platform.
+提供对 Java 编译器的依赖，以使 [代码注入](tools_intellij_platform_gradle_plugin_tasks.md#instrumentCode) 能够正确配置由 IntelliJ 平台提供的 Ant 任务。
 
 
 ### `javaCompilerConfiguration`
 {#JavaCompilerAware-javaCompilerConfiguration}
 
-Holds the `intellijPlatformJavaCompiler` configuration with the Java Compiler dependency added.
+包含 `intellijPlatformJavaCompiler` 配置，并添加了 Java 编译器依赖。
 
 {type="narrow"}
-Type
+类型
 : `ConfigurableFileCollection`
 
 
@@ -302,107 +302,107 @@ Type
 
 <tldr>
 
-**Inherited by**: [`generateManifest`](tools_intellij_platform_gradle_plugin_tasks.md#generateManifest), [`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration), [`intellijPlatformDoctor`](tools_intellij_platform_gradle_plugin_tasks.md#intellijPlatformDoctor)
+**继承自**：[`generateManifest`](tools_intellij_platform_gradle_plugin_tasks.md#generateManifest)，[`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration)，[`intellijPlatformDoctor`](tools_intellij_platform_gradle_plugin_tasks.md#intellijPlatformDoctor)
 
-**Sources**: [`KotlinMetadataAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/KotlinMetadataAware.kt)
+**源码**：[`KotlinMetadataAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/KotlinMetadataAware.kt)
 
 </tldr>
 
-Provides access to Kotlin-specific metadata from the Kotlin Gradle Plugin and the `compileKotlin` task.
-For Kotlin Gradle Plugin 1.8.0 and later, compilation options are read from `compilerOptions`; older versions use `kotlinOptions`.
-Optional metadata properties can be unset; their types do not have nullable type parameters.
+提供从 Kotlin Gradle 插件和 `compileKotlin` 任务中获取 Kotlin 特定元数据的访问权限。
+对于 Kotlin Gradle 插件 1.8.0 及更高版本，编译选项从 `compilerOptions` 读取；较早版本使用 `kotlinOptions`。
+可选的元数据属性可以被清除；其类型不包含空值参数。
 
 
 ### `kotlinPluginAvailable`
 {#KotlinMetadataAware-kotlinPluginAvailable}
 
-Indicates that the Kotlin Gradle Plugin is loaded and available.
+表示 Kotlin Gradle 插件已加载并可用。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : `false`
 
 
 ### `kotlinxCoroutinesLibraryPresent`
 {#KotlinMetadataAware-kotlinxCoroutinesLibraryPresent}
 
-Indicates whether the resolved composed-JAR dependency graph contains an `org.jetbrains.kotlinx` component whose module name starts with `kotlinx-coroutines`.
-This includes transitive dependencies.
+表示解析的组合 JAR 依赖图中包含一个 `org.jetbrains.kotlinx` 组件，其模块名称以 `kotlinx-coroutines` 开头。
+此处包含传递依赖。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
-: Detected from the composed-JAR dependency graph
+默认值
+: 从组合 JAR 依赖图中检测到。
 
 
 ### `kotlinApiVersion`
 {#KotlinMetadataAware-kotlinApiVersion}
 
-The `apiVersion` value of the Kotlin compilation options.
+Kotlin 编译选项的 `apiVersion` 值。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Default value
-: The configured compilation option, if available
+默认值
+: 如果可用，则为配置的编译选项。
 
 
 ### `kotlinLanguageVersion`
 {#KotlinMetadataAware-kotlinLanguageVersion}
 
-The `languageVersion` value of the Kotlin compilation options.
+Kotlin 编译选项的 `languageVersion` 值。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Default value
-: The configured compilation option, if available
+默认值
+: 如果可用，则为配置的编译选项。
 
 
 ### `kotlinVersion`
 {#KotlinMetadataAware-kotlinVersion}
 
-The version of Kotlin used in the project.
+项目中使用的 Kotlin 版本。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Default value
-: `kotlin.coreLibrariesVersion` when the Kotlin Gradle Plugin is applied
+默认值
+: `kotlin.coreLibrariesVersion` 当应用 Kotlin Gradle Plugin 时
 
 
 ### `kotlinJvmTarget`
 {#KotlinMetadataAware-kotlinJvmTarget}
 
-The `jvmTarget` value of the Kotlin compilation options.
+Kotlin 编译选项的 `jvmTarget` 值。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
-Default value
-: The configured compilation option, if available
+默认值
+: 如果可用，则为配置的编译选项。
 
 
 ### `kotlinStdlibDefaultDependency`
 {#KotlinMetadataAware-kotlinStdlibDefaultDependency}
 
-`kotlin.stdlib.default.dependency` property value defined in the `gradle.properties` file.
+`kotlin.stdlib.default.dependency` 在 `gradle.properties` 文件中定义的属性值。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
-: The Gradle property value, if specified and the Kotlin Gradle Plugin is applied
+默认值
+: 如果指定了 Gradle 属性值且应用了 Kotlin Gradle Plugin，则使用该属性值
 
 
 
@@ -411,29 +411,29 @@ Default value
 
 <tldr>
 
-**Inherited by**: [`PluginAware`](#PluginAware), [`composedJar`](tools_intellij_platform_gradle_plugin_tasks.md#composedJar), [`initializeIntelliJPlatformPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#initializeIntelliJPlatformPlugin)
+**继承自**：[`PluginAware`](#PluginAware)，[`composedJar`](tools_intellij_platform_gradle_plugin_tasks.md#composedJar)，[`initializeIntelliJPlatformPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#initializeIntelliJPlatformPlugin)
 
-**Sources**: [`ModuleAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/ModuleAware.kt)
+**源码**：[`ModuleAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/ModuleAware.kt)
 
 </tldr>
 
-Provides information about whether the current task is executed in an IntelliJ Platform plugin module context.
+提供当前任务是否在 IntelliJ 平台插件模块上下文下执行的信息。
 
 ### `module`
 {#ModuleAware-module}
 
-Indicates if the current project represents an IntelliJ Platform plugin module.
+表示当前项目是否代表一个 IntelliJ 平台插件模块。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
+默认值
 : `PluginManager.isModule`
 
-Notes:
-- The IntelliJ Platform Gradle Plugin wires this property automatically for tasks implementing ModuleAware during task preconfiguration.
-- This value is typically not set manually; consume it in the task to branch logic.
+说明：
+- IntelliJ Platform Gradle Plugin 会自动为实现 ModuleAware 的任一任务在任务预配置阶段绑定该属性。
+- 此值通常不会手动设置；在任务中消费该值以实现分支逻辑。
 
 
 
@@ -442,42 +442,42 @@ Notes:
 
 <tldr>
 
-**Depends on**: [`patchPluginXml`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml) for non-module projects
+**依赖于**：[`patchPluginXml`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml) 用于非模块项目
 
-**Inherited by**: [`RunnableIdeAware`](#RunnableIdeAware), [`prepareJarSearchableOptions`](tools_intellij_platform_gradle_plugin_tasks.md#prepareJarSearchableOptions), [`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration), [`intellijPlatformDoctor`](tools_intellij_platform_gradle_plugin_tasks.md#intellijPlatformDoctor)
+**被继承于**：[`RunnableIdeAware`](#RunnableIdeAware)，[`prepareJarSearchableOptions`](tools_intellij_platform_gradle_plugin_tasks.md#prepareJarSearchableOptions)，[`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration)，[`intellijPlatformDoctor`](tools_intellij_platform_gradle_plugin_tasks.md#intellijPlatformDoctor)
 
-**Sources**: [`PluginAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/PluginAware.kt)
+**源码**：[`PluginAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/PluginAware.kt)
 
 </tldr>
 
-Provides information about the currently built plugin.
+提供当前正在构建的插件信息。
 
-It resolves and parses the final <path>plugin.xml</path> descriptor file, making its details easily accessible.
+它解析并解析最终的 <path>plugin.xml</path> 描述文件，使其详细信息易于访问。
 
 
 ### `pluginXml`
 {#PluginAware-pluginXml}
 
-Holds the path to the patched <path>plugin.xml</path> file.
-The convention is unset for module projects, so consumers must handle an absent descriptor.
+存储已修补 <path>plugin.xml</path> 文件的路径。
+对于模块项目，该约定未设置，因此消费者必须处理缺失的描述文件。
 
 {type="narrow"}
-Type
+类型
 : `RegularFileProperty`
 
-Default value
-: [`patchPluginXml.outputFile`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-outputFile) for non-module projects
+默认值
+: [`patchPluginXml.outputFile`](tools_intellij_platform_gradle_plugin_tasks.md#patchPluginXml-outputFile) 用于非模块项目
 
 
 ### `parse {}`
 {#PluginAware-parse}
 
-Kotlin extension functions provide access to the parsed [`PluginBean`](tools_intellij_platform_gradle_plugin_types.md#PluginBean).
-The `Path` and `RegularFile` overloads return the block's result directly; the `Provider<RegularFile>` overload returns a mapped `Provider<T>`.
-Import `org.jetbrains.intellij.platform.gradle.tasks.aware.parse` in Kotlin.
-Groovy can call the generated static methods on `PluginAwareKt` with an explicit bean parameter.
+Kotlin 扩展函数提供对解析后的 [`PluginBean`](tools_intellij_platform_gradle_plugin_types.md#PluginBean) 的访问。
+`Path` 和 `RegularFile` 重载直接返回块的结果；`Provider<RegularFile>` 重载返回映射后的 `Provider<T>`。
+在 Kotlin 中导入 `org.jetbrains.intellij.platform.gradle.tasks.aware.parse`。
+Groovy 可以通过显式 bean 参数调用 `PluginAwareKt` 上生成的静态方法。
 
-For example, inside a task action with a present [`pluginXml`](#PluginAware-pluginXml):
+例如，在具有现有 [`pluginXml`](#PluginAware-pluginXml) 的任务操作内部：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -508,31 +508,31 @@ println("Plugin Name: $name")
 
 <tldr>
 
-**Inherited by**: [`prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox), [`prepareTestSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTestSandbox), [`prepareTestIdePerformanceSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTestIdePerformanceSandbox), [`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde), [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend), [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend), [`runIdeSplitMode`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeSplitMode)
+**继承自**：[`prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox)，[`prepareTestSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTestSandbox)，[`prepareTestIdePerformanceSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTestIdePerformanceSandbox)，[`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde)，[`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend)，[`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend)，[`runIdeSplitMode`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeSplitMode)
 
-**Sources**: [`PluginInstallationTargetAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/PluginInstallationTargetAware.kt)
+**源码**：[`PluginInstallationTargetAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/PluginInstallationTargetAware.kt)
 
 </tldr>
 
-Provides the plugin installation-target property used by sandbox producers and split-mode launch tasks.
+提供沙箱生产者和分离模式启动任务所用的插件安装目标属性。
 
 ### `pluginInstallationTarget`
 {#PluginInstallationTargetAware-pluginInstallationTarget}
 
-Specifies in which part of the product the developed plugin should be installed when running in Split Mode.
-The values are `BACKEND`, `FRONTEND`, and `BOTH`.
-`BOTH` uses a shared plugin directory for the two processes rather than making two copies.
+指定插件在分离模式下应安装到产品的哪个部分。
+值为 `BACKEND`、`FRONTEND` 和 `BOTH`。
+`BOTH` 为两个进程使用共享的插件目录，而不是创建两个副本。
 
-Sandbox producers normally obtain the convention from [`intellijPlatform.pluginInstallationTarget`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginInstallationTarget).
-The producers for [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend) and [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend) instead default to `BACKEND` and `FRONTEND`, respectively.
-[`SandboxAware`](#SandboxAware) consumers inherit the convention from their producer through [`applySandboxFrom()`](#SandboxAware-applySandboxFrom).
+沙箱生产者通常从 [`intellijPlatform.pluginInstallationTarget`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginInstallationTarget) 获取约定。
+[`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend) 和 [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend) 的生产者默认分别采用 `BACKEND` 和 `FRONTEND`。
+[`SandboxAware`](#SandboxAware) 的消费者通过 [`applySandboxFrom()`](#SandboxAware-applySandboxFrom) 从其生产者继承约定。
 
 {type="narrow"}
-Type
+类型
 : [`Property<PluginInstallationTarget>`](tools_intellij_platform_gradle_plugin_types.md#SplitModeAware-PluginInstallationTarget)
 
-Default value
-: Task-specific convention; the effective fallback is `BACKEND`
+默认值
+: 任务特定的约定；有效回退是 `BACKEND`
 
 
 ## `PluginVerifierAware`
@@ -540,24 +540,24 @@ Default value
 
 <tldr>
 
-**Inherited by**: [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin)
+**继承自**：[`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin)
 
-**Sources**: [`PluginVerifierAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/PluginVerifierAware.kt)
+**源码**：[`PluginVerifierAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/PluginVerifierAware.kt)
 
 </tldr>
 
-Provides the path to the IntelliJ Plugin Verifier executable.
+提供 IntelliJ 插件验证器可执行文件的路径。
 
-Supply the CLI through [`intellijPlatform.pluginVerifier()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md) or [`intellijPlatform.pluginVerification.cliPath`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginVerification-cliPath).
+通过 [`intellijPlatform.pluginVerifier()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md) 或 [`intellijPlatform.pluginVerification.cliPath`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-pluginVerification-cliPath) 提供命令行接口（CLI）。
 
 
 ### `pluginVerifierExecutable`
 {#PluginVerifierAware-pluginVerifierExecutable}
 
-Path to the IntelliJ Plugin Verifier executable.
+IntelliJ 插件验证器可执行文件的路径。
 
 {type="narrow"}
-Type
+类型
 : `RegularFileProperty`
 
 
@@ -567,22 +567,22 @@ Type
 
 <tldr>
 
-**Inherited by**: [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin), [`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration)
+**被继承于**：[`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin)，[`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration)
 
-**Sources**: [`ProblemsAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/ProblemsAware.kt)
+**源码**：[`ProblemsAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/ProblemsAware.kt)
 
 </tldr>
 
-Provides access to Gradle's public `org.gradle.api.problems.Problems` API for structured issue reporting.
-This Gradle API is incubating.
+提供访问 Gradle 公共 `org.gradle.api.problems.Problems` API 以进行结构化问题报告。
+该 Gradle API 处于孵化阶段。
 
 ### `problems`
 {#ProblemsAware-problems}
 
-Provides the injected Gradle Problems API instance used by the task.
+提供任务使用的注入 Gradle 问题 API 实例。
 
 {type="narrow"}
-Type
+类型
 : `Problems`
 
 
@@ -591,22 +591,22 @@ Type
 
 <tldr>
 
-**Inherited by**: [`printProductsReleases`](tools_intellij_platform_gradle_plugin_tasks.md#printProductsReleases), [`dumpProductsReleases`](tools_intellij_platform_gradle_plugin_tasks.md#dumpProductsReleases), [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin), [`intellijPlatformDiscover`](tools_intellij_platform_gradle_plugin_tasks.md#intellijPlatformDiscover)
+**被继承于**：[`printProductsReleases`](tools_intellij_platform_gradle_plugin_tasks.md#printProductsReleases)，[`dumpProductsReleases`](tools_intellij_platform_gradle_plugin_tasks.md#dumpProductsReleases)，[`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin)，[`intellijPlatformDiscover`](tools_intellij_platform_gradle_plugin_tasks.md#intellijPlatformDiscover)
 
-**Sources**: [`ProductReleasesServiceAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/ProductReleasesServiceAware.kt)
+**源码**：[`ProductReleasesServiceAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/ProductReleasesServiceAware.kt)
 
 </tldr>
 
-Provides the shared product-release listing service.
-Using this capability does not itself resolve an IDE distribution.
+提供共享的产品-发布列表服务。
+使用此功能本身并不会解析一个 IDE 分发版本。
 
 ### `productReleasesService`
 {#ProductReleasesServiceAware-productReleasesService}
 
-The shared service supplied during task preconfiguration.
+在任务预配置期间提供的共享服务。
 
 {type="narrow"}
-Type
+类型
 : `Property<ProductReleasesService>`
 
 
@@ -615,16 +615,16 @@ Type
 
 <tldr>
 
-**Extends**: [`AutoReloadAware`](#AutoReloadAware), [`CoroutinesJavaAgentAware`](#CoroutinesJavaAgentAware), [`PluginAware`](#PluginAware), [`RuntimeAware`](#RuntimeAware), [`SandboxAware`](#SandboxAware), `JavaForkOptions`
+**扩展**: [`AutoReloadAware`](#AutoReloadAware), [`CoroutinesJavaAgentAware`](#CoroutinesJavaAgentAware), [`PluginAware`](#PluginAware), [`RuntimeAware`](#RuntimeAware), [`SandboxAware`](#SandboxAware), `JavaForkOptions`
 
-**Inherited by**: [`buildSearchableOptions`](tools_intellij_platform_gradle_plugin_tasks.md#buildSearchableOptions), [`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde), [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend), [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend), [`runIdeSplitMode`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeSplitMode), [`testIdePerformance`](tools_intellij_platform_gradle_plugin_tasks.md#testIdePerformance)
+**由以下继承**: [`buildSearchableOptions`](tools_intellij_platform_gradle_plugin_tasks.md#buildSearchableOptions), [`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde), [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend), [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend), [`runIdeSplitMode`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeSplitMode), [`testIdePerformance`](tools_intellij_platform_gradle_plugin_tasks.md#testIdePerformance)
 
-**Sources**: [`RunnableIdeAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/RunnableIdeAware.kt)
+**源码**：[`RunnableIdeAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/RunnableIdeAware.kt)
 
 </tldr>
 
-The interface which uses a set of various interfaces required for running a guest IDE.
-Inherits from:
+一个接口，用于运行客座 IDE 所需的各种接口集合。
+继承自：
 - [`AutoReloadAware`](#AutoReloadAware)
 - [`CoroutinesJavaAgentAware`](#CoroutinesJavaAgentAware)
 - [`PluginAware`](#PluginAware)
@@ -632,10 +632,10 @@ Inherits from:
 - [`SandboxAware`](#SandboxAware)
 - `JavaForkOptions`
 
-Preconfiguration enables assertions and supplies IDE, sandbox, and required-plugin JVM arguments.
-For `JavaExec` tasks, it also sets the IDE main class, bootstrap classpath, and resolved Java launcher.
-Explicit `maxHeapSize`, `minHeapSize`, `-Xmx`, and `-Xms` settings override the corresponding distribution VM options.
-Split-mode launch profiles use frontend-specific bootstrap and VM options and only require the plugin on its selected installation side.
+预配置启用断言，并提供 IDE、沙箱以及必需插件的 JVM 参数。
+对于 `JavaExec` 任务，它还会设置 IDE 主类、启动类路径以及解析的 Java 启动器。
+显式设置 `maxHeapSize`、`minHeapSize`、`-Xmx` 和 `-Xms` 会覆盖相应的分发 VM 参数。
+分区模式启动配置使用前端特定的启动和 VM 参数，并且仅需要插件在其选定的安装侧存在。
 
 
 
@@ -644,65 +644,65 @@ Split-mode launch profiles use frontend-specific bootstrap and VM options and on
 
 <tldr>
 
-**Inherited by**: [`RunnableIdeAware`](#RunnableIdeAware), [`TestableAware`](#TestableAware), [`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin), [`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration)
+**被继承于**：[`RunnableIdeAware`](#RunnableIdeAware)，[`TestableAware`](#TestableAware)，[`verifyPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPlugin)，[`verifyPluginProjectConfiguration`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginProjectConfiguration)
 
-**Sources**: [`RuntimeAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/RuntimeAware.kt)
+**源码**：[`RuntimeAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/RuntimeAware.kt)
 
 </tldr>
 
-Provides access to the Java Runtime (i.e., JetBrains Runtime) resolved with `JavaRuntimePathResolver`.
+提供对 Java 运行时（即 JetBrains Runtime）的访问，该运行时由 `JavaRuntimePathResolver` 解析获得。
 
 
 ### `jetbrainsRuntimeConfiguration`
 {#RuntimeAware-jetbrainsRuntimeConfiguration}
 
-Holds the JetBrains Runtime dependency files.
-It should not be directly accessed.
+存储 JetBrains 运行时依赖文件。
+它不应被直接访问。
 
 {type="narrow"}
-Type
+类型
 : `ConfigurableFileCollection`
 
 
 ### `runtimeDirectory`
 {#RuntimeAware-runtimeDirectory}
 
-Java Runtime parent directory.
+Java 运行时的父目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 
 ### `runtimeArchitecture`
 {#RuntimeAware-runtimeArchitecture}
 
-An architecture of the Java Runtime currently used for running Gradle.
-Initialized from the `os.arch` system property.
+当前用于运行 Gradle 的 Java 运行时的架构。
+从 `os.arch` 系统属性初始化。
 
 {type="narrow"}
-Type
+类型
 : `Property<String>`
 
 
 ### `runtimeMetadata`
 {#RuntimeAware-runtimeMetadata}
 
-Metadata obtained by running the Java executable in the resolved [`runtimeDirectory`](#RuntimeAware-runtimeDirectory).
-This describes the selected runtime, not necessarily the JVM running Gradle.
+通过在解析的 [`runtimeDirectory`](#RuntimeAware-runtimeDirectory) 中运行 Java 可执行文件获取的元数据。
+这描述了所选的运行时，不一定是运行 Gradle 的 JVM。
 
 {type="narrow"}
-Type
+类型
 : `MapProperty<String, String>`
 
 
 ### `runtimeLauncher`
 {#RuntimeAware-runtimeLauncher}
 
-A custom `JavaLauncher` instance configured with the resolved [`runtimeDirectory`](#RuntimeAware-runtimeDirectory).
+一个使用解析的 [`runtimeDirectory`](#RuntimeAware-runtimeDirectory) 配置的自定义 `JavaLauncher` 实例。
 
 {type="narrow"}
-Type
+类型
 : `Property<JavaLauncher>`
 
 
@@ -712,67 +712,67 @@ Type
 
 <tldr>
 
-**Inherited by**: [`SandboxAware`](#SandboxAware), [`SplitModeAware`](#SplitModeAware)
+**被继承于**：[`SandboxAware`](#SandboxAware)，[`SplitModeAware`](#SplitModeAware)
 
-**Sources**: [`SandboxStructure`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/SandboxStructure.kt)
+**源码**：[`SandboxStructure`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/SandboxStructure.kt)
 
 </tldr>
 
-Defines common sandbox directories and flags used by tasks interacting with IDE sandboxes.
+定义了由与 IDE 沙箱交互的任务使用的公共沙箱目录和标志。
 
 ### `sandboxDirectory`
 {#SandboxStructure-sandboxDirectory}
 
-The directory containing content read and produced by the running IDE.
-Sandbox producers conventionally use <path>[intellijPlatform.sandboxContainer]/[project.name]/[productCode]-[productVersion]</path>.
+包含运行中的 IDE 读取和生成内容的目录。
+沙箱生产者通常使用 <path>[intellijPlatform.sandboxContainer]/[project.name]/[productCode]-[productVersion]</path>。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 ### `sandboxConfigDirectory`
 {#SandboxStructure-sandboxConfigDirectory}
 
-A configuration directory located within the [`sandboxDirectory`](#SandboxStructure-sandboxDirectory).
+位于 [`sandboxDirectory`](#SandboxStructure-sandboxDirectory) 内部的一个配置目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 ### `sandboxPluginsDirectory`
 {#SandboxStructure-sandboxPluginsDirectory}
 
-A plugins directory located within the [`sandboxDirectory`](#SandboxStructure-sandboxDirectory).
+位于 [`sandboxDirectory`](#SandboxStructure-sandboxDirectory) 内部的一个插件目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 ### `sandboxSystemDirectory`
 {#SandboxStructure-sandboxSystemDirectory}
 
-A system directory located within the [`sandboxDirectory`](#SandboxStructure-sandboxDirectory).
+位于 [`sandboxDirectory`](#SandboxStructure-sandboxDirectory) 内部的一个系统目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 ### `sandboxLogDirectory`
 {#SandboxStructure-sandboxLogDirectory}
 
-A log directory located within the [`sandboxDirectory`](#SandboxStructure-sandboxDirectory).
+位于 [`sandboxDirectory`](#SandboxStructure-sandboxDirectory) 内的日志目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 ### `testSandbox`
 {#SandboxStructure-testSandbox}
 
-Defines if the current sandbox is related to testing.
+定义当前沙箱是否与测试相关。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
 
@@ -781,93 +781,93 @@ Type
 
 <tldr>
 
-**Depends on**: The producer passed to [`applySandboxFrom()`](#SandboxAware-applySandboxFrom)
+**依赖项**：传递给 [`applySandboxFrom()`](#SandboxAware-applySandboxFrom) 的生产者。
 
-**Inherited by**: [`RunnableIdeAware`](#RunnableIdeAware), [`TestableAware`](tools_intellij_platform_gradle_plugin_task_awares.md#TestableAware)
+**被继承于**：[`RunnableIdeAware`](#RunnableIdeAware)，[`TestableAware`](tools_intellij_platform_gradle_plugin_task_awares.md#TestableAware)
 
-**Sources**: [`SandboxAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/SandboxAware.kt)
+**源码**：[`SandboxAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/SandboxAware.kt)
 
 </tldr>
 
-Provides quick access to the sandbox container and specific directories located within it.
+提供对沙箱容器及其内部特定目录的快速访问。
 
-The path to the sandbox container is obtained using the [`intellijPlatform.sandboxContainer`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-sandboxContainer) extension property and the type and version of the IntelliJ Platform applied to the project.
+使用 [`intellijPlatform.sandboxContainer`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-sandboxContainer) 扩展属性和项目所应用的 IntelliJ 平台类型及版本获取沙箱容器路径。
 
 
-### Sandbox Suffix
+### 沙箱后缀 {id="SandboxAware-sandboxSuffix"}
 {#SandboxAware-sandboxSuffix}
 
-`SandboxAware` does not declare a `sandboxSuffix` property.
-Configure [`PrepareSandboxTask.sandboxSuffix`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox-sandboxSuffix) on the producer instead.
+`SandboxAware` 未声明 `sandboxSuffix` 属性。
+在生产者上配置 [`PrepareSandboxTask.sandboxSuffix`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox-sandboxSuffix)。
 
 
 ### `sandboxDirectory`
 {#SandboxAware-sandboxDirectory}
 
-The directory containing content read and produced by the running IDE.
+包含运行中的 IDE 读取和生成内容的目录。
 
-The directory name depends on the platform type and version currently used for running a task.
+目录名称取决于当前运行任务所使用的平台类型和版本。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 
 ### `sandboxConfigDirectory`
 {#SandboxAware-sandboxConfigDirectory}
 
-A configuration directory located within the [`sandboxDirectory`](#SandboxAware-sandboxDirectory).
+位于 [`sandboxDirectory`](#SandboxAware-sandboxDirectory) 内部的一个配置目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 
 ### `sandboxPluginsDirectory`
 {#SandboxAware-sandboxPluginsDirectory}
 
-A plugins directory located within the [`sandboxDirectory`](#SandboxAware-sandboxDirectory).
+位于 [`sandboxDirectory`](#SandboxAware-sandboxDirectory) 内部的一个插件目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 
 ### `sandboxSystemDirectory`
 {#SandboxAware-sandboxSystemDirectory}
 
-A system directory located within the [`sandboxDirectory`](#SandboxAware-sandboxDirectory).
+位于 [`sandboxDirectory`](#SandboxAware-sandboxDirectory) 内部的一个系统目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 
 ### `sandboxLogDirectory`
 {#SandboxAware-sandboxLogDirectory}
 
-A log directory located within the [`sandboxDirectory`](#SandboxAware-sandboxDirectory).
+位于 [`sandboxDirectory`](#SandboxAware-sandboxDirectory) 内的日志目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 
 ### `applySandboxFrom(TaskProvider)`
 {#SandboxAware-applySandboxFrom}
 
-The helper method used for applying sandbox configuration from the sandbox producer (such as [`prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox) or [`prepareTestSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTestSandbox) tasks) to sandbox consumers.
-It adds a dependency on the producer and conventions for the sandbox directories and `testSandbox`.
-For consumers implementing the split-mode capabilities, it also transfers the split-mode and installation-target conventions.
-Values are finalized on read, so configure the producer before the consumer reads them.
+用于将沙箱生产者（如 [`prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox) 或 [`prepareTestSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTestSandbox) 任务）中的沙箱配置应用到沙箱消费者的辅助方法。
+它为生产者添加了对沙箱目录和 `testSandbox` 的依赖关系以及约定。
+对于实现分离模式功能的消费者，它也传递分离模式和安装目标约定。
+值在读取时才最终确定，因此应在消费者读取之前配置生产者。
 
 
 ### `applyFrontendSandboxFrom(TaskProvider)`
 {#SandboxAware-applyFrontendSandboxFrom}
 
-Calls [`applySandboxFrom()`](#SandboxAware-applySandboxFrom), then replaces the config, plugins, system, and log directory conventions with the producer's frontend directories.
-For the plugins directory, it uses the shared backend directory when the effective installation target is `BOTH`.
-This is used by split-mode frontend consumers such as [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend).
+调用 [`applySandboxFrom()`](#SandboxAware-applySandboxFrom)，然后将配置、插件、系统和日志目录约定替换为生产者的前端目录。
+对于插件目录，当有效安装目标为 `BOTH` 时，它使用共享后端目录。
+这被用于分离模式前端消费者，例如 [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend)。
 
 
 
@@ -876,23 +876,23 @@ This is used by split-mode frontend consumers such as [`runIdeFrontend`](tools_i
 
 <tldr>
 
-**Inherited by**: [`signPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin), [`verifyPluginSignature`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginSignature)
+**被继承于**：[`signPlugin`](tools_intellij_platform_gradle_plugin_tasks.md#signPlugin)，[`verifyPluginSignature`](tools_intellij_platform_gradle_plugin_tasks.md#verifyPluginSignature)
 
-**Sources**: [`SigningAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/SigningAware.kt)
+**源码**：[`SigningAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/SigningAware.kt)
 
 </tldr>
 
-Provides the path to the Marketplace ZIP Signer executable.
-Supply it through `intellijPlatform.zipSigner()` or [`intellijPlatform.signing.cliPath`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-signing-cliPath).
+提供市场地方 ZIP 签名可执行文件的路径。
+通过 `intellijPlatform.zipSigner()` 或 [`intellijPlatform.signing.cliPath`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-signing-cliPath) 提供该路径。
 
 
 ### `zipSignerExecutable`
 {#SigningAware-zipSignerExecutable}
 
-Path to the Marketplace ZIP Signer executable.
+市场地方 ZIP 签名可执行文件的路径。
 
 {type="narrow"}
-Type
+类型
 : `RegularFileProperty`
 
 
@@ -901,166 +901,166 @@ Type
 
 <tldr>
 
-**Inherited by**: [`prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox), [`prepareTestSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTestSandbox), [`prepareTestIdePerformanceSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTestIdePerformanceSandbox), [`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde), [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend), [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend), [`runIdeSplitMode`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeSplitMode)
+**继承自**：[`prepareSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareSandbox)，[`prepareTestSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTestSandbox)，[`prepareTestIdePerformanceSandbox`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTestIdePerformanceSandbox)，[`runIde`](tools_intellij_platform_gradle_plugin_tasks.md#runIde)，[`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend)，[`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend)，[`runIdeSplitMode`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeSplitMode)
 
-**Sources**: [`SplitModeAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/SplitModeAware.kt)
+**源码**：[`SplitModeAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/SplitModeAware.kt)
 
 </tldr>
 
-Supports checking a plugin in [Split Mode](split_mode_and_remote_development.md), with the IDE backend and JetBrains Client frontend in separate processes.
-Use [`PluginInstallationTargetAware.pluginInstallationTarget`](#PluginInstallationTargetAware-pluginInstallationTarget) to select where the developed plugin is installed.
+支持在 [分离模式](split_mode_and_remote_development.md) 中检查插件，IDE 后端和 JetBrains 客户端前端在独立进程中运行。
+使用 [`PluginInstallationTargetAware.pluginInstallationTarget`](#PluginInstallationTargetAware-pluginInstallationTarget) 选择插件安装的位置。
 
-[Split Mode](split_mode_and_remote_development.md) requires the IntelliJ Platform in the version `241.14473` or later.
+[分离模式](split_mode_and_remote_development.md) 需要 IntelliJ 平台版本 `241.14473` 或更高版本。
 
 
 ### `splitMode`
 {#SplitModeAware-splitMode}
 
-Enables Split Mode when running the IDE.
-[`SandboxAware`](#SandboxAware) consumers inherit this convention from their producer.
-The sandbox producers for [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend) and [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend) enable Split Mode by default.
+启用 IDE 运行时的分离模式。
+[`SandboxAware`](#SandboxAware) 的消费者从其生产者继承此约定。
+[`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend) 和 [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend) 的沙箱生产者默认启用分离模式。
 
 {type="narrow"}
-Type
+类型
 : `Property<Boolean>`
 
-Default value
-: Task-specific; normally [`intellijPlatform.splitMode`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-splitMode) for sandbox producers
+默认值
+: 任务特定；通常由 [`intellijPlatform.splitMode`](tools_intellij_platform_gradle_plugin_extension.md#intellijPlatform-splitMode) 用于沙箱生产者。
 
 
 ### `pluginInstallationTarget`
 {#SplitModeAware-pluginInstallationTarget}
 
-Declared by [`PluginInstallationTargetAware`](#PluginInstallationTargetAware), not `SplitModeAware` itself.
-See [`pluginInstallationTarget`](#PluginInstallationTargetAware-pluginInstallationTarget) for its values and task-specific conventions.
+由 [`PluginInstallationTargetAware`](#PluginInstallationTargetAware) 声明，而非 `SplitModeAware` 本身声明。
+请参阅 [`pluginInstallationTarget`](#PluginInstallationTargetAware-pluginInstallationTarget) 了解其值和任务特定的约定。
 
 ### `splitModeTarget`
 {#SplitModeAware-splitModeTarget}
 
 <secondary-label ref="deprecated"/>
 
-Compatibility alias for [`pluginInstallationTarget`](#PluginInstallationTargetAware-pluginInstallationTarget).
-Its values use the deprecated `SplitModeAware.SplitModeTarget` enum, with `BACKEND`, `FRONTEND`, and `BOTH` entries.
-Use `SplitModeAware.PluginInstallationTarget` with the replacement property.
+[`pluginInstallationTarget`](#PluginInstallationTargetAware-pluginInstallationTarget) 的兼容性别名。
+其值使用已弃用的 `SplitModeAware.SplitModeTarget` 枚举，包含 `BACKEND`、`FRONTEND` 和 `BOTH` 条目。
+使用 `SplitModeAware.PluginInstallationTarget` 配合替换属性。
 
 {type="narrow"}
-Type
+类型
 : `Property<SplitModeAware.SplitModeTarget>`
 
 ### `sandboxConfigFrontendDirectory`
 {#SplitModeAware-sandboxConfigFrontendDirectory}
 
-A frontend configuration directory located within the sandbox.
+位于沙箱内的前端配置目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 
 ### `sandboxPluginsFrontendDirectory`
 {#SplitModeAware-sandboxPluginsFrontendDirectory}
 
-A frontend plugins directory located within the sandbox.
+位于沙箱内的前端插件目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 
 ### `sandboxSystemFrontendDirectory`
 {#SplitModeAware-sandboxSystemFrontendDirectory}
 
-A frontend system directory located within the sandbox.
+位于沙箱内的前端系统目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 
 ### `sandboxLogFrontendDirectory`
 {#SplitModeAware-sandboxLogFrontendDirectory}
 
-A frontend log directory located within the sandbox.
+位于沙箱内的前端日志目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
 
 ### `splitModeFrontendProperties`
 {#SplitModeAware-splitModeFrontendProperties}
 
-Path to a properties file used to configure the frontend process when the IDE is started in Split Mode.
+用于在 IDE 以分离模式启动时配置前端进程的属性文件路径。
 
 {type="narrow"}
-Type
+类型
 : `Provider<RegularFile>`
 
-Default value
+默认值
 : <path>[sandboxDirectory]/frontend.properties</path>
 
 
 ### `splitModeFrontendJoinLinkFile`
 {#SplitModeAware-splitModeFrontendJoinLinkFile}
 
-Path to a file storing the current split-mode frontend join link.
-It is written by [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend) and consumed by [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend) when both are launched separately.
+用于存储当前分离模式下前端连接链接的文件路径。
+由 [`runIdeBackend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeBackend) 写入，被 [`runIdeFrontend`](tools_intellij_platform_gradle_plugin_tasks.md#runIdeFrontend) 在两者独立启动时读取。
 
 {type="narrow"}
-Type
+类型
 : `Provider<RegularFile>`
 
-Default value
+默认值
 : <path>[sandboxDirectory]/split-mode-frontend.join.link</path>
 
 
 ### `splitModeBackendPidFile`
 {#SplitModeAware-splitModeBackendPidFile}
 
-Path used to record the running backend's OS process identifier on a best-effort basis.
-The backend launch checks it for a live IDE process before starting and removes it when the managed process exits.
+用于尽可能记录运行后端的 OS 进程标识符的路径。
+后端启动前会检查该路径是否存在有效的 IDE 进程，当被管理的进程退出时会将其删除。
 
 {type="narrow"}
-Type
+类型
 : `Provider<RegularFile>`
 
-Default value
+默认值
 : <path>[sandboxDirectory]/split-mode-backend.pid</path>
 
 
 ### `splitModeFrontendPidFile`
 {#SplitModeAware-splitModeFrontendPidFile}
 
-Provides the frontend PID-file path.
-The current frontend launch implementation does not populate this file; it must not be used as evidence that the frontend is running.
+提供前端 PID 文件的路径。
+当前前端启动实现不会填充该文件；不应将其作为前端正在运行的证据。
 
 {type="narrow"}
-Type
+类型
 : `Provider<RegularFile>`
 
-Default value
+默认值
 : <path>[sandboxDirectory]/split-mode-frontend.pid</path>
 
 
 ### `effectivePluginInstallationTarget`
 {#SplitModeAware-effectivePluginInstallationTarget}
 
-Resolves the effective plugin installation target.
-The [`pluginInstallationTarget`](#PluginInstallationTargetAware-pluginInstallationTarget) property takes precedence over the deprecated `splitModeTarget` alias when available.
-If neither property has a value, the effective target is `BACKEND`.
+解析有效的插件安装目标。
+当可用时，[`pluginInstallationTarget`](#PluginInstallationTargetAware-pluginInstallationTarget) 属性优先于已弃用的 `splitModeTarget` 别名。
+如果这两个属性都没有值，则有效目标为 `BACKEND`。
 
 {type="narrow"}
-Type
+类型
 : `Provider<PluginInstallationTarget>`
 
 
 ### `validateSplitModeSupport()`
 {#SplitModeAware-validateSplitModeSupport}
 
-Validates that the resolved IntelliJ Platform supports Split Mode.
+验证解析后的 IntelliJ 平台是否支持 Split Mode。
 
 {type="narrow"}
-Throws
+抛出
 : `IllegalArgumentException`
 
 
@@ -1070,54 +1070,54 @@ Throws
 
 <tldr>
 
-**Inherited by**: [`prepareTest`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTest), [`testIde`](tools_intellij_platform_gradle_plugin_tasks.md#testIde), [`testUi`](tools_intellij_platform_gradle_plugin_tasks.md#testIdeUi), [`testIdePerformance`](tools_intellij_platform_gradle_plugin_tasks.md#testIdePerformance)
+**被继承于**：[`prepareTest`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTest)，[`testIde`](tools_intellij_platform_gradle_plugin_tasks.md#testIde)，[`testUi`](tools_intellij_platform_gradle_plugin_tasks.md#testIdeUi)，[`testIdePerformance`](tools_intellij_platform_gradle_plugin_tasks.md#testIdePerformance)
 
-**Sources**: [`TestableAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/TestableAware.kt)
+**源码**：[`TestableAware`](%gh-ijpgp%/src/main/kotlin/org/jetbrains/intellij/platform/gradle/tasks/aware/TestableAware.kt)
 
 </tldr>
 
-Provides the runtime, coroutines-agent, sandbox, and classpath capabilities used by test tasks.
-It inherits from [`RuntimeAware`](#RuntimeAware), [`CoroutinesJavaAgentAware`](#CoroutinesJavaAgentAware), and [`SandboxAware`](#SandboxAware), but not [`PluginAware`](#PluginAware) or [`RunnableIdeAware`](#RunnableIdeAware).
-The ordinary `test` task obtains these capabilities through [`prepareTest`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTest).
+提供测试任务所需的运行时、协程代理、沙箱和类路径能力。
+它继承自 [`RuntimeAware`](#RuntimeAware)、[`CoroutinesJavaAgentAware`](#CoroutinesJavaAgentAware) 和 [`SandboxAware`](#SandboxAware)，但不继承 [`PluginAware`](#PluginAware) 或 [`RunnableIdeAware`](#RunnableIdeAware)。
+普通的 `test` 任务通过 [`prepareTest`](tools_intellij_platform_gradle_plugin_tasks.md#prepareTest) 获取这些能力。
 
 ### `intellijPlatformClasspathConfiguration`
 {#TestableAware-intellijPlatformClasspathConfiguration}
 
-Holds the `intellijPlatformClasspath` configuration.
+保存 `intellijPlatformClasspath` 配置。
 
 {type="narrow"}
-Type
+类型
 : `ConfigurableFileCollection`
 
 
 ### `intellijPlatformTestClasspathConfiguration`
 {#TestableAware-intellijPlatformTestClasspathConfiguration}
 
-Holds the `intellijPlatformTestClasspath` configuration.
+保存 `intellijPlatformTestClasspath` 配置。
 
 {type="narrow"}
-Type
+类型
 : `ConfigurableFileCollection`
 
 
 ### `intellijPlatformTestRuntimeClasspathConfiguration`
 {#TestableAware-intellijPlatformTestRuntimeClasspathConfiguration}
 
-Holds the `intellijPlatformTestRuntimeClasspath` configuration.
+保存 `intellijPlatformTestRuntimeClasspath` 配置。
 
 {type="narrow"}
-Type
+类型
 : `ConfigurableFileCollection`
 
 
 ### `pluginDirectory`
 {#TestableAware-pluginDirectory}
 
-Specifies the directory where the plugin artifacts are placed for testing.
+指定插件构件在测试时存放的目录。
 
 {type="narrow"}
-Type
+类型
 : `DirectoryProperty`
 
-Default value
+默认值
 : <path>[sandboxPluginsDirectory]/[intellijPlatform.projectName]</path>

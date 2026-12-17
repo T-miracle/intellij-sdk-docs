@@ -1,22 +1,22 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Spring API Extension Point and Listener List
+# Spring API 扩展点和监听器列表
 <primary-label ref="IntelliJIDEA"/>
 
-<link-summary>Overview of Extension Points and Listeners for Spring API.</link-summary>
+<link-summary>针对 Spring API 的扩展点和监听器概览。</link-summary>
 
 <tldr>
 
-**Product-Specific Plugin Development**: [](spring_api.md)
+**产品特定插件开发**：[](spring_api.md)
 
 <include from="intellij_platform_extension_point_list.md" element-id="extensions_and_listeners"/>
 
 </tldr>
 
-> See [](intellij_platform_extension_point_list.md) for IntelliJ Platform.
+> 请参阅 [](intellij_platform_extension_point_list.md) 中的 IntelliJ 平台说明。
 
-> Spring API Extension Points and Listeners are available in the Spring-related plugins,
-> which are available in [IntelliJ IDEA](idea.md).
+> Spring API 扩展点和监听器在与 Spring 相关的插件中可用，
+> 在 [IntelliJ IDEA](idea.md) 中可用。
 >
 {style="note"}
 

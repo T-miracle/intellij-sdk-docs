@@ -1,13 +1,13 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
-# Kotlin Coroutines Snippets
+# Kotlin 协程片段
 
 {is-library="true"}
 
 <snippet id="learnCoroutines">
 
-> This section focuses on explaining coroutines in the specific context of the [IntelliJ Platform](intellij_platform.md).
-> For developers not experienced with Kotlin Coroutines, it is highly recommended to get familiar with
-> [](kotlin_coroutines.md#learning-resources) first.
-{title="Kotlin Coroutines×IntelliJ Platform"}
+> 本节重点解释协程在 [IntelliJ 平台](intellij_platform.md) 特定上下文中的应用。
+> 对于不熟悉 Kotlin 协程的开发者，强烈建议先熟悉
+> [](kotlin_coroutines.md#learning-resources)。
+{title="Kotlin 协程与 IntelliJ 平台"}
 
 </snippet>

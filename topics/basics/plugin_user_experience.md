@@ -2,13 +2,13 @@
 
 # 插件用户体验 (UX)
 
-<link-summary>确保您的插件具有良好的用户体验。</link-summary>
+<link-summary>确保插件具有良好的用户体验。</link-summary>
 
 _用户体验 (UX)_ 是一个描述用户在使用产品时感受的术语。
 它不仅涵盖了视觉呈现、性能、稳定性或易用性等方面，还包括任何影响用户满意度的因素。
 它是用户对使用产品的整体印象，强烈表明用户是否喜欢该产品。
 
-基于 IntelliJ 平台的插件也是产品，提供良好的用户体验对于留住用户并让他们向他人推荐你的插件非常重要。
+基于 IntelliJ 平台的插件也是产品，提供良好的用户体验对于留住用户并让他们向他人推荐插件非常重要。
 糟糕的插件用户体验可能会对用户群产生负面影响，因为用户往往会放弃那些带来挫败感的插件，例如由于不稳定、性能差或复杂性。
 
 以下部分解释了选定的插件用户体验领域。
@@ -59,23 +59,23 @@ _本次会议涵盖了处理功能请求、处理错误报告、应对不同的�
 缓慢的高亮显示、代码补全、代码生成和其他功能可能会破坏用户的工作流程，并导致挫败感，从而导致插件被卸载。
 始终尝试遵循相关主题页面上描述的性能提示，例如 [](psi_performance.md)、[](threading_model.md#avoiding-ui-freezes)、[](indexing_and_psi_stubs.md#improving-indexing-performance)。
 
-尽可能使功能在 [哑模式](indexing_and_psi_stubs.md#dumb-mode) 下工作，也可以提高感知性能。
-For [split plugins](split_mode_and_remote_development.md), perceived performance also depends on where feature logic runs.
-Tool windows, dialogs, editor interactions, and other latency-sensitive behavior should be designed for frontend and backend separation from the start.
-See [](split_mode_and_remote_development.md) and [](split_mode_feature_development.md).
+尽可能使功能在 [索引模式](indexing_and_psi_stubs.md#dumb-mode) 下工作，也可以提高感知性能。
+对于 [分离插件](split_mode_and_remote_development.md)，感知性能也取决于特征逻辑的运行位置。
+工具窗口、对话框、编辑器交互及其他对延迟敏感的行为，应从设计之初就实现前端与后端的分离。
+参阅 [](split_mode_and_remote_development.md) 和 [](split_mode_feature_development.md)。
 
-### Optimal UX in Split Mode
+### 分离模式下的最佳用户体验 {id="optimal-ux-in-split-mode"}
 
-An IDE working in [Split Mode](split_mode_and_remote_development.md) has separate frontend and backend processes that likely work on physically different machines.
+一个在 [分离模式](split_mode_and_remote_development.md) 下运行的 IDE 拥有独立的前端和后端进程，这些进程很可能运行在物理上不同的机器上。
 
-If a plugin is installed on the backend and provides interactive UI, the feature may still work, but every meaningful interaction crosses the frontend and backend boundary.
-The result can be laggy tool windows, dialogs, popups, typing assistance, other editor reactions.
+如果插件安装在后端并提供交互式 UI，该功能可能仍可工作，但每次有意义的交互都会跨越前端和后端边界。
+可能导致响应迟缓的工具窗口、对话框、弹出框、输入辅助、编辑器其他反应。
 
-If a plugin is installed on the frontend and assumes direct access to project-local resources, it can end up working with the wrong machine or without the required backend state.
-Typical problem areas include file system access, VFS events, PSI, indexes, project model, and external process execution.
+如果插件安装在前端并假定可直接访问项目本地资源，可能会与错误的机器交互，或缺少必要的后端状态。
+典型的问题区域包括文件系统访问、VFS 事件、PSI、索引、项目模型以及外部进程执行。
 
-The best UX usually comes from keeping UI and immediate interactions on the frontend, project-local and heavy logic on the backend, and exchanging only the required data between them.
-See [](split_mode_and_remote_development.md) and [](split_mode_feature_development.md).
+最佳用户体验通常来自将 UI 和即时交互保留在前端，将项目本地和复杂逻辑保留在后端，并仅在必要时交换数据。
+参阅 [](split_mode_and_remote_development.md) 和 [](split_mode_feature_development.md)。
 
 ## 分发大小 {id=distribution-size}
 
@@ -94,9 +94,9 @@ See [](split_mode_and_remote_development.md) and [](split_mode_feature_developme
 ## 一致的行为 {id=consistent-behavior}
 
 在设计和实现功能时，请查看 IDE 和插件的现有功能，并以类似和一致的方式设计你的功能。
-一致的方法将使用户更容易使用你的插件，从而提高整体满意度。
+一致的方法将使用户更容易使用插件，从而提高整体满意度。
 
-如果你实现了 [自定义语言支持](custom_language_support.md)，请查看并考虑实现 [](additional_minor_features.md) 列表中的扩展点，以便你的插件提供与其他插件一致的体验。
+如果你实现了 [自定义语言支持](custom_language_support.md)，请查看并考虑实现 [](additional_minor_features.md) 列表中的扩展点，以便插件提供与其他插件一致的体验。
 
 ## 一致且美观的 UI {id=consistent-and-good-looking-ui}
 

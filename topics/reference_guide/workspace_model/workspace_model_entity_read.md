@@ -1,21 +1,21 @@
 <!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Entity Read
+# 实体读取
 
 <primary-label ref="2024.2"/>
 
-<link-summary>Entity read of Workspace Entities</link-summary>
+<link-summary>了解如何从工作区模型中查询实体。</link-summary>
 
-## Entities Querying
+## 实体查询 {id="entities-querying"}
 
 [`EntityStorage`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntityStorage.kt)
-provides the ability to query data from
-[`WorkspaceModel`](%gh-ic%/platform/backend/workspace/src/WorkspaceModel.kt).
+可用于查询以下模型中的数据：
+[`WorkspaceModel`](%gh-ic%/platform/backend/workspace/src/WorkspaceModel.kt)。
 
-### Basic request
+### 基本查询 {id="basic-request"}
 
-To request all entities of the concrete type use
-[`EntityStorage.entities()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntityStorage.kt).
+要获取指定类型的所有实体，请使用
+[`EntityStorage.entities()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntityStorage.kt)。
 
 ```kotlin
 // Take a copy of the current storage
@@ -31,21 +31,21 @@ val moduleEntity: ModuleEntity? =
 currentSnapshot.entities<ModuleEntity>()
 ```
 
-## Index-Based Queries
+## 基于索引的查询 {id="index-based-queries"}
 
-Throughout the entity's lifecycle, a number of internal indexes are created and maintained to speed up certain types of searches.
+在实体的整个生命周期中，会创建和维护多个内部索引，以加快特定类型搜索的速度。
 
-### `EntitySource` Index
+### `EntitySource` 索引 {id="entitysource-index"}
 
 <tldr>
 
-**Reference**: [](workspace_model_entity_properties.md#entitysource)
+**引用**: [](workspace_model_entity_properties.md#entitysource)
 
 </tldr>
 
-This index stores information about entities'
+该索引存储有关实体的
 [`EntitySource`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntitySource.kt)
-and allows obtaining all entities matching the given predicate.
+信息，并允许获取所有匹配给定谓词的实体。
 
 ```kotlin
 val currentSnapshot: ImmutableEntityStorage =
@@ -57,17 +57,17 @@ currentSnapshot.entitiesBySource { it is GradleEntitySource }.forEach {
 }
 ```
 
-### `VirtualFileUrl` Index
+### `VirtualFileUrl` 索引 {id="virtualfileurl-index"}
 
 <tldr>
 
-**Reference**: [](workspace_model_entity_properties.md#virtualfileurl)
+**引用**: [](workspace_model_entity_properties.md#virtualfileurl)
 
 </tldr>
 
 [`EntityStorage.getVirtualFileUrlIndex()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntityStorage.kt)
-provides a way to quickly find entities referring to a particular
-[`VirtualFileUrl`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/url/VirtualFileUrl.java).
+可快速查找引用了指定 URL 的实体，URL 的类型为
+[`VirtualFileUrl`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/url/VirtualFileUrl.java)。
 
 ```kotlin
 val currentSnapshot: ImmutableEntityStorage =
@@ -77,16 +77,16 @@ currentSnapshot.getVirtualFileUrlIndex()
   .findEntitiesByUrl(virtualFileUrl)
 ```
 
-### `SymbolicEntityId` Index
+### `SymbolicEntityId` 索引 {id="symbolicentityid-index"}
 
 <tldr>
 
-**Reference**: [](workspace_model_entity_properties.md#symbolicentityid)
+**引用**: [](workspace_model_entity_properties.md#symbolicentityid)
 
 </tldr>
 
-Allows searching for an entity by its
-[`SymbolicEntityId`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/SymbolicEntityId.kt).
+可以按实体的符号 ID 查找该实体，ID 的类型为
+[`SymbolicEntityId`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/SymbolicEntityId.kt)。
 
 ```kotlin
 val moduleId = ModuleId("moduleName")
@@ -95,23 +95,23 @@ val entityStorage: ImmutableEntityStorage =
 entityStorage.resolve(moduleId)
 ```
 
-### Arbitrary Data
+### 任意数据 {id="arbitrary-data"}
 
-Provides a way to associate
+提供一种将
 [`WorkspaceEntity`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/WorkspaceEntity.kt)
-with an external data type.
-The association survives modifications of an entity, and is automatically removed when the entity is deleted.
-Use
+与外部数据类型关联的方式。
+该关联在实体修改时保持不变，并在实体被删除时自动移除。
+使用
 [`MutableEntityStorage.getMutableExternalMapping()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/MutableEntityStorage.kt)
-to fill the index and
+填充索引，使用
 [`EntityStorage.getExternalMapping()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/EntityStorage.kt)
-to access it.
+访问索引。
 
-#### Example
+#### 示例 {id="example"}
 
-In the following example, data stored in instances of `Foo` is associated with `ModuleEntity`.
+在以下示例中，存储在 `Foo` 实例中的数据与 `ModuleEntity` 关联。
 
-##### Filling the Index
+##### 填充索引 {id="filling-the-index"}
 
 ```kotlin
 // Сlass whose instances we want to store in the index
@@ -131,7 +131,7 @@ val moduleEntity = mutableEntityStorage
 mutableFooExternalMapping.addMapping(moduleEntity, Foo("someData"))
 ```
 
-##### Getting the Data
+##### 获取数据 {id="getting-the-data"}
 
 ```kotlin
 // Сlass whose instances we want to store in the index

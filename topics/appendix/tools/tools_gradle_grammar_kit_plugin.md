@@ -1,30 +1,30 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Gradle Grammar-Kit Plugin
+# Gradle Grammar-Kit 插件
 
-<link-summary>Gradle Grammar-Kit Plugin automates generating custom language lexers and parsers when using Grammar-Kit.</link-summary>
+<link-summary>Gradle Grammar-Kit 插件可自动化生成自定义语言的词法分析器和语法分析器，当使用 Grammar-Kit 时。</link-summary>
 
 <tldr>
 
-**Current Release**: %gradle-grammar-kit-plugin-version%
+**当前版本**：%gradle-grammar-kit-plugin-version%
 
-**GitHub**: [Releases & Changelog](https://github.com/JetBrains/gradle-grammar-kit-plugin/releases), [Issue Tracker](https://github.com/JetBrains/gradle-grammar-kit-plugin/issues)
+**GitHub**: [发布版本与变更日志](https://github.com/JetBrains/gradle-grammar-kit-plugin/releases), [问题跟踪器](https://github.com/JetBrains/gradle-grammar-kit-plugin/issues)
 
 </tldr>
 
-The [Gradle Grammar-Kit Plugin](https://github.com/JetBrains/gradle-grammar-kit-plugin) automates generating lexers and parsers to support building [custom language](custom_language_support.md) plugins for IntelliJ-based IDEs when using [Grammar-Kit](https://github.com/JetBrains/Grammar-Kit).
+[Gradle Grammar-Kit 插件](https://github.com/JetBrains/gradle-grammar-kit-plugin) 可自动化生成词法分析器和语法分析器，以支持为基于 IntelliJ 的 IDE 开发 [自定义语言](custom_language_support.md) 插件，当使用 [语法工具包](https://github.com/JetBrains/Grammar-Kit) 时。
 
-> The plugin does not support two-pass generation.
-> Therefore, it does not support method mixins.
+> 该插件不支持两阶段生成。
+> 因此，它不支持方法混入。
 >
-{style="note" title="Known Limitations"}
+{style="note" title="已知限制"}
 
-> Please see [CONTRIBUTING](https://github.com/JetBrains/gradle-grammar-kit-plugin/blob/master/CONTRIBUTING.md) on how to submit feedback and contribute to this project.
+> 请参阅 [CONTRIBUTING](https://github.com/JetBrains/gradle-grammar-kit-plugin/blob/master/CONTRIBUTING.md) 了解如何提交反馈并为该项目做出贡献。
 >
-> Before visiting the [Issue Tracker](https://github.com/JetBrains/gradle-grammar-kit-plugin/issues), update both plugin and Gradle to the latest versions.
+> 在访问 [问题跟踪器](https://github.com/JetBrains/gradle-grammar-kit-plugin/issues) 之前，请确保同时更新插件和 Gradle 至最新版本。
 
-## Usage
-To enable this plugin in a Gradle-based project, register the plugin in the Gradle build script's `plugins` section:
+## 用法 {id="usage"}
+要在基于 Gradle 的项目中启用此插件，请在 Gradle 构建脚本的 `plugins` 部分注册插件：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -47,24 +47,24 @@ plugins {
 </tab>
 </tabs>
 
-> This project requires Gradle 7.4 or newer.
-> However, it is recommended to use the latest Gradle available.
-> See [Gradle Installation](https://gradle.org/install/) guide.
+> 该项目需要 Gradle 7.4 或更高版本。
+> 然而，建议使用最新版本的 Gradle。
+> 参阅 [Gradle 安装](https://gradle.org/install/) 指南。
 >
-{title="Minimum Gradle Version"}
+{title="最低 Gradle 版本"}
 
-## Configuration
+## 配置 {id="configuration"}
 
-See also [](#usage-examples) below.
+参阅下方的 [](#usage-examples)。
 
-### Grammar-Kit Extension
-After the Gradle Grammar-Kit Plugin is applied, the `grammarKit` extension can be used to configure the plugin and common settings of the provided tasks.
+### Grammar-Kit 扩展 {id="grammar-kit-extension"}
+在应用 Gradle Grammar-Kit 插件后，可以使用 `grammarKit` 扩展来配置插件及所提供的任务的通用设置。
 
-> In most cases, explicit configuration can be omitted.
+> 在大多数情况下，显式配置可以省略。
 >
 {style="tip"}
 
-**Example:**
+**示例：**
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -93,190 +93,190 @@ grammarKit {
 #### grammarKitRelease
 {#grammar-kit-extension-grammarkitrelease}
 
-The release version of the [Grammar-Kit](https://github.com/JetBrains/Grammar-Kit) to use.
+要使用的 [语法工具包](https://github.com/JetBrains/Grammar-Kit) 的发布版本。
 
 {type="narrow"}
-Type
+类型
 : `String`
 
-Default value
+默认值
 : `2022.3.2`
 
 
 #### jflexRelease
 {#grammar-kit-extension-jflexrelease}
 
-The version of the IntelliJ-patched JFlex, a [fork of JFlex](https://github.com/JetBrains/intellij-deps-jflex) lexer generator for IntelliJ Platform API.
+IntelliJ 平台 API 的一个已修补的 JFlex 版本，用于生成 [JFlex 的分支](https://github.com/JetBrains/intellij-deps-jflex) 词法分析器。
 
 {type="narrow"}
-Type
+类型
 : `String`
 
-Default value
+默认值
 : `1.9.2`
 
 
 #### intellijRelease
 {#grammar-kit-extension-intellijrelease}
 
-An optional IntelliJ IDEA version to build the classpath for [`GenerateParser`](#generateparser-task) and [`GenerateLexer`](#generatelexer-task) tasks.
+一个可选的 IntelliJ IDEA 版本，用于构建 [`GenerateParser`](#generateparser-task) 和 [`GenerateLexer`](#generatelexer-task) 任务的类路径。
 
-If provided, [`grammarKitRelease`](#grammar-kit-extension-grammarkitrelease) and [`jflexRelease`](#grammar-kit-extension-jflexrelease) properties are ignored as both dependencies will be provided from the given IntelliJ IDEA release.
+如果提供了，[`grammarKitRelease`](#grammar-kit-extension-grammarkitrelease) 和 [`jflexRelease`](#grammar-kit-extension-jflexrelease) 属性将被忽略，因为两个依赖项都将从给定的 IntelliJ IDEA 发布中提供。
 
 {type="narrow"}
-Type
+类型
 : `String`
 
-Default value
+默认值
 : `null`
 
 
-## Tasks
+## 任务 {id="tasks"}
 
 ### generateLexer
 {#generatelexer-task}
 
-The `generateLexer` task generates a lexer for the given grammar.
+`generateLexer` 任务会为给定的语法生成一个词法分析器。
 
-The following sections describe task configuration options.
-See also [](#grammar-kit-extension) for common configuration.
+以下部分描述了任务配置选项。
+参阅 [](#grammar-kit-extension) 以了解常见的配置。
 
 #### sourceFile
 {#tasks-generatelexer-source}
 
-The source <path>.*flex</path> file to generate the lexer from.
+用于生成词法分析器的源 <path>.*flex</path> 文件。
 
 {type="narrow"}
-Required
-: yes
+必填
+: 是
 
-Type
+类型
 : `String`
 
 
 #### targetOutputDir
 {#tasks-generatelexer-targetOutputDir}
 
-The path to the target directory for the generated lexer.
+生成词法分析器的目标目录路径。
 
 {type="narrow"}
-Required
-: yes
+必填
+: 是
 
-Type
+类型
 : `String`
 
 
 
-#### skeleton
+#### 框架 {id="tasks-generatelexer-skeleton"}
 {#tasks-generatelexer-skeleton}
 
-An optional path to the skeleton file to use for the generated lexer.
-The path will be provided as the `--skel` option.
-By default, it uses the <path>[idea-flex.skeleton](https://raw.github.com/JetBrains/intellij-community/master/tools/lexer/idea-flex.skeleton)</path> skeleton file.
+一个可选的路径，用于指定生成词法分析器时使用的骨架文件。
+该路径将作为 `--skel` 选项提供。
+默认情况下，使用 <path>[idea-flex.skeleton](https://raw.github.com/JetBrains/intellij-community/master/tools/lexer/idea-flex.skeleton)</path> 骨架文件。
 
 {type="narrow"}
-Type
+类型
 : `String`
 
-Default
+默认值
 : `null`
 
 
 #### purgeOldFiles
 {#tasks-generatelexer-purgeoldfiles}
 
-Purge old files from the target directory before generating the lexer.
+在生成词法分析器之前，从目标目录中清除旧文件。
 
 {type="narrow"}
-Type
+类型
 : `Boolean`
 
-Default
+默认值
 : `false`
 
 
 ### generateParser
 {#generateparser-task}
 
-The `generateParser` task generates a parser for the given grammar.
+`generateParser` 任务为给定的语法生成解析器。
 
-The following sections describe task configuration options.
-See also [](#grammar-kit-extension) for common configuration.
+以下部分描述了任务配置选项。
+参阅 [](#grammar-kit-extension) 以了解常见的配置。
 
 #### sourceFile
 {#tasks-generateparser-source}
 
-The source <path>.bnf</path> file to generate the parser from.
+用于生成解析器的源 <path>.bnf</path> 文件。
 
 {type="narrow"}
-Required
-: yes
+必填
+: 是
 
-Type
+类型
 : `String`
 
 
 #### targetRootOutputDir
 {#tasks-generateparser-targetrootOutputDir}
 
-The path to the target directory for the generated parser.
+生成解析器的目标目录路径。
 
 {type="narrow"}
-Type
+类型
 : `String`
 
-Default
+默认值
 : `null`
 
 
 #### pathToParser
 {#tasks-generateparser-pathtoparser}
 
-The location of the generated parser class, relative to the [`targetRootOutputDir`](#tasks-generateparser-targetrootOutputDir).
+生成的解析器类相对于 [`targetRootOutputDir`](#tasks-generateparser-targetrootOutputDir) 的路径。
 
 {type="narrow"}
-Required
-: yes
+必填
+: 是
 
-Type
+类型
 : `String`
 
 
 #### pathToPsiRoot
 {#tasks-generateparser-pathtopsiroot}
 
-The location of the generated PSI files, relative to the [`targetRootOutputDir`](#tasks-generateparser-targetrootOutputDir).
+生成的 PSI 文件相对于 [`targetRootOutputDir`](#tasks-generateparser-targetrootOutputDir) 的路径。
 
 {type="narrow"}
-Required
-: yes
+必填
+: 是
 
-Type
+类型
 : `String`
 
 
 #### purgeOldFiles
 {#tasks-generateparser-purgeoldfiles}
 
-Purge old files from the target directory before generating the parser.
+在生成解析器之前，从目标目录中清除旧文件。
 
 {type="narrow"}
-Type
+类型
 : `Boolean`
 
-Default
+默认值
 : `false`
 
 
-## Usage Examples
+## 使用示例 {id="usage-examples"}
 
-* [CSV Editor](https://github.com/SeeSharpSoft/intellij-csv-validator/blob/main/build.gradle.kts)
-* [Perl5 plugin](https://github.com/Camelcade/Perl5-IDEA/blob/master/plugin/core/build.gradle.kts)
-* [OSS Plugins on GitHub](https://github.com/search?q=+org.jetbrains.grammarkit+language%3AGradle++NOT+is%3Aarchived+&type=code)
+* [CSV 编辑器](https://github.com/SeeSharpSoft/intellij-csv-validator/blob/main/build.gradle.kts)
+* [Perl5 插件](https://github.com/Camelcade/Perl5-IDEA/blob/master/plugin/core/build.gradle.kts)
+* [GitHub 上的 OSS 插件](https://github.com/search?q=+org.jetbrains.grammarkit+language%3AGradle++NOT+is%3Aarchived+&type=code)
 
-## Links
+## 链接 {id="links"}
 
-* [Grammar-Kit](https://github.com/JetBrains/Grammar-Kit)
-* [IntelliJ-patched JFlex Sources](https://github.com/JetBrains/intellij-deps-jflex)
-* [IntelliJ-patched JFlex](https://cache-redirector.jetbrains.com/intellij-dependencies/org/jetbrains/intellij/deps/jflex/jflex/)
+* [语法工具包](https://github.com/JetBrains/Grammar-Kit)
+* [IntelliJ 修补的 JFlex 源码](https://github.com/JetBrains/intellij-deps-jflex)
+* [IntelliJ 修补的 JFlex](https://cache-redirector.jetbrains.com/intellij-dependencies/org/jetbrains/intellij/deps/jflex/jflex/)

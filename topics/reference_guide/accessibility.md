@@ -1,68 +1,68 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Accessibility
+# 可访问性
 
-<link-summary>Making the UI accessible to more people.</link-summary>
+<link-summary>让更多人能够使用 UI。</link-summary>
 
-Accessibility means building user interfaces that everyone can use, regardless of their abilities.
-It allows people with different needs, such as those who rely on assistive technologies or need keyboard-only navigation, to fully interact with the product.
-Follow these guidelines, based on [industry standards](https://www.w3.org/TR/WCAG22/), to ensure the UI is accessible for all.
+可访问性意味着构建所有人都能使用的用户界面，无论其能力如何。
+它使具有不同需求的人群，例如依赖辅助技术或需要仅使用键盘导航的人，能够完全与产品交互。
+遵循基于 [行业标准](https://www.w3.org/TR/WCAG22/) 的指南，以确保 UI 对所有人都是可访问的。
 
-## Keyboard accessibility
+## 键盘可访问性 {id="keyboard-accessibility"}
 
-All functionality must be operable by using only the keyboard.
-People who have trouble using a mouse, including those who are blind, have low vision, or have motor disabilities, rely on keyboard navigation to effectively use the interface.
+所有功能必须仅通过键盘操作即可使用。
+对于有鼠标使用困难的人群，包括盲人、视力障碍者或肢体残疾者，依赖键盘导航来有效使用界面。
 
-### Focus basics
+### 聚焦基础概念 {id="focus-basics"}
 
-The basic way to interact with the UI by using the keyboard is to switch focus between components with <shortcut>Tab</shortcut> and <shortcut>Shift+Tab</shortcut>.
-For some components, such as lists, drop-down menus, or tables, arrow keys can also be used to navigate between items.
-Once a component is focused, it can be activated by pressing <shortcut>Space</shortcut>.
+使用键盘与 UI 交互的基本方式是通过 <shortcut>Tab</shortcut> 和 <shortcut>Shift+Tab</shortcut> 在组件之间切换焦点。
+对于某些组件，如列表、下拉菜单或表格，还可以使用方向键在项目之间导航。
+当一个组件获得焦点后，可以通过按 <shortcut>Space</shortcut> 来激活它。
 
-Make all interactive elements focusable to achieve [full keyboard operability](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).
-This includes buttons, checkboxes, text fields, lists, tables, dropdowns, and other controls that users can interact with.
+使所有交互元素可聚焦，以实现 [完全键盘可操作性](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)。
+这包括按钮、复选框、文本字段、列表、表格、下拉菜单以及其他用户可交互的控件。
 
-Non-interactive components, such as labels and panels, should not be focusable.
-However, in some cases, they can be focusable to let screen reader users access important information.
-Use [`ScreenReader.isActive()`](%gh-ic%/platform/util/ui/src/com/intellij/util/ui/accessibility/ScreenReader.java) to adjust the behavior only for screen reader users.
+非交互组件，如标签和面板，不应可聚焦。
+然而，在某些情况下，它们可以可聚焦，以便屏幕阅读器用户访问重要信息。
+使用 [`ScreenReader.isActive()`](%gh-ic%/platform/util/ui/src/com/intellij/util/ui/accessibility/ScreenReader.java) 来仅针对屏幕阅读器用户调整行为。
 
-### Keyboard traps
+### 键盘陷阱 {id="keyboard-traps"}
 
-Make the UI traversable in a cycle without trapping the keyboard focus.
-A [keyboard focus trap](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html) occurs when a user cannot navigate away from a component by using the standard keyboard navigation.
-This prevents them from accessing other parts of the interface.
+使 UI 在循环遍历中不会锁定键盘焦点。
+当用户无法通过标准键盘导航离开某个组件时，就会发生 [键盘焦点锁定](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html)。
+这会阻止他们访问界面的其他部分。
 
-Ensure that a user can always navigate away from any focusable component by using <shortcut>Tab</shortcut>, <shortcut>Shift+Tab</shortcut>, or <shortcut>Escape</shortcut>.
-For instance, continuously pressing <shortcut>Tab</shortcut> or <shortcut>Shift+Tab</shortcut> in a dialog should result in cycling through all components and returning to the starting point.
-To break out of such focus loops, use <shortcut>Escape</shortcut> to close dialogs and popups, or move focus back from a tool window to the editor.
+确保用户始终可以通过使用 <shortcut>Tab</shortcut>、<shortcut>Shift+Tab</shortcut> 或 <shortcut>Escape</shortcut> 离开任何可获取焦点的组件。
+例如，持续按压 <shortcut>Tab</shortcut> 或 <shortcut>Shift+Tab</shortcut> 在对话框中应导致在所有组件间循环，并返回到起始点。
+要跳出此类焦点循环，请使用 <shortcut>Escape</shortcut> 关闭对话框和弹出窗口，或将焦点从工具窗口移回编辑器。
 
-### Managing focus
+### 焦点管理 {id="managing-focus"}
 
-When new content appears, such as popups, modal dialogs, or dynamic content, ensure that:
+当新内容出现，例如弹出窗口、模态对话框或动态内容时，请确保：
 
-* Focus is moved to the new content, or there is a way to reach it by using only the keyboard.
-* Focus is not moved unexpectedly when users are interacting with components like lists or dropdowns to avoid a [change of context](https://www.w3.org/WAI/WCAG22/Understanding/on-focus.html#dfn-changes-of-context).
+* 焦点被移动到新内容，或仅通过键盘即可到达新内容。
+* 当用户与列表或下拉框等组件交互时，不会意外地切换焦点，以避免出现 [上下文变更](https://www.w3.org/WAI/WCAG22/Understanding/on-focus.html#dfn-changes-of-context)。
 
-## Assistive technology support
+## 辅助技术支持 {id="assistive-technology-support"}
 
-Assistive technologies, such as screen readers and voice control, rely on accessibility metadata provided by UI components.
-For example, a checkbox might be announced by screen readers as "Don't ask again, checkbox, not checked, Alt+D".
-Voice control users can say "Press Don't ask again" to activate the checkbox.
-This integration is enabled by properly defined accessible metadata.
+辅助技术，如屏幕阅读器和语音控制，依赖于 UI 组件提供的可访问性元数据。
+例如，屏幕阅读器可能会将复选框宣布为“不要再次询问，复选框，未选中，Alt+D”。
+语音控制用户可以说“按下不要再次询问”来激活该复选框。
+这种集成依赖于正确定义的可访问性元数据。
 
-Follow these guidelines to ensure that users of assistive technology can fully interact with the UI.
+遵循这些指南，以确保使用辅助技术的用户能够完全与界面交互。
 
-### Accessible properties
+### 可访问性属性 {id="accessible-properties"}
 
-Each UI component has an associated [`javax.accessibility.AccessibleContext`](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/AccessibleContext.html) object that defines properties for assistive technologies.
-The accessible context can also implement [`Accessible*`](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/package-summary.html#class-summary) interfaces to provide additional metadata or ways for assistive technologies to interact with the component.
+每个 UI 组件都有一个关联的 [`javax.accessibility.AccessibleContext`](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/AccessibleContext.html) 对象，用于定义辅助技术的属性。
+可访问上下文也可以实现 [`Accessible*`](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/package-summary.html#class-summary) 接口，以提供额外的元数据或使辅助技术能够与组件交互的方式。
 
-> For [common UI components](Components.topic), basic accessibility support is often already implemented.
-> But when creating custom components or extending existing ones, you may need to extend the accessible context or modify its properties.
+> 对于 [常用 UI 组件](Components.topic)，基本的可访问性支持通常已经实现。
+> 但在创建自定义组件或扩展现有组件时，可能需要扩展可访问上下文或修改其属性。
 >
 {style="note"}
 
-Example of customizing the accessible context and its properties:
+自定义可访问上下文及其属性的示例：
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
 
@@ -114,22 +114,22 @@ link.getAccessibleContext().setAccessibleName("Open in browser");
 </tab>
 </tabs>
 
-#### Accessible name and description
+#### 可访问名称和描述 {id="accessible-name-and-description"}
 
-An [accessible name](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/AccessibleContext.html#getAccessibleName()) is the label that defines the component's purpose for assistive technology users.
-Set a clear and descriptive accessible name for all focusable components.
+[可访问性名称](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/AccessibleContext.html#getAccessibleName()) 是定义组件对辅助技术用户用途的标签。
+为所有可聚焦组件设置清晰且具有描述性的可访问名称。
 
-For example, a simple button with text should have that text as its accessible name.
-For a text field with a label in front of it, the accessible name should be the label's text.
-A list without a visible title should still have an accessible name that describes its content.
+例如，带有文本的简单按钮，其可访问名称应为该文本。
+对于带有前置标签的文本字段，可访问名称应为标签的文本。
+一个没有可见标题的列表仍应具有一个可访问的名称，以描述其内容。
 
-In many cases, the accessible name is already taken implicitly from the following sources:
+在许多情况下，可访问名称已经隐式地来自以下来源：
 
-* The text property of components such as labels or buttons.
-* Tooltip text.
-* The label of the component that was set by `JLabel.setLabelFor()`.
+* 标签或按钮等组件的文本属性。
+* 提示文本。
+* 由 `JLabel.setLabelFor()` 设置的组件标签。
 
-If the name was not applied implicitly, set it by calling `AccessibleContext.setAccessibleName()` or by overriding `AccessibleContext.getAccessibleName()`:
+如果名称未隐式应用，则通过调用 `AccessibleContext.setAccessibleName()` 或重写 `AccessibleContext.getAccessibleName()` 来设置它：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -159,24 +159,24 @@ checkBox.getAccessibleContext().setAccessibleName("Don't ask again");
 </tab>
 </tabs>
 
-Tips for choosing an accessible name:
+选择可访问名称的建议：
 
-* Don't include the component's role in the accessible name.
-  For example, for a password text field, set the name as "Password" instead of "Password text field."
-* For complex components, include all visible information in the accessible name.
-  For example, for a panel that consists of a title, subtitle, and icon, combine all these parts in the accessible name.
+* 不要在可访问名称中包含组件的角色。
+  例如，对于密码文本框，应将名称设置为“Password”，而不是“Password text field”。
+* 对于复杂组件，应在可访问名称中包含所有可见信息。
+  例如，对于包含标题、副标题和图标的一个面板，应将这些部分全部组合在可访问名称中。
 
-An accessible description provides additional context, such as instructions, keyboard shortcuts, placeholders, or explanatory text.
-Use it for supplementary information that helps users understand how to interact with the component.
+可访问描述提供额外上下文，例如说明、键盘快捷键、占位符或解释性文本。
+用于补充信息，帮助用户理解如何与组件交互。
 
-The accessible description is set similarly to the accessible name, either by calling `AccessibleContext.setAccessibleDescription()` or by overriding `AccessibleContext.getAccessibleDescription()`.
+可访问描述的设置方式与可访问名称类似，可通过调用 `AccessibleContext.setAccessibleDescription()` 或重写 `AccessibleContext.getAccessibleDescription()` 来设置。
 
-#### Accessible role
+#### 可访问角色 {id="accessible-role"}
 
-The accessible role tells assistive technologies what type of component they are interacting with.
-Use the [`AccessibleRole`](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/AccessibleRole.html) value that correctly represents the component's function.
+可访问角色告知辅助技术工具当前交互的是何种组件类型。
+使用 [`AccessibleRole`](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/AccessibleRole.html) 值来准确表示组件的功能。
 
-The accessible role can be changed by overriding `AccessibleContext.getAccessibleRole()`:
+可访问角色可通过重写 `AccessibleContext.getAccessibleRole()` 进行更改：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -202,17 +202,17 @@ class AccessibleCheckBox extends AccessibleJLabel {
 </tab>
 </tabs>
 
-Tips for customizing the role:
+自定义角色的提示：
 
-* Use `AccessibleRole.LABEL` for plain text content and `AccessibleRole.TEXT` for text fields and text areas that are editable or support selection.
-* Set an appropriate button role: `AccessibleRole.PUSH_BUTTON`, `AccessibleRole.RADIO_BUTTON`, `AccessibleRole.TOGGLE_BUTTON`, or `AccessibleRole.HYPERLINK`.
+* 对于纯文本内容使用 `AccessibleRole.LABEL`，对于可编辑或支持选择的文本字段和文本区域使用 `AccessibleRole.TEXT`。
+* 设置合适的按钮角色：`AccessibleRole.PUSH_BUTTON`、`AccessibleRole.RADIO_BUTTON`、`AccessibleRole.TOGGLE_BUTTON` 或 `AccessibleRole.HYPERLINK`。
 
-#### Accessible state
+#### 可访问状态 {id="accessible-state"}
 
-The [accessible state](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/AccessibleState.html) communicates the component's current condition to assistive technologies.
-For example, it can tell screen reader users that the component is selected, expanded, or editable.
+[可访问性状态](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/AccessibleState.html) 向辅助技术传达组件的当前状态。
+例如，它可以告知屏幕阅读器用户该组件已被选中、已展开或可编辑。
 
-Adjust the component's state set by overriding `AccessibleContext.getAccessibleStateSet()`:
+通过重写 `AccessibleContext.getAccessibleStateSet()` 来调整组件的状态集：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -249,7 +249,7 @@ class AccessibleCheckBox extends AccessibleJLabel {
 </tabs>
 
 
-Notify assistive technologies when the state changes:
+在状态发生变化时通知辅助技术：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -276,27 +276,27 @@ getAccessibleContext().firePropertyChange(
 </tab>
 </tabs>
 
-#### Accessible interfaces
+#### 可访问接口 {id="accessible-interfaces"}
 
-Advanced accessibility features are provided through specialized interfaces, such as `AccessibleAction`, `AccessibleText`, `AccessibleSelection`, and `AccessibleValue`.
-These are typically needed when implementing custom components from scratch.
-Refer to the [list](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/package-summary.html) of available interfaces to determine whether any need to be implemented.
+通过专用接口提供了高级可访问性功能，例如 `AccessibleAction`、`AccessibleText`、`AccessibleSelection` 和 `AccessibleValue`。
+在从头开始实现自定义组件时通常需要这些接口。
+参阅可用接口的 [列表](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/package-summary.html) 以确定是否需要实现某些接口。
 
-> Look at similar Swing components to see which interfaces they implement.
-> For example, when working on a new slider-like component, check the interfaces implemented by [`JSlider.AccessibleJSlider`](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JSlider.AccessibleJSlider.html).
+> 查看类似 Swing 组件以了解它们实现了哪些接口。
+> 例如，在开发新的滑块类组件时，检查 [`JSlider.AccessibleJSlider`](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JSlider.AccessibleJSlider.html) 实现的接口。
 >
 {style="note"}
 
-### Announcing live changes
+### 宣告实时变更 {id="announcing-live-changes"}
 
-Screen readers announce accessible property changes of the currently focused component automatically.
-For example, when a user checks a checkbox, the screen reader announces the new state.
-This happens through property change events fired by the component.
+屏幕阅读器会自动宣布当前聚焦组件的可访问属性变更。
+例如，当用户勾选一个复选框时，屏幕阅读器会宣布其新的状态。
+这是通过组件触发的属性变更事件实现的。
 
-However, in some cases, users need to be notified of changes outside the focused component.
-Or the event to notify about doesn't fit into existing property change support.
+然而，在某些情况下，用户需要被通知到聚焦组件之外的变更。
+或者，需要通知的事件无法被现有的属性变更支持所涵盖。
 
-For these scenarios, use [`AccessibleAnnouncerUtil.announce()`](%gh-ic%/platform/util/ui/src/com/intellij/util/ui/accessibility/AccessibleAnnouncerUtil.java) to make screen readers announce a specific string.
+对于这些场景，请使用 [`AccessibleAnnouncerUtil.announce()`](%gh-ic%/platform/util/ui/src/com/intellij/util/ui/accessibility/AccessibleAnnouncerUtil.java) 让屏幕阅读器宣布一段特定的文本。
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -319,26 +319,26 @@ if (AccessibleAnnouncerUtil.isAnnouncingAvailable()) {
 </tab>
 </tabs>
 
-Common cases for using announcements:
+使用公告的常见场景：
 
-* Error messages or validation results.
-* Notifications or popups that are shown but don't receive keyboard focus.
-* Background task completion.
-* Search or filtering results.
+* 错误消息或验证结果。
+* 显示但不接收键盘焦点的提示或弹窗。
+* 背景任务完成情况。
+* 搜索或过滤结果。
 
-## Tools
+## 工具 {id="tools"}
 
-### Screen readers
+### 屏幕阅读器 {id="screen-readers"}
 
-The IntelliJ Platform supports NVDA and JAWS screen readers on Windows, and VoiceOver on macOS.
-Test the UI with a screen reader to verify that all functionality is available and that the announced information is correct and complete.
+IntelliJ 平台支持在 Windows 上的 NVDA 和 JAWS 屏幕阅读器，以及在 VoiceOver 上的 macOS。
+使用屏幕阅读器测试 UI，以验证所有功能均可使用，且读出的信息正确且完整。
 
-> Learn more about screen reader functionality and commands from their official user guides:
+> 了解更多关于屏幕阅读器功能和命令的信息，请参阅其官方用户指南：
 > [NVDA](https://download.nvaccess.org/releases/2025.1.2/documentation/userGuide.html),
 > [JAWS](https://support.freedomscientific.com/products/blindness/jawsdocumentation),
-> and [VoiceOver](https://support.apple.com/guide/voiceover/welcome/mac).
+> 以及 [VoiceOver](https://support.apple.com/guide/voiceover/welcome/mac)。
 
-### UI Inspector
+### UI 检查器 {id="ui-inspector"}
 
-Use the [UI Inspector](internal_ui_inspector.md) to examine accessible properties of UI components.
-You can also perform an [accessibility audit](internal_ui_inspector.md#accessibility-checks) to check for common issues and get information on how to resolve them.
+使用 [UI 检查器](internal_ui_inspector.md) 来检查 UI 组件的可访问属性。
+你还可以执行一次 [可访问性审计](internal_ui_inspector.md#accessibility-checks) 以检查常见问题，并获取解决这些问题的信息。

@@ -3,7 +3,7 @@
 # 扩展
 
 <web-summary>
-Declaring extensions in plugins to customize the IDE's behavior and functionality using available extension points.
+在插件中声明扩展，以使用可用的扩展点来定制 IDE 的行为和功能。
 </web-summary>
 
 <link-summary>扩展是 IDE 中自定义功能的最常见方式。</link-summary>
@@ -16,32 +16,32 @@ _扩展_ 是插件扩展 IntelliJ 系列 IDE 功能最常用的方式。
 
 以下是一些使用扩展实现的最常见任务：
 
-* <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.toolWindow"/></include> 允许插件添加 [工具窗口](tool_windows.md)（显示在IDE用户界面两侧的面板）；
+* <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.toolWindow"/></include> 允许插件添加 [工具窗口](tool_windows.md)（显示在 IDE用户界面两侧的面板）；
 * <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.applicationConfigurable"/></include> 和 <include from="snippets.topic" element-id="ep"><var name="ep" value="com.intellij.projectConfigurable"/></include> 允许插件向 [设置对话框](settings.md) 添加页面；
 * [自定义语言插件](custom_language_support.md) 使用多个扩展点来扩展 IDE 中各种语言支持功能。
 
-在平台和捆绑插件中提供了 1700 多个扩展点，允许自定义 IDE 行为的不同部分。
+在平台和内置插件中提供了 1700 多个扩展点，允许自定义 IDE 行为的不同部分。
 
 ## 探索可用的扩展点 {id="exploring-available-extensions"}
 
 ### 文档 {id="documentation"}
 
 - [](intellij_platform_extension_point_list.md)
-- [](intellij_community_plugins_extension_point_list.md) (bundled plugins in IntelliJ IDEA)
+- [](intellij_community_plugins_extension_point_list.md) （IntelliJ IDEA 中的内置插件）
 - [](oss_plugins_extension_point_list.md)
 
-Lists for other IDEs are available under _Product Specific_ (for example, [PhpStorm](php_extension_point_list.md)).
+其他 IDE 的列表位于 _产品特定_ 部分（例如，[PhpStorm](php_extension_point_list.md)）。
 
-### IntelliJ Platform Explorer
+### IntelliJ 平台资源管理器 {id="intellij-platform-explorer"}
 
-通过 [IntelliJ Platform Explorer](https://jb.gg/ipe) 浏览开源 IntelliJ 平台插件的现有实现中的用法。
+通过 [IntelliJ 平台资源管理器](https://jb.gg/ipe) 浏览开源 IntelliJ 平台插件的现有实现中的用法。
 
 ### 代码洞察 {id="code-insight"}
 
 或者（或者在使用第三方扩展点时），可以在 <path>[plugin.xml](plugin_configuration_file.md)</path> 中的 [`<extensions>`](plugin_configuration_file.md#idea-plugin__extensions) 块中使用自动完成列出指定命名空间 (`defaultExtensionNs`) 的所有可用扩展点。
 在查找列表中使用 <ui-path>View | Quick Documentation</ui-path> 可以访问有关扩展点和实现的更多信息（如果适用）。
 
-有关更多信息和策略，请参见 [](explore_api.md)。
+有关更多信息和策略，请参阅 [](explore_api.md)。
 
 ## 声明扩展 {id=declaring-extensions}
 
@@ -51,17 +51,17 @@ Lists for other IDEs are available under _Product Specific_ (for example, [PhpSt
 
 1. 如果尚未在 <path>plugin.xml</path> 中添加 [`<extensions>`](plugin_configuration_file.md#idea-plugin__extensions) 元素，请添加一个。
    将 `defaultExtensionNs` 属性设置为以下值之一：
-   * `com.intellij`，如果您的插件扩展了 IntelliJ 平台的核心功能。
-   * `{插件的 ID}`，如果您的插件扩展了另一个插件的功能（必须配置 [插件依赖项](plugin_dependencies.md)）。
+   * `com.intellij`，如果插件扩展了 IntelliJ 平台的核心功能。
+   * `{插件的 ID}`，如果插件扩展了另一个插件的功能（必须配置 [插件依赖项](plugin_dependencies.md)）。
 2. 在 `<extensions>` 元素中添加一个新的子元素。
    子元素的名称必须与所用[扩展点](plugin_extension_points.md)的名称一致。
 3. 根据扩展点的类型，执行以下操作之一：
    * 如果使用 `interface` 属性声明了扩展点，请将 `implementation` 属性设置为实现指定接口的类的名称。
    * 如果使用 `beanClass` 属性声明了扩展点，请设置指定 bean 类中带有 [`@Attribute`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/Attribute.java) 和 [`Tag`](%gh-ic%/platform/util/src/com/intellij/util/xmlb/annotations/Tag.java) 注解的所有属性。
 
-   有关详细信息，请参见 [](plugin_extension_points.md#declaring-extension-points) 部分。
+   有关详细信息，请参阅 [](plugin_extension_points.md#declaring-extension-points) 部分。
 4. 除了扩展点定义的属性，扩展元素还可以指定基本属性，详见 [](plugin_configuration_file.md#idea-plugin__extensions__-) 中的属性列表。
-5. 根据需要实现扩展 API（请参见 [](#implementing-extension)）。
+5. 根据需要实现扩展 API（请参阅 [](#implementing-extension)）。
 
 </procedure>
 
@@ -150,10 +150,10 @@ Lists for other IDEs are available under _Product Specific_ (for example, [PhpSt
 
 标记为 `@Deprecated` 或使用任何以下 [`ApiStatus`](%gh-java-annotations%/common/src/main/java/org/jetbrains/annotations/ApiStatus.java) 注解的属性，如 `@Internal`、`@Experimental`、`@ScheduledForRemoval` 或 `@Obsolete`，将会被相应地高亮显示。
 
-#### Enum properties
+#### 枚举属性 {id="enum-properties"}
 
-`Enum` attributes support code insight with _lowerCamelCased_ notation.
-Note: The `Enum` implementation must not override `toString()`.
+`Enum` 属性支持使用 _lowerCamelCased_ 格式的代码洞察。
+注意：`Enum` 的实现不得覆盖 `toString()`。
 
 #### I18n
 

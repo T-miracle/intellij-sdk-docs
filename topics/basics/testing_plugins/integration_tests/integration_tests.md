@@ -1,17 +1,17 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Integration Tests
+# 集成测试
 
 <primary-label ref="2024.2"/>
 
-<link-summary>Tutorial on how to create UI and functional integration tests</link-summary>
+<link-summary>如何创建 UI 和功能集成测试的教程</link-summary>
 
-There are several important reasons to create integration tests, including:
+创建集成测试有多个重要原因，包括：
 
-* Testing complex scenarios: Some scenarios, particularly UI interactions, cannot be effectively covered by unit tests alone.
-* Full product testing: Integration tests run against the complete product rather than isolated components.
-  This helps identify issues that unit tests might miss, such as module interaction problems, classpath conflicts, and plugin declaration issues.
-* User story validation: Integration tests typically mirror real user scenarios, ensuring the plugin works reliably from start to finish.
+* 测试复杂场景：某些场景，尤其是 UI 交互，仅靠单元测试无法有效覆盖。
+* 全产品测试：集成测试针对完整产品运行，而非孤立组件。
+  这有助于发现单元测试可能遗漏的问题，例如模块交互问题、类路径冲突以及插件声明问题。
+* 用户故事验证：集成测试通常模拟真实用户场景，确保插件从开始到结束都能可靠运行。
 
 
 1. [](integration_tests_intro.md)

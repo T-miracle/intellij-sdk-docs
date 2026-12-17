@@ -6,12 +6,12 @@
 
 <include from="intellij_platform.md" element-id="pluginAlternatives"/>
 
-> See [Themes](themes_getting_started.md) for information about UI theme development.
+> 请参阅 [主题](themes_getting_started.md) 了解 UI 主题开发的相关信息。
 >
-{style="note" title="UI Themes"}
+{style="note" title="界面主题"}
 
 本节介绍使用 IntelliJ 平台的基础知识。
-它将帮助您熟悉工作环境、项目结构和常用的 API 组件。
+它介绍了工作环境、项目结构以及常用 API 组件。
 
 * [](plugin_required_experience.md)
 * [](plugin_types.md)

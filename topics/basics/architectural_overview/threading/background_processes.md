@@ -1,50 +1,50 @@
 <!-- Copyright 2000-2025 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Background Processes
+# 后台任务
 
-<link-summary>Background process is a computation executed on a background thread with the possibility of interrupting it and tracking its progress.</link-summary>
+<link-summary>后台任务是在后台线程上执行的计算，可能被中断，并可跟踪其进度。</link-summary>
 
-Background process is a time-consuming computation usually executed on a background thread.
-The IntelliJ Platform executes background processes widely and provides two main ways to run them by plugins:
-- [Progress API](#progress-api) that allows for cancelling tasks and tracking their progress
-- [`Application.executeOnPooledThread()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java) methods for running background tasks that don't need progress tracking
+后台任务是通常在后台线程上执行的耗时计算。
+IntelliJ 平台广泛执行后台任务，并为插件提供了两种主要运行方式：
+- [进度 API](#progress-api)，支持取消任务并跟踪其进度
+- [`Application.executeOnPooledThread()`](%gh-ic%/platform/core-api/src/com/intellij/openapi/application/Application.java) 方法，用于运行不需要进度跟踪的后台任务
 
-## Progress API
+## 进度 API {id="progress-api"}
 <primary-label ref="obsolete-2024.1"/>
 
-> Plugins targeting 2024.1+ should use [Kotlin coroutines](kotlin_coroutines.md), which is a more performant solution and provides the cancellation mechanism out of the box.
+> 靶向 2024.1+ 的插件应使用 [Kotlin 协程](kotlin_coroutines.md)，这是一种更高效的解决方案，并内置了取消机制。
 >
-> See [](execution_contexts.topic) for coroutine-based APIs to use in different contexts.
+> 请参阅 [](execution_contexts.topic) 以获取在不同上下文中使用的基于协程的 API。
 >
-{style="warning" title="Use Kotlin Coroutines"}
+{style="warning" title="使用 Kotlin 协程"}
 
-The Progress API allows running processes on BGT with a modal (dialog), non-modal (visible in the status bar), or invisible progress.
-It also allows for process cancellation and progress tracking (as a fraction of work done or textual).
+进度 API 允许在 BGT 上运行进程，以模态（对话框）、非模态（显示在状态栏中）或不可见的进度形式。
+它还支持进程取消和进度跟踪（以已完成工作的分数或文本形式）。
 
-The key classes are:
-- [`ProgressManager`](%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressManager.java) – provides methods to execute and manage background processes
-- [`ProgressIndicator`](%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressIndicator.java) – an object associated with a running process.
-  It allows cancelling the process and optionally tracking its progress.
-  The current thread's indicator can be retrieved any time via `ProgressManager.getProgressIndicator()`.
+关键类包括：
+- [`ProgressManager`](%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressManager.java) – 提供执行和管理后台进程的方法。
+- [`ProgressIndicator`](%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/ProgressIndicator.java) – 与运行中的进程相关联的对象。
+  它允许取消进程，并可选地跟踪其进度。
+  任何时候都可以通过 `ProgressManager.getProgressIndicator()` 获取当前线程的指示器。
 
-  There are many `ProgressIndicator` implementations and the most commonly used are:
-  - [`EmptyProgressIndicator`](%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/EmptyProgressIndicator.java) – invisible (ignores text/fraction-related methods), used only for cancellation tracking.
-    Remembers its creation [modality state](threading_model.md#invoking-operations-on-edt-and-modality).
-  - [`ProgressIndicatorBase`](%gh-ic%/platform/analysis-impl/src/com/intellij/openapi/progress/util/ProgressIndicatorBase.java) – invisible but can be made visible by subclassing.
-    Stores text/fraction and allows retrieving them and possibly show in the UI.
-    Non-modal by default.
-  - [`ProgressWindow`](%gh-ic%/platform/platform-impl/src/com/intellij/openapi/progress/util/ProgressWindow.java) – visible progress, either modal or background.
-    Usually not created directly but instantiated internally inside `ProgressManager.run` methods.
-  - [`ProgressWrapper`](%gh-ic%/platform/core-impl/src/com/intellij/openapi/progress/util/ProgressWrapper.java) – wraps an existing progress indicator, usually to fork another thread with the same cancellation policy.
-    Use [`SensitiveProgressWrapper`](%gh-ic%/platform/core-impl/src/com/intellij/concurrency/SensitiveProgressWrapper.java) to allow that separate thread's indicator to be canceled independently of the main thread.
+  存在许多 `ProgressIndicator` 实现，其中最常用的是：
+  - [`EmptyProgressIndicator`](%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/EmptyProgressIndicator.java) – 不可见（忽略与文本/分数相关的功能），仅用于取消跟踪。
+    会记住其创建的 [模态状态](threading_model.md#invoking-operations-on-edt-and-modality)。
+  - [`ProgressIndicatorBase`](%gh-ic%/platform/analysis-impl/src/com/intellij/openapi/progress/util/ProgressIndicatorBase.java) – 不可见，但可以通过子类化使其可见。
+    存储文本或分数，并允许获取它们，可能在 UI 中显示。
+    默认为非模态。
+  - [`ProgressWindow`](%gh-ic%/platform/platform-impl/src/com/intellij/openapi/progress/util/ProgressWindow.java) – 显示进度，可以是模态或后台模式。
+    通常不会直接创建，而是在 `ProgressManager.run` 方法内部实例化。
+  - [`ProgressWrapper`](%gh-ic%/platform/core-impl/src/com/intellij/openapi/progress/util/ProgressWrapper.java) – 包装一个现有的进度指示器，通常是为了在具有相同取消策略的另一个线程中运行。
+    使用 [`SensitiveProgressWrapper`](%gh-ic%/platform/core-impl/src/com/intellij/concurrency/SensitiveProgressWrapper.java) 可以使另一个线程的指示器独立于主线程进行取消。
 
-- [`Task`](%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/Task.java) – encapsulates an operation to perform.
-  See `Task`'s inner subclasses for backgroundable, modal and other base task classes.
+- [`Task`](%gh-ic%/platform/core-api/src/com/intellij/openapi/progress/Task.java) – 封装一个要执行的操作。
+  参阅 `Task` 的内部子类，了解后台可运行、模态及其他基础任务类。
 
-### Starting
+### 启动 {id="starting"}
 
-Background processes encapsulated within `Task` can be run with queueing them.
-Example:
+被封装在 `Task` 内的后台进程可以被排队运行。
+示例：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -73,16 +73,16 @@ new Task.Backgroundable(project, "Synchronizing data", true) {
 </tab>
 </tabs>
 
-> To run a backgroundable task under a custom progress indicator, for example, `EmptyProgressIndicator` to hide progress, use:
+> 为了在自定义进度指示器下运行一个可后台执行的任务，例如，`EmptyProgressIndicator` 用于隐藏进度，请使用：
 >   ```kotlin
 >   ProgressManager.getInstance()
 >       .runProcessWithProgressAsynchronously(
 >           backgroundableTask, EmptyProgressIndicator())
 >   ```
-> Note that hiding progress from users should be avoided as it may break the [UX](plugin_user_experience.md).
+> 注意，应避免从用户界面中隐藏进度，因为这可能会破坏 [UX](plugin_user_experience.md)。
 
-`ProgressManager` also allows running `Runnable` and `Computable` instances not wrapped within `Task` with several `run*()` methods.
-Example:
+`ProgressManager` 还允许运行未被 `Task` 包装的 `Runnable` 和 `Computable` 实例，通过多个 `run*()` 方法。
+示例：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -109,106 +109,106 @@ ProgressManager.getInstance().runProcessWithProgressSynchronously(
 </tab>
 </tabs>
 
-### Cancellation
+### 取消 {id="cancellation"}
 
-The most important feature of Progress API is the ability to cancel a process if the result of the computation gets irrelevant.
-Cancellation can be performed either by a user (pressing a cancel button) or from code when the current operation becomes obsolete due to some changes in the project.
-Examples:
+进度 API 最重要的特性是，如果计算结果变得无关，则可以取消该过程。
+取消可以通过用户操作（点击取消按钮）或在代码中实现，当当前操作因项目中的某些变更而变得过时。
+示例：
 
-- Cancelling the search for symbol usages (cancellation by user):
-  1. The user triggers the <control>Find Usages</control> action in a large project.
-  2. Results are being calculated and gradually presented to the user.
-  3. The user sees the place they were interested in or realizes that they don't need these results anymore.
-  4. The user clicks the cancel button in the status bar, and the operation is canceled.
-- Code completion (cancellation from code):
-  1. The user types a letter in the editor.
-  2. Computation of results for code completion is started.
-  3. User types another letter.
-  4. The computation started in 2. is now outdated and is canceled to start computation for the new input.
+- 取消符号使用搜索（由用户触发的取消）：
+  1. 用户在大型项目中触发 <control>Find Usages</control> 操作。
+  2. 结果正在被计算，并逐步呈现给用户。
+  3. 用户看到他们感兴趣的位置，或者意识到他们不再需要这些结果了。
+  4. 用户在状态栏点击取消按钮，该操作被取消。
+- 代码补全（从代码中取消）：
+  1. 用户在编辑器中输入一个字母。
+  2. 开始计算代码补全的结果。
+  3. 用户输入另一个字母。
+  4. 在第 2 步中启动的计算现在已过时，并被取消，以开始为新输入计算结果。
 
-Being prepared for cancellation requests in plugin code is crucial for saving CPU resources and responsiveness of the IDE.
+在插件代码中准备处理取消请求对于节省 CPU 资源和保持 IDE 响应性至关重要。
 
-#### Requesting Cancellation
+#### 请求取消 {id="requesting-cancellation"}
 
-The process can be marked as canceled by calling `ProgressIndicator.cancel()`.
-This method is called by the infrastructure that started the process, for example, when the mentioned cancel button is clicked, or by code responsible for invoking code completion.
+过程可以通过调用 `ProgressIndicator.cancel()` 来标记为已取消。
+此方法由启动该过程的基础设施调用，例如当提到的取消按钮被点击时，或由负责触发代码补全的代码调用。
 
-The `cancel()` method marks the process as canceled, and it is up to the running operation to actually cancel itself.
-See the section below for handling cancellation.
+`cancel()` 方法会将进程标记为已取消，实际取消操作则由正在运行的操作自行完成。
+请参阅下文关于如何处理取消的说明。
 
-#### Handling Cancellation
+#### 取消处理 {id="handling-cancellation"}
 
-The cancellation is handled in the running process code by calling `ProgressIndicator.checkCanceled()`, or `ProgressManager.checkCanceled()`, if no indicator instance is available in the current context.
+在运行过程的代码中，通过调用 `ProgressIndicator.checkCanceled()` 或 `ProgressManager.checkCanceled()` 来处理取消，如果当前上下文中没有可用的指示器实例。
 
-If the process was [marked as canceled](#requesting-cancellation), then the call to `checkCanceled()` throws an instance of a special unchecked [`ProcessCanceledException`](%gh-ic%/platform/util/base/multiplatform/src/com/intellij/openapi/progress/ProcessCanceledException.kt) (PCE) and the actual cancellation happens.
-This exception doesn't represent any error and is only used to handle cancellation for convenience.
-It allows canceling processes deeply in the call stack, without the need to handle cancellation on each level.
+如果该进程是 [被标记为已取消](#requesting-cancellation)，则调用 `checkCanceled()` 会抛出一个特殊的未检查异常 [`ProcessCanceledException`](%gh-ic%/platform/util/base/multiplatform/src/com/intellij/openapi/progress/ProcessCanceledException.kt)（PCE），实际的取消操作由此触发。
+该异常并不代表任何错误，仅用于方便地处理取消操作。
+它允许在调用栈的深层取消进程，而无需在每一层都处理取消操作。
 
-PCE is handled by the infrastructure that started the process and must never be logged or swallowed.
-In case of catching it for some reason, it must be rethrown.
-Use inspection
+PCE 由启动该进程的基础设施处理，必须绝不能记录或吞掉。
+如果出于某种原因需要捕获它，必须重新抛出。
+使用检查（inspection）
 <control>Plugin DevKit | Code | Cancellation exception handled incorrectly</control> (2024.3)
-(previously named <control>'ProcessCanceledException' handled incorrectly</control> (2023.3)).
+（以前名为 <control>'ProcessCanceledException' handled incorrectly</control>（2023.3））。
 
-All code working with [PSI](psi.md) or in other kinds of background processes must be prepared for PCE being thrown at any point.
+所有与 [PSI](psi.md) 或其他后台进程交互的代码，都必须准备在任意时刻被抛出 PCE。
 
-**The `checkCanceled()` should be called by the running operation often enough** to guarantee the process's smooth cancellation.
-PSI internals have a lot of `checkCanceled()` calls inside.
-If a process does lengthy non-PSI activity, insert explicit `checkCanceled()` calls so that it happens frequently, for example, on each _Nth_ loop iteration.
-Use inspection <control>Plugin DevKit | Code | Cancellation check in loops</control> (2023.1).
+**`checkCanceled()` 应该由运行中的操作频繁调用**，以确保进程的平滑取消。
+PSI 内部有很多 `checkCanceled()` 调用。
+如果进程执行长时间的非 PSI 活动，应在每个 _Nth_ 循环迭代中插入显式的 `checkCanceled()` 调用，以确保其频繁发生。
+使用检查 <control>Plugin DevKit | Code | Cancellation check in loops</control>（2023.1）。
 
-> Throwing PCE from `checkCanceled()` can be disabled in the [internal mode](enabling_internal.md) for development (for example, while debugging the code) by invoking:
+> 从 `checkCanceled()` 抛出 PCE 可在 [内部模式](enabling_internal.md) 中禁用（例如在调试代码时）通过调用：
 > - <ui-path>Tools | Internal Actions | Skip Window Deactivation Events</ui-path> (2023.2+)
-> - <ui-path>Tools | Internal Actions | Disable ProcessCanceledException</ui-path> (pre-2023.2)
+> - <ui-path>Tools | Internal Actions | Disable ProcessCanceledException</ui-path>（预-2023.2 版本）
 >
-{style="note" title="Disabling ProcessCanceledException"}
+{style="note" title="禁用 ProcessCanceledException"}
 
-### Tracking Progress
+### 追踪进度 {id="tracking-progress"}
 
-Displaying progress to the user is achieved with:
-- `ProgressIndicator` - if available in the current context
-- `ProgressManager` - if no indicator instance is available in the current context
+向用户显示进度是通过：
+- `ProgressIndicator`- 如果当前上下文中可用
+- `ProgressManager`- 如果当前上下文中没有指示器实例
 
-To report progress with `ProgressIndicator`, use the following methods:
-- `setText(String)` – sets the progress text displayed above the progress bar
-- `setText2(String)` – sets the progress details text displayed under the progress bar
-- `setFraction(double)` – sets the progress fraction: a number between 0.0 (nothing) and 1.0 (all) reflecting the ratio of work that has already been done.
-  Only works for determinate indicator.
-  The fraction should provide the user with an estimation of the time left.
-  If this is impossible, consider making the progress indeterminate.
-- `setIndeterminate(boolean)` – marks the progress indeterminate (for processes that can't estimate the amount of work to be done) or determinate (for processes that can display the fraction of the work done using `setFraction(double)`).
+使用 `ProgressIndicator` 报告进度时，可采用以下方法：
+- `setText(String)`- 设置显示在进度条上方的进度文本
+- `setText2(String)`- 设置显示在进度条下方的进度详情文本
+- `setFraction(double)`- 设置进度比例：一个介于 0.0（无）到 1.0（全部）之间的数值，反映已完成工作的比例。
+  仅适用于确定性指示器。
+  比例应为用户提供剩余时间的预估。
+  如果这不可行，请考虑将进度设置为不确定状态。
+- `setIndeterminate(boolean)` – 标记进度为不确定（用于无法估算工作量的过程）或确定（用于可以使用 `setFraction(double)` 显示已完成工作比例的过程）。
 
-`ProgressManager` allows for reporting progress texts through `progress()`/`progress2()` methods, which are counterparts of `ProgressIndicator.setText()`/`setText2()`.
-In addition, it exposes the `ProgressIndicator.getProgressIndicator()` method for getting an indicator instance associated with the current thread.
+`ProgressManager` 允许通过 `progress()`/`progress2()` 方法报告进度文本，这些方法是 `ProgressIndicator.setText()`/`setText2()` 的对应方法。
+此外，它暴露了 `ProgressIndicator.getProgressIndicator()` 方法，用于获取与当前线程关联的指示器实例。
 
-## Pre-2025.1: `ProcessCanceledException` and Debugging
+## 在 2025.1 之前：`ProcessCanceledException` 与 调试 {id="pre-20251-processcanceledexception-and-debugging"}
 
-Sometimes, a PCE is thrown from `checkCanceled()` in the code inspected by a plugin developer during a debugging session.
-If the developer tries to step over a line and this line throws PCE (potentially from a deep call frame), the next place where the debugger stops is a catch/finally block intercepting the exception.
-This greatly breaks the developer's workflow as the analysis must be started over.
+有时，插件开发者在调试会话中检查代码时，会在 `checkCanceled()` 中抛出 PCE。
+如果开发者尝试单步越过某行代码，而该行抛出 PCE（可能来自深层调用栈），则调试器下一次停止的位置将是捕获/finally 块，该块拦截了该异常。
+这严重破坏了开发者的开发流程，因为分析必须重新开始。
 
-> With the Plugin DevKit plugin installed, the debugger will prevent PCE from being thrown during stepping and evaluation with no additional actions needed.
+> 安装了 Plugin DevKit 插件后，调试器在单步执行和求值过程中将自动防止抛出 PCE，无需额外操作。
 >
 {title="2025.1+"}
 
-This situation can be avoided by enabling an action available in the [internal mode](enabling_internal.md):
+可通过启用 [内部模式](enabling_internal.md) 中的某个操作来避免这种情况：
 
 <tabs>
 <tab title="2023.2+">
 
 <ui-path>Tools | Internal Actions | Skip Window Deactivation Events</ui-path>
 
-Action disabling window deactivation events.
-This helps avoid PCEs thrown as a result of deactivating the IDE development instance window.
-For example, when the IDE window is deactivated, it closes the completion popup, which, in turn, cancels the completion process.
+禁用操作窗口的失活事件。
+这有助于避免因关闭 IDE 开发实例窗口而引发的 PCE。
+例如，当 IDE 窗口被失活时，它会关闭补全弹出窗口，从而取消补全过程。
 
 </tab>
 
-<tab title="Earlier Versions">
+<tab title="早期版本">
 
 <ui-path>Tools | Internal Actions | Disable ProcessCanceledException</ui-path>
 
-Action disabling throwing `ProcessCanceledException`.
+禁用操作抛出 `ProcessCanceledException`。
 
 </tab>
 </tabs>

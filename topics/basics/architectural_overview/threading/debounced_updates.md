@@ -1,38 +1,38 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Debouncing and Batching Updates
+# 延迟和批量处理更新
 <primary-label ref="2026.2"/>
 
-<link-summary>DebouncedUpdates is a utility for batching events over a time window and processing them after a delay, replacing the obsolete MergingUpdateQueue.</link-summary>
+<link-summary>DebouncedUpdates 是用于在时间窗口内批量处理事件并在延迟后执行的工具，替代了已弃用的 MergingUpdateQueue。</link-summary>
 
-[`DebouncedUpdates`](%gh-ic%/platform/ide-core/src/com/intellij/util/ui/update/DebouncedUpdates.kt) is a utility for batching events over a time window and processing them after a delay.
-It is a thin wrapper around a Kotlin channel that provides debouncing, optional deduplication, and testing utilities.
-It is the recommended replacement for the obsolete `MergingUpdateQueue`.
+[`DebouncedUpdates`](%gh-ic%/platform/ide-core/src/com/intellij/util/ui/update/DebouncedUpdates.kt) 是用于在时间窗口内批量处理事件并在延迟后执行的工具。
+它是围绕 Kotlin 通道构建的一个轻量级包装器，提供防抖、可选的去重以及测试工具。
+它是已弃用 `MergingUpdateQueue` 的推荐替代方案。
 
-> `DebouncedUpdates` is available since 2026.2 and is marked `@ApiStatus.Experimental`.
-> It can be used from both Kotlin and Java.
+> `DebouncedUpdates` 自 2026.2 版本起可用，并被标记为 `@ApiStatus.Experimental`。
+> 它可以从 Kotlin 和 Java 中使用。
 >
 {style="note"}
 
-Typical use cases include:
+典型使用场景包括：
 
-- **Reacting to VFS or editor events** — debounce notifications triggered by `BulkFileListener` or document changes,
-  so that saving multiple files at once triggers only one update
-- **Search field debouncing** — queue a search on every keystroke but process it only after the user pauses typing
-- **Batching redraw or invalidation requests** — collect multiple requests triggered in quick succession and process them together,
-  optionally deduplicating by key
-- **Deferring heavy work** — postpone SDK detection, index rebuilds, or other expensive operations until a quiet moment
+- **响应 VFS 或编辑器事件** —— 通过 `BulkFileListener` 或文档变更触发的防抖通知，
+  使得一次性保存多个文件仅触发一次更新
+- **搜索字段防抖** — 每次按键都提交搜索请求，但仅在用户停止输入后才处理
+- **批量处理重绘或无效化请求** — 收集在短时间内连续触发的多个请求，并一起处理，
+  可选地按键进行去重
+- **延迟执行耗时操作** — 将 SDK 检测、索引重建等昂贵操作推迟到系统空闲时执行
 
-## Creating a Queue
+## 创建一个队列 {id="creating-a-queue"}
 
-Use one of the factory methods to create a queue.
-The result must be stored as a field or property, as it is the handle used to queue items and check processing status in tests.
+使用工厂方法之一创建队列。
+结果必须作为字段或属性存储，因为这是用于排队项目和在测试中检查处理状态的句柄。
 
 ### `forScope`
 
-Ties the queue's lifecycle to a `CoroutineScope`.
-The queue stops processing when the scope is cancelled.
-This is the most common option when the queue's lifetime should match a [service scope](coroutine_scopes.md#use-service-scopes):
+将队列的生命周期与一个 `CoroutineScope` 绑定。
+当作用域被取消时，队列停止处理。
+当队列的生命周期应与一个 [服务作用域](coroutine_scopes.md#use-service-scopes) 一致时，这是最常见的选项：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -71,8 +71,8 @@ public final class MyService {
 
 ### `forComponent`
 
-Ties the queue's lifecycle to a Swing component.
-Processing is automatically paused when the component is not showing and resumed once it becomes visible again:
+将队列的生命周期与一个 Swing 组件绑定。
+当组件不可见时，处理会自动暂停；组件再次可见时，处理会自动恢复：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -100,7 +100,7 @@ public final class MyPanel extends JPanel {
 
 ### `cancelOnDispose`
 
-Optionally, a queue created with `forScope` or `forComponent` can also be cancelled when a [`Disposable`](%gh-ic%/platform/util/src/com/intellij/openapi/Disposable.java) is disposed:
+可选地，使用 `forScope` 或 `forComponent` 创建的队列，当一个 [`Disposable`](%gh-ic%/platform/util/src/com/intellij/openapi/Disposable.java) 被释放时也可以被取消：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -123,15 +123,15 @@ DebouncedUpdates.<Unit>forScope(cs, "my-update", 500)
 </tab>
 </tabs>
 
-## Execution Modes
+## 执行模式 {id="execution-modes"}
 
 ### `runLatest`
 
-Executes only the most recent item queued during the delay window.
-Intermediate items are dropped.
-This is the most common mode, suitable for UI refresh, state sync, or search debouncing.
+仅执行延迟窗口内最近添加的一项。
+中间项会被丢弃。
+这是最常见的模式，适用于 UI 刷新、状态同步或搜索防抖。
 
-From Java, use `.withContext(...)` to specify the execution dispatcher explicitly:
+从 Java 中，使用 `.withContext(...)` 显式指定执行分发器：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -155,8 +155,8 @@ private final UpdateQueue<Unit> updateQueue = DebouncedUpdates.<Unit>forScope(cs
 
 ### `runBatched`
 
-Collects all items queued during the delay window and delivers them as a `List`.
-Useful when all events must be processed, not just the last one:
+收集延迟窗口内所有已排队的项，并将其作为 `List` 交付。
+适用于所有事件必须被处理，而不仅仅是最后一项的情况：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -191,7 +191,7 @@ private final UpdateQueue<RedrawRequest> redrawQueue =
 
 ### `runBatchedDistinct`
 
-Like `runBatched`, but deduplicates items by equality and delivers them as a `Set`:
+类似于 `runBatched`，但通过相等性去重项，并将其作为 `Set` 交付：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -213,11 +213,11 @@ private final UpdateQueue<VirtualFile> invalidationQueue =
 </tab>
 </tabs>
 
-## Debounce vs. Throttle Mode
+## 防抖模式 vs. 限流模式 {id="debounce-vs-throttle-mode"}
 
-By default, the timer starts when the **first** item is queued (throttle mode — fixed interval regardless of new items).
-Setting `.restartTimerOnAdd(true)` switches to debounce mode — the timer resets on each new item,
-so processing happens only after a quiet period:
+默认情况下，计时器在第一个项目被加入队列时启动（节流模式 — 无论新项目数量，均以固定间隔运行）。
+设置 `.restartTimerOnAdd(true)` 切换到防抖模式 — 每收到一个新项目，计时器都会重置，
+因此处理仅在静默期结束后进行：
 
 <tabs group="languages">
 <tab title="Kotlin" group-key="kotlin">
@@ -242,13 +242,13 @@ DebouncedUpdates.<Unit>forComponent(searchField, "search", 500)
 </tab>
 </tabs>
 
-## Testing
+## 测试 {id="testing"}
 
-Key testing methods include:
+关键测试方法包括：
 
-- `queue.waitForAllExecuted(timeout)` — suspends or blocks until all queued items are processed (use off EDT)
-- `queue.isAllExecuted` — non-blocking check,
-  suitable with `PlatformTestUtil.waitWithEventsDispatching()`
+- `queue.waitForAllExecuted(timeout)` — 暂停或阻塞，直到所有队列中的项目被处理（建议在非EDT线程中使用）
+- `queue.isAllExecuted` — 非阻塞检查，
+  与 `PlatformTestUtil.waitWithEventsDispatching()` 配合使用
 
 ```kotlin
 myService.scheduleUpdate()
@@ -256,21 +256,21 @@ updateQueue.waitForAllExecuted(5.seconds)
 // assert results
 ```
 
-## Migrating from `MergingUpdateQueue`
+## 从 `MergingUpdateQueue` 迁移到新模式 {id="migrating-from-mergingupdatequeue"}
 
-`DebouncedUpdates` covers the vast majority of `MergingUpdateQueue` use cases:
-- Updates with a fixed identity (e.g., `Update.create("key") { ... }`) — use `runLatest`, which keeps only the most recent item
-- Updates without a fixed identity collected over time — use `runBatched` or `runBatchedDistinct`, and handle any priority or merging logic in the batch handler
+`DebouncedUpdates` 覆盖了绝大多数 `MergingUpdateQueue` 的使用场景：
+- 具有固定身份的更新（例如`Update.create("key") { ... }`） — 使用 `runLatest`，仅保留最新项目
+- 没有固定身份、随时间累积的更新 — 使用 `runBatched` 或 `runBatchedDistinct`，并在批处理处理器中处理优先级或合并逻辑
 
-The only cases where `MergingUpdateQueue` should be kept are those requiring manual activation/suspension control via `activate()`/`suspend()`/`resume()`.
+仅在需要通过 `activate()`/`suspend()`/`resume()` 手动激活/暂停的情况下保留 `MergingUpdateQueue`。
 
-| Before (`MergingUpdateQueue`)                                                           | After (`DebouncedUpdates`)                                   |
+| 在 (`MergingUpdateQueue`) 之前                                                           | 在 (`DebouncedUpdates`) 之后                                   |
 |-----------------------------------------------------------------------------------------|--------------------------------------------------------------|
 | `new MergingUpdateQueue(name, delay, true, component, this, component, true)`           | `DebouncedUpdates.forComponent(component, name, delay)`      |
 | `new MergingUpdateQueue(name, delay, true, null, this)`                                 | `DebouncedUpdates.forScope(cs, name, delay)`                 |
 | `.setRestartTimerOnAdd(true)`                                                           | `.restartTimerOnAdd(true)`                                   |
-| `queue.queue(Update.create("key") { doWork() })`                                        | `queue.queue(Unit)` with `runLatest`                         |
-| `queue.queue(Update.create(item) { doWork(item) })`                                     | `queue.queue(item)` with `runBatched`                        |
-| `queue.flush()` in tests                                                                | `queue.waitForAllExecuted(5.seconds)`                        |
+| `queue.queue(Update.create("key") { doWork() })`                                        | `queue.queue(Unit)` 与 `runLatest` 结合使用                         |
+| `queue.queue(Update.create(item) { doWork(item) })`                                     | `queue.queue(item)` 与 `runBatched` 结合使用                        |
+| `queue.flush()` 在测试中使用                                                                | `queue.waitForAllExecuted(5.seconds)`                        |
 
-See [`DebouncedUpdates`](%gh-ic%/platform/ide-core/src/com/intellij/util/ui/update/DebouncedUpdates.kt) KDoc for the full API reference.
+请参阅 [`DebouncedUpdates`](%gh-ic%/platform/ide-core/src/com/intellij/util/ui/update/DebouncedUpdates.kt) KDoc 获取完整的 API 参考。

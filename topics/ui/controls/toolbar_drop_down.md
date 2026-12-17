@@ -1,125 +1,125 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Toolbar Drop-Down List
+# 工具栏下拉列表
 
-<link-summary>UI guidelines on using toolbar drop-down lists.</link-summary>
+<link-summary>使用工具栏下拉列表的用户界面指南。</link-summary>
 
 <tldr>
 
-**Implementation**: [`ComboBoxButton`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/ex/ComboBoxAction.java)
+**实现**：[`ComboBoxButton`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/actionSystem/ex/ComboBoxAction.java)
 
 </tldr>
 
-A toolbar drop-down list is a type of button that appears on a horizontal toolbar and shows a list of choices on clicking it.
+工具栏下拉列表是一种出现在水平工具栏上的按钮，点击时会显示一系列选项。
 
 ![](toolbar_dropdown_example.png){width=205}
 
-## When to use
+## 何时使用 {id="when-to-use"}
 
-Use toolbar drop-down if a single option should be selected.
+如果需要选择单个选项时，请使用工具栏下拉列表。
 
-If the choices are objects or states.
+如果选项是对象或状态时。
 
-To select values that are controlled by the toolbar button on the right.
+用于选择由右侧工具栏按钮控制的值。
 
 ![](toolbar_main.png){width=209}
 
-To filter values or change the appearance in the control below:
+用于在控制下方过滤值或更改其外观时：
 
 ![](toolbar_filter.png){width=244}
 
-Use a [toolbar drop-down button](icon_button.md) instead of a drop-down list in the following cases:
+在以下情况下，请使用 [工具栏下拉按钮](icon_button.md) 而不是下拉列表：
 
-* If there is a list of actions:
+* 如果存在一系列操作时：
 
 ![](toolbar_dropdown_menu_button.png){width=136}
 
-* The options are secondary and the user won’t change them in most cases.
+* 选项是次要的，用户在大多数情况下不会更改它们。
 
-* Multi-selection is required, for example, to group by several attributes.
+* 需要多选，例如按多个属性分组时。
 
-Do **not** use toolbar drop-down in dialogs, use the [drop-down list](drop_down.md) instead.
+请不要在对话框中使用工具栏下拉菜单，应使用 [下拉列表](drop_down.md) 代替。
 
-| <format color="Red" style="bold">Incorrect</format> | <format color="Green" style="bold">Correct</format> |
+| <format color="Red" style="bold">错误</format> | <format color="Green" style="bold">正确</format> |
 |-----------------------------------------------------|-----------------------------------------------------|
 | ![](settings_incorrect.png){width="302"}            | ![](settings_correct.png){width="302"}              |
 
-## How to use
+## 使用方法 {id="how-to-use"}
 
-Do **not** add a label to the toolbar drop-down.
+请不要为工具栏下拉菜单添加标签。
 
-For the default value, follow the rules for the [drop-down list](drop_down.md#default-value).
+对于默认值，应遵循 [下拉列表](drop_down.md#default-value) 的规则。
 
-Add separators between the toolbar drop-down and icons:
+在工具栏下拉菜单和图标之间添加分隔线：
 
 ![](diff.png){width=313}
 
-If a drop-down is controlled by buttons, add a border, as separators will break the connection between the controlling icons and the drop-down:
+如果下拉菜单由按钮控制，请添加边框，因为分隔线会破坏控制图标与下拉菜单之间的连接：
 
 ![](toolbar_main.png){width=209}
 
-The toolbar drop-down does not get the focus.
-Highlight it on hover the same way as toolbar icons.
+工具栏下拉菜单不会获得焦点。
+当鼠标悬停时，以与工具栏图标相同的方式高亮显示它。
 
 ![](toolbar_dropdown_hover.png){width=209}
 
-### Menu
+### 菜单 {id="menu"}
 
-#### Control
+#### 控制 {id="control"}
 
-Open the drop-down menu when clicking anywhere on a drop-down list.
-Open the menu down by default.
-If there is not enough space, open the menu up.
+当在下拉列表的任意位置点击时，打开下拉菜单。
+默认情况下，菜单向下打开。
+如果空间不足，菜单向上打开。
 
-Select the first option when the menu opens.
+菜单打开时，选择第一个选项。
 
-Move the selection in the menu on pressing the Up and Down arrows or on hovering the cursor over the item.
+通过按上箭头和下箭头或将光标悬停在项目上，可在菜单中移动选择。
 
-Filter items in the list on typing:
+在列表中输入时过滤项目：
 
 ![](search.png){width=209}
 
-Close the menu if the user selects an item, clicks outside the menu, presses the Esc key or switches to another app.
+如果用户选择了一个项目、点击菜单外部、按下 Esc 键或切换到其他应用程序，则关闭菜单。
 
-Allow single-click activation using mouse: click on a drop-down, the drop-down opens, select an item by hovering,
-close the drop-down with the new item selected by releasing the mouse button.
+允许使用鼠标单击激活：点击下拉菜单，下拉菜单打开，通过悬停选择项目，
+通过释放鼠标按钮来关闭下拉菜单并选择新项目。
 
-#### Menu items
+#### 菜单项 {id="menu-items"}
 
-Follow the rules for the [drop-down list](drop_down.md#menu-items).
+遵循 [下拉列表](drop_down.md#menu-items) 的规则。
 
-If it’s necessary to configure options in a toolbar drop-down list, add customization actions at the top or at the bottom of the list
-and separate them with a line.
-Use title case capitalization for actions.
+如果需要在工具栏下拉列表中配置选项，请在列表顶部或底部添加自定义操作
+并用一条分隔线将其分开。
+操作项使用标题大小写格式。
 
 ![](toolbar_dropdown_customize.png){width=201}
 
-A toolbar drop-down list can have submenus.
+工具栏下拉列表可以包含子菜单。
 
-### Submenu
+### 子菜单 {id="submenu"}
 
-A submenu is a menu item that shows a list of nested items.
-A submenu includes a triangular indicator that distinguishes it from other menu items.
+子菜单是一个菜单项，显示一组嵌套项目。
+子菜单包含一个三角形指示器，以区别于其他菜单项。
 
-Use item submenus to group related options and to show hierarchy:
+使用项目子菜单来分组相关选项，并展示层级结构：
 
 ![](submenu_example.png){width=272}
 
-Show the submenu list on hovering over an item.
+当鼠标悬停在项目上时，显示子菜单列表。
 
-If the selection moves with the Up and Down arrow keys, show the submenu list on pressing the Right arrow or the Enter key.
+如果通过上下箭头键移动选择项，按下右箭头键或 Enter 键时显示子菜单列表。
 
-Avoid submenus inside submenus.
-Submenus hide choices too deep and are difficult to navigate.
+避免在子菜单中嵌套子菜单。
+子菜单使选项层级过深，且难以导航。
 
-## Sizes and placement
+## 尺寸和位置 {id="sizes-and-placement"}
 
-Toolbar drop-down sizes are the same for all themes.
+工具栏下拉菜单在所有主题下的尺寸相同。
 
 ![](toolbar_dropdown_sizes.png){width=181}
 
-The width changes depending on the selected value to save space if the value is short.
+根据所选值的长度动态调整宽度，以节省空间（当值较短时）。
 
 ![](toolbar_dropdown_width.png){width=169}
 
-For menu sizes see [Drop-down menu](drop_down.md#menu-items).
+关于菜单尺寸，请参阅 [下拉菜单](drop_down.md#menu-items)。

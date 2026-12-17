@@ -1,58 +1,58 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# DOM Highlighting and Resolving
+# DOM 高亮与解析
 
-<link-summary>Error highlighting in DOM-based XML files and resolving references between DOM elements.</link-summary>
+<link-summary>在基于 DOM 的 XML 文件中进行错误高亮，并在 DOM 元素之间解析引用。</link-summary>
 
-DOM provides code insight in XML files described by a [DOM model](defining_dom_model.md):
-error highlighting based on the model, and resolving, completion, Find Usages, and Rename refactoring for references between model elements.
+DOM 为由 [DOM 模型](defining_dom_model.md) 描述的 XML 文件提供代码洞察：
+基于模型的错误高亮，以及在模型元素之间进行解析、补全、查找使用、重命名等重构操作。
 
-## Highlighting Annotations
+## 高亮注解 {id="highlighting-annotations"}
 
-DOM supports error checking and highlighting based on annotations added to DOM elements
-(not to be confused with Java annotations).
-Implement `DomElementsAnnotator`
-and return its instance from the overridden `DomFileDescription.createAnnotator()` method.
-In `DomElementsAnnotator.annotate(DomElement element, DomElementsProblemsHolder annotator)`,
-report all errors and warnings in the element's subtree via [`DomElementsProblemsHolder.createProblem()`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/highlighting/DomElementsProblemsHolder.java).
+DOM 支持基于添加到 DOM 元素的注解进行错误检查和高亮（请注意，这与 Java 注解不同）。
+（不要与 Java 注解混淆）。
+实现 `DomElementsAnnotator`
+并从重写 `DomFileDescription.createAnnotator()` 方法中返回其实例。
+在 `DomElementsAnnotator.annotate(DomElement element, DomElementsProblemsHolder annotator)` 中，
+通过 [`DomElementsProblemsHolder.createProblem()`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/highlighting/DomElementsProblemsHolder.java) 报告元素子树中的所有错误和警告。
 
-## Automatic Highlighting
+## 自动高亮 {id="automatic-highlighting"}
 
-An inspection extending [`BasicDomElementsInspection`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/highlighting/BasicDomElementsInspection.java) highlights the following errors automatically:
+一个扩展 [`BasicDomElementsInspection`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/highlighting/BasicDomElementsInspection.java) 的检查会自动高亮以下错误：
 
-- [`@Required`](defining_dom_model.md#required-children) element missing or having empty text
-- XML value that can't be converted by a `Converter`
-- non-unique name where it must be unique
+- [`@Required`](defining_dom_model.md#required-children) 元素缺失或文本为空
+- 无法由 `Converter` 转换的 XML 值
+- 非唯一名称，而它必须是唯一的
 
-The last check requires annotating the name getter with [`@NameValue`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/NameValue.java).
-It uses the `DomFileDescription.getIdentityScope()` method to get the element defining the root scope in which the name must be unique.
+最后一项检查需要在名称获取器上添加 [`@NameValue`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/NameValue.java) 注解。
+它使用 `DomFileDescription.getIdentityScope()` 方法获取定义根作用域的元素，该作用域中名称必须唯一。
 
-To suppress spellchecking, annotate the DOM element with [`@NoSpellchecking`](%gh-ic%/spellchecker/src/com/intellij/spellchecker/xml/NoSpellchecking.java).
+为抑制拼写检查，请在DOM元素上添加 [`@NoSpellchecking`](%gh-ic%/spellchecker/src/com/intellij/spellchecker/xml/NoSpellchecking.java) 注解。
 
-## Resolving
+## 解析 {id="resolving"}
 
-[`GenericDomValue<T>`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/GenericDomValue.java) and its sub-interface [`GenericAttributeValue<T>`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/GenericAttributeValue.java) accept any class as `T`.
-For example, `GenericDomValue<PsiClass>` can be interpreted as a reference to a class.
-In general, such a value can be considered a reference to an object of class `T`.
-This is not very useful for strings or enums, but the idea applies to DOM elements.
-XML often declares an object in one place and references it in a tag or attribute value elsewhere.
-To model such a reference, declare a method like `GenericValue<MyDomElement> getMyDomElementReference()`,
-and specify a converter that finds an instance of `MyDomElement` in the model with the name specified in the `GenericDomValue`.
+[`GenericDomValue<T>`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/GenericDomValue.java) 及其子接口 [`GenericAttributeValue<T>`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/GenericAttributeValue.java) 接受任何类作为 `T`。
+例如，`GenericDomValue<PsiClass>` 可以被解释为对一个类的引用。
+通常情况下，这样的值可以被视为类 `T` 的对象引用。
+这对于字符串或枚举类型来说并不太有用，但该思想适用于 DOM 元素。
+XML 通常在一处声明一个对象，并在标签或属性值中另处引用它。
+为了建模这种引用，可以声明一个类似 `GenericValue<MyDomElement> getMyDomElementReference()` 的方法，
+并指定一个转换器，该转换器根据 `GenericDomValue` 中指定的名称在模型中查找 `MyDomElement` 的实例。
 
-DOM provides such a converter out of the box: `DomResolveConverter`.
-Reference getters don't need any annotations, as DOM resolves names automatically.
-It searches elements by the name returned from the method annotated with `@NameValue`.
-The `DomResolveConverter` constructor takes a parameter, so the class can't be referenced in the [`@Convert`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/Convert.java) annotation, but its subclasses can.
-To explicitly resolve a reference to a [`DomElement`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/DomElement.java) model-wide, use the [`@Resolve`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/Resolve.java) annotation parameterized with the target class.
-The resolve scope is taken from `DomFileDescription.getResolveScope()`.
+DOM 已内置提供此类转换器：`DomResolveConverter`。
+引用获取方法不需要任何注解，因为 DOM 会自动解析名称。
+它根据注有 `@NameValue` 的方法返回的名称来搜索元素。
+`DomResolveConverter` 构造函数接受一个参数，因此该类无法在 [`@Convert`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/Convert.java) 注解中被引用，但其子类可以。
+为显式解析对一个 [`DomElement`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/DomElement.java) 模型范围内的引用，使用 [`@Resolve`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/Resolve.java) 注解，并将其参数化为目标类。
+解析范围来自 `DomFileDescription.getResolveScope()`。
 
-Auto-resolving in DOM also provides code insight in the XML editor: error highlighting, completion, Find Usages, and Rename refactoring.
-Unresolved references are highlighted and completed.
-To provide this code insight in a custom converter,
-extend [`ResolvingConverter`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/ResolvingConverter.java)
-instead of [`Converter`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/Converter.java).
-Its `getVariants()` method must return all targets the reference can resolve to,
-similar to [`PsiReference`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiReference.java).
+在 DOM 中的自动解析也提供了 XML 编辑器中的代码洞察：错误高亮、补全、查找使用、重命名重构。
+未解析的引用会被高亮并补全。
+为了在自定义转换器中提供这种代码洞察，
+扩展 [`ResolvingConverter`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/ResolvingConverter.java)
+而不是 [`Converter`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/Converter.java)。
+其 `getVariants()` 方法必须返回引用可解析到的所有目标，
+与 [`PsiReference`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiReference.java) 类似。
 
-To choose a `Converter` depending on other values (for example, in a sibling or parent element) or a runtime condition (for example, the presence or version of a library), use [`WrappingConverter`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/WrappingConverter.java).
-See also [`GenericDomValueConvertersRegistry`](%gh-ic%/java/openapi/src/com/intellij/util/xml/converters/values/GenericDomValueConvertersRegistry.java) for managing an extensible registry of available converters.
+为了根据其他值（例如在兄弟或父元素中）或运行时条件（例如库的存在或版本）选择 `Converter`，使用 [`WrappingConverter`](%gh-ic%/xml/dom-openapi/src/com/intellij/util/xml/WrappingConverter.java)。
+参阅 [`GenericDomValueConvertersRegistry`](%gh-ic%/java/openapi/src/com/intellij/util/xml/converters/values/GenericDomValueConvertersRegistry.java) 以管理可扩展的转换器注册表。

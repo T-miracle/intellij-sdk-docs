@@ -1,14 +1,14 @@
 <!-- Copyright 2000-2025 JetBrains s.r.o. and other contributors. Use of this source code is governed by the Apache 2.0 license that can be found in the LICENSE file. -->
 
-# Android Studio Releases List
+# Android Studio 发布版本列表
 
-<link-summary>List of all Android Studio IDE releases and their matching IntelliJ IDEA version.</link-summary>
+<link-summary>所有 Android Studio IDE 版本及其对应的 IntelliJ IDEA 版本列表。</link-summary>
 
-This page contains a complete list of the [Android Studio](android_studio.md) releases with the relevant [IntelliJ IDEA](idea.md) release version specified.
+本页面包含所有 [Android Studio](android_studio.md) 版本的完整列表，并指定了相应的 [IntelliJ IDEA](idea.md) 版本。
 
-Android Studio releases are grouped by major versions.
-Each entry specifies the exact release channel (like Canary, Beta, RC, Release, Patch), release date, and exact IDE version with build number for the actual IDE and the IntelliJ IDEA platform that Android Studio is based on.
+Android Studio 版本按主要版本分组。
+每个条目均指定确切的发布渠道（如 Canary、Beta、RC、Release、Patch）、发布日期，以及实际 IDE 的版本和构建号，以及 Android Studio 所基于的 IntelliJ IDEA 平台版本。
 
-This data is updated daily and also available in [JSON](https://jb.gg/android-studio-releases-list.json) and [XML](https://jb.gg/android-studio-releases-list.xml) formats.
+该数据每日更新，并以 [JSON](https://jb.gg/android-studio-releases-list.json) 和 [XML](https://jb.gg/android-studio-releases-list.xml) 格式提供。
 
 <include from="android_studio_releases.md" element-id="releases_table"></include>

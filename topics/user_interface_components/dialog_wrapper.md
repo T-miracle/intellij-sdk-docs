@@ -6,7 +6,7 @@
 
 <tldr>
 
-**UI Guidelines**: [](layout.md), [](validation_errors.md)
+**UI 规范**：[](layout.md)，[](validation_errors.md)
 
 </tldr>
 
@@ -43,45 +43,45 @@
 * 重写 `getDimensionServiceKey()` 方法返回用于持久化对话框大小的标识符。
 * 重写 `getHelpId()` 方法返回与对话框关联的上下文帮助主题（参见 [上下文帮助](ide_infrastructure.md#context-help)）。
 
-#### Dialog Content
+#### 对话框内容 {id="dialog-content"}
 
-Use [Kotlin UI DSL](kotlin_ui_dsl.md) to provide the dialog's contents (see [samples](#kotlin)).
-Alternatively or when using Java, `DialogWrapper` can be used together with [GUI Designer forms](https://www.jetbrains.com/help/idea/gui-designer-basics.html).
-In this case, bind a GUI Designer form to the class extending `DialogWrapper`, bind the top-level panel of the form to a field, and return that field from the `createCenterPanel()` method.
+使用 [Kotlin UI DSL](kotlin_ui_dsl.md) 来提供对话框的内容（参阅 [示例](#kotlin)）。
+另外，或者在使用 Java 时，`DialogWrapper` 可以与 [GUI 设计器表单](https://www.jetbrains.com/help/idea/gui-designer-basics.html) 一起使用。
+在这种情况下，将 GUI 设计器的表单绑定到扩展 `DialogWrapper` 的类上，将表单的顶层面板绑定到一个字段上，并从 `createCenterPanel()` 方法中返回该字段。
 
-> 请查看 [UI Guidelines](layout.md) 主题，获取关于如何在对话框中布置 UI 控件的建议。
+> 请查看 [用户界面指南](layout.md) 主题，获取关于如何在对话框中布置 UI 控件的建议。
 >
-> Existing dialogs can be inspected at runtime using [UI Inspector](internal_ui_inspector.md), for example, to locate the underlying implementation of UI components.
+> 可以在运行时使用 [UI 检查器](internal_ui_inspector.md) 检查现有对话框，例如，以定位 UI 组件的底层实现。
 >
 
-#### Displaying the Dialog
+#### 显示对话框 {id="displaying-the-dialog"}
 
-To display the dialog, call the `show()` method.
+要显示对话框，请调用 `show()` 方法。
 
-To get the exit code of a modal dialog, use the `getExitCode()` method to check how the dialog was closed (see `DialogWrapper#OK_EXIT_CODE, CANCEL_EXIT_CODE, CLOSE_EXIT_CODE`).
-可以使用 `showAndGet()` 方法来结合这两个调用。
+要获取模态对话框的退出代码，请使用 `getExitCode()` 方法检查对话框是如何关闭的（参见 `DialogWrapper#OK_EXIT_CODE, CANCEL_EXIT_CODE, CLOSE_EXIT_CODE`）。
+`showAndGet()` 方法可以用来合并这两个调用。
 
-To execute some code after a non-modal dialog is closed, override the `doOKAction()`, `doCancelAction()`, or register a [disposable](disposers.md), for example:
+要在非模态对话框关闭后执行某些代码，请重写 `doOKAction()`、`doCancelAction()`，或注册一个 [Disposable](disposers.md)，例如：
 
 ```java
 Disposer.register(dialog.getDisposable(), () -> action());
 ```
 
-#### Customizing Buttons
+#### 自定义按钮 {id="customizing-buttons"}
 
-To customize the buttons displayed in the dialog (replacing the standard <control>OK</control>/<control>Cancel</control>/<control>Help</control> set of buttons), override either the `createActions()` or `createLeftActions()` methods.
-Both of these methods return an array of Swing Action objects.
-If a button closes the dialog, use [`DialogWrapperExitAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/DialogWrapper.java) as the base class for the action.
+要自定义对话框中显示的按钮（替换标准的 <control>OK</control>/<control>Cancel</control>/<control>Help</control> 按钮集），请重写 `createActions()` 或 `createLeftActions()` 方法。
+这两个方法都返回一个 Swing Action 对象数组。
+如果按钮用于关闭对话框，请以 [`DialogWrapperExitAction`](%gh-ic%/platform/platform-api/src/com/intellij/openapi/ui/DialogWrapper.java) 作为操作的基类。
 
-Use `action.putValue(DialogWrapper.DEFAULT_ACTION, true)` to set the default button and
-`action.putValue(DialogWrapper.FOCUSED_ACTION, true)` to set the focused button.
+使用 `action.putValue(DialogWrapper.DEFAULT_ACTION, true)` 设置默认按钮，
+使用 `action.putValue(DialogWrapper.FOCUSED_ACTION, true)` 设置焦点按钮。
 
 ### 输入验证 {id=input-validation}
 
-See also [](validation_errors.md) topic in UI Guidelines.
+参阅 UI Guidelines 中的 [](validation_errors.md) 主题。
 
-To validate the data entered into the dialog, call `initValidation()` in the dialog's constructor
-and override the `doValidate()` method to perform the actual validation.
+为了验证对话框中输入的数据，在对话框的构造函数中调用 `initValidation()`
+并重写 `doValidate()` 方法以执行实际的验证。
 该方法将由定时器自动调用。
 
 如果当前输入的数据有效，请返回 `null`。

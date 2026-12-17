@@ -90,3 +90,19 @@ python translation/manage.py check --strict --build artifacts
 - `--build` 检查指定目录现有的 `report.json`、`webHelpIJS2.zip` 和 `webHelpImages.zip`。检查构建错误、目录页面、资源、锚点、压缩包完整性和忽略大小写的重名。请使用同次检出的新构建产物。此选项本身不启动构建。
 - [GitHub Actions](../.github/workflows/translation.yml) 在 PR、推送至 `cn` 或 `codex/**`、手动触发时运行测试、严格检查、官方页面脚本和 Writerside 构建。手动触发时额外核对远端 IntelliJ 源码链接。报告保存在 `translation-checks` 工件中。
 - 工作流进入默认分支并启用 Actions 后，每周一 02:23 UTC 自动查询上游变更。定时任务仅输出差异，不执行合并、提交、推送或部署。
+
+## 构建中文版
+
+中文构建在 Writerside 运行前处理导出的副本。官方自动生成文件、生成区域和 API 变更问题模式仍按上游格式保存，以便重新生成和运行 Plugin Verifier。使用 Python 3.10 或更高版本，在仓库根目录运行以下 Bash 命令。导出的是最近一次提交。
+
+```bash
+dest=$(mktemp -d)
+git archive HEAD | tar -x -C "$dest"
+python3 translation/localize.py "$dest"
+```
+
+将 `$dest` 作为 Writerside 的源目录，构建 `intellij-sdk/ijs`。本地直接打开原始项目时，部分生成内容仍显示原文。CI 自动执行这一步。
+
+- 描述文件的英文原文与译文保存在 [generated.zh.json](generated.zh.json)。上游新增或修改说明时，按原文更新键，保留代码、变量和链接目标。
+- [localize.py](localize.py) 同时处理扩展点和监听器列表、Android Studio 发布表。发布代号、模块名和 API 名保留原文。
+- [api_changes.py](api_changes.py) 只在构建副本中转换 API 变更的问题模式。遇到新模式时，补充转换规则并检查构建结果。

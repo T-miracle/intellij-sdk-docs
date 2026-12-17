@@ -1,32 +1,32 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 2. Editor Coordinates System. Positions and Offsets
+# 2. 编辑器坐标系、位置与偏移量
 
-<link-summary>Tutorial demonstrating how to access editor coordinate system.</link-summary>
+<link-summary>演示如何访问编辑器坐标系统的教程。</link-summary>
 
-The previous tutorial [Working with Text](working_with_text.md) demonstrated how to use actions to access a caret placed in a document open in an editor.
-The examples replaced selected text in a document by using information about the caret.
+上一教程 [文本操作](working_with_text.md) 演示了如何通过操作访问编辑器中文档内的光标位置。
+示例使用光标信息替换文档中的选中文本。
 
-Every caret has a set of properties describing its position in one of several coordinate systems.
-This tutorial describes how to access information about the caret(s) in an editor.
+每个光标都有一个描述其在多个坐标系统中位置的属性集合。
+本教程介绍如何访问编辑器中光标位置的信息。
 
-## Editor Basics Code Sample
+## 编辑器基础代码示例 {id="editor-basics-code-sample"}
 
-In this tutorial, the [editor_basics](%gh-sdk-samples-master%/editor_basics) code sample is used to explore caret positions.
-In particular, the **Caret Position** action added by `editor_basics` to the editor context menu is used to retrieve information about the current caret position.
-A keyboard shortcut can also initiate the action.
+在本教程中，使用 [editor_basics](%gh-sdk-samples-master%/editor_basics) 代码示例来探索光标位置。
+特别是，使用 `editor_basics` 添加到编辑器上下文菜单中的 **光标位置** 操作来获取当前光标位置的信息。
+一个键盘快捷键也可以触发该操作。
 
-![Editor Basics Menu](basics.png){width="600"}
+![编辑器基础菜单](basics.png){width="600"}
 
-The source code for the Java class behind the menu action is [EditorAreaIllustration](%gh-sdk-samples-master%/editor_basics/src/main/java/org/intellij/sdk/editor/EditorAreaIllustration.java).
-The focus of discussion will be the `EditorAreaIllustration.actionPerformed()` method.
-For more information about creating action classes, see the [](action_system.md), which covers the topic in depth.
+菜单操作背后的 Java 类源代码是 [EditorAreaIllustration](%gh-sdk-samples-master%/editor_basics/src/main/java/org/intellij/sdk/editor/EditorAreaIllustration.java)。
+讨论的重点将是 `EditorAreaIllustration.actionPerformed()` 方法。
+关于创建操作类的更多信息，请参阅 [](action_system.md)，其中深入介绍了该主题。
 
-## Caret Positions from the `CaretModel` and `Caret` Objects
+## 从 `CaretModel` 和 `Caret` 对象获取的光标位置 {id="caret-positions-from-the-caretmodel-and-caret-objects"}
 
-The properties of a caret can be accessed by obtaining an instance of [`CaretModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/CaretModel.java).
-As in the [Working with Text](working_with_text.md) tutorial, the `AnActionEvent` is used to get the `Editor` object.
-The `Editor` object provides access to the `CaretModel` object, as shown below:
+可通过获取一个 [`CaretModel`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/CaretModel.java) 实例来访问光标属性。
+如 [文本操作](working_with_text.md) 教程所示，使用 `AnActionEvent` 来获取 `Editor` 对象。
+`Editor` 对象提供了对 `CaretModel` 对象的访问，如下所示：
 
 ```java
 public class EditorAreaIllustration extends AnAction {
@@ -40,67 +40,67 @@ public class EditorAreaIllustration extends AnAction {
 }
 ```
 
-## Editor Coordinate Systems
+## 编辑器坐标系统 {id="editor-coordinate-systems"}
 
-When a `Document` is opened, the `Editor` assigns an internal, zero-based coordinate system to lines and columns in the `Document`.
-The first line in a `Document` and the first character in each line are assigned the zero position.
-Every character in a `Document` is assigned an [Offset](#caret-offset), which is a zero-based count of the characters from the beginning of the file to that character.
-These [LogicalPosition](#caret-logical-position) coordinates are used to describe the line and column number for a caret position.
-Note that the Logical Position coordinate system is different from the editor UI, which is one-based rather than zero-based.
+当一个 `Document` 被打开时，`Editor` 会为 `Document` 中的行和列分配一个内部的基于零的坐标系统。
+`Document` 中的第一行以及每行的第一个字符都被分配为零位置。
+每个 `Document` 中的字符都被分配一个 [偏移量](#caret-offset)，它是从文件开头到该字符的零基字符计数。
+这些 [LogicalPosition](#caret-logical-position) 的坐标用于描述光标位置的行和列号。
+注意，逻辑位置坐标系统与编辑器 UI 不同，UI 是基于一的，而非零基。
 
-Logical Position coordinates and other coordinate systems discussed in this tutorial can be used to characterize any location in an `Editor`, not just carets.
-Hints used for code insights are characterized in terms of these coordinates, for example [`HintManager.getHintPosition()`](%gh-ic%/platform/platform-impl/src/com/intellij/codeInsight/hint/HintManagerImpl.java).
-Custom visual elements displayed in an `Editor`, called [`Inlay`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/Inlay.java) objects, are also expressed in terms of these coordinate systems.
+逻辑位置坐标和其他本教程中讨论的坐标系统可用于描述 `Editor` 中的任意位置，而不仅限于光标位置。
+用于代码洞察的提示是基于这些坐标的，例如 [`HintManager.getHintPosition()`](%gh-ic%/platform/platform-impl/src/com/intellij/codeInsight/hint/HintManagerImpl.java)。
+在 `Editor` 中显示的自定义视觉元素，称为 [`Inlay`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/Inlay.java) 对象，也以这些坐标系统来表示。
 
-The diagram below shows the Logical Position coordinate system applied to some example content.
-The character "s" in the red box represents placing the cursor on that character.
-It has the caret position of line 1, column 9, and Offset 28.
-More about caret [Offsets](#caret-offset) is discussed below.
+下图展示了逻辑位置坐标系统应用于一些示例内容的情况。
+红框中的字符 "s" 表示将光标置于该字符上。
+光标位置为第 1 行，第 9 列，偏移量为 28。
+关于光标 [偏移量（复数）](#caret-offset) 的更多详情将在下文讨论。
 
-![Editor Coordinates](editor_coords.png){width="800"}
+![编辑器坐标](editor_coords.png){width="800"}
 
-The [Multiple Carets](multiple_carets.md) documentation covers the subject of more than one caret in an Editor.
-For this tutorial, be aware there may be more than one caret in an `Editor` at any given time.
-Consequently, examples use the _Primary Caret_ in an `Editor`.
-If there is only one caret in an `Editor`, it is the Primary Caret.
-For the case of multiple carets in an `Editor`, the Primary Caret is the one on which query and update methods in the model operate at the moment.
+[多光标](multiple_carets.md) 的文档涵盖了多光标编辑场景的主题。
+在本教程中，请注意在任意时刻一个 `Editor` 中可能有多个光标。
+因此，示例中使用的是 `Editor` 中的 _主光标_。
+如果一个 `Editor` 中只有一个光标，那么它就是主光标。
+当一个 `Editor` 中有多个光标时，主光标是当前查询和更新模型方法所作用的那个光标。
 
-### Caret Logical Position
+### 光标逻辑位置 {id="caret-logical-position"}
 
-The caret _Logical Position_ is a zero-based, (line and column) position of the caret in the Editor.
-Logical Position information is obtained from the [`LogicalPosition`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/LogicalPosition.java) object for that caret.
+光标 _逻辑位置_ 是光标在编辑器中的零基（行和列）位置。
+逻辑位置信息是从该光标对应的 [`LogicalPosition`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/LogicalPosition.java) 对象中获取的。
 
-The Logical Position line number of a caret ignores the effects of settings that change the presentation of a `Document` within the Editor.
-Examples of these settings are [Code (Line) Folding](https://www.jetbrains.com/help/idea/working-with-source-code.html#code_folding) and [Soft Line Wrap](https://www.jetbrains.com/help/idea/using-code-editor.html#f804afd8).
-These effects mean regardless of whether one or more lines in an Editor are folded or soft-wrapped, the caret Logical Position line number will not change.
+光标逻辑行号会忽略改变编辑器内 `Document` 显示效果的设置。
+这些设置的例子是 [代码（行）折叠](https://www.jetbrains.com/help/idea/working-with-source-code.html#code_folding) 和 [软行折断](https://www.jetbrains.com/help/idea/using-code-editor.html#f804afd8)。
+这些效果意味着，无论编辑器中是否有行被折叠或软换行，光标逻辑行号都不会改变。
 
-In the example Java file below, Logical Position line numbers 1-3 are folded into line 0.
-The caret - a blue block - is placed on the letter "p" in "public."
-Using the `editor_basics` **Caret Position** action to inspect the caret, it is reported to be at Logical Position (5,0) - which is line 5, character 0 - the first character in the line.
-This means that caret Logical Position is not changed by Code Folding:
+在下面的示例 Java 文件中，逻辑行号 1-3 被折叠到第 0 行。
+光标——一个蓝色方块——被放置在 "public" 中的字母 "p" 上。
+使用 `editor_basics`**光标位置**操作来检查光标，其报告位置为逻辑位置 (5,0) —— 即第 5 行，字符 0 —— 该行的第一个字符。
+这意味着代码折叠不会改变光标逻辑位置：
 
-![Caret Logical Position with Folding](logical_pos_folded.png){width="800"}
+![折叠状态下的光标逻辑位置](logical_pos_folded.png){width="800"}
 
-However, note that applying Code Folding _does change the reported Visual Position_ of the caret even if the Logical Position stays constant.
-More about [Visual Position](#caret-visual-position) is discussed below.
-However, it's clear combinations of Code Folding and Soft Wrap means that one Logical Position of a caret could map to multiple Visual Positions.
-`Editor` provides methods to work with a caret Logical and Visual Position, such as the method `Editor.logicalToVisualPosition()`.
+然而，请注意，应用代码折叠_确实会改变光标报告的视觉位置，即使逻辑位置保持不变。
+关于 [视觉位置](#caret-visual-position) 的更多细节将在下文讨论。
+然而，代码折叠与软换行的组合意味着一个光标的逻辑位置可能映射到多个视觉位置。
+`Editor` 提供了处理光标逻辑位置和视觉位置的方法，例如方法 `Editor.logicalToVisualPosition()`。
 
-### Caret Visual Position
+### 光标视觉位置 {id="caret-visual-position"}
 
-A caret's _Visual Position_ differs from Logical Position in that it takes into account editor presentation settings such as Code Folding and Soft Line Wrap.
-In doing so, [`VisualPosition`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/VisualPosition.java) counts - zero-based - the lines of a `Document` that can be _displayed_ in an Editor.
-Consequently, Visual Positions can't be uniquely mapped to Logical Positions or corresponding lines in the underlying `Document`.
+光标的_视觉位置_与逻辑位置不同，因为它会考虑编辑器的显示设置，如代码折叠和软行换行。
+在此过程中，[`VisualPosition`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/VisualPosition.java) 以零为基础计算 `Document` 中可以_在编辑器中显示_的行数。
+因此，视觉位置无法唯一映射到逻辑位置或底层 `Document` 中的对应行。
 
-For example, Soft Line Wrap affects the Visual Position of succeeding lines.
-In the image below, Soft Line Wrap is applied to Logical line three.
-With the caret placed at the same character location as in previous tests, it is evident the Logical Position has not changed.
-However, the Visual Position line number has increased by one!
-The comments on each line illustrate how the Soft Wrap portion of Logical line three is evaluated as Visual Position line four, as though it was a separate line.
+例如，软换行会影响后续行的视觉位置。
+在下图中，软换行已应用于逻辑行三。
+当光标置于前次测试中的相同字符位置时，显然逻辑位置未发生改变。
+然而，视觉位置行号增加了 1！
+每行的注释说明了逻辑行三的软换行部分被评估为视觉位置行四，仿佛它是一行独立的行。
 
-![Caret Visual Position with Soft-Wrap](vis_pos_soft_wrap.png){width="800"}
+![软折断状态下的光标视觉位置](vis_pos_soft_wrap.png){width="800"}
 
-The Logical and Visual Position objects for a caret are obtained from the [`Caret`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/Caret.java) object, as shown in the code snippet below.
+光标位置的逻辑位置和视觉位置对象来自 [`Caret`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/Caret.java) 对象，如下面代码片段所示。
 
 ```java
 public class EditorAreaIllustration extends AnAction {
@@ -117,53 +117,53 @@ public class EditorAreaIllustration extends AnAction {
 }
 ```
 
-### Caret Column Position
+### 光标列位置 {id="caret-column-position"}
 
-The _Column Position_ is a count of characters from the beginning of a Logical (Position) line to the current caret position in that line.
-Characters are counted using a zero-based numbering system, so the first character of a line is numbered zero.
-Note that Column Position is different from the editor UI, which uses a one-based numbering scheme.
+_列位置_ 是从逻辑（位置）行开始到当前光标位置的字符数量。
+字符使用零基编号系统进行计数，因此一行的第一个字符编号为零。
+注意，列位置与编辑器 UI 不同，后者使用基于一的编号方案。
 
-Column Position includes:
-* Whitespace, such as tabs.
-  Tabs can occupy multiple columns, up to the tab size set for the editor.
-* The character selected by the caret.
+列位置包括：
+* 空白字符，例如制表符。
+  制表符可以占据多个列，最多达到编辑器中设置的制表符大小。
+* 编辑器光标所选的字符。
 
-#### Caret Lean
+#### 光标倾斜 {id="caret-lean"}
 
-The Column Position of a caret is the boundary between two characters.
-A caret can be associated with either a preceding or succeeding character.
-The association is important in bidirectional text, where mapping from Logical Column Position to Visual Column Position is not continuous.
+光标的列位置是两个字符之间的边界。
+光标可以与前一个或后一个字符相关联。
+在双向文本中，这种关联非常重要，因为从逻辑列位置到视觉列位置的映射并非连续。
 
-As defined in [`LogicalPosition`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/LogicalPosition.java), if a caret position is associated with a succeeding character it _Leans Forward_.
-Otherwise, it is associated with the preceding character.
+如 [`LogicalPosition`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/LogicalPosition.java) 所述，如果光标位置与后一个字符相关联，则 _向前倾斜_。
+否则，它与前一个字符相关联。
 
-As defined in [`VisualPosition`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/VisualPosition.java), if a caret position is associated with a succeeding character it _Leans Right_.
-Otherwise, it is associated with the preceding character.
+如 [`VisualPosition`](%gh-ic%/platform/editor-ui-api/src/com/intellij/openapi/editor/VisualPosition.java) 所述，如果光标位置与后续字符相关联，则 _向右倾斜_。
+否则，它与前一个字符相关联。
 
-#### Examples of Caret Lean
+#### 光标倾斜示例 {id="examples-of-caret-lean"}
 
-In the example below, placing a (blue) block caret on the first visible character in Logical line three produces a column position of 0 for both Visual and Logical Positions.
-Note that the text is unidirectional in this example.
-In the Logical Position the caret leans forward, meaning it is associated with the succeeding character in the Logical line.
-For the Visual Position the caret leans right, indicating its association with the succeeding character in the Visual line.
+在下面的例子中，将一个（蓝色）块光标放置在逻辑行第三行的第一个可见字符上，会使得视觉位置和逻辑位置的列位置均为 0。
+注意，在此示例中，文本是单向的。
+在逻辑位置中，光标向前倾斜，意味着它与逻辑行中的下一个字符相关联。
+对于视觉位置，光标向右倾斜，表示它与视觉行中的下一个字符相关联。
 
-![Caret Column Position - Block Caret](caret_col_pos_block.png){width="800"}
+![光标列位置 - 块光标](caret_col_pos_block.png){width="800"}
 
-Consider the Java snippet below, and use the `editor_basics` **Caret Position** action to report caret information at each step.
-Be sure to use the keyboard shortcut to invoke the action so that the caret position is not disturbed.
+考虑下面的 Java 代码片段，并使用 `editor_basics`**光标位置**操作在每一步报告光标信息。
+请确保使用键盘快捷键来调用该操作，以免光标位置受到影响。
 
-The line containing the `String` variable declaration contains bidirectional text.
-Starting on the left end of the line, and using the arrow key to advance a line-shaped cursor to between the `("` characters reveals discontinuities in caret coordinate column positions.
-* After the caret first moves from between `g(` to between `("`, the Logical and Visual Positions have equal column positions of 26, and neither leans.
-  Note the measured caret position values may have different starting values because of line indentation, but the sign and magnitude of the changes in position will be the same.
-* Advancing the caret once more does not appear to visually move the cursor.
-  However, the Logical Position column increases to 59, and although the Visual Position column does not change, it leans right.
-* Continuing to advance the cursor (to the right) through the string causes the Logical Position column to _decrease_, and the Visual Position column to _increase_.
-* Once the cursor advances to between the `".` characters, the Logical Position column position is again 26, and leans forward.
-  The Visual Position column position is now 59.
-* Moving the caret right once more does not appear to visually advance the cursor.
-  However, the Logical Position and Visual Position column values are both 59, and both lean.
-* As the cursor advances to the right, both Logical and Visual column values increase.
+包含 `String` 变量声明的那行文本包含双向文本。
+从行左侧开始，使用方向键将线形光标移动到 `("` 字符之间，会发现光标坐标列位置出现不连续的情况。
+* 当光标首次从 `g(` 之间移动到 `("` 之间后，逻辑位置和视觉位置的列位置均为 26，且两者均不偏移。
+  注意，由于行缩进，测得的光标位置值可能具有不同的起始值，但位置变化的正负号和幅度是相同的。
+* 再次移动光标似乎并未在视觉上移动光标。
+  然而，逻辑位置列增加到 59，尽管视觉位置列没有变化，但其位置向右偏移。
+* 继续将光标向右移动通过字符串，逻辑位置列会 _减少_，视觉位置列会 _增加_。
+* 当光标移动到位于 `".` 字符之间时，逻辑位置列再次变为 26，并向前倾斜。
+  此时视觉位置列的位置为 59。
+* 再次将光标向右移动一次，似乎在视觉上并未推进光标。
+  然而，逻辑位置和视觉位置列的值均为 59，且两者均向右倾斜。
+* 随着光标向右移动，逻辑位置和视觉位置列的值均增加。
 
 ```java
   public void showNow() {
@@ -173,30 +173,30 @@ Starting on the left end of the line, and using the arrow key to advance a line-
 }
 ```
 
-The apparent discontinuity in Logical Position is because the RTL portion of the string is treated (or counted) in the logical character order in which it would be written.
-The apparent continuity in Visual Position is because the RTL portion of the string is counted in the visual order in which it is displayed in the code.
+逻辑位置中的明显断点是因为字符串的从右到左（RTL）部分按照其实际书写时的逻辑字符顺序进行处理（或计数）。
+视觉位置中的明显连续性是因为字符串的 RTL 部分按照其在代码中显示的视觉顺序进行计数。
 
-### Caret Offset
+### 光标偏移量 {id="caret-offset"}
 
-The _Offset_ of a caret is a character count from the beginning of a `Document` to the caret position.
-Caret offsets are always calculated in terms of Logical Position.
-The caret Offset includes:
-* The first (0th) character in a document.
-* Whitespace characters, including newline and tabs.
-* Any characters after end-of-line if the IDE settings permit them.
+光标的位置偏移量是从 `Document` 开头到光标位置的字符计数。
+光标偏移量始终以逻辑位置为基准进行计算。
+光标偏移量包括：
+* 文档中的第一个字符（即第 0 个字符）。
+* 空白字符，包括换行符和制表符。
+* 如果 IDE 设置允许，行尾之后的任何字符。
   (<ui-path>Settings | Editor | General | Virtual Space</ui-path>)
-* The character selected by the caret.
+* 编辑器光标所选的字符。
 
-The example below demonstrates the Offset of a caret placed at the first character of Logical line one.
-Note the Offset is 22, which is one greater than the number of visible characters on line zero, and the first character on line one.
-This apparent discrepancy is actually correct because the Offset includes the newline character for line zero.
+下面的例子展示了当光标置于逻辑行一的第一个字符时的偏移量。
+注意偏移量是 22，比第零行可见字符数量多一，且等于第一行的第一个字符。
+这种看似矛盾的情况实际上是正确的，因为偏移量包含了第零行的换行符。
 
-![Line 2 Caret Offset](caret_offset_l2.png){width="800"}
+![第 2 行光标偏移量](caret_offset_l2.png){width="800"}
 
-## Displaying Caret Positions
+## 显示光标位置 {id="displaying-caret-positions"}
 
-To display the values of caret Logical and Visual positions, and Offset, a
-`Messages.showInfoMessage()` method shows them in the form of notification as the action is performed.
+为了显示光标逻辑位置、视觉位置和偏移量的值，一个
+`Messages.showInfoMessage()` 方法在执行操作时以通知的形式显示它们。
 
 ```java
 public class EditorAreaIllustration extends AnAction {

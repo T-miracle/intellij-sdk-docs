@@ -1,63 +1,63 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Editor Components
+# 编辑器组件
 
-<link-summary>Creating, customizing, and using editor components in different contexts.</link-summary>
+<link-summary>在不同上下文中创建、自定义和使用编辑器组件。</link-summary>
 
 ## `EditorTextField`
 
-Compared to [Swing `JTextArea`](https://docs.oracle.com/en/java/javase/24/docs/api/java.desktop/javax/swing/JTextArea.html), the IntelliJ Platform's editor component has a ton of advantages: syntax highlighting support, code completion, code folding, and much more.
-[Editors](editors.md) are normally displayed in editor tabs, but they can be embedded in dialogs or tool windows, too.
-This is enabled by the [`EditorTextField`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/EditorTextField.java) component.
+与 [Swing `JTextArea`](https://docs.oracle.com/en/java/javase/24/docs/api/java.desktop/javax/swing/JTextArea.html) 相比，IntelliJ 平台的编辑器组件具有诸多优势：语法高亮、代码补全、代码折叠等。
+[编辑器](editors.md) 通常显示在编辑器标签页中，但也可以嵌入到对话框或工具窗口中。
+这是通过 [`EditorTextField`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/EditorTextField.java) 组件实现的。
 
-The following attributes can be specified:
+以下属性可以指定：
 
-* The file type according to which the text in the text field is parsed;
-* Whether the text field is read-only or editable;
-* Whether the text field is single-line or multiline.
+* 根据文本字段中的文本进行解析的文件类型；
+* 文本字段是只读还是可编辑；
+* 文本字段是单行还是多行。
 
-Further customizations are possible by subclassing and overriding `createEditor()` and applying [`EditorCustomization`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/EditorCustomization.java).
-Several commonly needed customization implementations exist, including:
-- [`SpellCheckingEditorCustomization`](%gh-ic%/spellchecker/src/com/intellij/spellchecker/ui/SpellCheckingEditorCustomization.java) disables spellchecking
-- [`HorizontalScrollBarEditorCustomization`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/HorizontalScrollBarEditorCustomization.java) to turn on/off horizontal scrollbar
-- [`ErrorStripeEditorCustomization`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/ErrorStripeEditorCustomization.java) to turn on/off error stripes on the right
+通过子类化并重写 `createEditor()` 以及应用 [`EditorCustomization`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/EditorCustomization.java) 可实现进一步自定义。
+已存在若干常用自定义实现，包括：
+- [`SpellCheckingEditorCustomization`](%gh-ic%/spellchecker/src/com/intellij/spellchecker/ui/SpellCheckingEditorCustomization.java) 禁用拼写检查
+- [`HorizontalScrollBarEditorCustomization`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/HorizontalScrollBarEditorCustomization.java) 用于开启/关闭水平滚动条
+- [`ErrorStripeEditorCustomization`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/ErrorStripeEditorCustomization.java) 用于开启/关闭右侧的错误条带
 
-`EditorTextField` has a number of subclasses that can be used as needed for additional features.
+`EditorTextField` 有多个子类，可根据需要用于实现额外功能。
 
-To use an editor as an input field in a dialog, consider using
+若要在对话框中将编辑器用作输入字段，请考虑使用
 [`LanguageTextField`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/LanguageTextField.java)
-as it provides a more accessible API.
+因其提供了更易访问的 API。
 
-### Providing Completion
+### 提供补全功能 {id="providing-completion"}
 
-To add autocompletion to the editor, use
+为了在编辑器中添加自动补全，使用
 [`TextFieldWithCompletion`](%gh-ic%/platform/platform-impl/src/com/intellij/util/textCompletion/TextFieldWithCompletion.java).
-The constructor takes as an argument a class that implements
+构造函数接受一个实现
 [`TextCompletionProvider`](%gh-ic%/platform/platform-impl/src/com/intellij/util/textCompletion/TextCompletionProvider.java)
-to provide autocompletion variants.
-Use
+以提供补全变体。
+使用
 [`TextFieldCompletionProvider`](%gh-ic%/platform/lang-impl/src/com/intellij/util/TextFieldCompletionProvider.java)
-to create a custom provider.
-For this, override `addCompletionVariants()` and add completion variants using `CompletionResultSet.addElement()`.
+以创建自定义提供者。
+为此，重写 `addCompletionVariants()` 并使用 `CompletionResultSet.addElement()` 添加补全变体。
 
-See also
+另请参阅
 [`TextFieldCompletionProviderDumbAware`](%gh-ic%/platform/lang-impl/src/com/intellij/util/TextFieldCompletionProviderDumbAware.java)
-for completion even at the indexing stage.
+即使在索引阶段也能实现补全。
 
-See [](code_completion.md) to learn more about completion.
+参阅 [](code_completion.md) 以了解更多关于补全的信息。
 
 ### Java
 
-> If the plugin depends on Java functionality, see [](plugin_compatibility.md#java).
+> 如果插件依赖 Java 功能，请参阅 [](plugin_compatibility.md#java)。
 >
 {style="note"}
 
-A common use case for `EditorTextField` is entering the name of a Java class or package.
-This can be accomplished with the following steps:
+`EditorTextField` 的常见用例是输入 Java 类或包的名称。
+可通过以下步骤实现：
 
-* Use [`JavaCodeFragmentFactory.createReferenceCodeFragment()`](%gh-ic%/java/java-psi-api/src/com/intellij/psi/JavaCodeFragmentFactory.java) to create a code fragment representing the class or package name;
-* Call [`PsiDocumentManager.getDocument()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiDocumentManager.java) to get the document corresponding to the code fragment;
-* Pass the returned document to the [`EditorTextField`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/EditorTextField.java) constructor or its `setDocument()` method.
+* 使用 [`JavaCodeFragmentFactory.createReferenceCodeFragment()`](%gh-ic%/java/java-psi-api/src/com/intellij/psi/JavaCodeFragmentFactory.java) 创建表示类或包名称的代码片段；
+* 调用 [`PsiDocumentManager.getDocument()`](%gh-ic%/platform/core-api/src/com/intellij/psi/PsiDocumentManager.java) 获取对应代码片段的文档；
+* 将返回的文档传递给 [`EditorTextField`](%gh-ic%/platform/platform-impl/src/com/intellij/ui/EditorTextField.java) 构造函数或其 `setDocument()` 方法。
 
 ```java
 PsiFile psiFile = PsiDocumentManager.getInstance(project)
@@ -76,12 +76,12 @@ EditorTextField editorTextField =
         new EditorTextField(document, project, JavaFileType.INSTANCE);
 ```
 
-#### Tips
+#### 提示 {id="tips"}
 
-* When creating more than one field, two separate documents are needed.
-  This is accomplished by using separate instances of `PsiExpressionCodeFragment`.
-* `setText()` no longer works for the input field.
-  However, `createExpressionCodeFragment()` accepts the text for the field as an argument.
-  The empty string can be replaced and create a new document in lieu of `setText()`.
-* Instances of `JTextField` in the GUI builder can be replaced with a custom replacement component using the right click in the IDE.
-  Make sure to use "Custom Create" so the initialization code works properly.
+* 当创建多个字段时，需要两个独立的文档。
+  这是通过使用 `PsiExpressionCodeFragment` 的独立实例来实现的。
+* `setText()` 在输入字段中不再生效。
+  然而，`createExpressionCodeFragment()` 将字段的文本作为参数接收。
+  空字符串可以被替换，并创建一个新的文档以替代 `setText()`。
+* 在 GUI 构建器中，`JTextField` 的实例可以通过在 IDE 中右键点击替换为自定义替换组件。
+  请确保使用“自定义创建”，以便初始化代码正常工作。

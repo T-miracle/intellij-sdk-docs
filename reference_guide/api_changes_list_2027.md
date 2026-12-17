@@ -1,6 +1,6 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Incompatible Changes in IntelliJ Platform and Plugins API 2027.*
+# IntelliJ 平台和插件 API 2027.* 中的不兼容变更
 
 <!--
 Before documenting a breaking API change, please make sure that the change cannot be avoided in an alternative way.
@@ -61,7 +61,7 @@ NOTE: You are allowed to prettify the pattern using links: [`org.example.Foo`](h
 NOTE: Entries not starting with code quotes (`name`) can be added to document non-code changes and will be skipped in API verification.
 -->
 
-<link-summary>List of known Breaking API Changes in 2027.*</link-summary>
+<link-summary>2027.* 版本中已知的不兼容 API 变更列表</link-summary>
 
 <include from="snippets.topic" element-id="apiChangesHeader"/>
 
@@ -71,24 +71,24 @@ NOTE: Entries not starting with code quotes (`name`) can be added to document no
 
 ## 2027.1
 
-### IntelliJ Platform 2027.1
+### IntelliJ 平台 2027.1 {id="intellij-platform-20271"}
 
-Several modules were extracted from the core plugin to separate modules with their own classloaders.
-This shouldn't affect binary compatibility, but an explicit dependency should be added in `build.gradle.kts` using `bundledModule(<moduleName>)` if a plugin uses API from these modules:
+几个模块从核心插件中提取出来，形成独立模块并拥有各自类加载器。
+这不应影响二进制兼容性，但如果插件使用了这些模块的 API，应在 `build.gradle.kts` 中显式添加依赖项，使用 `bundledModule(<moduleName>)`：
 * `intellij.platform.execution`
 * `intellij.platform.execution.impl`
 
-#### Project Roots Notifications
+#### 项目根目录通知 {id="project-roots-notifications"}
 
-`com.intellij.openapi.roots.ModuleRootListener.beforeRootsChange()` and `rootsChanged()` may now run in a background write action, including during dynamic plugin loading.
-Implementations must support both EDT and background invocation.
+`com.intellij.openapi.roots.ModuleRootListener.beforeRootsChange()` 和 `rootsChanged()` 现在可以在后台写操作中运行，包括动态插件加载期间。
+实现必须支持在EDT和后台调用两种模式下运行。
 
-Dispatch UI updates asynchronously to the event dispatch thread (EDT), for example with `Application.invokeLater()`.
-Keep cache invalidation synchronous when subsequent reads depend on it.
-Protect mutable state shared with EDT code that runs without a lock.
-Do not wait synchronously for EDT while holding the write lock, as this can cause a deadlock.
+将UI更新异步分发到事件分派线程（EDT），例如使用 `Application.invokeLater()`。
+当后续读取依赖于它时，保持缓存失效操作同步进行。
+保护与在无锁情况下运行的EDT代码共享的可变状态。
+不要在持有写锁的同时同步等待EDT，否则可能导致死锁。
 
-For example:
+例如：
 
 ```kotlin
 override fun rootsChanged(event: ModuleRootEvent) {
@@ -102,5 +102,5 @@ override fun rootsChanged(event: ModuleRootEvent) {
 }
 ```
 
-In this example, `invalidateCaches()` completes before the listener returns.
-The `refreshUi()` call runs later on EDT, after the disposal check.
+在此示例中，`invalidateCaches()` 在监听器返回之前完成。
+`refreshUi()` 的调用在EDT上稍后执行，且在释放检查之后。

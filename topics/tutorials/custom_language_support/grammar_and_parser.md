@@ -1,42 +1,42 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 3. Grammar and Parser
+# 3. 语法和解析器
 
-<link-summary>Sample implementation of grammar and parser for Simple language.</link-summary>
+<link-summary>Simple 语言的语法和解析器的示例实现。</link-summary>
 
 <tldr>
 
-**Reference**: [](implementing_lexer.md), [](implementing_parser_and_psi.md)
+**引用**：[](implementing_lexer.md)，[](implementing_parser_and_psi.md)
 
-**Code**: [`SimpleTokenType`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleTokenType.java),
+**代码**：[`SimpleTokenType`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleTokenType.java)，
 [`SimpleElementType`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleElementType.java)
 </tldr>
 
 <include from="language_and_filetype.md" element-id="custom_language_tutorial_header"></include>
 
-In order for the IntelliJ Platform to parse a Simple Language file, tokens and elements must be defined based on [`IElementType`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/IElementType.java).
-The Simple Language grammar must also be defined to generate a parser.
+为了让 IntelliJ 平台解析 Simple 语言文件，必须基于 [`IElementType`](%gh-ic%/platform/core-api/src/com/intellij/psi/tree/IElementType.java) 定义标记和元素。
+Simple 语言的语法也必须定义以生成解析器。
 
-## Define a Token Type
+## 定义一个标记类型 {id="define-a-token-type"}
 
-Create [`SimpleTokenType`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleTokenType.java)
-in the `org.intellij.sdk.language.psi` package by subclassing `IElementType`.
+创建 [`SimpleTokenType`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleTokenType.java)
+在 `org.intellij.sdk.language.psi` 包中通过继承 `IElementType` 来定义。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleTokenType.java" include-symbol="SimpleTokenType"}
 
-## Define an Element Type
+## 定义一个元素类型 {id="define-an-element-type"}
 
-Create the [`SimpleElementType`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleElementType.java) in the `org.intellij.sdk.language.psi` package by subclassing `IElementType`.
+在 `org.intellij.sdk.language.psi` 包中创建 [`SimpleElementType`](%gh-sdk-samples-master%/simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleElementType.java)，通过继承 `IElementType` 来实现。
 
 ```java
 ```
 {src="simple_language_plugin/src/main/java/org/intellij/sdk/language/psi/SimpleElementType.java" include-symbol="SimpleElementType"}
 
-## Define the Grammar
+## 定义语法 {id="define-the-grammar"}
 
-Define a grammar for the Simple Language in the <path>org/intellij/sdk/language/Simple.bnf</path> file.
+在 <path>org/intellij/sdk/language/Simple.bnf</path> 文件中为 Simple 语言定义语法。
 
 ```bnf
 {
@@ -61,28 +61,28 @@ private item_ ::= (property|COMMENT|CRLF)
 property ::= (KEY? SEPARATOR VALUE?) | KEY
 ```
 
-Please see [Grammar-Kit](https://github.com/JetBrains/Grammar-Kit) documentation for more details on BNF syntax.
+请参阅 [语法工具包](https://github.com/JetBrains/Grammar-Kit) 文档以了解 BNF 语法的更多细节。
 
-The grammar defines the flexibility of the support for a language.
-The above grammar specifies that a property may have or may not have a key and value.
-This flexibility allows the IntelliJ Platform to recognize incorrectly defined properties and provide corresponding code analysis and quick fixes.
+语法定义了对语言支持的灵活性。
+以上语法说明一个属性可能有键和值，也可能没有键和值。
+这种灵活性使 IntelliJ 平台能够识别错误定义的属性，并提供相应的代码分析和快速修复。
 
-Note that `SimpleTypes` in the `elementTypeHolderClass` attribute above specifies the name of a class that gets generated from the grammar in the scope of the <control>Generate Parser Code</control> action (see [](#generate-a-parser)); it doesn't exist at this point.
+注意，上述 `elementTypeHolderClass` 属性中的 `SimpleTypes` 指定了从语法中生成的类的名称，该类在 <control>Generate Parser Code</control> 操作的作用域内（参见 [](#generate-a-parser)）；此时该类尚不存在。
 
-## Generate a Parser
+## 生成解析器 {id="generate-a-parser"}
 
-Now that the grammar is defined, generate a parser with PSI classes via <control>Generate Parser Code</control> from the context menu on the <path>Simple.bnf</path> file.
-This step generates a parser and PSI elements in the <path>/src/main/gen</path> folder of the project.
+现在语法已定义，可通过在 <path>Simple.bnf</path> 文件上右键菜单中的 <control>Generate Parser Code</control> 生成带有 PSI 类的解析器。
+此步骤会在项目的 <path>/src/main/gen</path> 文件夹中生成解析器和 PSI 元素。
 
-> The parser and PSI classes can also be generated during the Gradle build.
-> See [](tools_intellij_platform_gradle_plugin_recipes.md#generate-a-lexer-and-parser-with-grammar-kit) when using the IntelliJ Platform Gradle Plugin, or [](tools_gradle_grammar_kit_plugin.md) for the standalone plugin.
+> 解析器和 PSI 类也可以在 Gradle 构建过程中生成。
+> 使用 IntelliJ Platform Gradle Plugin 时请参阅 [](tools_intellij_platform_gradle_plugin_recipes.md#generate-a-lexer-and-parser-with-grammar-kit)，或在独立插件中参阅 [](tools_gradle_grammar_kit_plugin.md)。
 >
 
-![Parser](generated_parser.png){width="800"}
+![解析器](generated_parser.png){width="800"}
 
-## Add Generated Sources Root
+## 添加生成源根目录 {id="add-generated-sources-root"}
 
-To include the sources generated into <path>/src/main/gen</path>, the project's `sourceSets` must be expanded by inserting the following in the Gradle build script:
+为了将生成的源代码包含进 <path>/src/main/gen</path>，必须通过在 Gradle 构建脚本中插入以下内容来展开项目的 `sourceSets`：
 
 ```kotlin
 sourceSets {
@@ -94,6 +94,6 @@ sourceSets {
 }
 ```
 
-See <path>[build.gradle.kts](%gh-sdk-samples-master%/simple_language_plugin/build.gradle.kts)</path> for the reference.
+请参阅 <path>[build.gradle.kts](%gh-sdk-samples-master%/simple_language_plugin/build.gradle.kts)</path> 以获取参考信息。
 
-Reload the Gradle project for changes to take effect and build the project.
+重新加载 Gradle 项目以使更改生效，并构建项目。

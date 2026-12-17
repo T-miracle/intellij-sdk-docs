@@ -1,17 +1,17 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# 插件依赖
+# 插件依赖项
 
 <!-- https://jb.gg/ij-plugin-dependencies -->
 
 <web-summary>
-Declaring dependencies on other IntelliJ Platform-based plugins.
-Locating plugin IDs required to set up dependencies.
+声明对其他基于 IntelliJ 平台的插件的依赖关系。
+查找设置依赖所需的插件 ID。
 </web-summary>
 
 <link-summary>声明对其他基于 IntelliJ 平台的插件的依赖。</link-summary>
 
-插件可能依赖于其他插件（无论是捆绑插件还是第三方插件）的 API 和类。
+插件可能依赖于其他插件（无论是内置插件还是第三方插件）的 API 和类。
 
 本文档描述了声明插件依赖和可选插件依赖的语法。  
 有关 IntelliJ 平台模块依赖的更多信息，请参阅 [](plugin_compatibility.md)。
@@ -40,7 +40,7 @@ Locating plugin IDs required to set up dependencies.
 ## 1. 定位插件 ID 并准备沙箱 {id=locating-plugin-id-and-preparing-sandbox}
 
 必须根据插件的 [兼容性](build_number_ranges.md) 仔细选择兼容版本。  
-对于非捆绑插件，无法为依赖插件指定最小/最大版本。（[问题](https://youtrack.jetbrains.com/issue/IDEABKL-7906)）
+对于非内置插件，无法为依赖插件指定最小/最大版本。（[问题](https://youtrack.jetbrains.com/issue/IDEABKL-7906)）
 
 ### JetBrains Marketplace
 
@@ -50,20 +50,20 @@ Locating plugin IDs required to set up dependencies.
 2. 滚动到页面底部的 <control>附加信息</control> 部分
 3. 复制 <control>插件 ID</control>
 
-### 捆绑插件和其他插件 {id=bundled-and-other-plugins}
+### 内置插件和其他插件 {id=bundled-and-other-plugins}
 
-所有捆绑插件的 ID 都可以通过专用的 Gradle 任务收集。  
+所有内置插件的 ID 都可以通过专用的 Gradle 任务收集。<br/>
 有关如何定位插件分发文件的插件 ID，请参阅 _其他_ 选项卡。
 
 <tabs>
 
-<tab title="IntelliJ Platform Gradle Plugin (2.x)">
+<tab title="IntelliJ Platform Gradle Plugin（2.x）">
 
 使用 [`printBundledPlugins`](tools_intellij_platform_gradle_plugin_tasks.md#printBundledPlugins) 任务。
 
 </tab>
 
-<tab title="Gradle IntelliJ Plugin (1.x)">
+<tab title="Gradle IntelliJ Plugin（1.x）">
 
 使用 [`listBundledPlugins`](tools_gradle_intellij_plugin.md#tasks-listbundledplugins) 任务。
 
@@ -73,36 +73,36 @@ Locating plugin IDs required to set up dependencies.
 
 定位包含 <path>META-INF/plugin.xml</path> 描述文件的插件主 JAR 文件，其中包含 [`<id>`](plugin_configuration_file.md#idea-plugin__id) 标签（如果未指定 `<id>`，则使用 [`<name>`](plugin_configuration_file.md#idea-plugin__name)）。
 
-捆绑插件位于 <path>\$PRODUCT_ROOT\$/plugins/\$PLUGIN_NAME\$/lib/\$PLUGIN_NAME\$.jar</path>。
+内置插件位于 <path>\$PRODUCT_ROOT\$/plugins/\$PLUGIN_NAME\$/lib/\$PLUGIN_NAME\$.jar</path>。
 
 </tab>
 
 </tabs>
 
-#### 捆绑插件的 ID {id="ids-of-bundled-plugins"}
+#### 内置插件的 ID {id="ids-of-bundled-plugins"}
 
-下表列出了一些常用的捆绑插件及其 ID。  
+下表列出了一些常用的内置插件及其 ID。<br/>
 另请参阅 [](plugin_compatibility.md#modules-specific-to-functionality)。
 
 <!-- 请不要添加更多条目，除非它明显是一个流行的插件 -->
 
 | 插件名称               | 插件 ID                       | 相关文档         |
 |---------------------------|----------------------------------|----------------------------------------------------------------------------------|
-| Copyright                 | `com.intellij.copyright`         |                                                                                  |
+| 版权信息                 | `com.intellij.copyright`         |                                                                                  |
 | CSS                       | `com.intellij.css`               | [](webstorm.md)                                                                  |
-| Database Tools and SQL    | `com.intellij.database`          | [](data_grip.md)                                                                 |
+| 数据库工具和 SQL    | `com.intellij.database`          | [](data_grip.md)                                                                 |
 | Gradle                    | `com.intellij.gradle`            |                                                                                  |
 | Groovy                    | `org.intellij.groovy`            |                                                                                  |
 | IntelliLang               | `org.intellij.intelliLang`       | [](language_injection.md)                                                        |
 | Java                      | `com.intellij.java`              | [](idea.md#java-plugin)                                                          |
-| JavaScript and TypeScript | `JavaScript`                     | [](webstorm.md)                                                                  |
-| JSON                      | `com.intellij.modules.json`      | [JSON plugin introduction notes](api_changes_list_2024.md#json-plugin-new-20243) |
+| JavaScript 和 TypeScript | `JavaScript`                     | [](webstorm.md)                                                                  |
+| JSON                      | `com.intellij.modules.json`      | [JSON 格式的插件简介说明](api_changes_list_2024.md#json-plugin-new-20243) |
 | Kotlin                    | `org.jetbrains.kotlin`           | [](idea.md#kotlin-plugin)                                                        |
 | Markdown                  | `org.intellij.plugins.markdown`  |                                                                                  |
 | Maven                     | `org.jetbrains.idea.maven`       |                                                                                  |
 | Spring                    | `com.intellij.spring`            | [](spring_api.md)                                                                |
 | Spring Boot               | `com.intellij.spring.boot`       | [](spring_api.md#spring-boot)                                                    |
-| Terminal                  | `org.jetbrains.plugins.terminal` | [](embedded_terminal.md)                                                         |
+| 终端                  | `org.jetbrains.plugins.terminal` | [](embedded_terminal.md)                                                         |
 | YAML                      | `org.jetbrains.plugins.yaml`     |                                                                                  |
 
 ### 准备沙盒 {id=preparing-sandbox}
@@ -128,7 +128,7 @@ dependencies {
 }
 ```
 
-对于捆绑插件，使用 `bundledPlugin()`。对于非捆绑插件（例如来自 [JetBrains Marketplace](https://plugins.jetbrains.com)），使用 `plugin()`。
+对于内置插件，使用 `bundledPlugin()`。对于非内置插件（例如来自 [JetBrains Marketplace](https://plugins.jetbrains.com)），使用 `plugin()`。
 
 有关完整参考和其他选项，请参阅 [](tools_intellij_platform_gradle_plugin_dependencies_extension.md#plugins)。
 
@@ -179,7 +179,7 @@ intellij {
 >
 {style="note"}
 
-将项目依赖的插件 JAR 添加到 [*IntelliJ Platform SDK*](setting_up_theme_environment.md#add-intellij-platform-plugin-sdk) 的 <control>Classpath</control> 中。
+将项目依赖的插件 JAR 添加到 [*IntelliJ 平台 SDK*](setting_up_theme_environment.md#add-intellij-platform-plugin-sdk) 的 <control>Classpath</control> 中。
 
 > 不要将插件 JAR 添加为库：这将在运行时失败，因为 IntelliJ Platform 会加载依赖插件类的两个独立副本。
 >
@@ -190,8 +190,8 @@ intellij {
 1. 打开 <control>Project Structure</control> 对话框并转到 <ui-path>Platform Settings | SDKs</ui-path> 部分。
 2. 选择项目中使用的 SDK。
 3. 点击 <control>Classpath</control> 选项卡中的 <control>+</control> 按钮。
-4. 根据插件是捆绑还是非捆绑插件选择插件 JAR：
-    - 对于捆绑插件，插件 JAR 文件位于主安装目录下的 <path>plugins/\$PLUGIN_NAME\$</path> 或 <path>plugins/\$PLUGIN_NAME\$/lib</path>。
+4. 根据插件是捆绑还是非内置插件选择插件 JAR：
+    - 对于内置插件，插件 JAR 文件位于主安装目录下的 <path>plugins/\$PLUGIN_NAME\$</path> 或 <path>plugins/\$PLUGIN_NAME\$/lib</path>。
         - [2020.1+ 版本的插件目录](https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html#plugins-directory)
 
 </procedure>

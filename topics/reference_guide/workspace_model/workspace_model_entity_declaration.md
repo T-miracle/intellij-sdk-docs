@@ -1,33 +1,33 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# Entity Declaration
+# 实体声明
 
 <primary-label ref="2024.2"/>
 
-<link-summary>Declaration of Workspace Entities</link-summary>
+<link-summary>工作区实体的声明</link-summary>
 
-The Workspace Model allows defining types of entities.
+工作区模型允许定义实体的类型。
 
-> Defining custom entities is not yet available to third-party plugins, see also [](#generating-entity-implementations).
+> 定义自定义实体目前尚不支持第三方插件，详见 [](#generating-entity-implementations)。
 >
-{style="warning" title="Custom Entities"}
+{style="warning" title="自定义实体"}
 
-To declare an entity type, a Kotlin interface has to be created, which directly or indirectly extends
-[`WorkspaceEntity`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/WorkspaceEntity.kt).
-The entity interface must contain read-only properties only.
+为了声明一个实体类型，必须创建一个 Kotlin 接口，该接口直接或间接继承
+[`WorkspaceEntity`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/WorkspaceEntity.kt)。
+该实体接口只能包含只读属性。
 
-A nested `Builder` interface with setters for these properties, and a `companion` object which allows creating instances of the entity are generated automatically along with the implementations (see [](#generating-entity-implementations)).
-The platform currently provides some predefined types of entities
-(see [`entities`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities) package),
-but they're supposed to be used only for interoperability with code which uses the project model API.
+会自动生成一个嵌套的 `Builder` 接口（为这些属性提供设值方法），以及一个 `companion` 对象，用于创建实体实例（参阅 [](#generating-entity-implementations)）。
+平台目前提供了一些预定义的实体类型
+（参阅 [`entities`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities) 包）
+但这些类型仅应用于与使用项目模型 API 的代码进行互操作。
 
-Plugins should define and use their own types of entities if they need to store framework-specific data.
+插件应在需要存储框架特定数据时定义并使用自己的实体类型。
 
-## Examples
+## 示例 {id="examples"}
 
-### Default and Computable Fields
+### 默认字段和可计算字段 {id="default-and-computable-fields"}
 
-See [](workspace_model_entity_properties.md#property-kinds).
+请参阅 [](workspace_model_entity_properties.md#property-kinds)。
 
 ```kotlin
 interface GradleEntity : WorkspaceEntity {
@@ -50,9 +50,9 @@ data class Description(
 )
 ```
 
-### Parent &rarr; Child References
+### 父 &rarr; 子引用 {id="parent-child-references"}
 
-See [](workspace_model_entity_properties.md#parent-child-relationship).
+请参阅 [](workspace_model_entity_properties.md#parent-child-relationship)。
 
 ```kotlin
 interface MavenEntity : WorkspaceEntity {
@@ -69,9 +69,9 @@ interface KotlinEntity : WorkspaceEntity {
 }
 ```
 
-### Soft Reference using `SymbolicEntityId`
+### 使用 `SymbolicEntityId` 实现软引用 {id="soft-reference-using-symbolicentityid"}
 
-See [](workspace_model_entity_properties.md#symbolicentityid) and [](workspace_model_entity_properties.md#symbolic-references).
+参阅 [](workspace_model_entity_properties.md#symbolicentityid) 和 [](workspace_model_entity_properties.md#symbolic-references)。
 
 ```kotlin
 interface MavenEntity : WorkspaceEntityWithSymbolicId {
@@ -92,15 +92,15 @@ data class MavenId(
 ) : SymbolicEntityId<MavenEntity>
 ```
 
-### Reference via Extension Property
+### 通过扩展属性进行引用 {id="reference-via-extension-property"}
 
-Due to the limitation that a reference must be declared on both entities, there needs to be an option to declare a reference to an entity from another module.
-This can be done by declaring an extension property for the entity located outside the module.
-This property must use the [`WorkspaceEntity.extension()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/WorkspaceEntity.kt) delegate to work correctly.
+由于引用必须在两个实体上声明，因此需要一种选项，用于从另一个模块声明对实体的引用。
+这可以通过在模块外部的实体上声明一个扩展属性来实现。
+该属性必须使用 [`WorkspaceEntity.extension()`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/WorkspaceEntity.kt) 委托才能正确工作。
 
-Example: a `KotlinEntity` declaring a reference to the `MavenEntity` located in a different module:
+示例：一个 `KotlinEntity` 声明对位于另一个模块中的 `MavenEntity` 的引用：
 
-<compare type="top-bottom" first-title="'Maven' module" second-title="'Kotlin' module">
+<compare type="top-bottom" first-title="Maven 模块" second-title="Kotlin 模块">
 
 <code-block lang="kotlin">
 interface MavenEntity: WorkspaceEntity {
@@ -120,37 +120,37 @@ val MavenEntity.kotlinEntity: @Child KotlinEntity
 
 </compare>
 
-### Inheritance
+### 继承 {id="inheritance"}
 
-For inheritance, the supertype entity must be marked using
-[`Abstract`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/annotations/Abstract.kt) annotation.
+对于继承，超类型实体必须使用
+[`Abstract`](%gh-ic%/platform/workspace/storage/src/com/intellij/platform/workspace/storage/annotations/Abstract.kt) 注解进行标记。
 
-See [`PackagingElementEntity`](%gh-ic%/platform/workspace/jps/src/com/intellij/java/workspace/entities/artifact.kt),
-more samples can be found in the
+请参阅 [`PackagingElementEntity`](%gh-ic%/platform/workspace/jps/src/com/intellij/java/workspace/entities/artifact.kt)，
+更多示例可参阅
 [`com.intellij.platform.workspace.jps.entities`](%gh-ic%/platform/workspace/jps/src/com/intellij/platform/workspace/jps/entities)
-package.
+包。
 
-## Generating Entity Implementations
+## 生成实体实现 {id="generating-entity-implementations"}
 
-> This feature is currently not available to third-party plugins and enabled only for the IntelliJ IDEA project itself.
+> 该功能目前不可用于第三方插件，仅在 IntelliJ IDEA 项目本身中启用。
 >
 {style="warning"}
 
-After defining the entity interface, generate some code with the <control>Generate Workspace Model Implementation</control> action,
-available from the module's context menu in the <control>Project</control> tool window or via <ui-path>Help | Find Action</ui-path>
-on the currently open file.
+在定义实体接口后，使用 <control>Generate Workspace Model Implementation</control> 操作生成一些代码，
+可从 <control>Project</control> 工具窗口中模块的上下文菜单中获取，或通过 <ui-path>Help | Find Action</ui-path>
+在当前打开的文件上获取。
 
-Entity implementations can also be generated via the <control>Generate implementation</control> quick-fix on the interface's name element,
-which is provided by inspection <ui-path>Plugin DevKit | Workspace model | Generate implementation</ui-path>.
+实体实现也可以通过接口名称元素上的 <control>Generate implementation</control> 快速修复来生成，
+该功能由检查 <ui-path>Plugin DevKit | Workspace model | Generate implementation</ui-path> 提供。
 
-Along with generating implementations for the interfaces in the <path>gen</path> source folder, this action also adds the `Builder` interface to an entity as well as some additional methods in the file where the entity is located.
+除了为 <path>gen</path> 源文件夹中的接口生成实现外，该操作还会为实体添加 `Builder` 接口以及位于实体所在文件中的一些额外方法。
 
-Comments surround all generated blocks:
+所有生成的代码块均被注释包围：
 
 ```kotlin
 //region generated code
 //endregion
 ```
 
-Don't edit the generated code blocks.
-If something is wrong with the generated code, try re-executing the action.
+不要编辑生成的代码块。
+如果生成的代码有问题，请尝试重新执行该操作。

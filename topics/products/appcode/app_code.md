@@ -1,55 +1,55 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# AppCode Plugin Development
+# AppCode 插件开发
 
 <primary-label ref="Deprecated"/>
 
-<link-summary>Introduction to developing plugins for AppCode.</link-summary>
+<link-summary>开发 AppCode 插件的简介。</link-summary>
 
 <var name="productID" value="objc"/>
 <var name="marketplaceProductID" value="appcode"/>
 <include from="snippets.topic" element-id="jetbrainsIDE_TLDR"/>
 
-Plugin projects targeting [AppCode](https://www.jetbrains.com/objc/) can be developed using IntelliJ IDEA with the [](tools_gradle_intellij_plugin.md).
+面向 [AppCode](https://www.jetbrains.com/objc/) 的插件项目可使用 IntelliJ IDEA 开发，配合 [](tools_gradle_intellij_plugin.md)。
 
 <snippet id="appCodeSunset">
 
-> With the release of AppCode 2022.3, JetBrains is sunsetting the product.
-> Please see this [blog post](https://blog.jetbrains.com/appcode/2022/12/appcode-2022-3-release-and-end-of-sales-and-support/) for details.
+> 自 AppCode 2022.3 版本发布后，JetBrains 将逐步停止该产品的支持。
+> 请参阅此 [博客文章](https://blog.jetbrains.com/appcode/2022/12/appcode-2022-3-release-and-end-of-sales-and-support/) 以获取详细信息。
 >
 {style="warning"}
 
 </snippet>
 
-## Configuring Plugin Projects Targeting AppCode
+## 配置目标为 AppCode 的插件项目 {id="configuring-plugin-projects-targeting-appcode"}
 
-> When targeting 2020.3, please see this [migration guide](https://blog.jetbrains.com/clion/2020/12/migration-guide-for-plugins-2020-3/).
+> 针对 2020.3 版本，请参阅 [迁移指南](https://blog.jetbrains.com/clion/2020/12/migration-guide-for-plugins-2020-3/)。
 >
 {style="warning"}
 
-The Gradle configuration of AppCode plugin projects uses neither Product-Specific nor IntelliJ IDEA Attributes.
-Instead, configure AppCode plugin projects to use the [`intellij.localPath`](tools_gradle_intellij_plugin.md#intellij-extension-localpath) attribute.
+AppCode 插件项目的 Gradle 配置不使用产品特定属性或 IntelliJ IDEA 属性。
+取而代之，配置 AppCode 插件项目以使用 [`intellij.localPath`](tools_gradle_intellij_plugin.md#intellij-extension-localpath) 属性。
 
-> AppCode plugin development requires installing AppCode locally.
+> AppCode 插件开发需要在本地安装 AppCode。
 >
 {style="note"}
 
-The table below summarizes the [](tools_gradle_intellij_plugin.md) attributes to set in the plugin project's Gradle build script.
-Click on an entry in the table's *Attribute* column to go to the documentation about that attribute.
+下表总结了在插件项目 Gradle 构建脚本中需要设置的 [](tools_gradle_intellij_plugin.md) 属性。
+点击表中 *属性* 列中的条目，可跳转至该属性的文档。
 
-| `gradle-intellij-plugin` Attribute                                                   | Attribute Value                                                                                                                                                                                                              |
+| `gradle-intellij-plugin` 属性                                                   | 属性值                                                                                                                                                                                                              |
 |--------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`intellij.localPath`](tools_gradle_intellij_plugin.md#intellij-extension-localpath) | <p>Path to locally installed target version of AppCode. For example, for macOS:</p><p><path>/Users/\$USERNAME\$/Library/Application Support/JetBrains/Toolbox/apps/AppCode/ch-0/193.5662.55/AppCode.app/Contents</path>.</p> |
-| [`runIde.ideDir`](tools_gradle_intellij_plugin.md#tasks-runide-idedir)               | <p>Path to locally installed target version of AppCode. For example, for macOS:</p><p><path>/Users/\$USERNAME\$/Library/Application Support/JetBrains/Toolbox/apps/AppCode/ch-0/193.5662.55/AppCode.app/Contents</path>.</p> |
+| [`intellij.localPath`](tools_gradle_intellij_plugin.md#intellij-extension-localpath) | <p>本地安装的 AppCode 目标版本路径。例如，对于 macOS：</p><p><path>/Users/\$USERNAME\$/Library/Application Support/JetBrains/Toolbox/apps/AppCode/ch-0/193.5662.55/AppCode.app/Contents</path>。</p> |
+| [`runIde.ideDir`](tools_gradle_intellij_plugin.md#tasks-runide-idedir)               | <p>本地安装的 AppCode 目标版本路径。例如，对于 macOS：</p><p><path>/Users/\$USERNAME\$/Library/Application Support/JetBrains/Toolbox/apps/AppCode/ch-0/193.5662.55/AppCode.app/Contents</path>。</p> |
 
-The dependency on the AppCode APIs must be declared in the <path>[plugin.xml](plugin_configuration_file.md)</path> file.
-As described in [Modules Specific to Functionality](plugin_compatibility.md#modules-specific-to-functionality) table, the [`<depends>`](plugin_configuration_file.md#idea-plugin__depends) tags must declare `com.intellij.modules.appcode` module dependency, or `com.intellij.appcode` plugin dependency for plugins targeting only versions 2020.3+.
+对 AppCode API 的依赖必须在 <path>[plugin.xml](plugin_configuration_file.md)</path> 文件中声明。
+如 [功能专用模块](plugin_compatibility.md#modules-specific-to-functionality) 表所述，[`<depends>`](plugin_configuration_file.md#idea-plugin__depends) 标签必须声明 `com.intellij.modules.appcode` 模块依赖，或 `com.intellij.appcode` 插件依赖，以支持仅针对 2020.3 及更高版本的插件。
 
-## Available AppCode APIs
+## 可用的 AppCodeAPI {id="available-appcode-apis"}
 
-> See [](appcode_extension_point_list.md) for the complete list.
+> 请参阅 [](appcode_extension_point_list.md) 以获取完整列表。
 >
 {style="note"}
 
-Use the [Exploring APIs as a Consumer](plugin_compatibility.md#exploring-apis-as-a-consumer) process to identify the libraries in AppCode.
-Test the plugin with every supported version of AppCode.
+使用 [从使用者的角度探索 API](plugin_compatibility.md#exploring-apis-as-a-consumer) 流程来识别 AppCode 中的库。
+使用每个受支持版本的 AppCode 对插件进行测试。

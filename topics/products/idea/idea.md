@@ -1,26 +1,26 @@
 <!-- Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
 
-# IntelliJ IDEA Plugin Development
+# IntelliJ IDEA 插件开发
 
-<link-summary>Introduction to developing plugins for IntelliJ IDEA.</link-summary>
+<link-summary>开发 IntelliJ IDEA 插件的简介。</link-summary>
 
 <var name="productID" value="idea"/>
 <var name="marketplaceProductID" value="idea"/>
 <include from="snippets.topic" element-id="jetbrainsIDE_TLDR"/>
 
-## IntelliJ IDEA Plugin Setup
+## IntelliJ IDEA 插件设置 {id="ideaPluginSetup"}
 
 {id="ideaPluginSetup"}
 
-### Gradle Build Script
+### Gradle 构建脚本 {id="gradle-build-script"}
 
 <tabs>
-<tab title="IntelliJ Platform Gradle Plugin (2.x)">
+<tab title="IntelliJ Platform Gradle Plugin（2.x）">
 
-Define a dependency using [`intellijIdea()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md), see _Versions_ link on top of this page for all available versions.
-See [](tools_intellij_platform_gradle_plugin.md#dependenciesLocalPlatform) for using a local installation.
+使用 [`intellijIdea()`](tools_intellij_platform_gradle_plugin_dependencies_extension.md) 定义依赖项，请参阅本页顶部的 _Versions_ 链接以获取所有可用版本。
+如需使用本地安装，请参阅 [](tools_intellij_platform_gradle_plugin.md#dependenciesLocalPlatform)。
 
-Minimum <path>build.gradle.kts</path> setup:
+最小 <path>build.gradle.kts</path> 配置：
 
 ```kotlin
 repositories {
@@ -38,82 +38,82 @@ dependencies {
 ```
 
 </tab>
-<tab title="Gradle IntelliJ Plugin (1.x)">
+<tab title="Gradle IntelliJ Plugin（1.x）">
 
-The configuration of IntelliJ IDEA plugin projects follows the methods described in [Configuring Plugin Projects using the IntelliJ IDEA Product Attribute](dev_alternate_products.md#using-the-intellij-idea-product-attribute).
+IntelliJ IDEA 插件项目的配置遵循 [使用 IntelliJ IDEA 产品属性配置插件项目](dev_alternate_products.md#using-the-intellij-idea-product-attribute) 中描述的方法。
 
-| `gradle-intellij-plugin` Attribute                                               | Attribute Value                   |
+| `gradle-intellij-plugin` 属性                                               | 属性值                   |
 |----------------------------------------------------------------------------------|-----------------------------------|
-| [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type)       | `IU` for [IntelliJ IDEA](idea.md) |
-| [`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version) | IDE version, e.g. `2022.2`        |
+| [`intellij.type`](tools_gradle_intellij_plugin.md#intellij-extension-type)       | `IU` 用于 [IntelliJ IDEA](idea.md) |
+| [`intellij.version`](tools_gradle_intellij_plugin.md#intellij-extension-version) | IDE 版本，例如 `2022.2`        |
 
 </tab>
 </tabs>
 
-## Available API
+## 可用 API {id="available-api"}
 
-See [](intellij_community_plugins_extension_point_list.md) for API from bundled plugins.
+请参阅 [](intellij_community_plugins_extension_point_list.md) 以获取内置插件提供的 API。
 
-### Product-Specific APIs in IntelliJ IDEA
+### IntelliJ IDEA 中的特定产品 API {id="product-specific-apis-in-intellij-idea"}
 
-The following pages describe targeting APIs available in IntelliJ IDEA:
+以下页面描述了在 IntelliJ IDEA 中可用的针对 API：
 
 * [Spring API](spring_api.md)
-* [Tomcat Integration](tomcat_integration.md)
+* [Tomcat 集成](tomcat_integration.md)
 
-## Java Plugin
-
-<tldr>
-
-**Java Plugin Extension Points**: [](intellij_community_plugins_extension_point_list.md#java-plugin)
-
-</tldr>
-
-Configure bundled Java [plugin dependency](plugin_dependencies.md) with plugin ID `com.intellij.java`.
-
-[PSI Cookbook](psi_cookbook.md#java-specific) lists a number of common operations for working with Java PSI.
-
-Depending on the exact functionality, a plugin can also target [](uast.md) to support multiple JVM languages, including Java and Kotlin.
-
-### Java Test Framework
-
-To use existing test base classes, add `TestFrameworkType.Plugin.Java` test-framework available from [](tools_intellij_platform_gradle_plugin_types.md#TestFrameworkType-Plugin).
-
-Alternatively, specify `com.jetbrains.intellij.java:java-test-framework:$VERSION$` as `testImplementation` dependency explicitly (see [IntelliJ Platform Artifacts Repositories](intellij_artifacts.md#gradle-example-for-an-individual-module-from-the-intellij-platform)).
-
-## Kotlin Plugin
+## Java 插件 {id="java-plugin"}
 
 <tldr>
 
-**Kotlin Plugin Extension Points**: [](intellij_community_plugins_extension_point_list.md#kotlin-plugin)
+**Java 插件扩展点**：[](intellij_community_plugins_extension_point_list.md#java-plugin)
 
 </tldr>
 
-Configure the bundled Kotlin [plugin dependency](plugin_dependencies.md) with plugin ID `org.jetbrains.kotlin`.
+使用插件 ID `com.intellij.java` 配置内置的 Java [插件依赖项](plugin_dependencies.md)。
 
-[Kotlin PSI](https://kotlin.github.io/analysis-api/fundamentals.html#kotlin-psi) explains the differences from the IntelliJ IDEA PSI and introduces the Analysis API as the new recommended way to work with Kotlin code.
+[PSI 常用操作示例](psi_cookbook.md#java-specific) 列出了若干常见的 Java PSI 操作。
 
-See also [UAST](uast.md) on how to support multiple JVM languages, including Kotlin.
+根据具体功能，插件也可针对 [](uast.md) 进行开发，以支持多种 JVM 语言，包括 Java 和 Kotlin。
 
-### Analysis API
+### Java 测试框架 {id="java-test-framework"}
 
-> Analysis API is available since version 2024.2.
+为使用现有测试基类，请添加来自 [](tools_intellij_platform_gradle_plugin_types.md#TestFrameworkType-Plugin) 的 `TestFrameworkType.Plugin.Java` 测试框架。
 
-Starting from IntelliJ IDEA 2025.1, K2 Kotlin mode is enabled by default.
-To ensure the plugin works with the newest versions of IntelliJ IDEA, migrate to the Analysis API and declare compatibility with the K2 compiler.
+或者，显式指定 `com.jetbrains.intellij.java:java-test-framework:$VERSION$` 作为 `testImplementation` 依赖项（请参阅 [IntelliJ 平台构件仓库](intellij_artifacts.md#gradle-example-for-an-individual-module-from-the-intellij-platform)）。
 
-For migration details, see [Migrating from K1](https://kotlin.github.io/analysis-api/migrating-from-k1.html).
+## Kotlin 插件 {id="kotlin-plugin"}
 
-For comprehensive information about the Analysis API, refer to [Kotlin Analysis API Documentation](https://kotlin.github.io/analysis-api/index_md.html).
+<tldr>
 
-### Testing K1 (K2) mode
+**Kotlin 插件扩展点**：[](intellij_community_plugins_extension_point_list.md#kotlin-plugin)
 
-See [Testing in K1 Locally](https://kotlin.github.io/analysis-api/testing-in-k1-locally.html).
+</tldr>
 
-### Kotlin Code FAQ
+使用插件 ID `org.jetbrains.kotlin` 配置内置的 Kotlin [插件依赖项](plugin_dependencies.md)。
 
-[How to shorten references?](https://intellij-support.jetbrains.com/hc/en-us/community/posts/360010025120-Add-new-parameter-into-kotlin-data-class-from-IDEA-plugin?page=1#community_comment_360002950760)
+[Kotlin PSI](https://kotlin.github.io/analysis-api/fundamentals.html#kotlin-psi) 解释了与 IntelliJ IDEAPSI之间的差异，并介绍了分析 API 作为与 Kotlin 代码交互的新推荐方式。
 
-## Getting Help
+另请参阅 [UAST](uast.md) 以了解如何支持多种 JVM 语言，包括 Kotlin。
+
+### 分析 API {id="analysis-api"}
+
+> 分析 API 自2024.2版本起可用。
+
+自 IntelliJ IDEA2025.1版本起，K2 Kotlin 模式默认启用。
+为确保插件与最新的 IntelliJ IDEA 版本兼容，请迁移到分析 API，并声明与K2编译器的兼容性。
+
+关于迁移的详细信息，请参阅 [从 K1 迁移](https://kotlin.github.io/analysis-api/migrating-from-k1.html)。
+
+有关分析 API 的完整信息，请参阅 [Kotlin 分析 API 文档](https://kotlin.github.io/analysis-api/index_md.html)。
+
+### 测试K1（K2）模式 {id="testing-k1-k2-mode"}
+
+请参阅 [在 K1 中本地进行测试](https://kotlin.github.io/analysis-api/testing-in-k1-locally.html)。
+
+### Kotlin 代码常见问题解答 {id="kotlin-code-faq"}
+
+[如何缩短引用？](https://intellij-support.jetbrains.com/hc/en-us/community/posts/360010025120-Add-new-parameter-into-kotlin-data-class-from-IDEA-plugin?page=1#community_comment_360002950760)
+
+## 获取帮助 {id="getting-help"}
 
 <include from="snippets.topic" element-id="implementationSupport"></include>

@@ -86,7 +86,7 @@ projectServices -- projectService2
 
 当 _My Project_ 关闭并由平台触发其释放时，Disposer API 将在释放 _My Project_ 之前释放 _My Listener_ 和 _My Alarm_，并在释放 _Services of My Project_ 之前释放 _Project Service A_ 和 _Project Service B_。
 
-有关创建 `Disposable` 类的更多信息，请参阅 [The Disposable Interface](#implementing-disposable)。
+有关创建 `Disposable` 类的更多信息，请参阅 [可释放接口](#implementing-disposable)。
 
 注册 disposable 是通过调用 `Disposer.register()` 来完成的：
 
@@ -165,10 +165,10 @@ public interface PomModel {
 带有 `parentDisposable` 参数的方法在相应的父级 disposable 被释放时自动取消订阅监听器。
 使用此类方法总是比从 `dispose` 方法中显式移除监听器更可取，因为它需要更少的代码并且更容易验证正确性。
 
-The same rules apply to [message bus](messaging_infrastructure.md) connections.
+相同的规则适用于 [消息总线](messaging_infrastructure.md) 连接。
 
-Always pass a parent disposable to `MessageBus.connect(parentDisposable)`, and make sure it has the shortest possible lifetime.
-To choose the correct parent disposable, use the guidelines from the [previous section](#choosing-a-disposable-parent).
+始终将父级可释放对象传递给 `MessageBus.connect(parentDisposable)`，并确保其生命周期尽可能短。
+为选择正确的父级可释放对象，请参阅 [上一节](#choosing-a-disposable-parent) 中的指南。
 
 ### 确定释放状态 {id=determining-disposal-status}
 你可以使用 `Disposer.isDisposed()` 来检查 `Disposable` 是否已被释放。
@@ -184,7 +184,7 @@ To choose the correct parent disposable, use the guidelines from the [previous s
 插件可以通过调用 `Disposer.dispose(Disposable)` 手动结束 `Disposable` 的生命周期。
 此方法还会递归释放所有 `Disposable` 子级。
 
-## Implementing `Disposable`
+## 实现 `Disposable` {id="implementing-disposable"}
 
 创建一个类需要实现 `Disposable` 接口并定义 `dispose()` 方法。
 
