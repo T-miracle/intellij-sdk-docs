@@ -58,10 +58,11 @@ jobs:
           git archive HEAD | tar -x -C "$RUNNER_TEMP/sdk-source"
           python3 translation/localize.py "$RUNNER_TEMP/sdk-source"
           # Writerside Builder 2026.11.0531
-          docker run --rm \
+          # The standalone JCEF server can crash in libdbus before rendering Mermaid diagrams.
+          docker run --rm --shm-size=1g \
             -v "$RUNNER_TEMP/sdk-source:/project" -v "$RUNNER_TEMP/sdk-output:/out" \
             -e SOURCE_DIR=/project -e MODULE_INSTANCE=intellij-sdk/ijs -e OUTPUT_DIR=/out/site \
-            -e JAVA_TOOL_OPTIONS="-XX:ActiveProcessorCount=3 -XX:-UseBASE64Intrinsics" \
+            -e JAVA_TOOL_OPTIONS="-Djcef.remote.enabled=false -XX:ActiveProcessorCount=3 -XX:-UseBASE64Intrinsics" \
             registry.jetbrains.team/p/writerside/builder/writerside-builder@sha256:7b17639c5184d7881bc174587e28840e7311c22e7a1158335dd58fcd4e9fa3ab
           python3 translation/manage.py check --strict --build "$RUNNER_TEMP/sdk-output/site"
       - name: Keep inspection reports
