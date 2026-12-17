@@ -1,4 +1,5 @@
 """Pack verified Writerside output with Unix permissions suitable for Nginx."""
+import json
 import stat
 import sys
 from pathlib import Path, PurePosixPath
@@ -57,6 +58,11 @@ def pack(directory, archive):
                         info.create_system = 3
                         info.external_attr = (stat.S_IFREG | 0o644) << 16
                         data = align_frontend(info.filename, source.read(entry))
+                        if info.filename == "config.json":
+                            # The SDK has no productVersion. Pin both search filters for the WebHelp client.
+                            config = json.loads(data)
+                            config.update(searchProductId="intellij", searchProductVersion="current")
+                            data = json.dumps(config, ensure_ascii=False).encode()
                         if info.filename.endswith(".html") and SDK_UI in data:
                             data = data.replace(b"</head>", SCRIPT + b"</head>", 1)
                         site.writestr(info, data, compress_type=ZIP_DEFLATED)

@@ -158,7 +158,7 @@ def main():
         if (cfg.get("searchAlgoliaId") != APP or cfg.get("searchAlgoliaIndexName") != INDEX
                 or not cfg.get("searchAlgoliaApiKey") or cfg.get("searchProductId") != "intellij"
                 or cfg.get("searchProductVersion") != "current"):
-            raise ValueError("检查 SDK 的 Algolia 配置")
+            raise ValueError(f"检查 SDK 的 Algolia 配置 {cfg.get('searchAlgoliaId')} {cfg.get('searchAlgoliaIndexName')}")
         rows = list(records(web, cfg))
     pages = {r["url"].split("#")[0] for r in rows}
     if len(pages) < 400 or len({r["objectID"] for r in rows}) != len(rows):
