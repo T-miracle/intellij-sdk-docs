@@ -1,0 +1,75 @@
+name: Deploy Chinese IntelliJ SDK
+on:
+  push:
+    branches: [cn]
+    paths: [intellij-platform-sdk.zip]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: deploy-intellij-platform-sdk
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/cn' && github.repository == 'T-miracle/intellij-sdk-docs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate archive and file permissions
+        run: python3 translation/package_site.py --check
+      - name: Publish pages and images over SSH
+        id: upload
+        shell: bash
+        env:
+          HOST: ${{ secrets.HOST }}
+          PORT: ${{ secrets.PORT }}
+          USER: ${{ secrets.USER }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          TARGET: ${{ secrets.TARGET }}
+        run: |
+          set -euo pipefail
+          if [[ $GITHUB_EVENT_NAME == push && -z $PRIVATE_KEY ]]; then
+            echo "::notice::Deployment pending. Configure repository secrets and run this workflow manually."
+            echo 'pending=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          for name in HOST PORT USER PRIVATE_KEY TARGET; do
+            if [[ -z ${!name} ]]; then
+              echo "::error::Missing repository secret $name"
+              exit 1
+            fi
+          done
+          root=${TARGET%/}
+          if [[ ! $root =~ ^(/[a-zA-Z0-9_.-]+)*/intellij-platform-sdk$ || $root == */../* ]]; then
+            echo "::error::TARGET must be an absolute path ending in /intellij-platform-sdk"
+            exit 1
+          fi
+          [[ $PORT =~ ^[0-9]+$ && $USER =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$ && $HOST =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$PRIVATE_KEY" | tr -d '\r' > "$key"
+          unset PRIVATE_KEY
+          remote="$USER@$HOST"
+          opts=(-i "$key" -p "$PORT" -o BatchMode=yes -o StrictHostKeyChecking=accept-new)
+          ssh "${opts[@]}" "$remote" "set -eu; umask 022; test ! -L '$root'; mkdir -p '$root'; command -v unzip >/dev/null"
+          archive=intellij-platform-sdk.zip
+          dest="$root/.sdk-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.zip"
+          rsync -avz -e "ssh ${opts[*]}" "$archive" "$remote:$dest"
+          digest=$(sha256sum "$archive" | cut -d' ' -f1)
+          ssh "${opts[@]}" "$remote" "set -eu; umask 022; echo '$digest  $dest' | sha256sum -c -; unzip -oq '$dest' -d '$root'; rm -f '$dest'"
+      - name: Confirm public pages and an image match this archive
+        if: steps.upload.outputs.pending != 'true'
+        run: |
+          set -euo pipefail
+          archive=intellij-platform-sdk.zip
+          image=$(unzip -Z1 "$archive" | awk '/^images\/[a-zA-Z0-9_-]+\.png$/ && !found {print; found=1}')
+          test -n "$image"
+          for file in welcome.html plugin-services.html HelpTOC.json "$image"; do
+            curl --fail --silent --show-error --retry 3 --compressed "https://docs.namichong.com/intellij-platform-sdk/$file?release=$GITHUB_SHA" -o "$RUNNER_TEMP/live"
+            unzip -p "$archive" "$file" | cmp - "$RUNNER_TEMP/live"
+          done

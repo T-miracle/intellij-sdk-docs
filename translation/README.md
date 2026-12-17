@@ -106,3 +106,11 @@ python3 translation/localize.py "$dest"
 - 描述文件的英文原文与译文保存在 [generated.zh.json](generated.zh.json)。上游新增或修改说明时，按原文更新键，保留代码、变量和链接目标。
 - [localize.py](localize.py) 同时处理扩展点和监听器列表、Android Studio 发布表。发布代号、模块名和 API 名保留原文。
 - [api_changes.py](api_changes.py) 只在构建副本中转换 API 变更的问题模式。遇到新模式时，补充转换规则并检查构建结果。
+
+## 发布中文版
+
+在 `cn` 分支上，先对构建目录运行 `python translation/manage.py check --strict --build <目录>`，再运行 `python translation/package_site.py <目录>`。打包脚本将页面和图片合并到根目录的 `intellij-platform-sdk.zip`，并将文件权限设为 0644。
+
+提交并推送更新的 ZIP 会触发 [部署工作流](../.github/workflows/deploy-cn.yml)。也可在 Actions 中选择 Deploy Chinese IntelliJ SDK，手动运行 `cn` 分支上已提交的发布包。仅修改文档源文件不会触发发布。
+
+仓库 Actions Secrets 需要配置 `HOST`、`PORT`、`USER`、`PRIVATE_KEY` 和 `TARGET`。目标必须是以 `/intellij-platform-sdk` 结尾的独立站点绝对路径。工作流通过 SSH 和 rsync 上传，校验 SHA-256 后覆盖解压，保留服务器上未出现在新包中的文件。发布后会比对线上首页、服务文档、目录和一张图片。若缺少私钥，推送只校验发布包，补齐配置后请手动运行。
