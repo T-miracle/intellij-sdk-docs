@@ -15,7 +15,7 @@ APP = "WJPOYP06RI"
 INDEX = "intellij_sdk_cn"
 QUERY = "插件"
 SETTINGS = {
-    "attributesForFaceting": ["searchable(product)", "searchable(version)"],
+    "attributesForFaceting": ["searchable(product)", "searchable(version)", "parent"],
     "searchableAttributes": ["pageTitle", "content"],
     "indexLanguages": ["zh", "en"],
     "queryLanguages": ["zh", "en"],
@@ -99,60 +99,117 @@ def verify(key, index, cfg, query):
     print(index, query, result["nbHits"], result["hits"][0]["url"], flush=True)
 
 
-def stage(index, rows, cfg, query):
+def snapshot(key, index):
+    """Enumerate all records with the existing search ACL, without a browse key."""
+    # One query shouldn't paginate past Algolia's first 1000 hits. Partition
+    # by topic, including topics no longer present in the local build.
+    def query(**params):
+        return api(key, index + "/query", dict(query="", distinct=False, analytics=False,
+                                               attributesToHighlight=[], **params))
+
+    totals = query(facets=["parent"], maxValuesPerFacet=1000, hitsPerPage=0)
+    counts = totals.get("facets", {}).get("parent", {})
+    groups = []
+    group, size = [], 0
+    for parent, count in sorted(counts.items()):
+        if count > 1000:
+            raise ValueError(f"{index}: too many records in {parent}")
+        if size + count > 1000:
+            groups.append(group)
+            group, size = [], 0
+        group.append("parent:" + parent)
+        size += count
+    if group:
+        groups.append(group)
+
+    def read(filters):
+        return query(facetFilters=[filters], hitsPerPage=1000)["hits"]
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        remote = {row["objectID"]: row for hits in pool.map(read, groups) for row in hits}
+    if len(remote) != totals["nbHits"]:
+        raise ValueError(f"{index}: incomplete snapshot ({len(remote)}/{totals['nbHits']})")
+    return remote
+
+
+def changes(remote, desired):
+    upserts = [{"action": "addObject", "body": row} for oid, row in desired.items()
+               if remote.get(oid) != row]
+    deletes = [{"action": "deleteObject", "body": {"objectID": oid}}
+               for oid in sorted(remote.keys() - desired.keys())]
+    return upserts, deletes
+
+
+def read_ids(key, index, ids):
+    # Group searches can temporarily return pre-update hits. Check candidate
+    # changes directly by objectID before writing and when confirming a batch.
+    result = {}
+    for start in range(0, len(ids), 500):
+        chunk = ids[start:start + 500]
+        requests = [{"indexName": index, "objectID": oid} for oid in chunk]
+        rows = api(key, "*/objects", {"requests": requests})["results"]
+        for oid, row in zip(chunk, rows, strict=True):
+            if row is not None:
+                if row["objectID"] != oid:
+                    raise ValueError("Unexpected objectID in Algolia response")
+                result[oid] = row
+    return result
+
+
+def publish(index, rows, cfg, query):
     key = os.environ["ALGOLIA_WRITE_KEY"]
-    # Only replace the live index after a filtered search succeeds on the new data.
-    temp = index + "_staging"
     try:
-        current = api(key, temp + "/settings")
+        current = api(key, index + "/settings")
     except HTTPError as error:
         if error.code != 404:
             raise
         current = {}
-    if any(current.get(k) != v for k, v in SETTINGS.items()):
-        wait(key, temp, api(key, temp + "/settings", SETTINGS, "PUT"))
-    count_query = {"query": "", "hitsPerPage": 0, "distinct": False}
-    if api(key, temp + "/query", count_query)["nbHits"]:
-        wait(key, temp, api(key, temp + "/clear", {}))
+    changed = {k: v for k, v in SETTINGS.items() if current.get(k) != v}
+    if changed:
+        wait(key, index, api(key, index + "/settings", changed, "PUT"))
 
-    def upload(start):
-        batch = [{"action": "addObject", "body": row} for row in rows[start:start+500]]
-        wait(key, temp, api(key, temp + "/batch", {"requests": batch}))
-        print(temp, "uploaded batch", start // 500 + 1, flush=True)
-
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        list(pool.map(upload, range(0, len(rows), 500)))
-    wait_count(cfg["searchAlgoliaApiKey"], temp, len(rows))
-    verify(cfg["searchAlgoliaApiKey"], temp, cfg, query)
-
-
-def wait_count(key, index, expected):
-    # A search replica can lag behind a completed indexing task.
-    for _ in range(15):
-        count = api(key, index + "/query", {"query": "", "hitsPerPage": 0, "distinct": False})["nbHits"]
-        if count == expected:
+    desired = {r["objectID"]: r for r in rows}
+    remote = snapshot(key, index)
+    candidates = sorted(oid for oid in desired.keys() | remote.keys()
+                        if desired.get(oid) != remote.get(oid))
+    if candidates:
+        actual = read_ids(key, index, candidates)
+        for oid in candidates:
+            remote.pop(oid, None)
+        remote.update(actual)
+    upserts, deletes = changes(remote, desired)
+    added = len(desired.keys() - remote.keys())
+    print(f"{index}: added={added} updated={len(upserts)-added} deleted={len(deletes)} "
+          f"unchanged={len(desired)-len(upserts)} settings={len(changed)}", flush=True)
+    # Do not remove obsolete URLs until all replacements have been accepted.
+    for requests in (upserts, deletes):
+        for start in range(0, len(requests), 500):
+            batch = {"requests": requests[start:start + 500]}
+            wait(key, index, api(key, index + "/batch", batch))
+    if upserts or deletes:
+        expected = {oid: desired[oid] for oid in candidates if oid in desired}
+        for attempt in range(6):
+            if read_ids(key, index, candidates) == expected:
+                break
+            time.sleep(2 ** attempt)
+        else:
+            raise ValueError(f"{index}: remote records differ from deployment")
+    public = cfg["searchAlgoliaApiKey"]
+    for attempt in range(6):
+        count = api(public, index + "/query", {"query": "", "distinct": False,
+                                                "analytics": False, "hitsPerPage": 0})["nbHits"]
+        if count == len(desired):
             break
-        time.sleep(2)
+        time.sleep(2 ** attempt)
     else:
-        raise ValueError(f"{index} 记录数与部署包不符 ({count}/{expected})")
-
-
-def activate(key, index, cfg, query, expected):
-    temp = index + "_staging"
-    wait_count(cfg["searchAlgoliaApiKey"], temp, expected)
-    verify(cfg["searchAlgoliaApiKey"], temp, cfg, query)
-    wait(key, index, api(key, temp + "/operation", {"operation": "move", "destination": index}))
-    wait_count(cfg["searchAlgoliaApiKey"], index, expected)
-    verify(cfg["searchAlgoliaApiKey"], index, cfg, query)
+        raise ValueError(f"{index}: expected {len(desired)} records, got {count}")
+    verify(public, index, cfg, query)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", action="store_true")
-    parser.add_argument("--activate", action="store_true")
+    parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
-    if args.stage and args.activate:
-        parser.error("stage and activate must run separately")
     with ZipFile("intellij-platform-sdk.zip") as web:
         cfg = json.loads(web.read("config.json"))
         if (cfg.get("searchAlgoliaId") != APP or cfg.get("searchAlgoliaIndexName") != INDEX
@@ -167,10 +224,8 @@ def main():
     print(INDEX, len(pages), "pages", len(rows), "records", size, "bytes max", flush=True)
     if size > 10000:
         raise ValueError("记录过大")
-    if args.stage:
-        stage(INDEX, rows, cfg, QUERY)
-    if args.activate:
-        activate(os.environ["ALGOLIA_WRITE_KEY"], INDEX, cfg, QUERY, len(rows))
+    if args.publish:
+        publish(INDEX, rows, cfg, QUERY)
 
 
 if __name__ == "__main__":

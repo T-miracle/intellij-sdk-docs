@@ -51,3 +51,4 @@ scp.md
 
 ### Local configuration for agents
 .sources.local
+/sdk-files.json

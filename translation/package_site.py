@@ -1,8 +1,10 @@
 """Pack verified Writerside output with Unix permissions suitable for Nginx."""
 import json
+from hashlib import sha256
 import stat
 import sys
 from pathlib import Path, PurePosixPath
+from stabilize_site import stabilize
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 # Match the public IntelliJ SDK layout. Review both assets together on builder upgrades.
@@ -70,6 +72,9 @@ def pack(directory, archive):
         info.create_system = 3
         info.external_attr = (stat.S_IFREG | 0o644) << 16
         site.writestr(info, Path(__file__).with_name(info.filename).read_bytes(), compress_type=ZIP_DEFLATED)
+    manifest = stabilize(archive)
+    Path("sdk-files.json").write_text(json.dumps(manifest, sort_keys=True, indent=2), encoding="utf8")
+    print(len(manifest), "files, SHA-256:", sha256(archive.read_bytes()).hexdigest())
     validate(archive)
 
 

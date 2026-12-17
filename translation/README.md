@@ -97,11 +97,13 @@ python translation/manage.py check --strict --build artifacts
 
 构建前，[localize.py](localize.py) 在源码副本中处理扩展点、监听器列表、Android Studio 发布表和描述文件。[generated.zh.json](generated.zh.json) 保存说明译文，上游变化时要同步更新原文键，保留代码、变量和链接目标。[api_changes.py](api_changes.py) 只转换构建副本中的 API 变更问题模式，便于继续使用 Plugin Verifier 校验原始文件。
 
-工作流校验 Writerside 输出，将页面和图片合并为权限为 0644 的 ZIP，保存为 `sdk-site` 工件 7 天。发布任务从该工件提取章节和正文，先验证 Algolia 临时索引，再通过 SSH 和 rsync 上传同一份 ZIP。服务器校验 SHA-256 后覆盖解压，保留包外文件。线上页面、配置、脚本和图片与工件一致后，工作流切换正式索引并复查记录数和中文查询。
+工作流校验 Writerside 输出，使用各源文件最后一次 Git 提交日期生成修改时间，稳定生成的 ID、换行符、文件顺序和 ZIP 元数据。页面和图片权限为 0644。`sdk-site` 工件保留 7 天，包含 ZIP 和逐文件 SHA-256 清单 `sdk-files.json`。
+
+发布任务在运行器解压，通过四路 rsync 并行校验页面、其他资源、普通图片和深色图片，只上传内容变化的文件。日志显示各路进度和实际传输文件数。保留服务器上的包外文件。线上抽查通过后，按 `objectID` 复核 Algolia 差异，先写入新增和修改记录，再删除失效记录，最后验证记录数和中文查询。相同提交重复构建时可对比 ZIP 哈希、清单和写入计数。没有变化时仍需读取远端状态。
 
 在仓库 Actions Secrets 中配置以下凭据。
 
 - `HOST`、`PORT`、`USER`、`PRIVATE_KEY` 和 `TARGET` 用于部署。目标必须是以 `/intellij-platform-sdk` 结尾的独立站点绝对路径。
-- `ALGOLIA_WRITE_KEY` 用于应用 `WJPOYP06RI`，仅授权 `intellij_sdk_cn` 和 `intellij_sdk_cn_staging` 的查询、记录写入与清空、设置读写和索引移动。构建配置中只放公开查询密钥。
+- `ALGOLIA_WRITE_KEY` 用于应用 `WJPOYP06RI`，仅授权 `intellij_sdk_cn`  的查询、记录增删和设置读写。构建配置中只放公开查询密钥。
 
-发布失败时查看失败步骤。若页面已经上传但索引切换失败，修复后重新运行最新提交的发布任务。工件过期后重新运行完整工作流。
+发布失败时查看失败步骤。若页面已经上传但索引同步失败，修复后重新运行最新提交的发布任务。工件过期后重新运行完整工作流。
