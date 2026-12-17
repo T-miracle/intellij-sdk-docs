@@ -33,9 +33,13 @@ python3 translation/delta.py "$work"
 send_package() {
   local part=$1 archive="$work/$1.zip" dest="$root/.sdk-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT$1.zip" digest
   digest=$(sha256sum "$archive" | cut -d' ' -f1)
-  rsync -avz --timeout=180 --info=progress2,name0 --stats --outbuf=N "$archive" "$remote:$dest" 2>&1 |
+  # The restricted server accepts the original rsync options only.
+  echo "[$part] Uploading $(stat -c%s "$archive") bytes"
+  rsync -avz "$archive" "$remote:$dest" 2>&1 |
     stdbuf -o0 tr '\r' '\n' | sed -u -e '/^$/d' -e "s/^/[$part] /"
+  echo "[$part] Checking SHA-256 and unpacking"
   ssh "${ssh_opts[@]}" "$remote" "set -eu; umask 022; echo '$digest  $dest' | sha256sum -c -; unzip -oq '$dest' -d '$root'; rm -f '$dest'"
+  echo "[$part] Complete"
 }
 
 pids=()
