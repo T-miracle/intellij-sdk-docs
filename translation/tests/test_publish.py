@@ -28,6 +28,13 @@ class OutputTest(unittest.TestCase):
         self.assertIn("2025年6月12日", text)
         self.assertNotIn("today", text)
 
+    def test_relative_time_gantt(self):
+        def render(x):
+            line = f'<g class="today"><line class="today" y2="147" y1="25" x2="{x}" x1="{x}"></line></g>'
+            return page('<body data-edit-url="/a.md">' + line, "a.html", {"a.md": date(2026, 1, 1)}, {})
+        self.assertEqual(render(116838684059), render(116838684061))
+        self.assertIn('class="today"', render(250))
+
     def test_toc_and_map(self):
         data = dict(entities=dict(pages={"abc123_4": dict(id="abc123_4", pages=["topic"]),
                                          "topic": dict(id="topic", url="topic.html", parentId="abc123_4")}),
