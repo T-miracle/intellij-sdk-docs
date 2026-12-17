@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
+from http.client import IncompleteRead
 import json
 import os
 import time
@@ -78,8 +79,18 @@ def api(key, path, data=None, method=None):
     headers = {"X-Algolia-Application-Id": APP, "X-Algolia-API-Key": key, "Content-Type": "application/json"}
     payload = None if data is None else json.dumps(data, ensure_ascii=False).encode()
     req = Request(f"https://{APP}.algolia.net/1/indexes/{path}", payload, headers, method=method)
-    with urlopen(req, timeout=60) as response:
-        return json.load(response)
+    # A disconnected write may already have been accepted. Retry only read operations.
+    attempts = 4 if data is None or path.endswith(("/query", "/objects")) else 1
+    for attempt in range(attempts):
+        try:
+            with urlopen(req, timeout=60) as response:
+                return json.load(response)
+        except (OSError, IncompleteRead) as error:
+            if isinstance(error, HTTPError) and error.code not in (429, 500, 502, 503, 504):
+                raise
+            if attempt + 1 == attempts:
+                raise
+            time.sleep(2 ** attempt)
 
 
 def wait(key, index, result):

@@ -61,6 +61,17 @@ class OutputTest(unittest.TestCase):
 
 
 class IndexTest(unittest.TestCase):
+    @patch("search_index.time.sleep")
+    @patch("search_index.urlopen")
+    def test_only_reads_retry(self, open_url, sleep):
+        from io import BytesIO
+        open_url.side_effect = [ConnectionResetError(), BytesIO(b'{}'), ConnectionResetError()]
+        self.assertEqual(search.api("key", "index/query", {}), {})
+        with self.assertRaises(ConnectionResetError):
+            search.api("key", "index/batch", {})
+        self.assertEqual(open_url.call_count, 3)
+        sleep.assert_called_once_with(1)
+
     def test_diff(self):
         old = {"a": 1, "b": 2, "c": 3}
         self.assertEqual(search.changes(old, old), ([], []))
