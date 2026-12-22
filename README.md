@@ -32,3 +32,7 @@
 [jb:forum]: https://platform.jetbrains.com
 [jb:bsky]: https://bsky.app/profile/platform.jetbrains.com
 [jb:x]: https://x.com/JBPlatform
+
+## 许可范围
+
+T-miracle 为本站独立编写的构建、部署和维护工具采用 [MITNC-1.0](LICENSE-MITNC)。此许可不涵盖上游文档、译文、示例和图片。上游的 [Apache 2.0 许可证](LICENSE.txt) 和各文件的版权声明继续适用。
